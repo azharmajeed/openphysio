@@ -22,7 +22,6 @@ export const screenIgnores = ["apps/mobile/src/components/ui/**", "**/*.test.tsx
 export const legacyColourAllowlist = [
   "apps/mobile/src/ProfileForm.tsx",
   "apps/mobile/src/app/(tabs)/log.tsx",
-  "apps/mobile/src/app/(tabs)/plan.tsx",
   "apps/mobile/src/app/checkin.tsx",
   "apps/mobile/src/app/health.tsx",
   "apps/mobile/src/app/progress.tsx",
@@ -38,8 +37,6 @@ export const legacyColourAllowlist = [
   "apps/mobile/src/log/Picker.tsx",
   "apps/mobile/src/log/Rest.tsx",
   "apps/mobile/src/log/Session.tsx",
-  "apps/mobile/src/plan/QuickLog.tsx",
-  "apps/mobile/src/plan/SessionCard.tsx",
   "apps/mobile/src/progress/Charts.tsx",
   "apps/mobile/src/progress/NutritionCard.tsx",
   "apps/mobile/src/run/RunDetail.tsx",

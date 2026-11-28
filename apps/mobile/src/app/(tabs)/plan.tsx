@@ -1,26 +1,25 @@
 import { useFocusEffect, useRouter } from "expo-router";
+import { CalendarDays, ChevronDown, ChevronUp, RefreshCw, TriangleAlert } from "lucide-react-native";
 import { useCallback, useState } from "react";
-import { Alert, Pressable, ScrollView, Text, View } from "react-native";
+import { Pressable, ScrollView, View } from "react-native";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Icon } from "@/components/ui/icon";
+import { Text } from "@/components/ui/text";
+import { IconButton } from "../../components/IconButton";
 import { calendar, planColors, ymd } from "../../lib/plan";
 import { allPlanned, generatePlan, savedWarnings, type Planned } from "../../lib/plandb";
+import { PlanWeek } from "../../plan/PlanWeek";
+import { changesLabel, dayHeading } from "../../plan/planView";
 import { SessionCard } from "../../plan/SessionCard";
-
-const Btn = ({ t, onPress, disabled }: { t: string; onPress: () => void; disabled?: boolean }) => (
-  <Pressable
-    onPress={onPress}
-    disabled={disabled}
-    style={{ padding: 14, borderRadius: 8, backgroundColor: disabled ? "#9ca3af" : "#2563eb", alignItems: "center", marginBottom: 12 }}
-  >
-    <Text style={{ color: "#fff", fontWeight: "700" }}>{t}</Text>
-  </Pressable>
-);
-
-const longDay = (date: string) => new Date(`${date}T12:00:00`).toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "short" });
 
 export default function Plan() {
   const router = useRouter();
   const [all, setAll] = useState<Planned[] | null>(null);
   const [warnings, setWarnings] = useState(savedWarnings());
+  const [showWarnings, setShowWarnings] = useState(false);
+  const [confirm, setConfirm] = useState(false);
   const [sel, setSel] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
@@ -45,80 +44,102 @@ export default function Plan() {
       setBusy(false);
     }
   };
-  const regenerate = () =>
-    Alert.alert("Regenerate plan?", "Planned sessions from today are replaced. Completed sessions stay.", [
-      { text: "Keep plan" },
-      { text: "Regenerate", style: "destructive", onPress: () => void generate() },
-    ]);
 
   if (!all) return null;
   const weeks = calendar(all);
   const colorOf = planColors(all);
   const today = ymd(new Date());
-  const day = sel ? weeks.flat().find((d) => d.date === sel) : undefined;
+  const selected = sel ?? today;
+  // weeks already over are history (Log has it); the plan screen looks forward
+  const day = weeks.flat().find((d) => d.date === selected);
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 16 }}>
-      <Btn
-        t={busy ? "Planning..." : all.length ? "Regenerate 4-week plan" : "Generate 4-week plan"}
-        disabled={busy}
-        onPress={all.length ? regenerate : () => void generate()}
-      />
-      {msg !== "" && <Text style={{ color: "#dc2626", marginBottom: 12 }}>{msg}</Text>}
+    <ScrollView className="bg-background" contentContainerClassName="gap-3 p-4">
+      {all.length > 0 && (
+        <View className="flex-row items-center justify-between">
+          <Text variant="muted">{busy ? "Planning..." : "Your 4-week plan"}</Text>
+          <IconButton icon={RefreshCw} label="Regenerate plan" disabled={busy} onPress={() => setConfirm(true)} />
+        </View>
+      )}
+      {msg !== "" && <Text className="text-stop">{msg}</Text>}
+
       {warnings.length > 0 && (
-        <View style={{ backgroundColor: "#fef3c7", borderRadius: 8, padding: 12, marginBottom: 12 }}>
-          <Text style={{ fontWeight: "700", marginBottom: 4 }}>Not everything fit</Text>
-          {warnings.map((w, i) => (
-            <Text key={i}>- {w.reason}</Text>
-          ))}
-        </View>
+        <Card className="gap-0 py-0">
+          <Pressable
+            onPress={() => setShowWarnings(!showWarnings)}
+            accessibilityRole="button"
+            accessibilityState={{ expanded: showWarnings }}
+            className="flex-row items-center gap-3 px-4 py-3"
+          >
+            <Icon as={TriangleAlert} className="text-watch size-5" />
+            <Text className="flex-1 text-sm font-semibold">{changesLabel(warnings.length)}</Text>
+            <Icon as={showWarnings ? ChevronUp : ChevronDown} className="text-muted-foreground size-5" />
+          </Pressable>
+          {showWarnings && (
+            <View className="border-border gap-1.5 border-t px-4 py-3">
+              <Text variant="muted" className="text-xs font-semibold uppercase">Not everything fit</Text>
+              {warnings.map((w, i) => (
+                <Text key={i} className="text-sm">- {w.reason}</Text>
+              ))}
+            </View>
+          )}
+        </Card>
       )}
-      {weeks.map((w, wi) => (
-        <View key={wi} style={{ marginBottom: 12 }}>
-          <Text style={{ fontWeight: "700", marginBottom: 4 }}>Week {wi + 1}</Text>
-          <View style={{ flexDirection: "row", gap: 4 }}>
-            {w.map((d) => {
-              const missed = d.date < today && d.sessions.some((s) => s.status === "planned");
-              return (
-                <Pressable
-                  key={d.date}
-                  onPress={() => setSel(d.date === sel ? null : d.date)}
-                  style={{
-                    flex: 1,
-                    minHeight: 64,
-                    borderRadius: 6,
-                    borderWidth: d.date === sel ? 2 : 1,
-                    borderColor: d.date === today ? "#111827" : "#d1d5db",
-                    padding: 2,
-                    opacity: missed ? 0.5 : 1,
-                  }}
-                >
-                  <Text style={{ fontSize: 10, textAlign: "center" }}>{new Date(`${d.date}T12:00:00`).toLocaleDateString(undefined, { weekday: "short" })}</Text>
-                  <Text style={{ fontSize: 12, fontWeight: "600", textAlign: "center" }}>{Number(d.date.slice(8))}</Text>
-                  {d.sessions.map((s) => (
-                    <View key={s.id} style={{ backgroundColor: colorOf(s.type), borderRadius: 3, marginTop: 2 }}>
-                      <Text numberOfLines={1} style={{ color: "#fff", fontSize: 9, textAlign: "center" }}>
-                        {s.status === "done" ? "✓ " : ""}
-                        {s.type}
-                      </Text>
-                    </View>
-                  ))}
-                </Pressable>
-              );
-            })}
+
+      {weeks.map((w, wi) =>
+        w.at(-1)!.date < today ? null : (
+          <View key={wi} className="gap-2">
+            <Card className="gap-1 px-3 py-3">
+              <Text variant="muted" className="px-1 text-xs font-semibold uppercase">Week {wi + 1}</Text>
+              <PlanWeek
+                start={w[0]!.date}
+                today={today}
+                selected={day ? selected : null}
+                sessions={all.map((s) => ({ date: s.date, type: s.type, status: s.status }))}
+                colorOf={colorOf}
+                onSelect={setSel}
+              />
+            </Card>
+            {day && w.some((d) => d.date === day.date) && (
+              <View className="gap-2">
+                <Text className="font-semibold">{dayHeading(day.date)}</Text>
+                {day.sessions.length === 0 && <Text variant="muted">Rest day.</Text>}
+                {day.sessions.map((s) => (
+                  <SessionCard key={s.id} s={s} color={colorOf(s.type)} collapsible onStart={() => router.push(`/session/${s.id}`)} />
+                ))}
+              </View>
+            )}
           </View>
-        </View>
-      ))}
-      {day && (
-        <View style={{ marginTop: 8 }}>
-          <Text style={{ fontWeight: "700", marginBottom: 8 }}>{longDay(day.date)}</Text>
-          {day.sessions.length === 0 && <Text>Rest day.</Text>}
-          {day.sessions.map((s) => (
-            <SessionCard key={s.id} s={s} color={colorOf(s.type)} onStart={() => router.push(`/session/${s.id}`)} />
-          ))}
-        </View>
+        ),
       )}
-      {all.length === 0 && <Text>No plan yet. It uses your goals, equipment, injuries and logged history.</Text>}
+
+      {all.length === 0 && (
+        <Card className="items-start gap-2 px-4 py-4">
+          <Text className="font-semibold">No plan yet</Text>
+          <Text variant="muted">It uses your goals, equipment, injuries and logged history.</Text>
+          <Button size="sm" disabled={busy} onPress={() => void generate()}>
+            <Icon as={CalendarDays} className="text-primary-foreground size-4" />
+            <Text>{busy ? "Planning..." : "Generate 4-week plan"}</Text>
+          </Button>
+        </Card>
+      )}
+
+      <Dialog open={confirm} onOpenChange={setConfirm}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Regenerate plan?</DialogTitle>
+            <DialogDescription>Planned sessions from today are replaced. Completed sessions stay.</DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button variant="outline"><Text>Keep plan</Text></Button>
+            </DialogClose>
+            <DialogClose asChild>
+              <Button variant="destructive" onPress={() => void generate()}><Text>Regenerate</Text></Button>
+            </DialogClose>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </ScrollView>
   );
 }
