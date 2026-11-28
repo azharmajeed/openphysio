@@ -5,13 +5,17 @@ import { DarkTheme, DefaultTheme, ThemeProvider } from "expo-router/react-naviga
 import { useMigrations } from "drizzle-orm/expo-sqlite/migrator";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, Text, View } from "react-native";
-import { useCSSVariable, useUniwind } from "uniwind";
+import { Uniwind, useCSSVariable, useUniwind } from "uniwind";
 import { db } from "../db";
 import { loadForm } from "../lib/store";
 import migrations from "../migrations";
 import { useSyncOnForeground } from "../sync";
 import "../run/task";
 import { sheetOptions } from "../components/sheet";
+
+// Interim until UI2d: the v0.1 screens still hard-code dark text, so the app stays light.
+// UI2d moves every screen onto the kit and switches this back to "system".
+Uniwind.setTheme("light");
 
 export default function RootLayout() {
   const { success, error } = useMigrations(db, migrations);
