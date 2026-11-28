@@ -3,7 +3,9 @@ import { localDate } from "@openphysio/integrations";
 import { and, eq, isNull } from "drizzle-orm";
 import { Link, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { Text, View } from "react-native";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Text } from "@/components/ui/text";
 import { db } from "../db";
 import { importBandData } from "./sync";
 
@@ -40,20 +42,22 @@ export function BandCard() {
   const sleep =
     day?.sleepMin != null ? `${Math.floor(day.sleepMin / 60)}h ${day.sleepMin % 60}m` : "-";
   return (
-    <View style={{ borderWidth: 1, borderColor: "#999", borderRadius: 8, padding: 12, margin: 16 }}>
-      <Text style={{ fontWeight: "600", marginBottom: 6 }}>Band today</Text>
+    <Card className="gap-1 px-4 py-4">
+      <Text className="font-semibold">Band today</Text>
       {day ? (
         <>
-          <Text>Steps: {day.steps ?? "-"}</Text>
-          <Text>Resting HR: {day.restingHr != null ? `${day.restingHr} bpm` : "-"}</Text>
-          <Text>Last night&apos;s sleep: {sleep}</Text>
+          <Text variant="muted">Steps: {day.steps ?? "-"}</Text>
+          <Text variant="muted">Resting HR: {day.restingHr != null ? `${day.restingHr} bpm` : "-"}</Text>
+          <Text variant="muted">Last night&apos;s sleep: {sleep}</Text>
         </>
       ) : (
-        <Text>No band data yet</Text>
+        <Text variant="muted">No band data yet</Text>
       )}
-      <Link href="/health" style={{ marginTop: 8, color: "#2563eb" }}>
-        {day ? "Import band data" : "Connect band data"}
+      <Link href="/health" asChild>
+        <Button variant="outline" size="sm" className="mt-2 self-start">
+          <Text>{day ? "Import band data" : "Connect band data"}</Text>
+        </Button>
       </Link>
-    </View>
+    </Card>
   );
 }

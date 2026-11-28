@@ -32,7 +32,6 @@ export const legacyColourAllowlist = [
   "apps/mobile/src/app/settings.tsx",
   "apps/mobile/src/coach/CoachScreen.tsx",
   "apps/mobile/src/export/ExportActions.tsx",
-  "apps/mobile/src/health/BandCard.tsx",
   "apps/mobile/src/learn/ChannelsScreen.tsx",
   "apps/mobile/src/learn/LearnScreen.tsx",
   "apps/mobile/src/log/Pain.tsx",
