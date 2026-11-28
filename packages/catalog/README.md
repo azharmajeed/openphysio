@@ -7,6 +7,25 @@ Exercise catalogue and evidence sources (C1, A1).
 - Runs and swims are session templates (unit minutes / meters), not movements.
 - `demo.status: "film-it"` until a clip exists.
 
+## Movement demos (`src/media.json`, `media/`)
+
+Licensed demos for session cards and guided tests, exported as `exerciseMedia`. Research, sources and licence rules: [docs/research/exercise-media.md](../../docs/research/exercise-media.md).
+
+- `entries`: one or more per exercise id. Fields: `type` (`image`, `image-pair`, `gif`, `video`), `files` (bundled, paths relative to this package) or `urls` (videos only, never bundled), `source`, `licence`, `author`, `attribution`, `sourcePage`, `match` (`exact` or `close`, with `differs` saying what is different), `aiGenerated`, and `check` (one line on what the media shows). The first entry for an exercise is the preferred one.
+- `templates`: run, swim, bike, elliptical, rower and pool sessions. They get a modality icon, not a demo.
+- `watch`: YouTube embed candidates (`youtube-nocookie.com`, never downloaded) for exercises and tests without media. Keep them hidden in the app while `vetted` is false; Azhar vets the channel, content and start/end.
+- `credits`: every distinct attribution line once, for a credits screen. Each entry also carries its own `attribution`, so a card can show the credit next to the media.
+- `media/`: bundled files by source (`everkinetic/`, `wger/`, `cdc/`). The total must stay under 20 MB; ask Azhar before adding more.
+
+Allowed licences: CC BY-SA 4.0, CC0 and US-government public domain. Not allowed: free-exercise-db images (scraped, not cleared), CC BY-SA 3.0 files, wger images whose source field names a commercial site, ExerciseDB, MuscleWiki or other paid sets, and any downloaded or re-hosted trainer or YouTube content.
+
+To add a demo:
+
+1. Find a file under an allowed licence. Credit the original author: for a re-upload, look up the original (e.g. the Commons file page).
+2. Look at it and confirm it shows our exercise. If it is a variant, use `match: "close"` and fill `differs`.
+3. Copy the image into `media/<source>/` (videos: add the URL only), then add an entry to `entries`. Add its attribution line to `credits` if it is new.
+4. Run `pnpm test`: `src/media.test.ts` checks every entry (licence, attribution, source page, files present, no unreferenced files, size limit) and prints the coverage report.
+
 ## Attribution
 
 Exercise names, equipment and primary muscles for part of the list come from [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (public domain, Unlicense). Cues and prescriptions are our own; free-exercise-db instructions and images are not used. Import data only from wger/ExerciseDB; never their AGPL code.
