@@ -1,183 +1,226 @@
 # Exercise demo media: sources and licences (phase 1)
 
-Researched 2026-11-28. Research only: no media collected, nothing committed. Scope: find licensed short demonstrations (looping video, GIF, or start/end image pairs) for the 131 exercises in `packages/catalog/src/exercises.json`. Not legal advice.
+Researched 2026-11-28 in two passes: a first background run, then a second session that added Everkinetic, re-checked the licence facts and merged the results. Research only: no media collected yet. Scope: find licensed short demonstrations (looping video, GIF, or start/end image pairs) for the 131 exercises in `packages/catalog/src/exercises.json`, and for the guided assessment tests in PRD-003 (D-23). Not legal advice.
 
 Constraints from `AGENTS.md` and D-8: never copy or re-host trainer content; YouTube is embed or link only; no AGPL code from wger or ExerciseDB (data only); no paid credits without approval; own generation (HY-Motion) is deferred, no GPU spend this milestone, the app shows the "film it" flag until clips exist.
 
+## Summary
+
+- The 131 catalogue ids are **105 movements** and **26 session templates** (8 runs, 7 swims, 3 bike, 3 elliptical, 2 rower, 3 pool running). Templates are sessions, not one movement: an icon per modality serves them better than a demo.
+- **free-exercise-db images are not cleared.** The upstream project they were copied from says in its CONTRIBUTING file that the images "have been scrapped off the internet", that it does not own the copyright and advises against commercial use (checked 2026-11-28). The free-exercise-db maintainer says he does not know where they came from (issue #2). Commenters point to bodybuilding.com and ExRx. A repo-level Unlicense cannot clear that. Names and muscle data from it are facts and stay.
+- **Everkinetic** (CC BY-SA 4.0 on GitHub, 289 exercises, start/end line drawings as SVG and PNG, 30–50 KB each) is the cleanest consistent set and the original source of wger's line drawings. The first pass listed it but did not count it.
+- Coverage of the 105 movements from cleared sources (Everkinetic, wger, Commons CDC GIFs), by name and movement, before visual checks: **59 exact, 16 close, 17 only in free-exercise-db (not cleared), 13 with nothing.** The remaining gaps are mostly rehab drills and plyometrics, which matter most for a physio app.
+
 ## 1. Source table
 
-| Source | Licence | Redistribute inside AGPL-3.0 app? | Attribution | Format and size | Match method | Coverage of 131 |
+"Verified" marks facts the second pass re-checked against the live source on 2026-11-28.
+
+| Source | Licence | Redistribute inside AGPL-3.0 app? | Attribution | Format and size | Match method | Coverage of the 105 movements |
 | --- | --- | --- | --- | --- | --- | --- |
-| free-exercise-db (yuhonas) | Repo: Unlicense. **Image provenance unverified.** The maintainer said in issue #2 he does not know where the images came from or whether they are royalty-free; a commenter claims they are not (unverified). Upstream wrkout/exercises.json gives no image source either. | Licence-wise yes if the Unlicense is true. In practice a risk: a repo-level Unlicense cannot clear third-party copyright it does not own. | None required by the Unlicense. | 2 JPG per exercise (`0.jpg`, `1.jpg`, start/end), about 35-70 KB each (Pushups 67 KB and 64 KB). 876 entries. Raw GitHub URLs. | Already the catalogue's origin: `fed` id in `curated.ts` (69 of 131). More by name (see 2). | 99 (84 exact or by name, 15 approximate) |
-| wger (wger.de API) | Per file. Images: CC BY-SA 4.0 for 244, CC BY-SA 3.0 for 88, CC0 for 6 (licence ids 2, 1, 3). 46 images are flagged AI-generated. Videos: all 176 are licence id 2 (CC BY-SA 4.0), author "Goulart". Code is AGPL, but we take media only. | Media as separate assets under its own licence: yes. ShareAlike applies to adaptations (cropping, GIF conversion), which must stay CC BY-SA 4.0. CC BY-SA 4.0 is one-way compatible with GPLv3 and so with AGPL; CC BY-SA 3.0 is not. Prefer 4.0 and CC0 only. | Required: author, licence, source link, changes. Many image records have a blank `license_author`, so attribute to "wger.de contributors" plus the exercise URL. Keep a per-file attribution file. | 395 images, mostly PNG or WebP, about 35 KB each, 1-9 per exercise (not always start/end pairs). 92 exercises have an MP4 of about 20 s, 7-15 MB each (too big to bundle). | Name match through `/api/v2/exerciseinfo/?language=2`, reviewed by hand. | 45 (37 exact, 8 approximate); 22 with video, 23 image only; 3 have AI-only images |
-| Wikimedia Commons | Per file. CDC "strength training for older adults" GIFs: public domain (US government). Everkinetic-derived PNG pairs (e.g. `Push-up-1.png` and `-2.png`, `Calf-raises-1/2.png`): CC BY-SA 3.0. A few CC BY video clips (`Squat - exercise demonstration video.webm`, 565 KB, CC BY 3.0). Many photos are CC BY or CC BY-SA. | Public domain: yes. CC BY: yes with attribution. CC BY-SA 3.0: avoid (GPL-incompatible). CC BY-SA 4.0: as for wger. | Per file, shown on the file page. | Small GIFs (CDC about 25-30 KB), PNG pairs 10-40 KB, WebM 0.5-6 MB. | Per-file search. The API throttled me, so this is a sample, not a full audit. | About 14 usable (CDC set, mostly approximate), plus scattered extras (e.g. Straight Leg Raise, CC BY-SA 3.0). Patchy. |
-| Everkinetic (everkinetic/data, via Commons or GymMane) | Repo data: CC BY-SA 4.0 (GitHub). Commons copies: CC BY-SA 3.0. | Yes for the 4.0 copy, as above. | Required. | Stick-figure SVG/PNG pairs, 10-40 KB. About 200 exercises. | Name match; not measured. | Not counted. Could fill some gaps (check per file). |
-| ExerciseDB / exercisedb.dev (AscendAPI), "ExerciseDB-style" GIF APIs | Proprietary. Terms say content is the provider's property, access is a revocable licence for the subscription period, and storing data or media is prohibited. Free V1 has "1,500 exercises with GIFs"; its GIF licence is not stated. Paid tiers exist (not priced here). | **No.** Cannot bundle or cache, and the server and clients would need a live key or service. | n/a | GIF | n/a | Not used. Also a hard rule: no AGPL ExerciseDB code. |
-| MuscleWiki API | Proprietary. Free Basic plan: 500 calls/month, Playground only; own-app keys need Testing ($10/month) or higher. Video must never be written to disk or a shared cache; no redistribution. | **No** (and costs money). | n/a | Video streamed through the API | n/a | Not used. |
-| GymVisual-derived GIF sets (e.g. hasaneyldrm/exercises-dataset) | Copyright Gym visual. Repo says it is redistributed with permission, but the repo grants no rights to us. | **No** without our own licence from Gym visual. | n/a | 180x180 GIF | n/a | Not used. |
-| YouTube embeds with start/end times (fallback) | Creator's video, YouTube ToS. Embed or link only, never download. | Yes as an embed (no copy). Needs network, and the video can be removed or blocked from embedding. | YouTube player shows it. | n/a (stream) | Hand-picked per exercise | Hand effort only (see 4) |
-| Own clips (D-8) | Ours (HY-Motion output or self-filmed). HY-Motion licence territory question still open (issue #49 in its repo). | Yes, once licence is checked. | None | Short loops, small WebM or GIF | n/a | Up to 131. Deferred: needs GPU and Azhar's approval per batch. |
+| free-exercise-db (yuhonas, fork of wrkout/exercises.json) | Repo: Unlicense. **Images not cleared** (verified): upstream wrkout/exercises.json CONTRIBUTING says the images were scraped off the internet, it does not own the copyright and advises against commercial use; yuhonas issue #2 says he does not know their source; issue #13 asks for them to be removed. | **No** for the images. Names, equipment and muscle lists (facts) are fine and already in the catalogue. | n/a | 2 JPG per exercise (start/end), 30–70 KB. 876 entries. | `fed` id in `curated.ts` (69 of 131), more by name | 88 of 105 by name or approx; **17 movements have no other source** |
+| Everkinetic ([everkinetic/data](https://github.com/everkinetic/data)) | CC BY-SA 4.0 (verified: repo LICENSE.md). Commons copies of the same drawings are often tagged CC BY-SA 3.0; take files from the GitHub repo, not Commons. | Yes as separate assets with attribution. ShareAlike applies to adaptations (e.g. animating a pair). CC BY-SA 4.0 is one-way compatible with GPLv3. | Required: "Everkinetic (Greg Priday), CC BY-SA 4.0" plus link and any changes. | Start ("relaxation") and end ("tension") line drawings, SVG and PNG, 30–50 KB each (verified). Use `dist/` only, which the build script copies from `src/exercises`; ignore `src/images-ai` and `src/images-png-unknown`. 289 exercises. | Name and movement, by hand | **43** (23 as best option) |
+| wger (wger.de API) | Per file (verified 2026-11-28): images CC BY-SA 4.0 = 301, CC BY-SA 3.0 = 88, CC0 = 6 (395 total; the first pass reported 244 for CC BY-SA 4.0); 46 flagged AI-generated. Videos: all 176 CC BY-SA 4.0. Code is AGPL; we take media only. | Media as separate assets: yes. Prefer CC BY-SA 4.0 and CC0; skip the 88 CC BY-SA 3.0 files (not GPL-compatible) unless Azhar accepts them as separate assets. | Required: author, licence, source link, changes. Many records have a blank `license_author`: attribute to "wger.de contributors" plus the exercise URL. | 395 images (PNG/WebP/JPG, about 35 KB, 1–9 per exercise, not always start/end pairs). 176 videos over 92 exercises (verified), 1080p H.264, about 16 s average (max 46 s), 0.6–31 MB, about 10 MB average: too big to bundle. | `/api/v2/exerciseinfo/` names and aliases; first pass and second pass matched separately | **65** anywhere (first pass: 45; the second pass counted close variants and found more by id); 50 as best option, **24 with a video** |
+| Wikimedia Commons | Per file. CDC "strength training for older adults" GIFs: public domain (US government). Everkinetic-derived PNG pairs: CC BY-SA 3.0 on Commons (use the GitHub 4.0 copies instead). A few CC BY clips (e.g. `Squat - exercise demonstration video.webm`, CC BY 3.0). | Public domain and CC BY: yes. CC BY-SA 3.0: avoid. | Per file, from the file page. | CDC GIFs about 25–30 KB; WebM 0.5–6 MB. | Per-file search; the API throttled both passes, so this is a sample | About 14 CDC GIFs (mostly approximate, older-adult versions); best option for 3 (hamstring stretch, quad stretch, jumping jack candidate) |
+| ExerciseDB / exercisedb.dev (AscendAPI) and similar GIF APIs | Proprietary. Content is the provider's property; access is a revocable licence; storing media is prohibited. Paid tiers. | **No.** Also a hard rule: no AGPL ExerciseDB code. | n/a | GIF | n/a | Not used |
+| MuscleWiki API | Proprietary; paid key for own apps; no caching or redistribution. | **No** | n/a | Streamed video | n/a | Not used |
+| GymVisual-derived GIF sets, wrkout.xyz | Proprietary (GymVisual copyright; wrkout.xyz is a paid product by the wrkout maintainer). | **No** | n/a | GIF, 3D renders | n/a | Not used |
+| YouTube embeds with start/end times (fallback) | Creator's video, YouTube ToS. Embed or link only, never download. | Yes as an embed (no copy). Needs network; can vanish or block embedding. | YouTube player shows it. | Stream | Hand-picked; K5 in `packages/knowledge` already drafts segments (`glute_bridge`/`banded_hip_lift`, `backward_walk`) | Hand effort (see 4) |
+| Own clips (D-8) | Ours (HY-Motion output or self-filmed). HY-Motion licence territory question still open (issue #49 in its repo). | Yes, once the licence is checked. | None | Short loops, one consistent style | n/a | Up to all. Deferred: GPU and Azhar's approval per batch. |
 
 ## 2. Coverage per source
 
-Counts over the 131 catalogue ids.
+Counts over the 105 movements. Session templates are listed separately below.
 
-| Source | Exact (by id, name or movement) | Approximate | Total |
+| Source | Exact | Close or approximate | Total |
 | --- | --- | --- | --- |
-| free-exercise-db | 84 (69 through the import `fed` field, 15 more by name) | 15 | 99 |
-| wger | 37 | 8 | 45 |
-| Commons (CDC GIFs only) | about 4 | about 10 | 14 |
-| Union of the three | n/a | n/a | **104 of 131** |
-| Gaps (no source) | | | **27** |
+| Everkinetic (CC BY-SA 4.0) | 39 | 4 | 43 |
+| wger (any licence; filter per file in phase 2) | 51 | 14 | 65 |
+| Commons CDC GIFs | about 4 | about 10 | 14 |
+| **Best cleared option** (Everkinetic, wger or CDC) | **59** | **16** | **75 of 105** |
+| Only free-exercise-db (not cleared) | | | 17 |
+| Nothing found | | | 13 |
 
-Free-exercise-db extras found by name and not in `fed`: quad_stretch (Quad_Stretch), farmer_carry (Farmers_Walk), broad_jump (Standing_Long_Jump), squat_jump (Freehand_Jump_Squat), box_jump (Front_Box_Jump), calf_raise (Standing_Calf_Raises), jump_rope (Rope_Jumping), stationary_bike x3 (Bicycling_Stationary), elliptical x3 (Elliptical_Trainer), rower_easy and rower_intervals (Rowing_Stationary). Approximate: butt_kicks, lateral_band_walk and glute_activation_walk (Monster_Walk), band_pallof_press (cable Pallof_Press), single_leg_hop, depth_drop_landing, a_skip, and the eight `run_*` ids (treadmill images only).
+The second pass matched by name, alias and movement and has not yet looked at every image, so exact versus close may shift by a few in phase 2. Where the two passes disagreed (wger counts, image licence counts, video counts), the second pass re-queried the API and its numbers are used here.
 
-Caveat for the run, bike, elliptical and rower ids: these are session types, not single movements. A looping demo adds little; an icon or illustration may serve better.
+**Session templates (26):** free-exercise-db has treadmill, stationary bike, elliptical and rowing photos (not cleared); wger has one "Stationary bike cardio" image. Nothing for swimming or pool running. Recommendation: one icon or illustration per modality from the UI design work, not stock media.
 
 ## 3. Coverage table (exercise id to best permitted option)
 
-"Best" order: wger exact (licence verified per file) first, then CDC GIF (public domain), then free-exercise-db exact (licence unverified, see section 5), then approximate matches. "mapped" = already in `fed`; "name" = found by name; "approx" = same family of movement only.
+Order of preference: wger exact with video, then Everkinetic exact (consistent start/end pairs), then wger exact image, then CDC GIF, then close matches. free-exercise-db is shown for reference but is never the "best permitted" option. "wger" cells show the wger exercise id where the second pass found it; "(v0.1 run)" marks a first-pass match without an id. "(check)" means the name fits but the picture needs a look in phase 2. "AI image" marks wger images flagged as AI-generated.
 
-| id | free-exercise-db | wger | Commons CDC | Best permitted option |
-| --- | --- | --- | --- | --- |
-| bodyweight_squat | Bodyweight_Squat (mapped) | approx | Squat (chair, approx) | free-exercise-db (Bodyweight_Squat) |
-| goblet_squat | Goblet_Squat (mapped) | yes | - | wger (CC BY-SA, verified per image) |
-| back_squat | Barbell_Squat (mapped) | yes | - | wger (CC BY-SA, verified per image) |
-| leg_press | Leg_Press (mapped) | yes | - | wger (CC BY-SA, verified per image) |
-| dumbbell_lunge | Dumbbell_Lunges (mapped) | yes | Lunge (bodyweight, approx) | wger (CC BY-SA, verified per image) |
-| reverse_lunge | Dumbbell_Rear_Lunge (mapped) | yes | - | wger (CC BY-SA, verified per image) |
-| walking_lunge | Bodyweight_Walking_Lunge (mapped) | approx | - | free-exercise-db (Bodyweight_Walking_Lunge) |
-| split_squat | Split_Squats (mapped) | - | - | free-exercise-db (Split_Squats) |
-| dumbbell_split_squat | Split_Squat_with_Dumbbells (mapped) | approx | - | free-exercise-db (Split_Squat_with_Dumbbells) |
-| step_up | Step-up_with_Knee_Raise (mapped) | - | Step up (approx) | free-exercise-db (Step-up_with_Knee_Raise) |
-| romanian_deadlift | Romanian_Deadlift (mapped) | yes | - | wger (CC BY-SA, verified per image) |
-| dumbbell_rdl | Stiff-Legged_Dumbbell_Deadlift (mapped) | approx | - | free-exercise-db (Stiff-Legged_Dumbbell_Deadlift) |
-| deadlift | Barbell_Deadlift (mapped) | yes | - | wger (CC BY-SA, verified per image) |
-| glute_bridge | Butt_Lift_Bridge (mapped) | - | - | free-exercise-db (Butt_Lift_Bridge) |
-| single_leg_glute_bridge | Single_Leg_Glute_Bridge (mapped) | approx | - | free-exercise-db (Single_Leg_Glute_Bridge) |
-| hip_thrust | Barbell_Hip_Thrust (mapped) | yes | - | wger (CC BY-SA, verified per image) |
-| banded_hip_lift | Hip_Lift_with_Band (mapped) | - | - | free-exercise-db (Hip_Lift_with_Band) |
-| seated_leg_curl | Seated_Leg_Curl (mapped) | yes | Knee curl (approx) | wger (CC BY-SA, verified per image) |
-| lying_leg_curl | Lying_Leg_Curls (mapped) | yes | - | wger (CC BY-SA, verified per image) |
-| nordic_curl | Natural_Glute_Ham_Raise (mapped) | - | - | free-exercise-db (Natural_Glute_Ham_Raise) |
-| leg_extension | Leg_Extensions (mapped) | yes | Knee extension | wger (CC BY-SA, verified per image) |
-| calf_raise | Standing_Calf_Raises (name) | yes | Toe stand (approx) | wger (CC BY-SA, verified per image) |
-| dumbbell_calf_raise | Standing_Dumbbell_Calf_Raise (mapped) | - | - | free-exercise-db (Standing_Dumbbell_Calf_Raise) |
-| banded_calf_raise | Calf_Raises_-_With_Bands (mapped) | - | - | free-exercise-db (Calf_Raises_-_With_Bands) |
-| seated_calf_raise | Seated_Calf_Raise (mapped) | yes | - | wger (CC BY-SA, verified per image) |
-| clam | - | - | - | GAP |
-| lateral_band_walk | Monster_Walk (approx) | - | - | free-exercise-db approx (Monster_Walk) |
-| wall_sit | - | - | - | GAP |
-| pushup | Pushups (mapped) | yes | - | wger (CC BY-SA, verified per image) |
-| incline_pushup | Incline_Push-Up (mapped) | - | Wall push-up (approx) | free-exercise-db (Incline_Push-Up) |
-| feet_elevated_pushup | Push-Ups_With_Feet_Elevated (mapped) | - | - | free-exercise-db (Push-Ups_With_Feet_Elevated) |
-| close_grip_pushup | Push-Ups_-_Close_Triceps_Position (mapped) | - | - | free-exercise-db (Push-Ups_-_Close_Triceps_Position) |
-| dumbbell_bench_press | Dumbbell_Bench_Press (mapped) | yes | - | wger (CC BY-SA, verified per image) |
-| dumbbell_fly | Dumbbell_Flyes (mapped) | - | - | free-exercise-db (Dumbbell_Flyes) |
-| dumbbell_shoulder_press | Standing_Dumbbell_Press (mapped) | yes | Overhead press | wger (CC BY-SA, verified per image) |
-| band_shoulder_press | Shoulder_Press_-_With_Bands (mapped) | - | - | free-exercise-db (Shoulder_Press_-_With_Bands) |
-| dumbbell_lateral_raise | Side_Lateral_Raise (mapped) | yes | - | wger (CC BY-SA, verified per image) |
-| band_lateral_raise | Lateral_Raise_-_With_Bands (mapped) | - | - | free-exercise-db (Lateral_Raise_-_With_Bands) |
-| dumbbell_reverse_fly | Reverse_Flyes (mapped) | - | - | free-exercise-db (Reverse_Flyes) |
-| band_pull_apart | Band_Pull_Apart (mapped) | - | - | free-exercise-db (Band_Pull_Apart) |
-| face_pull | Face_Pull (mapped) | - | - | free-exercise-db (Face_Pull) |
-| pullup | Pullups (mapped) | yes | - | wger (CC BY-SA, verified per image) |
-| lat_pulldown | Wide-Grip_Lat_Pulldown (mapped) | approx | - | free-exercise-db (Wide-Grip_Lat_Pulldown) |
-| dumbbell_row | One-Arm_Dumbbell_Row (mapped) | yes | Upward row (approx) | wger (CC BY-SA, verified per image) |
-| bent_over_dumbbell_row | Bent_Over_Two-Dumbbell_Row (mapped) | yes | - | wger (CC BY-SA, verified per image) |
-| barbell_row | Bent_Over_Barbell_Row (mapped) | yes | - | wger (CC BY-SA, verified per image) |
-| seated_cable_row | Seated_Cable_Rows (mapped) | yes | - | wger (CC BY-SA, verified per image) |
-| band_row | - | - | - | GAP |
-| inverted_row | Inverted_Row (mapped) | yes | - | wger (CC BY-SA, verified per image) |
-| dumbbell_curl | Dumbbell_Bicep_Curl (mapped) | yes | Biceps curl | wger (CC BY-SA, verified per image) |
-| hammer_curl | Hammer_Curls (mapped) | yes | - | wger (CC BY-SA, verified per image) |
-| triceps_pushdown | Triceps_Pushdown (mapped) | yes | - | wger (CC BY-SA, verified per image) |
-| triceps_kickback | Tricep_Dumbbell_Kickback (mapped) | yes | - | wger (CC BY-SA, verified per image) |
-| bench_dip | Bench_Dips (mapped) | - | - | free-exercise-db (Bench_Dips) |
-| dead_bug | Dead_Bug (mapped) | - | - | free-exercise-db (Dead_Bug) |
-| bird_dog | - | yes | - | wger (CC BY-SA, verified per image) |
-| plank | Plank (mapped) | yes | - | wger (CC BY-SA, verified per image) |
-| side_plank | Side_Bridge (mapped) | - | - | free-exercise-db (Side_Bridge) |
-| hollow_hold | - | yes | - | wger (CC BY-SA, verified per image) |
-| superman | Superman (mapped) | - | - | free-exercise-db (Superman) |
-| back_extension | Hyperextensions_With_No_Hyperextension_Bench (mapped) | - | Floor back extensions (approx) | free-exercise-db (Hyperextensions_With_No_Hyperextension_Bench) |
-| reverse_hyper | Reverse_Hyperextension (mapped) | - | - | free-exercise-db (Reverse_Hyperextension) |
-| cable_pallof_press | Pallof_Press (mapped) | yes | - | wger (CC BY-SA, verified per image) |
-| band_pallof_press | Pallof_Press (approx) | approx | - | wger approx |
-| mountain_climber | Mountain_Climbers (mapped) | - | - | free-exercise-db (Mountain_Climbers) |
-| hanging_leg_raise | Hanging_Leg_Raise (mapped) | - | - | free-exercise-db (Hanging_Leg_Raise) |
-| cable_crunch | Cable_Crunch (mapped) | - | - | free-exercise-db (Cable_Crunch) |
-| crunch | Crunches (mapped) | yes | Abdominal curl | wger (CC BY-SA, verified per image) |
-| cat_cow | Cat_Stretch (mapped) | - | - | free-exercise-db (Cat_Stretch) |
-| farmer_carry | Farmers_Walk (name) | - | - | free-exercise-db (Farmers_Walk) |
-| tibialis_raise | - | - | - | GAP |
-| banded_tibialis_raise | - | - | - | GAP |
-| backward_walk | - | - | - | GAP |
-| terminal_knee_extension | - | yes | - | wger (CC BY-SA, verified per image) |
-| spanish_squat | - | - | - | GAP |
-| step_down | - | - | - | GAP |
-| single_leg_balance | - | - | - | GAP |
-| straight_leg_raise | - | - | - | GAP |
-| hamstring_stretch | Hamstring_Stretch (mapped) | - | Hamstring stretch | Commons CDC GIF (public domain) |
-| calf_stretch | Calf_Stretch_Hands_Against_Wall (mapped) | - | - | free-exercise-db (Calf_Stretch_Hands_Against_Wall) |
-| kneeling_hip_flexor_stretch | Kneeling_Hip_Flexor (mapped) | yes | - | wger (CC BY-SA, verified per image) |
-| quad_stretch | Quad_Stretch (name) | - | Quad stretch | Commons CDC GIF (public domain) |
-| knee_to_wall | - | - | - | GAP |
-| ankle_circles | Ankle_Circles (mapped) | approx | - | free-exercise-db (Ankle_Circles) |
-| arm_circles | Arm_Circles (mapped) | - | - | free-exercise-db (Arm_Circles) |
-| leg_swing | - | - | - | GAP |
-| inchworm | Inchworm (mapped) | - | - | free-exercise-db (Inchworm) |
-| hip_circles | Standing_Hip_Circles (mapped) | yes | - | wger (CC BY-SA, verified per image) |
-| worlds_greatest_stretch | - | - | - | GAP |
-| high_knees | - | yes | - | wger (CC BY-SA, verified per image) |
-| butt_kicks | Double_Leg_Butt_Kick (approx) | - | - | free-exercise-db approx (Double_Leg_Butt_Kick) |
-| jumping_jack | - | yes | - | wger (CC BY-SA, verified per image) |
-| glute_activation_walk | Monster_Walk (approx) | - | - | free-exercise-db approx (Monster_Walk) |
-| pogo_hop | - | - | - | GAP |
-| single_leg_pogo | - | - | - | GAP |
-| jump_rope | Rope_Jumping (name) | - | - | free-exercise-db (Rope_Jumping) |
-| a_skip | Fast_Skipping (approx) | - | - | free-exercise-db approx (Fast_Skipping) |
-| squat_jump | Freehand_Jump_Squat (name) | - | - | free-exercise-db (Freehand_Jump_Squat) |
-| box_jump | Front_Box_Jump (name) | - | - | free-exercise-db (Front_Box_Jump) |
-| broad_jump | Standing_Long_Jump (name) | - | - | free-exercise-db (Standing_Long_Jump) |
-| lateral_bound | Lateral_Bound (mapped) | - | - | free-exercise-db (Lateral_Bound) |
-| split_jump | - | - | - | GAP |
-| single_leg_hop | Single-Leg_Hop_Progression (approx) | - | - | free-exercise-db approx (Single-Leg_Hop_Progression) |
-| depth_drop_landing | Linear_Depth_Jump (approx) | - | - | free-exercise-db approx (Linear_Depth_Jump) |
-| skater_hop | - | - | - | GAP |
-| run_easy | Jogging_Treadmill (approx) | - | - | free-exercise-db approx (Jogging_Treadmill) |
-| run_recovery | Jogging_Treadmill (approx) | - | - | free-exercise-db approx (Jogging_Treadmill) |
-| run_long | Jogging_Treadmill (approx) | - | - | free-exercise-db approx (Jogging_Treadmill) |
-| run_strides | Running_Treadmill (approx) | - | - | free-exercise-db approx (Running_Treadmill) |
-| run_fartlek | Jogging_Treadmill (approx) | - | - | free-exercise-db approx (Jogging_Treadmill) |
-| run_tempo | Jogging_Treadmill (approx) | - | - | free-exercise-db approx (Jogging_Treadmill) |
-| run_intervals | Running_Treadmill (approx) | - | - | free-exercise-db approx (Running_Treadmill) |
-| run_hills | Running_Treadmill (approx) | - | - | free-exercise-db approx (Running_Treadmill) |
-| swim_easy | - | - | - | GAP |
-| swim_drills | - | - | - | GAP |
-| swim_intervals | - | - | - | GAP |
-| swim_kick | - | - | - | GAP |
-| swim_pull | - | - | - | GAP |
-| swim_endurance | - | - | - | GAP |
-| swim_mixed | - | - | - | GAP |
-| stationary_bike_easy | Bicycling_Stationary (name) | - | - | free-exercise-db (Bicycling_Stationary) |
-| stationary_bike_intervals | Bicycling_Stationary (name) | - | - | free-exercise-db (Bicycling_Stationary) |
-| stationary_bike_long | Bicycling_Stationary (name) | - | - | free-exercise-db (Bicycling_Stationary) |
-| elliptical_easy | Elliptical_Trainer (name) | - | - | free-exercise-db (Elliptical_Trainer) |
-| elliptical_intervals | Elliptical_Trainer (name) | - | - | free-exercise-db (Elliptical_Trainer) |
-| elliptical_long | Elliptical_Trainer (name) | - | - | free-exercise-db (Elliptical_Trainer) |
-| rower_easy | Rowing_Stationary (name) | - | - | free-exercise-db (Rowing_Stationary) |
-| rower_intervals | Rowing_Stationary (name) | - | - | free-exercise-db (Rowing_Stationary) |
-| aqua_jog_easy | - | - | - | GAP |
-| aqua_jog_intervals | - | - | - | GAP |
-| aqua_jog_long | - | - | - | GAP |
+| id | Everkinetic (CC BY-SA 4.0) | wger | Commons CDC | free-exercise-db (not cleared) | Best permitted option |
+| --- | --- | --- | --- | --- | --- |
+| bodyweight_squat | - | 615 Squats (4 videos) | Squat (chair, approx) | Bodyweight_Squat (mapped) | wger 615 Squats (4 videos) |
+| goblet_squat | - | 203 Dumbbell Goblet Squat (3 img) | - | Goblet_Squat (mapped) | wger 203 Dumbbell Goblet Squat (3 img) |
+| back_squat | Barbell Squat | 1801 Barbell Full Squat | - | Barbell_Squat (mapped) | Everkinetic Barbell Squat |
+| leg_press | Leg Press | 371 Leg Press (3 videos) | - | Leg_Press (mapped) | wger 371 Leg Press (3 videos) |
+| dumbbell_lunge | Lunges: Dumbbell | 205 Dumbbell Lunges Standing (2 videos) | Lunge (bodyweight, approx) | Dumbbell_Lunges (mapped) | wger 205 Dumbbell Lunges Standing (2 videos) |
+| reverse_lunge | Lunges: Dumbbell (Rear) | 1651 Dumbbell Rear Lunge | - | Dumbbell_Rear_Lunge (mapped) | Everkinetic Lunges: Dumbbell (Rear) |
+| walking_lunge | Lunges: Dumbbell (Walking) | 206 Dumbbell Lunges Walking (1 video) | - | Bodyweight_Walking_Lunge (mapped) | wger 206 Dumbbell Lunges Walking (1 video) |
+| split_squat | - | 1593 Smith Machine Split Squat (5 videos) | - | Split_Squats (mapped) | wger 1593 Smith Machine Split Squat (5 videos) (close) |
+| dumbbell_split_squat | - | 1706 Bulgarian Squat with Dumbbells | - | Split_Squat_with_Dumbbells (mapped) | wger 1706 Bulgarian Squat with Dumbbells (close) |
+| step_up | Step Ups: Dumbbell | 981 Step-ups (AI image) | Step up (approx) | Step-up_with_Knee_Raise (mapped) | Everkinetic Step Ups: Dumbbell |
+| romanian_deadlift | Romanian Dead Lift | 507 Romanian Deadlift (3 videos) | - | Romanian_Deadlift (mapped) | wger 507 Romanian Deadlift (3 videos) |
+| dumbbell_rdl | Dead Lifts: Dumbbell | 1652 Dumbbell Romanian Deadlift | - | Stiff-Legged_Dumbbell_Deadlift (mapped) | wger 1652 Dumbbell Romanian Deadlift |
+| deadlift | Dead Lifts: Barbell | 184 Deadlifts (1 video) | - | Barbell_Deadlift (mapped) | Everkinetic Dead Lifts: Barbell |
+| glute_bridge | Bridging | 265 Glute Bridge | - | Butt_Lift_Bridge (mapped) | Everkinetic Bridging |
+| single_leg_glute_bridge | Bridging (two-leg) | approx (v0.1 run) | - | Single_Leg_Glute_Bridge (mapped) | Everkinetic Bridging (two-leg) (close) |
+| hip_thrust | - | 294 Hip Thrust (2 videos) | - | Barbell_Hip_Thrust (mapped) | wger 294 Hip Thrust (2 videos) |
+| banded_hip_lift | - | 294 Hip Thrust | - | Hip_Lift_with_Band (mapped) | wger 294 Hip Thrust (close) |
+| seated_leg_curl | Seated Leg Curl | 366 Leg Curls (sitting) (1 video) | Knee curl (approx) | Seated_Leg_Curl (mapped) | wger 366 Leg Curls (sitting) (1 video) |
+| lying_leg_curl | Lying Leg Curl Machine | 365 Leg Curls (laying) (2 videos) | - | Lying_Leg_Curls (mapped) | wger 365 Leg Curls (laying) (2 videos) |
+| nordic_curl | - | - | - | Natural_Glute_Ham_Raise (mapped) | Not cleared: only free-exercise-db (Natural_Glute_Ham_Raise (mapped)) |
+| leg_extension | Leg Extensions | 369 Leg Extension | Knee extension | Leg_Extensions (mapped) | Everkinetic Leg Extensions |
+| calf_raise | - | 622 Standing Calf Raises (2 videos) | Toe stand (approx) | Standing_Calf_Raises (name) | wger 622 Standing Calf Raises (2 videos) |
+| dumbbell_calf_raise | Standing Calf Raise with Dumbbell | - | - | Standing_Dumbbell_Calf_Raise (mapped) | Everkinetic Standing Calf Raise with Dumbbell |
+| banded_calf_raise | Calf Raises with Band | - | - | Calf_Raises_-_With_Bands (mapped) | Everkinetic Calf Raises with Band |
+| seated_calf_raise | Seated Calf Raise using Machine | 590 Sitting Calf Raises (1 video) | - | Seated_Calf_Raise (mapped) | wger 590 Sitting Calf Raises (1 video) |
+| clam | - | - | - | - | GAP |
+| lateral_band_walk | - | 2618 Hip-Out/Hip-In Lateral Steps (check) | - | Monster_Walk (approx) | Not cleared: only free-exercise-db (Monster_Walk (approx)) |
+| wall_sit | - | 1733 Isometric Squat to Failure (check: wall?) | - | - | wger 1733 Isometric Squat to Failure (check: wall?) (close) |
+| pushup | Push Up: Body Weight | 1551 Push-Up | - | Pushups (mapped) | Everkinetic Push Up: Body Weight |
+| incline_pushup | - | - | Wall push-up (approx) | Incline_Push-Up (mapped) | Commons CDC GIF: Wall push-up (approx) (close) |
+| feet_elevated_pushup | Push Up: Bench (Feet Elevated) | 1112 Push-Ups / Decline | - | Push-Ups_With_Feet_Elevated (mapped) | Everkinetic Push Up: Bench (Feet Elevated) |
+| close_grip_pushup | Close Triceps Pushup | - | - | Push-Ups_-_Close_Triceps_Position (mapped) | Everkinetic Close Triceps Pushup |
+| dumbbell_bench_press | Bench Press: Dumbbell | yes (v0.1 run) | - | Dumbbell_Bench_Press (mapped) | Everkinetic Bench Press: Dumbbell |
+| dumbbell_fly | Dumbbell Flys | 238 Fly With Dumbbells (1 video) | - | Dumbbell_Flyes (mapped) | wger 238 Fly With Dumbbells (1 video) |
+| dumbbell_shoulder_press | Dumbbell Shoulder Press | 567 Shoulder Press, Dumbbells (5 videos) | Overhead press | Standing_Dumbbell_Press (mapped) | wger 567 Shoulder Press, Dumbbells (5 videos) |
+| band_shoulder_press | - | 567 (dumbbell version) | - | Shoulder_Press_-_With_Bands (mapped) | wger 567 (dumbbell version) (close) |
+| dumbbell_lateral_raise | Lateral Dumbbell Raises | 348 Lateral Raises (1 video) | - | Side_Lateral_Raise (mapped) | wger 348 Lateral Raises (1 video) |
+| band_lateral_raise | - | 348 (dumbbell version) | - | Lateral_Raise_-_With_Bands (mapped) | wger 348 (dumbbell version) (close) |
+| dumbbell_reverse_fly | Bent Over Rear Deltoid Raise | 487 Rear Delt Raises | - | Reverse_Flyes (mapped) | wger 487 Rear Delt Raises |
+| band_pull_apart | Back Flys with Exercise Band (check) | - | - | Band_Pull_Apart (mapped) | Everkinetic Back Flys with Exercise Band (check) (close) |
+| face_pull | - | 222 Facepull (2 videos) | - | Face_Pull (mapped) | wger 222 Facepull (2 videos) |
+| pullup | Pull Ups | 475 Pull-ups (1 video) | - | Pullups (mapped) | wger 475 Pull-ups (1 video) |
+| lat_pulldown | Pull Down: Wide Bar | 2623 Plate-Loaded Lat Pulldown (3 videos) | - | Wide-Grip_Lat_Pulldown (mapped) | wger 2623 Plate-Loaded Lat Pulldown (3 videos) |
+| dumbbell_row | - | 81 Bent Over Dumbbell Rows (Single Arm) (1 video) | Upward row (approx) | One-Arm_Dumbbell_Row (mapped) | wger 81 Bent Over Dumbbell Rows (Single Arm) (1 video) |
+| bent_over_dumbbell_row | - | 2669 Bent Over Dumbbell Rows (Two Arms) (1 video) | - | Bent_Over_Two-Dumbbell_Row (mapped) | wger 2669 Bent Over Dumbbell Rows (Two Arms) (1 video) |
+| barbell_row | Bent Over Row with Barbell | 83 Bent Over Rowing (3 videos) | - | Bent_Over_Barbell_Row (mapped) | wger 83 Bent Over Rowing (3 videos) |
+| seated_cable_row | Seated Cable Rows | 1117 Seated Cable Row (2 videos) | - | Seated_Cable_Rows (mapped) | wger 1117 Seated Cable Row (2 videos) |
+| band_row | - | 1117 (cable version) | - | - | wger 1117 (cable version) (close) |
+| inverted_row | Body Row | 1198 Inverted Rows | - | Inverted_Row (mapped) | Everkinetic Body Row |
+| dumbbell_curl | Biceps Curl: Dumbbell | 92 Biceps Curls With Dumbbell (1 video) | Biceps curl | Dumbbell_Bicep_Curl (mapped) | wger 92 Biceps Curls With Dumbbell (1 video) |
+| hammer_curl | Biceps Curl: Dumbbell (Hammer) | 272 Hammer Curls (1 video) | - | Hammer_Curls (mapped) | wger 272 Hammer Curls (1 video) |
+| triceps_pushdown | Triceps Pushdown: Cable | 1185 Triceps Pushdown | - | Triceps_Pushdown (mapped) | Everkinetic Triceps Pushdown: Cable |
+| triceps_kickback | Triceps Kickback with Dumbbell | 655 Tricep Dumbbell Kickback (4 videos) | - | Tricep_Dumbbell_Kickback (mapped) | wger 655 Tricep Dumbbell Kickback (4 videos) |
+| bench_dip | Bench Dips | 197 Dips Between Two Benches | - | Bench_Dips (mapped) | Everkinetic Bench Dips |
+| dead_bug | - | - | - | Dead_Bug (mapped) | Not cleared: only free-exercise-db (Dead_Bug (mapped)) |
+| bird_dog | - | 1572 Bird Dog | - | - | wger 1572 Bird Dog |
+| plank | - | 458 Plank (9 img) | - | Plank (mapped) | wger 458 Plank (9 img) |
+| side_plank | Side Plank | - | - | Side_Bridge (mapped) | Everkinetic Side Plank |
+| hollow_hold | - | 297 Hollow Hold (AI image only) | - | - | wger 297 Hollow Hold (AI image only) (close) |
+| superman | Supermans | - | - | Superman (mapped) | Everkinetic Supermans |
+| back_extension | Hyperextensions | 301 Hyperextensions | Floor back extensions (approx) | Hyperextensions_With_No_Hyperextension_Bench (mapped) | Everkinetic Hyperextensions |
+| reverse_hyper | Old School Reverse Extensions (check) | - | - | Reverse_Hyperextension (mapped) | Everkinetic Old School Reverse Extensions (check) (close) |
+| cable_pallof_press | - | 1194 Pallof Press (2 of 3 img AI) | - | Pallof_Press (mapped) | wger 1194 Pallof Press (2 of 3 img AI) |
+| band_pallof_press | - | 1194 (cable version) | - | Pallof_Press (approx) | wger 1194 (cable version) (close) |
+| mountain_climber | - | - | - | Mountain_Climbers (mapped) | Not cleared: only free-exercise-db (Mountain_Climbers (mapped)) |
+| hanging_leg_raise | - | 979 Leg raises pull up bar (AI image only) | - | Hanging_Leg_Raise (mapped) | wger 979 Leg raises pull up bar (AI image only) |
+| cable_crunch | Seated Ab Crunch with Cable (ours may be kneeling) | - | - | Cable_Crunch (mapped) | Everkinetic Seated Ab Crunch with Cable (ours may be kneeling) (close) |
+| crunch | Crunches | 167 Crunches | Abdominal curl | Crunches (mapped) | wger 167 Crunches |
+| cat_cow | - | - | - | Cat_Stretch (mapped) | Not cleared: only free-exercise-db (Cat_Stretch (mapped)) |
+| farmer_carry | - | - | - | Farmers_Walk (name) | Not cleared: only free-exercise-db (Farmers_Walk (name)) |
+| tibialis_raise | - | - | - | - | GAP |
+| banded_tibialis_raise | - | - | - | - | GAP |
+| backward_walk | - | - | - | - | GAP |
+| terminal_knee_extension | - | 2494 Band Terminal Knee extension (2 img) | - | - | wger 2494 Band Terminal Knee extension (2 img) |
+| spanish_squat | - | - | - | - | GAP |
+| step_down | - | - | - | - | GAP |
+| single_leg_balance | - | - | - | - | GAP |
+| straight_leg_raise | - | 377 Leg Raises, Lying is two-leg (variant) | - | - | GAP |
+| hamstring_stretch | - | 1870 Lying Hamstring Stretch with Band (check ours) | Hamstring stretch | Hamstring_Stretch (mapped) | Commons CDC GIF: Hamstring stretch (public domain) |
+| calf_stretch | - | 1239 Standing Calf Stretch | - | Calf_Stretch_Hands_Against_Wall (mapped) | wger 1239 Standing Calf Stretch |
+| kneeling_hip_flexor_stretch | - | 1867 Hip Flexor Stretch (check kneeling) | - | Kneeling_Hip_Flexor (mapped) | wger 1867 Hip Flexor Stretch (check kneeling) |
+| quad_stretch | - | 2687 Quadriceps Stretch (check standing) | Quad stretch | Quad_Stretch (name) | wger 2687 Quadriceps Stretch (check standing) |
+| knee_to_wall | - | 1804 ankle dorsiflexion rocks | - | - | wger 1804 ankle dorsiflexion rocks (close) |
+| ankle_circles | Ankle Circles | approx (v0.1 run) | - | Ankle_Circles (mapped) | Everkinetic Ankle Circles |
+| arm_circles | - | - | - | Arm_Circles (mapped) | Not cleared: only free-exercise-db (Arm_Circles (mapped)) |
+| leg_swing | - | - | - | - | GAP |
+| inchworm | - | - | - | Inchworm (mapped) | Not cleared: only free-exercise-db (Inchworm (mapped)) |
+| hip_circles | - | 1862 Hip Circles | - | Standing_Hip_Circles (mapped) | wger 1862 Hip Circles |
+| worlds_greatest_stretch | - | 1868 Lunge with Twist Stretch | - | - | wger 1868 Lunge with Twist Stretch (close) |
+| high_knees | - | 983 High knees | - | - | wger 983 High knees |
+| butt_kicks | - | 1285 Talons fesses (= butt kicks) | - | Double_Leg_Butt_Kick (approx) | wger 1285 Talons fesses (= butt kicks) |
+| jumping_jack | - | 320 Jumping Jacks (AI images) | - | - | Commons Jumping jack Animation.gif (check licence) |
+| glute_activation_walk | - | - | - | Monster_Walk (approx) | Not cleared: only free-exercise-db (Monster_Walk (approx)) |
+| pogo_hop | - | - | - | - | GAP |
+| single_leg_pogo | - | - | - | - | GAP |
+| jump_rope | - | - | - | Rope_Jumping (name) | Not cleared: only free-exercise-db (Rope_Jumping (name)) |
+| a_skip | - | - | - | Fast_Skipping (approx) | Not cleared: only free-exercise-db (Fast_Skipping (approx)) |
+| squat_jump | - | - | - | Freehand_Jump_Squat (name) | Not cleared: only free-exercise-db (Freehand_Jump_Squat (name)) |
+| box_jump | - | - | - | Front_Box_Jump (name) | Not cleared: only free-exercise-db (Front_Box_Jump (name)) |
+| broad_jump | - | - | - | Standing_Long_Jump (name) | Not cleared: only free-exercise-db (Standing_Long_Jump (name)) |
+| lateral_bound | - | - | - | Lateral_Bound (mapped) | Not cleared: only free-exercise-db (Lateral_Bound (mapped)) |
+| split_jump | - | - | - | - | GAP |
+| single_leg_hop | - | - | - | Single-Leg_Hop_Progression (approx) | Not cleared: only free-exercise-db (Single-Leg_Hop_Progression (approx)) |
+| depth_drop_landing | - | - | - | Linear_Depth_Jump (approx) | Not cleared: only free-exercise-db (Linear_Depth_Jump (approx)) |
+| skater_hop | - | - | - | - | GAP |
+| run_easy | - | - | - | Jogging_Treadmill (approx) | Modality icon (session template, see section 2) |
+| run_recovery | - | - | - | Jogging_Treadmill (approx) | Modality icon (session template, see section 2) |
+| run_long | - | - | - | Jogging_Treadmill (approx) | Modality icon (session template, see section 2) |
+| run_strides | - | - | - | Running_Treadmill (approx) | Modality icon (session template, see section 2) |
+| run_fartlek | - | - | - | Jogging_Treadmill (approx) | Modality icon (session template, see section 2) |
+| run_tempo | - | - | - | Jogging_Treadmill (approx) | Modality icon (session template, see section 2) |
+| run_intervals | - | - | - | Running_Treadmill (approx) | Modality icon (session template, see section 2) |
+| run_hills | - | - | - | Running_Treadmill (approx) | Modality icon (session template, see section 2) |
+| swim_easy | - | - | - | - | Modality icon (session template, see section 2) |
+| swim_drills | - | - | - | - | Modality icon (session template, see section 2) |
+| swim_intervals | - | - | - | - | Modality icon (session template, see section 2) |
+| swim_kick | - | - | - | - | Modality icon (session template, see section 2) |
+| swim_pull | - | - | - | - | Modality icon (session template, see section 2) |
+| swim_endurance | - | - | - | - | Modality icon (session template, see section 2) |
+| swim_mixed | - | - | - | - | Modality icon (session template, see section 2) |
+| stationary_bike_easy | - | - | - | Bicycling_Stationary (name) | Modality icon (session template, see section 2) |
+| stationary_bike_intervals | - | - | - | Bicycling_Stationary (name) | Modality icon (session template, see section 2) |
+| stationary_bike_long | - | - | - | Bicycling_Stationary (name) | Modality icon (session template, see section 2) |
+| elliptical_easy | - | - | - | Elliptical_Trainer (name) | Modality icon (session template, see section 2) |
+| elliptical_intervals | - | - | - | Elliptical_Trainer (name) | Modality icon (session template, see section 2) |
+| elliptical_long | - | - | - | Elliptical_Trainer (name) | Modality icon (session template, see section 2) |
+| rower_easy | - | - | - | Rowing_Stationary (name) | Modality icon (session template, see section 2) |
+| rower_intervals | - | - | - | Rowing_Stationary (name) | Modality icon (session template, see section 2) |
+| aqua_jog_easy | - | - | - | - | Modality icon (session template, see section 2) |
+| aqua_jog_intervals | - | - | - | - | Modality icon (session template, see section 2) |
+| aqua_jog_long | - | - | - | - | Modality icon (session template, see section 2) |
 
+### Gaps
 
-### Gaps (27, nothing found)
+**Nothing found in any source (13):** clam, tibialis_raise, banded_tibialis_raise, backward_walk (K5 has a draft YouTube segment), spanish_squat, step_down, single_leg_balance, straight_leg_raise (a CC BY-SA 3.0 Commons file exists, not used under the GPL-compatibility rule), leg_swing, pogo_hop, single_leg_pogo, split_jump, skater_hop.
 
-clam, wall_sit, band_row, tibialis_raise, banded_tibialis_raise, backward_walk, spanish_squat, step_down, single_leg_balance, straight_leg_raise (a CC BY-SA 3.0 Commons file exists, not usable under the GPL-compatibility rule), knee_to_wall, leg_swing, worlds_greatest_stretch, pogo_hop, single_leg_pogo, split_jump, skater_hop, swim_easy, swim_drills, swim_intervals, swim_kick, swim_pull, swim_endurance, swim_mixed, aqua_jog_easy, aqua_jog_intervals, aqua_jog_long.
+**Only in free-exercise-db, so not cleared (17):** nordic_curl, lateral_band_walk, glute_activation_walk, dead_bug, mountain_climber, cat_cow, farmer_carry, arm_circles, inchworm, jump_rope, a_skip, squat_jump, box_jump, broad_jump, lateral_bound, single_leg_hop, depth_drop_landing. These stay "film it" unless Azhar accepts the provenance risk.
 
-Many gaps are rehab movements (Spanish squat, tibialis raise, step-down, single-leg balance, clamshell) that matter most for a physio app. No free library covers them well. Swim and pool running need illustration, not stock exercise media.
+The first pass listed 27 gaps over all 131 ids, including the 10 swim and pool-running templates. Over the 105 movements it had 17; the second pass closes wall_sit, band_row, knee_to_wall and worlds_greatest_stretch with close wger matches, and moves the free-exercise-db-only items out of "covered".
+
+Most gaps are rehab drills (Spanish squat, tibialis raise, step-down, single-leg balance, clamshell, straight leg raise) and jumps. No free library covers them well; own generation (D-8) or a vetted YouTube segment are the realistic routes.
+
+## 3a. Assessment test movements (PRD-003, D-23)
+
+PRD-003 needs a demo for each guided test. Tests are knowledge records, not catalogue ids, so this is coverage of the movements the PRD names. Camera-measured tests also need a "how to set up the phone" picture (distance, angle, framing), which no library has; that is our own illustration or a generated clip.
+
+| Test (PRD-003) | Closest cleared media | Match | Notes |
+| --- | --- | --- | --- |
+| Ankle dorsiflexion, knee-to-wall | wger 1804 ankle dorsiflexion rocks | close | No library shows the measured lunge-to-wall with tape; gap for a true test demo |
+| Hip flexion | wger 1452 Knee to Chest Stretch | close | Supine knee-to-chest |
+| Hip rotation | wger 1869 Lying Figure Four Stretch | close | Nothing shows a seated or prone rotation test |
+| Hamstring length (straight-leg raise) | Commons CDC hamstring stretch GIF | close | The passive SLR test itself: gap (Commons file is CC BY-SA 3.0) |
+| Hip flexor length (Thomas test) | none | gap | |
+| Thoracic rotation | wger 1868 Lunge with Twist Stretch | close | Seated or quadruped rotation test: gap |
+| Shoulder flexion and rotation | wger 1835 External Rotation Stretch | close | Standing flexion against a wall: gap |
+| Bodyweight squat | wger 615 Squats (4 videos) | exact | |
+| Single-leg squat | wger 456 Pistol Squat | close | A pistol is deeper than a screening single-leg squat |
+| Step-down | none | gap | Same gap as the catalogue's step_down |
+| Split squat | wger 1593 Smith Machine Split Squat (videos) | close | |
+| Hip hinge | wger 507 Romanian Deadlift (videos); Everkinetic Romanian Dead Lift | exact | A dowel hip-hinge test is a variant |
+| Push-up | Everkinetic Push Up: Body Weight | exact | |
+| Single-leg balance | none | gap | |
+| Single-leg calf raises to fatigue | wger 622 Standing Calf Raises (two-leg, videos) | close | |
+| Single-leg bridge | Everkinetic Bridging (two-leg) | close | |
+| Side plank | Everkinetic Side Plank | exact | |
+| Trunk endurance holds (front plank, back extensor hold) | wger 458 Plank; Everkinetic Hyperextensions or Supermans | exact / close | A floor or bench Biering-Sørensen hold: close |
+| Wall sit | wger 1733 Isometric Squat to Failure | close (check) | |
+| Hop tests (single, triple, crossover hop for distance) | none | gap | Same gap as the catalogue's hops |
+| Walk or run test | n/a | icon | A timed walk or run needs an icon, not a demo |
+
+Summary: of 21 named test movements, 5 have an exact cleared demo, 11 a close one, 4 none, and 1 needs an icon. The tests that need precise positions (Thomas test, passive SLR, knee-to-wall with tape, rotation tests, hop tests) are the clearest case for own clips or our own illustrations.
 
 ## 4. Embed-only YouTube fallback (examples, not vetted)
 
@@ -189,42 +232,51 @@ Search results only; channel and embeddability not verified, and none is from a 
 
 Trade-offs: no storage or licence work, but needs network, is not a clean 2-5 s loop, shows related links, can vanish, and the creator's cues may conflict with ours. Fine as an optional "watch" link on rehab gap exercises, poor as the main session-card demo.
 
+
 ## 5. Licence and risk notes
 
-1. **free-exercise-db is the widest and the riskiest.** Its Unlicense covers the maintainer's own work. He has said he does not know where the images came from. Shipping up to 99 of them in an AGPL app with no verified rights is the main legal exposure in this report. Options: accept the risk, hotlink instead of bundling (does not remove the risk, and raw.githubusercontent.com is not a CDN), or treat it as a stopgap and replace later.
-2. **wger is the cleanest, with verifiable per-file licences.** Rules: take only CC BY-SA 4.0 and CC0 files (exclude the 88 CC BY-SA 3.0 files), exclude `is_ai_generated` images unless Azhar accepts them (3 of our matches), check `license_author` on each, ship a generated attribution file, keep any derived GIF under CC BY-SA 4.0 and labelled as changed. The 7-15 MB videos should be streamed or skipped, not bundled; check wger's terms before linking to their hosted media.
-3. **CDC GIFs** are US government works (public domain), small and loopable, but only about 14 movements and aimed at older adults (chair squat, wall push-up).
-4. The Strava rule is unaffected: no media source here touches Strava data.
-5. Size for the bundled-image route: about 2 x 40 KB per exercise, so roughly 8-10 MB for about 100 exercises.
-6. Start/end pairs must be animated by the app (cross-fade, two frames at about 0.8 s). That is cheap; true loops need video or GIF.
+1. **free-exercise-db images: excluded by default.** The second pass found the upstream's own statement that the images were scraped and are not owned (wrkout/exercises.json CONTRIBUTING, quoted in wrkout issue #305). That moves it from "provenance unknown" to "known not cleared". Shipping or hot-linking them in an AGPL app would distribute third-party photos without permission. Hot-linking does not remove the risk.
+2. **Everkinetic and wger are the clean core.** Rules for phase 2: take Everkinetic files from the GitHub repo (CC BY-SA 4.0), not from Commons copies tagged 3.0; take wger files that are CC BY-SA 4.0 or CC0; exclude `is_ai_generated` images unless Azhar accepts them; record `license_author` per file (or "wger.de contributors"); ship an attribution list the app shows; keep any adaptation (e.g. a start/end pair turned into a loop) under CC BY-SA 4.0 and marked as changed.
+3. **wger videos** (about 10 MB each, up to 31 MB) are not bundled. Store URLs only. Hot-linking from every phone loads a volunteer project; if the app uses them, the self-hosted server should fetch and cache them once (the licence allows it) and serve them to the phone.
+4. **CDC GIFs** are US government works (public domain), small and loopable, but only about 14 movements and aimed at older adults (chair squat, wall push-up).
+5. The Strava rule is unaffected: no media source here touches Strava data.
+6. Size for the bundled route: Everkinetic SVGs for 43 exercises × 2 frames, well under 5 MB; wger thumbnails (400 px) about 35 KB each, about 4 MB for 50 exercises. Total stays under the 20 MB ask-first limit.
+7. Start/end pairs are animated by the app (cross-fade, two frames at about 0.8 s). True loops need video or GIF.
 
 ## 6. Recommendation and trade-offs
 
 | Option | Licence safety | Quality | Effort | Size |
 | --- | --- | --- | --- | --- |
-| A. wger CC BY-SA 4.0 and CC0 images (+ CDC GIFs) | High, per-file proof | Mixed: some AI images, some single frames | Medium: name map, attribution file, filtering | About 2 MB for ~50 |
-| B. free-exercise-db start/end JPGs for the rest | Low to medium (provenance unknown) | Consistent photos, clear start/end | Low: already mapped | About 8 MB for ~100 |
-| C. YouTube embeds | High (no copy) | Variable, needs network | Medium per exercise | None |
-| D. Own clips (HY-Motion or filming) | Highest once HY-Motion licence checked | Best fit to our cues | High, plus GPU spend and approval | Small loops |
+| A. Everkinetic pairs + wger CC BY-SA 4.0/CC0 images (+ CDC GIFs for a few) | High, per-file proof | Two styles: Everkinetic line drawings, wger mixed drawings and photos | Medium: name map, visual checks, attribution list | Under 10 MB |
+| A+. A plus wger video URLs (24 exercises) | High | Real motion for a quarter of the list | Low on top of A; server caching later | URLs only |
+| B. free-exercise-db JPGs for the 17 otherwise uncovered | **Not cleared** (upstream says scraped, not owned) | Consistent photos | Low | About 2 MB |
+| C. YouTube embeds for rehab gaps | High (no copy) | Variable, needs network | Medium per exercise | None |
+| D. Own clips (HY-Motion or filming) | Highest once HY-Motion licence checked | One style, matches our cues and the test set-ups | High, plus GPU spend and approval | Small loops |
 
-Recommended: layered. Use A where it exists (about 50 exercises, licence proven). Use B for the other ~55 only if Azhar accepts the provenance risk, otherwise leave them as "film it". Use C as a link for key rehab gaps. Use D later for the 27 gaps and to replace B. Add per-exercise `source`, `licence` and `attribution` next to the existing `demo` field so a source can be swapped without touching the UI. No payment, key or GPU is needed for A, B or C.
+Recommended: **A+ now** (75 of 105 movements, 16 of 21 test movements at least close), **C via K5** for key rehab gaps, and **D later** for the 30 uncovered movements, the precise test positions and to unify the styles. Do not use B. Store per-exercise `type`, `urls`/`files`, `licence`, `attribution`, `author`, `sourcePage`, `match` and a one-line `check` in `packages/catalog/src/media.json`, next to the existing `demo` field, so a source can be swapped without touching the UI. Nothing in A, A+ or C needs a payment, key or GPU.
 
 ## 7. Decisions needed from Azhar
 
-1. Accept the free-exercise-db image provenance risk for roughly 55 exercises, or leave them as "film it"?
-2. Accept wger CC BY-SA 4.0 media plus an in-app attribution screen? Accept or exclude AI-generated wger images?
-3. Bundle images in the app, or fetch on first run? (No video bundling either way.)
-4. Is a YouTube embed acceptable for rehab gaps, and who vets the videos?
-5. Approve a later D-8 batch (GPU) to generate the 27 gap clips, after the HY-Motion licence check?
-6. For run, swim, bike, elliptical, rower and pool sessions: demo media or a simple illustration?
+1. **Sources for phase 2:** A+ (recommended), A (images only), or skip to D (GPU)?
+2. Accept "close" matches (same movement, different equipment, e.g. cable instead of band Pallof press) on the card, or only exact?
+3. Accept or exclude wger's AI-generated images (affects hollow_hold, hanging_leg_raise, cable_pallof_press, jumping_jack)?
+4. Confirm free-exercise-db images stay out (17 movements remain "film it").
+5. Bundle images in the app, or fetch from the server on first run? (No video bundling either way.)
+6. Is a YouTube embed acceptable for rehab gaps, and who vets the videos? (K5 already drafts some.)
+7. Approve a later D-8 batch (GPU) for the gaps and test set-ups, after the HY-Motion licence check?
+8. Run, swim, bike, elliptical, rower and pool sessions: a modality icon instead of demo media?
 
 ## Sources
 
 - free-exercise-db README and issue #2: https://github.com/yuhonas/free-exercise-db , https://github.com/yuhonas/free-exercise-db/issues/2
 - wger API (live queries of `/api/v2/exerciseimage/`, `/api/v2/exerciseinfo/`, `/api/v2/license/`): https://wger.de/api/v2/
 - Wikimedia Commons API (queries 2026-11-28): https://commons.wikimedia.org
-- Everkinetic data (CC-BY-SA-4.0 per GitHub): https://github.com/everkinetic/data
+- Everkinetic data (CC-BY-SA-4.0, LICENSE.md and build script checked 2026-11-28): https://github.com/everkinetic/data
 - GymMane credits (Everkinetic CC BY-SA 4.0 reuse): https://raw.githubusercontent.com/InlitX/GymMane/master/CREDITS.md
 - Gym visual notice: https://raw.githubusercontent.com/hasaneyldrm/exercises-dataset/main/NOTICE.md
 - ExerciseDB: https://exercisedb.dev/ , terms: https://exercisedb.notion.site/ExerciseDB-API-Terms-of-Use-226983b728ca8090bf7be79564e4b356
 - MuscleWiki API: https://api.musclewiki.com/
+- wrkout/exercises.json CONTRIBUTING (images scraped, not owned): https://github.com/wrkout/exercises.json/blob/master/CONTRIBUTING.md , issue #305: https://github.com/wrkout/exercises.json/issues/305
+- free-exercise-db issue #13 (image copyright): https://github.com/yuhonas/free-exercise-db/issues/13
+- wger video list (`/api/v2/video/`, 176 videos over 92 exercises, checked 2026-11-28): https://wger.de/api/v2/video/
+- PRD-003 guided tests (D-23): docs/prd/PRD-003.md
