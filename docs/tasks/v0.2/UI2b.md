@@ -1,7 +1,7 @@
 # UI2b: Plan: compact week strip, day detail, collapsible "Not everything fit"
 Project / milestone / feature: OpenPhysio / v0.2 / PRD-002
 Lane: UI
-Status: Ready
+Status: In review
 Approved scope reference: docs/tasks/v0.2/README.md, docs/tasks/EXECUTION.md
 Approved product specification ID/version: PRD-002 0.2-draft, v0.2 slice (D-18)
 Approved technical plan ID/version: TP-003 v1 sections 2 and 5 (D-19); kit D-16
@@ -27,3 +27,19 @@ Execution budget and retry limit: one implementation run + one repair after revi
 When to request a product or consequential technical decision: per EXECUTION.md escalation conditions
 Completion condition: validated result + PR -> In review
 Merge authority: orchestrator into v0.1 after review (D-9); Azhar for v0.1 -> main
+
+## Checkpoint
+# UI2b / run 1
+Agent/runtime/model, if reported: Claude Sonnet subagent, ponytail lite
+Execution host and checkout: C:\w\UI2b, branch feat/ui2b-plan
+Base commit / current branch / latest commit: origin/v0.1 25e1413 / feat/ui2b-plan / see PR
+Task/spec version: UI2b contract, TP-003 v1 sections 2 and 5
+Work completed: Plan screen on the kit (one week row per week, tap a day for compact collapsible session cards, collapsed "N changes to your goals" row, Generate as empty-state action, Regenerate icon with kit Dialog); SessionCard and QuickLog restyled; three files removed from the colour allowlist; pure helpers with a unit test; four screenshots plus the QuickLog one.
+Uncommitted changes and where they are preserved: none after commit
+Validation performed and results: pnpm lint (0 errors; 1 warning in generated .expo/types), pnpm typecheck, pnpm test (42 files, 358 tests) pass; npx expo export -p android ok; emulator screenshots in docs/evidence/UI2b/
+Artifacts, preview, and PR links: see PR
+Failures and attempts already made: none
+Open decisions/blockers: none
+Next action: review
+Task state and reason: In review (PR open)
+Usage/cost, or unavailable: unavailable

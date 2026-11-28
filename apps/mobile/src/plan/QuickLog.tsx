@@ -1,10 +1,24 @@
 import { useState } from "react";
-import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { ScrollView, View } from "react-native";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Text } from "@/components/ui/text";
 import { parseQuick } from "../lib/plan";
 import { logQuick, type Planned } from "../lib/plandb";
 import { STROKES, swimNotes } from "../lib/run";
-import { Chips, input, label } from "../ui";
 import { SessionCard } from "./SessionCard";
+
+const Choice = ({ options, value, onChange }: { options: string[]; value: string | null; onChange: (v: string) => void }) => (
+  <View className="flex-row flex-wrap gap-2">
+    {options.map((o) => (
+      <Button key={o} size="sm" variant={value === o ? "default" : "outline"} onPress={() => onChange(o)}>
+        <Text>{o}</Text>
+      </Button>
+    ))}
+  </View>
+);
+
+const Label = ({ children }: { children: string }) => <Text className="text-sm font-medium">{children}</Text>;
 
 /** Manual log: swims (distance, duration, stroke, notes) and the "log without GPS" fallback for runs. Planned or ad hoc. */
 export function QuickLog({ planned, type = planned?.type === "swim" ? "swim" : "run", onDone }: { planned?: Planned; type?: "run" | "swim"; onDone: () => void }) {
@@ -24,28 +38,28 @@ export function QuickLog({ planned, type = planned?.type === "swim" ? "swim" : "
   };
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 16 }}>
+    <ScrollView className="bg-background" contentContainerClassName="gap-3 p-4">
       {planned && <SessionCard s={planned} />}
-      <Text style={{ fontSize: 18, fontWeight: "700", marginBottom: 8 }}>{type === "swim" ? "Log a swim" : "Log it"}</Text>
-      <Text style={label}>Duration (min)</Text>
-      <TextInput value={minutes} onChangeText={setMinutes} keyboardType="decimal-pad" style={input} />
-      <Text style={label}>Distance</Text>
-      <View style={{ flexDirection: "row", gap: 8, alignItems: "flex-start" }}>
-        <TextInput value={distance} onChangeText={setDistance} keyboardType="decimal-pad" style={[input, { flex: 1 }]} />
-        <Chips options={[{ id: "km", label: "km" }, { id: "m", label: "m" }]} value={unit} onChange={setUnit} />
+      <Text className="text-lg font-semibold">{type === "swim" ? "Log a swim" : "Log it"}</Text>
+      <Label>Duration (min)</Label>
+      <Input value={minutes} onChangeText={setMinutes} keyboardType="decimal-pad" />
+      <Label>Distance</Label>
+      <View className="flex-row items-center gap-2">
+        <Input value={distance} onChangeText={setDistance} keyboardType="decimal-pad" className="flex-1" />
+        <Choice options={["km", "m"]} value={unit} onChange={(u) => setUnit(u as "km" | "m")} />
       </View>
       {type === "swim" && (
         <>
-          <Text style={label}>Stroke (optional)</Text>
-          <Chips options={STROKES.map((s) => ({ id: s, label: s }))} value={stroke} onChange={(s: string) => setStroke(s === stroke ? null : s)} />
+          <Label>Stroke (optional)</Label>
+          <Choice options={[...STROKES]} value={stroke} onChange={(s) => setStroke(s === stroke ? null : s)} />
         </>
       )}
-      <Text style={label}>Notes (optional)</Text>
-      <TextInput value={notes} onChangeText={setNotes} style={input} />
-      {err !== "" && <Text style={{ color: "#dc2626", marginBottom: 8 }}>{err}</Text>}
-      <Pressable onPress={() => void save()} style={{ padding: 16, borderRadius: 8, backgroundColor: "#2563eb", alignItems: "center" }}>
-        <Text style={{ color: "#fff", fontWeight: "700" }}>{planned ? "Save and complete" : "Save"}</Text>
-      </Pressable>
+      <Label>Notes (optional)</Label>
+      <Input value={notes} onChangeText={setNotes} />
+      {err !== "" && <Text className="text-stop">{err}</Text>}
+      <Button onPress={() => void save()}>
+        <Text>{planned ? "Save and complete" : "Save"}</Text>
+      </Button>
     </ScrollView>
   );
 }

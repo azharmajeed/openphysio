@@ -1,48 +1,73 @@
 import { getExercise } from "@openphysio/catalog";
 import type { PlanItem } from "@openphysio/core";
-import { Pressable, Text, View } from "react-native";
-import { describeItem, typeColors } from "../lib/plan";
+import { ChevronDown, ChevronUp, Play } from "lucide-react-native";
+import { useState } from "react";
+import { Pressable, View } from "react-native";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Icon } from "@/components/ui/icon";
+import { Text } from "@/components/ui/text";
+import { describeItem, plural, typeColors } from "../lib/plan";
 import type { Planned } from "../lib/plandb";
 
 const Line = ({ i }: { i: PlanItem }) => (
-  <View style={{ flexDirection: "row", gap: 6, marginTop: 2 }}>
-    <Text style={{ flex: 1 }}>
+  <View className="flex-row items-center gap-2">
+    <Text className="flex-1 text-sm">
       {getExercise(i.exerciseId)?.name ?? i.exerciseId}: {describeItem(i)}
     </Text>
     {/* D-8: no clips yet, just the flag */}
-    <Text style={{ fontSize: 11, color: "#6b7280", borderWidth: 1, borderColor: "#d1d5db", borderRadius: 4, paddingHorizontal: 4 }}>Film it</Text>
+    <Badge variant="outline">
+      <Text>Film it</Text>
+    </Badge>
   </View>
 );
 
-/** One planned session: warm-up first, then the exercises. */
-export function SessionCard({ s, color = typeColors([s.type])(s.type), onStart }: { s: Planned; color?: string; onStart?: () => void }) {
+type Props = { s: Planned; color?: string; onStart?: () => void; collapsible?: boolean };
+
+/** One planned session: a compact header, and (open) the warm-up then the exercises with targets. `collapsible` starts closed and toggles on tap. */
+export function SessionCard({ s, color = typeColors([s.type])(s.type), onStart, collapsible }: Props) {
+  const [open, setOpen] = useState(!collapsible);
+  const notes = s.items.map((i) => i.notes).filter(Boolean);
   return (
-    <View style={{ borderLeftWidth: 6, borderColor: color, backgroundColor: "#f9fafb", borderRadius: 8, padding: 12, marginBottom: 12 }}>
-      <Text style={{ fontSize: 16, fontWeight: "700" }}>{s.title}</Text>
-      <Text style={{ color, fontWeight: "600", marginBottom: 6 }}>
-        {s.type} · {s.status}
-      </Text>
-      {s.warmup.length > 0 && <Text style={{ fontWeight: "600", marginTop: 4 }}>Warm-up</Text>}
-      {s.warmup.map((i, n) => (
-        <Line key={`w${n}`} i={i} />
-      ))}
-      <Text style={{ fontWeight: "600", marginTop: 8 }}>Main</Text>
-      {s.items.map((i, n) => (
-        <Line key={`m${n}`} i={i} />
-      ))}
-      {s.items
-        .map((i) => i.notes)
-        .filter(Boolean)
-        .map((n, k) => (
-          <Text key={k} style={{ marginTop: 6, fontStyle: "italic" }}>
-            {n}
-          </Text>
-        ))}
-      {onStart && s.status === "planned" && (
-        <Pressable onPress={onStart} style={{ marginTop: 12, padding: 14, borderRadius: 8, backgroundColor: color, alignItems: "center" }}>
-          <Text style={{ color: "#fff", fontWeight: "700" }}>Start session</Text>
-        </Pressable>
+    <Card className="gap-0 overflow-hidden border-l-4 py-0" style={{ borderLeftColor: color }}>
+      <Pressable
+        disabled={!collapsible}
+        onPress={() => setOpen(!open)}
+        accessibilityRole="button"
+        accessibilityState={{ expanded: open }}
+        className="flex-row items-center gap-3 px-4 py-3"
+      >
+        <View className="flex-1 gap-1">
+          <Badge variant={s.status === "done" ? "secondary" : "outline"} className="self-start">
+            <Text>{s.status === "done" ? "Done" : s.type.replace(/_/g, " ")}</Text>
+          </Badge>
+          <Text className="font-semibold" numberOfLines={open ? undefined : 1}>{s.title}</Text>
+          <Text variant="muted" className="text-xs">{plural(s.items.length, "exercise")}</Text>
+        </View>
+        {onStart && s.status === "planned" && (
+          <Button size="sm" onPress={onStart}>
+            <Icon as={Play} className="text-primary-foreground size-4" />
+            <Text>Start</Text>
+          </Button>
+        )}
+        {collapsible && <Icon as={open ? ChevronUp : ChevronDown} className="text-muted-foreground size-5" />}
+      </Pressable>
+      {open && (
+        <View className="border-border gap-1.5 border-t px-4 py-3">
+          {s.warmup.length > 0 && <Text variant="muted" className="text-xs font-semibold uppercase">Warm-up</Text>}
+          {s.warmup.map((i, n) => (
+            <Line key={`w${n}`} i={i} />
+          ))}
+          <Text variant="muted" className="mt-1 text-xs font-semibold uppercase">Main</Text>
+          {s.items.map((i, n) => (
+            <Line key={`m${n}`} i={i} />
+          ))}
+          {notes.map((n, k) => (
+            <Text key={k} variant="muted" className="mt-1 text-sm italic">{n}</Text>
+          ))}
+        </View>
       )}
-    </View>
+    </Card>
   );
 }
