@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { todaySummary } from "./todaySummary.ts";
+import { groupLedger, todaySummary } from "./todaySummary.ts";
 
 const rules = { streak: { threshold: 0.8 } } as never;
 const s = (date: string, status = "planned") => ({ date, status, type: "gym" });
@@ -22,4 +22,14 @@ test("good once threshold met; no plan gives no state; other weeks excluded", ()
   const e = todaySummary(play(0, 0), [s("2026-12-01")], "2026-11-24", rules);
   expect(e.ring).toEqual({ value: 0, label: "0 of 0", state: undefined });
   expect(e.weekSessions).toEqual([]);
+});
+
+test("groupLedger sums per event in first-seen order", () => {
+  const e = (event: string, points: number) => ({ event, points });
+  expect(groupLedger([e("plannedSessionCompleted", 10), e("setLogged", 1), e("setLogged", 1), e("painCheckAnswered", 2), e("setLogged", 1)])).toEqual([
+    { event: "plannedSessionCompleted", count: 1, points: 10 },
+    { event: "setLogged", count: 3, points: 3 },
+    { event: "painCheckAnswered", count: 1, points: 2 },
+  ]);
+  expect(groupLedger([])).toEqual([]);
 });

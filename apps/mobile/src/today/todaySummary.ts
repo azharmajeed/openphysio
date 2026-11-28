@@ -26,3 +26,18 @@ export function todaySummary(play: Play, planned: readonly Session[], today: str
   const state: State | undefined = n === 0 ? undefined : done >= n - slack || missed <= slack ? "good" : "watch";
   return { ring: { value: n ? done / n : 0, label: `${done} of ${n}`, state }, streak: play.streak.current, points, weekSessions };
 }
+
+type Entry = { event: string; points: number };
+export type PointsGroup = { event: string; count: number; points: number };
+
+/** One row per event with count and summed points, in order of first occurrence. */
+export function groupLedger(entries: readonly Entry[]): PointsGroup[] {
+  const groups = new Map<string, PointsGroup>();
+  for (const e of entries) {
+    const g = groups.get(e.event) ?? { event: e.event, count: 0, points: 0 };
+    g.count++;
+    g.points += e.points;
+    groups.set(e.event, g);
+  }
+  return [...groups.values()];
+}

@@ -39,3 +39,6 @@ Merge authority: orchestrator into v0.1 after review (D-9); Azhar for v0.1 -> ma
 - Evidence: `docs/evidence/UI2a/` (today and points sheet, light and dark, emulator, seeded plan with one finished session). Everything down to the second session card fits without scrolling at 1080x2400; the Band card is below the fold.
 - Deviation: a thin route file `apps/mobile/src/app/today-points.tsx` (expo-router needs the route under `app/`); the sheet itself is in `src/today/`.
 - Open: the tab header's Progress icon is invisible in dark mode (existing `(tabs)/_layout.tsx`, out of scope).
+
+## Checkpoint (repair after review)
+- Points sheet now groups today's ledger by event (count and summed points, first-seen order) via pure `groupLedger` in `src/today/todaySummary.ts`, with a unit test. Rebased on origin/v0.1. `points-sheet-light.png` retaken. Progress icon and header ripple go to UI2d.
