@@ -1,5 +1,7 @@
 # v0.2 tasks: look, learn, streaks
 
+> **On hold since 2026-11-28.** Building is paused for a requirements reset (`docs/retro/2026-11-28-retro.md`). Tasks without Status Done do not start until the new requirements are approved; several will change (session cards with demo media, profile tab, knowledge-driven plans).
+
 PRD: PRD-002
 
 Approved 2026-11-18 ([D-18](../../decisions/D-18.md), [D-19](../../decisions/D-19.md), release split [D-20](../../decisions/D-20.md)). Covers PRD-002 AC-1 to AC-6 and AC-8. Camera and local AI are in [v0.3](../v0.3/README.md); friends are in [v0.4](../v0.4/README.md).

@@ -1,5 +1,14 @@
 # Handoff — OpenPhysio (2026-11-09)
 
+## Current state (2026-11-28): building paused for a requirements reset
+- **Why:** Azhar's phone review: plans must come from physio knowledge and AI, not hard-coded goal templates; no profile tab to change priorities; session cards should show movement demos. See `docs/retro/2026-11-28-retro.md` (what is built, what went wrong, requirements review and open questions).
+- **Hard rule (Azhar, 2026-11-28):** no hard-coded plans. Plans are driven by the knowledge base and AI; the user's choices drive priorities. This extends the 2026-11-09 no-hard-coding rule from code to product data (goal templates, priorities and plan constants count as hard-coding).
+- **Merged into `v0.1` since G2 (D-16, D-18 to D-22):** F4, K1, K2a, K2b, K3a–K3d, K5, K6a, AP3a, AP3b, UI0, UI1a, UI1b, UI1c, UI2a, UI2b, the interim light theme (#56) and a test-timeout fix (#51). Contracts are in `docs/tasks/v0.2/` with Status Done.
+- **Not started (on hold until the requirements are agreed):** UI2c, UI2d, UI3, UI4a, UI4b, QA1, R1 (v0.2); everything in v0.3 and v0.4.
+- **Parallel:** a separate session collects licensed exercise demo media (videos, GIFs, image pairs) for the catalogue: research report first, then data. It writes no app code.
+- **Phone:** Pixel 8a now has developer options; a debug dev client (arm64 + x86_64) is installed on the phone and the emulator. The phone loads JS from Metro on the laptop over USB (`adb reverse tcp:8081`), served from the `C:\w\light` worktree on `origin/v0.1`. Agents use the emulator with Metro on port 8082 and never touch the phone.
+- **Next:** agree the requirements in the retro (section 4) with Azhar → PRD-003 and plan updates → G3 approval → contracts.
+
 ## Current state (orchestrator checkpoint, 2026-11-14)
 
 ### Where things stand
