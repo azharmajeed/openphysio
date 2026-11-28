@@ -45,3 +45,6 @@ Artifacts, preview, and PR links: screenshots NOT taken (see blockers).
 Open decisions/blockers: the emulator's com.openphysio.app is the v0.1.0 release APK (not debuggable, no dev launcher), so Metro cannot attach. Needs a dev-client install (gradle assembleDebug x86_64) before gallery and UI1a-followup screenshots can be taken.
 Next action: install dev client, take screenshots into docs/evidence/UI1b and docs/evidence/UI1a-followup.
 Task state and reason: In review (code), screenshots outstanding.
+
+# UI1b / orchestrator note
+Gallery screenshots taken by the orchestrator on the emulator after installing the new dev client (docs/evidence/UI1b/gallery-dark.png, gallery-light.png). Known follow-up: the theme does not switch live while the app is open; it applies on the next launch (UI2d).
