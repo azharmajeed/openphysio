@@ -1,6 +1,6 @@
 # Exercise demo media: sources and licences (phase 1)
 
-Researched 2026-11-28 in two passes: a first background run, then a second session that added Everkinetic, re-checked the licence facts and merged the results. Research only: no media collected yet. Scope: find licensed short demonstrations (looping video, GIF, or start/end image pairs) for the 131 exercises in `packages/catalog/src/exercises.json`, and for the guided assessment tests in PRD-003 (D-23). Not legal advice.
+Researched 2026-11-28 in two passes: a first background run, then a second session that added Everkinetic, re-checked the licence facts and merged the results. Phase 2 (section 8) collected the media Azhar chose. Scope: find licensed short demonstrations (looping video, GIF, or start/end image pairs) for the 131 exercises in `packages/catalog/src/exercises.json`, and for the guided assessment tests in PRD-003 (D-23). Not legal advice.
 
 Constraints from `AGENTS.md` and D-8: never copy or re-host trainer content; YouTube is embed or link only; no AGPL code from wger or ExerciseDB (data only); no paid credits without approval; own generation (HY-Motion) is deferred, no GPU spend this milestone, the app shows the "film it" flag until clips exist.
 
@@ -265,6 +265,29 @@ Recommended: **A+ now** (75 of 105 movements, 16 of 21 test movements at least c
 6. Is a YouTube embed acceptable for rehab gaps, and who vets the videos? (K5 already drafts some.)
 7. Approve a later D-8 batch (GPU) for the gaps and test set-ups, after the HY-Motion licence check?
 8. Run, swim, bike, elliptical, rower and pool sessions: a modality icon instead of demo media?
+
+## 8. Phase 2 result (collected 2026-11-28)
+
+Azhar's choices: A+ (Everkinetic, wger CC BY-SA 4.0 and CC0 images, CDC GIFs, wger video URLs); close matches allowed and labelled; wger AI images allowed and flagged; images bundled, videos as URLs; free-exercise-db images stay out; gaps get unvetted YouTube embed candidates only; session templates get an icon, no media.
+
+Data: `packages/catalog/src/media.json` (exported as `exerciseMedia`), bundled files in `packages/catalog/media/` (117 files, 5.4 MB), test `packages/catalog/src/media.test.ts`.
+
+**Coverage, measured after looking at every picked image and one frame of every picked video:** 75 of 105 movements have media: 55 with an exact match and 20 close only (each close entry says what differs). 30 have none. 26 session templates are listed as templates. 104 media entries in total: 40 Everkinetic image pairs, 26 wger images (4 flagged AI-generated), 8 CDC GIFs and 30 wger video entries (URLs only). The test prints this report on every run and never fails on coverage.
+
+**Changes from the phase 1 estimate (59 exact, 16 close, 13 gaps plus 17 free-exercise-db-only):**
+
+- **wger provenance filter.** Some wger images are tagged CC BY-SA 4.0 but their own source field points to a commercial site: `liftmanual.com` (the only lateral band walk image), `docteur-fitness.com` (Smith machine split squat), `workoutguru.fit` (barbell squat) and `ete-indien-editions.fr` (one butt-kick image). Uploaders cannot relicense those, so they are excluded. `lateral_band_walk` and `glute_activation_walk` are gaps again. A Flickr-sourced calf stretch photo (licence not checked) is skipped too.
+- **Commercial-looking 3D renders.** Several wger uploads are 3D figures with red-highlighted muscles in the style of commercial exercise sets, with no source stated. Where Everkinetic, CDC or a wger video covers the exercise they are not used. They are not used anywhere in this data.
+- **Original authors over uploaders.** The wger heel-raise image is credited to its Commons author (BruceBlaus, CC BY-SA 4.0), not the wger uploader.
+- **Videos checked from a frame.** Several wger videos are loaded or seated versions (squat with a barbell, seated dumbbell press, calf raise on a machine, plate-loaded pulldown) and are labelled close for our bodyweight, standing or cable versions.
+- **Unflagged AI look.** The wall sit image is not flagged by wger but looks AI-generated; its check says so.
+- **Everkinetic gaps.** 20 Everkinetic entries ship without images, including the standing dumbbell calf raise, so that one uses the wger heel raise (close: no dumbbells).
+
+**Still without media (30):** nordic_curl, clam, lateral_band_walk, glute_activation_walk, dead_bug, mountain_climber, cat_cow, farmer_carry, tibialis_raise, banded_tibialis_raise, backward_walk (K5 has a draft YouTube segment), spanish_squat, step_down, single_leg_balance, straight_leg_raise, arm_circles, leg_swing, inchworm, and all 12 plyometric exercises (pogo_hop, single_leg_pogo, jump_rope, a_skip, squat_jump, box_jump, broad_jump, lateral_bound, split_jump, single_leg_hop, depth_drop_landing, skater_hop).
+
+**YouTube watch candidates (`watch` in media.json, all `vetted: false`):** 10 exercises (clam, lateral_band_walk, glute_activation_walk, tibialis_raise, spanish_squat, step_down, single_leg_balance, straight_leg_raise, nordic_curl, dead_bug) and 6 assessment tests (knee-to-wall, modified Thomas test, lateral step-down test, single, triple and crossover hop tests). They come from search listings only: nobody has watched them, checked the channel or set start and end times. The app should hide them until Azhar marks them vetted. Embed URLs use `youtube-nocookie.com`; nothing is downloaded.
+
+**Attribution:** `credits` in media.json lists every distinct attribution line once (for a credits screen). Each entry also carries its own `attribution`, `author`, `licence` and `sourcePage`, so a card can show the credit next to the image.
 
 ## Sources
 
