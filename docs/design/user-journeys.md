@@ -3,9 +3,12 @@
 Status: Draft for Azhar's review, 2026-11-28
 Designs for: PRD-003 v0.3 (approved, D-23)
 Inputs: retro `docs/retro/2026-11-28-retro.md`; TP-003-ui sections 2 and 5; `docs/research/exercise-media.md` (branch `feat/exercise-media-v2`); `docs/research/v0.3-ai-voice-pose.md` (voice routes, pose accuracy); screenshots in `docs/evidence/UI2a`, `docs/evidence/UI2b`
-Next step: screens. Section 7 lists every screen these journeys need.
+Next step: screens. Section 7 lists every screen these journeys need; first wireframes are in `docs/design/wireframes/` and the visual direction in `docs/design/visual-direction.md`.
+Revision 2 (2026-11-28, Azhar's review): adds the free path. The app no longer requires the assessment: J11 (exercise library by muscle) and J12 (build your own routine) stand on their own, and the two paths share Today, the session player and history.
 
 This document sets out what Azhar does and what the app does, in order, before any screen is drawn or any code is written. It is written as a physio would run a course of care (examine, explain, prescribe, review, re-test) and as a product designer would make that run in a phone app for one person training alone.
+
+There are two ways in, and neither is a gate. **Get a plan** is the physio path: screening, history, assessment, a plan that answers the findings (J1–J3). **Explore on my own** is the free path: browse exercises by muscle, learn what each does, build routines and train them (J11, J12). Someone on the free path can start the assessment at any time, and someone with a plan can still browse and keep their own routines.
 
 ## Contents
 
@@ -13,7 +16,7 @@ This document sets out what Azhar does and what the app does, in order, before a
 2. How the journeys connect (diagram)
 3. Navigation proposal
 4. Shared patterns (voice capture, live voice agent and voice routes, proposal review, connection state, safety stop, draft label, honest measurements)
-5. Journeys J1 to J10
+5. Journeys J1 to J12 (J11 and J12 are the free path)
 6. Edge and failure cases across journeys
 7. Screen inventory
 8. Acceptance-criteria coverage
@@ -43,6 +46,9 @@ This document sets out what Azhar does and what the app does, in order, before a
 12. **Pause anywhere.** Long flows (history, assessment) save after every answer and resume where they stopped.
 13. **Chat can do anything the app can** (Azhar). Every action on a screen (edit the outline, move a session, change a goal ranking, set an injury stage, start a re-test, log a set) can also be asked for in chat or by voice. Chat ends in the same confirm-before-save or proposal review as the screen would.
 14. **Bring your physio's findings.** If a physio or doctor has already assessed him, their report can be uploaded and its findings, stage and restrictions used, labelled with who and when (Azhar).
+15. **No gate, no forced path** (Azhar). The assessment and the Auto plan are offers, never requirements. Every screen is reachable from the tabs; nothing is locked because a step was skipped. The only thing that stops training is a red flag the user has reported (principle 1).
+16. **Safety travels with the person, not the path.** Injuries entered anywhere (the free path's "Anything hurting?", Profile, chat) shape every screen: cautions and safer swaps in the library and the routine builder, pain checks in the session. With no injuries entered, none of this shows. The user stays in charge: a caution explains and offers a swap; it does not block (product call P12).
+17. **Teach the movement, not just the dose.** Every exercise in the library explains what it trains, why, how to do it and what goes wrong, in plain words with sources. Someone building their own routine should leave knowing more than when they arrived.
 
 ---
 
@@ -50,6 +56,12 @@ This document sets out what Azhar does and what the app does, in order, before a
 
 ```mermaid
 flowchart TD
+    DOOR{"First launch<br/>two equal doors"} -->|Get a plan| J1
+    DOOR -->|Explore on my own| HURT["Anything hurting?<br/>optional, one screen"]
+    HURT --> J11["J11 Library<br/>by muscle, goal, kit"]
+    J11 -->|Add to routine| J12["J12 Routine builder<br/>own routines + suggestions"]
+    J12 -->|Start| J5
+    J11 -.->|Get a plan, any time| J1
     J1["J1 First run<br/>screening + history"] -->|no red flag| J2["J2 First assessment<br/>~25 min, pausable"]
     J1 -->|red flag| STOP["Safety stop<br/>see a professional"]
     J2 --> F["Findings<br/>meaning + sources"]
@@ -76,7 +88,7 @@ flowchart TD
     J5 -.->|Why and how| J10
 ```
 
-The spine is J1 → J2 → J3 → J5 ⇄ J7, with J8 every few weeks. J4 and J6 can start from anywhere and always end in the same proposal review. J9 can interrupt anything.
+The physio spine is J1 → J2 → J3 → J5 ⇄ J7, with J8 every few weeks. The free path is J11 → J12 → J5. Both paths meet at J5: the same Today, session player, pain checks and history, whether the session came from a plan or from a routine he built. J4 and J6 can start from anywhere and always end in the same proposal review. J9 can interrupt anything.
 
 Journeys merged or split from the brief:
 - **J1** keeps screening and history together: they are one sitting for a new user and history depends on screening passing.
@@ -93,6 +105,8 @@ Proposed tabs for v0.3: **Today · Plan · Coach · Learn · Profile**.
 
 - **Log** leaves the tab bar. Logging happens from the session player and from a quick-log button on Today; past activity and progress move into Profile ("You"). Feed returns as a tab in v0.4.
 - **Assessment** is not a tab. It is entered from first run, from Profile (Assessments: history, re-test) and from offers on Today.
+- **Learn** opens on **Exercises** (the library, J11: body map and muscle list) with Videos (channels, saved, J10) as the second segment. The library is the free path's home, so it gets the first segment.
+- **Plan** holds the plan (if he has one) and **My routines** (J12). With no plan, Plan opens on My routines with a quiet "Get a plan from an assessment" offer at the bottom.
 - A **mic button** is available on every input screen (pattern 4.1). The **live agent** is started from the session player, the assessment and the Coach tab.
 
 Decided by Azhar (section 10).
@@ -186,7 +200,7 @@ Each journey has: who and when, goal, steps, voice and live agent, decision poin
 
 ### J1. First run: install, screening, history
 
-**Who and when:** Azhar (later a friend) opens the app for the first time. Also re-entered when a professional clears him after a safety stop, and when a new user joins in v0.4.
+**Who and when:** Azhar (later a friend) opens the app for the first time and chooses "Get a plan". Also entered later from the free path (Plan or Profile: "Get a plan from an assessment"), when a professional clears him after a safety stop, and when a new user joins in v0.4. Answers already given on the free path (injuries, kit) are pre-filled, not asked again.
 
 **Goal:** know that self-guided training is safe for him, and know enough about him (goals, injury story, life, time, kit) to assess and plan well. About 8 to 10 minutes.
 
@@ -194,7 +208,8 @@ Each journey has: who and when, goal, steps, voice and live agent, decision poin
 
 | # | User does | App does and says | Screen | Data captured or shown |
 | --- | --- | --- | --- | --- |
-| 1 | Opens the app | "OpenPhysio works like a physio: a few safety questions, your story, a movement assessment, then a plan you approve. About 40 minutes in all; you can stop and come back." Shows the steps as a progress strip | Welcome | — |
+| 0 | Opens the app for the first time | Two equal doors. **Get a plan**: "A few safety questions, your story, a movement check, then a plan built around you. About 40 minutes; stop and come back any time." **Explore on my own**: "Browse exercises by muscle, learn what each one does and build your own routines." Neither is pre-selected or styled as the default. Choosing Explore goes to J11 step 0 | First launch | Door chosen |
+| 1 | Chooses "Get a plan" | Shows the steps as a progress strip: safety, story, movement check, plan | Welcome | — |
 | 2 | Reads the privacy note | "Your health data stays on this phone and your laptop. Camera video never leaves the phone. AI is off until you switch it on." | Privacy | — |
 | 3 | Answers readiness questions (yes/no) | PAR-Q+ style questions from knowledge records; one per screen, large yes/no | Screening | Answers, record versions |
 | 4 | Answers red-flag questions | Questions about symptoms that need a professional first (from knowledge: e.g. unexplained weight loss, night pain that does not ease with position, numbness in the saddle area, bladder or bowel changes, chest pain on effort, a hot swollen calf) | Screening | Answers |
@@ -386,7 +401,7 @@ Order inside blocks follows the testing rules (non-loaded first, uninjured side 
 
 | # | User does | App does and says | Screen | Data |
 | --- | --- | --- | --- | --- |
-| 1 | Opens Today | Tiles: today's session (type, title, duration, Start), next-morning check if due (see step 13), week strip, streak and points. Any pending offers (re-test due, weekly review) appear as one small tile | Today | — |
+| 1 | Opens Today | Tiles: today's session (type, title, duration, Start), next-morning check if due (see step 13), week strip, streak and points. Any pending offers (re-test due, weekly review) appear as one small tile. On the free path (no plan), the session tile is the routine he scheduled for today or, if none, his last-used routine with "Start" and "Pick another"; the week strip shows what he did, not what was planned | Today | — |
 | 2 | Taps Start | Short pre-session check: pain now in the injured area (0–10), "anything new since last time?" (optional). If pain is above the stage's start level from knowledge → offers an easier session or rest (J9) | Pre-session check | Pain before |
 | 3 | Goes through the warm-up | Exercise cards, one per screen (session player from UI2c): looping demo, target ("2 × 12"), one cue, Why and how. Demos come from `packages/catalog/src/media.json` (75 of 105 movements: GIFs, image pairs shown as a two-frame loop, video URLs). A "close" match shows its one-line difference under the demo ("demo sits back to a chair"); run, swim, bike, elliptical, rower and pool sessions show a modality icon instead | Session player | — |
 | 4 | Does a set and logs it | Tap: big reps and load number, adjust with +/−, tick. Voice: "12 at 20 kilos, easy" → set fields + effort, confirm | Session player | Reps, load, effort |
@@ -599,6 +614,76 @@ Order inside blocks follows the testing rules (non-loaded first, uninjured side 
 
 ---
 
+### J11. Library: learn exercises by muscle (free path)
+
+**Who and when:** someone who chose "Explore on my own", or anyone curious: "what trains my glutes?", "what does a face pull actually do?", "I have dumbbells and 20 minutes". Azhar's words: workouts for each muscle, so users can learn what each workout does.
+
+**Goal:** find exercises for a muscle, goal or piece of kit; understand what each one does and how to do it well; add it to a routine in one tap.
+
+**Steps**
+
+| # | User does | App does and says | Screen | Data |
+| --- | --- | --- | --- | --- |
+| 0 | (First time on the free path) Sees one optional screen | "Anything hurting or injured right now?" Body map to tap an area, or "Nothing, skip". If he taps an area: side, how long, pain now (0–10). Below it, always shown, a short card: "Stop and see a professional if you have…" with the red-flag list from knowledge (no answers needed). One question, then straight in | Anything hurting? | Injury records (optional) |
+| 1 | Opens Learn → Exercises | Front and back body map; each muscle region tappable. Under it, the same muscles as a list with the number of exercises for each ("Glutes, 7"). Filters as chips: kit (bodyweight, band, dumbbell, gym, pool), goal (strength, mobility, endurance, rehab), level. His kit from Profile is pre-selected if he has set it | Library: by muscle | — |
+| 2 | Taps a muscle (glutes) | The muscle highlights; a sheet slides up: one line on what the muscle does in everyday terms ("Drives you up stairs and out of a chair; steadies the pelvis when you run"), then exercises grouped by level (start here, build, advanced). Each row: name, a small demo frame, kit icons. An exercise that loads an injured area shows a caution mark | Muscle sheet | — |
+| 3 | Searches instead | Search by name or by plain words ("knee friendly", "no equipment", "lower back") with results from tags in knowledge, not free text matching only | Library search | — |
+| 4 | Opens an exercise | Exercise detail: demo (looping, from `media.json`, credit shown), name and level; **What it trains** (primary and secondary muscles on a small body map); **What it's for** (purpose in one or two lines, e.g. "Hip extension strength: sprinting, climbing, a sturdier knee"); **How to do it** (3 cues); **Common mistakes** (2–3, each with the fix); **Easier / Harder** (the regression and progression from the catalogue, tappable); **Dose that usually works** (sets, reps, rest for his goal, from dose knowledge, labelled grade C if it is a coaching convention); source chips. Primary button: "Add to routine" | Exercise detail | Viewed |
+| 5 | Has an injury that this loads | A caution band above the cues: "Loads the knee. With your knee at early stage, try Bridge first" with the swap one tap away. Never hidden, never a block: "Add anyway" is there, with the caution carried onto the routine card | Exercise detail | Caution acknowledged |
+| 6 | Taps "Add to routine" | Sheet: pick an existing routine or "New routine". Sets, reps and rest pre-filled from the dose shown on the page, editable. Confirms: "Added to Lower body A" with Undo | Add sheet | Routine updated |
+| 7 | Saves for later | Bookmark: shows under Learn → Exercises → Saved | Exercise detail | Saved |
+| 8 | Wants to see it done by a person | "Watch" opens vetted video segments (J10) if any exist for this exercise | Video | — |
+
+**Voice and live agent:** mic in search ("exercises for my upper back with a band"). In chat: "what's a good hamstring exercise without equipment?" answers with library cards he can open or add (principle 13). The live agent is not used here; this is a reading moment.
+
+**Decision points:** answer "Anything hurting?" or skip; which muscle or filter; easier or harder version; add anyway when cautioned; which routine.
+
+**Edge and failure cases**
+- *Offline / laptop unreachable:* the whole library works (catalogue, knowledge and bundled demos are on the phone). Server-cached videos and AI chat are not available.
+- *No demo for the exercise:* the detail page leads with the cues and a simple position illustration (P9); no empty box.
+- *Muscle with few exercises* (today the catalogue has 1–3 for biceps, forearms, adductors, lats): the sheet shows what exists; growing the catalogue is a content task (section 9, still open).
+- *Knowledge missing for a claim:* the purpose or dose line shows "not yet reviewed" (pattern 4.6) rather than nothing.
+- *Red flag reported later (chat, pain check):* the safety stop applies on this path too (J9).
+
+**ACs:** beyond PRD-003 (see section 8). Reuses AC-9 (demo, cue, Why and how) and AC-11 (works without the server).
+
+---
+
+### J12. Build and train your own routine (free path)
+
+**Who and when:** someone who wants to decide their own training: "Push day, Monday and Thursday", "a 15-minute mobility routine for mornings". Also someone with a plan who wants an extra routine (for example a desk-break routine).
+
+**Goal:** make a routine that is his, with good suggestions on the side, and train it with the same session player, logging and pain checks as a plan session.
+
+**Steps**
+
+| # | User does | App does and says | Screen | Data |
+| --- | --- | --- | --- | --- |
+| 1 | Opens Plan → My routines → New routine | Name, optional days of the week, and a starting point: **Blank**, **From a muscle or goal** ("Upper body pull", "Knee-friendly legs"), or **Copy one of mine**. Starting points are templates in knowledge, not code | Routine: new | Routine |
+| 2 | Adds exercises | "Add exercise" opens the library (J11) in picking mode: tick several, then "Add 4". Each lands with sets, reps and rest pre-filled from dose knowledge for his goal | Library (picking) | Exercises |
+| 3 | Sets the dose | Each row: sets × reps (or time), load if he wants, rest. Steppers; long-press for a number pad. Reorder by drag. Superset two rows by dragging one onto the other | Routine builder | Dose, order |
+| 4 | Reads the suggestions | Under the list, at most three suggestions at a time, each with a one-line reason and an Add button: **balance** ("Nothing for the back of the body yet: add a hinge?"; "Pushing 3 sets for every 1 of pulling this week"), **pairs well with** ("Goblet squat pairs with Bridge"), **muscle not trained this week** (from his logs). With the laptop and AI on: **Ask for ideas** gives AI suggestions, checked by the validator, shown the same way. Dismissing a suggestion hides it for this routine | Routine builder | Dismissed suggestions |
+| 5 | Has an injury | Rows that load the injured area carry the caution mark from J11 with the swap; total weekly load on the area is checked against the stage's limit from knowledge and shown as a warning, never a block (P12) | Routine builder | — |
+| 6 | Saves | "Saved. On Mondays and Thursdays it shows on Today." Routine card in My routines: name, days, time estimate, muscles covered as a small map | My routines | — |
+| 7 | Trains it | Today shows it on its days (J5 step 1), or Start from the routine card any day. The session player, logging, rest timer, pain checks and summary are J5 unchanged | Session player | Session log |
+| 8 | Changes it later | Edit in place, or by chat ("add a calf raise to Push day", "make Tuesday's routine 20 minutes"); chat ends in the same before/after and confirm (principle 13). Progress per exercise lives in Profile → You | Routine builder, Coach | — |
+| 9 | Wants a plan after all | "Get a plan from an assessment" on Plan. His routines are kept; the plan can include them or sit alongside | → J1 | — |
+
+**Voice and live agent:** "Add three sets of ten goblet squats to Leg day" by mic or chat; confirm before save. In the session the agent behaves as in J5.
+
+**Decision points:** starting point; which suggestions to take; add anyway when cautioned; days.
+
+**Edge and failure cases**
+- *Offline / laptop unreachable:* everything works except "Ask for ideas".
+- *AI off or capped:* "Ask for ideas" is replaced by the knowledge-rule suggestions only, with the reason.
+- *Very long routine:* the time estimate turns amber over his usual session length (from Profile) with "Split into two?"; no block.
+- *Same muscle every day:* the balance suggestion notes recovery ("Quads trained 4 days running: most people do better with a day between"), grade C.
+- *Routine and plan both scheduled on one day:* Today shows the plan session first and the routine as a second tile; he picks.
+
+**ACs:** beyond PRD-003 (see section 8). Reuses AC-9, AC-16 (voice), AC-5 (validator checks AI suggestions).
+
+---
+
 ## 6. Edge and failure cases across journeys
 
 | Situation | J1 | J2/J8 | J3/J6/J7 | J5 | J9 | J10 |
@@ -614,19 +699,22 @@ Order inside blocks follows the testing rules (non-loaded first, uninjured side 
 | **Voice misheard** | Edit fields before saving | Same | Same | Same | Red-flag words re-asked by tap | — |
 | **Interrupted** | Resume at question | Resume at test | Proposal kept until applied or replaced | Session resumable the same day | — | — |
 
+The free path (J11, J12) behaves like J5 and J10 in every row: fully offline except videos and AI suggestions; injuries shape cautions; a red flag stops training.
+
 ---
 
 ## 7. Screen inventory (input to the screen design step)
 
 | Area | Screens |
 | --- | --- |
-| Onboarding | Welcome, Privacy, Screening (question), Screening result, Safety stop, History intro, Goals (rank), Injuries (story, body map, irritability, stage), Physio report import (photo or PDF, extracted items, confirm), Training history, Daily life, Time and kit, Connect (server, AI consent, model, cap), History summary |
+| Onboarding | First launch (two doors), Anything hurting? (free path), Welcome, Privacy, Screening (question), Screening result, Safety stop, History intro, Goals (rank), Injuries (story, body map, irritability, stage), Physio report import (photo or PDF, extracted items, confirm), Training history, Daily life, Time and kit, Connect (server, AI consent, model, cap), History summary |
 | Assessment | Assessment overview, Kit check, Camera set-up, Test card, Test run (camera / inclinometer / count / self-rating), Test result, Pain check (sheet), Pause and resume, Findings overview (body map), Finding detail, Priorities |
 | Plan | Plan mode choice, Working state, Proposal review (outline and week), Reason sheet, Plan (week strip, day), Manual editor, Catalogue picker, Swap sheet, Shorten sheet, Outline editor |
 | Training | Today, Pre-session check, Session player, Rest timer, Why and how, Session summary, Next-morning check, Run, Swim |
 | Review | Weekly review (look back, conclusions), Re-test overview, Progress |
 | Coach | Chat with inline proposals, Live agent overlay (listening, speaking, muted) |
-| Learn | For you, Channels, Saved, Body, Video |
+| Learn | Exercises: body map and muscle list, Muscle sheet, Search, Exercise detail, Saved exercises; Videos: For you, Channels, Saved, Video |
+| Routines | My routines, New routine (starting point), Routine builder (rows, suggestions), Add-to-routine sheet, Library in picking mode |
 | Profile | Profile home, Goals, Injury detail and stage, Schedule, Equipment, You (history, progress, assessments), Settings (AI and spend, server, voice, theme), Knowledge record and review link |
 | Shared | Mic sheet (transcript + extracted fields), Connection badge and explainer, Offline banner, Draft label, Source chip |
 
@@ -653,6 +741,11 @@ Order inside blocks follows the testing rules (non-loaded first, uninjured side 
 | AC-15 Re-test offer and progress | J7, J8, J9 |
 | AC-16 Voice input everywhere, confirm before save | Pattern 4.1; J1, J2, J4, J5, J6 |
 | AC-17 Live voice agent | Pattern 4.2; J1, J2, J5, J6, J9 |
+| *(new, not in PRD-003)* Use the app without the assessment | First launch, J11, J12 |
+| *(new)* Exercise library by muscle with purpose, cues, mistakes, easier/harder | J11 |
+| *(new)* User-built routines with knowledge and AI suggestions | J12 |
+
+The last three rows are new scope from Azhar's review of this document. PRD-003 does not cover them, so they need a PRD-003 amendment (with ACs) before tasks can be Ready (AGENTS.md: delivery process).
 
 ---
 
@@ -671,11 +764,17 @@ Azhar asked for these to be decided by the design rather than asked (2026-11-28)
 | P7 | **A skipped weekly review never leaves him without a plan:** next week is drafted from his data and marked "not yet reviewed" | Missing a review should not stop training; the label keeps it honest |
 | P8 | **Lifting a safety stop:** his own clearance record (date, who, optional letter), after re-answering the triggering question | Fine for one user who is the product owner; revisit for friends (v0.4) |
 | P9 | **Tests with no demo media** (Thomas test, step-down, single-leg balance, hop tests, phone set-up): written steps plus our own simple position and set-up illustrations, drawn in the screen design step; no generated clips this milestone | The media library has nothing licensed for these; illustrations are cheap and match our cues |
+| P11 | **Two equal doors on first launch;** the free path asks one optional "Anything hurting?" screen and always shows the red-flag list as information | Azhar wants no forced path. One optional question keeps injuries in play (hard rule) at the cost of ten seconds; showing the red-flag list without asking questions keeps the most important safety message on a path with no screening |
+| P12 | **Cautions warn and offer a swap; they never block** a user-built routine. Red flags still stop everything | The user owns a routine he builds himself; a physio advises, explains and offers an alternative, then respects the choice. Blocking would push people to ignore the injury list entirely, which is worse |
+| P13 | **Library lives in Learn (first segment); routines live in Plan** | Learning about exercises is learning; routines are a kind of plan. No new tab, so the five tabs Azhar approved stay |
+| P14 | **Suggestions: at most three at a time, each with a reason, dismissible** | More than three turns help into noise; a reason makes a suggestion teach something (principle 17) |
 | P10 | **Physio findings next to the app's own:** the physio's values are the clinical reference; the app still runs its own test as the baseline for re-tests | Re-tests must compare the same method over time; a physio's goniometer reading and a phone camera reading aren't directly comparable |
 
 ### Still open (for the technical plan, not for Azhar)
 - Reconnecting the live agent when a provider session ends mid-assessment (about 15 minutes for Gemini Live).
 - Physio report import: which extraction model, and how imported findings are stored next to app results (PRD-003 already lists scan extraction on the laptop server).
+- Catalogue for the library (J11): every exercise needs secondary muscles, a purpose line, common mistakes with fixes and a regression/progression; muscles with few exercises (biceps 2, forearms 1, adductors 1, lats 3 of 131) need more. Some primary-muscle tags look wrong and need a review pass (e.g. `split_squat` is tagged hamstrings; it is mainly quads and glutes).
+- Knowledge records for routine suggestions: balance rules (push/pull, front/back of body, muscles not trained this week), "pairs well with", routine starting-point templates.
 - Knowledge records these journeys rely on that don't exist yet: test kit fields, measurement-method error bands, the pain-monitoring model (next-morning check), "worth seeing a physio" patterns.
 
 ---
@@ -699,5 +798,7 @@ Azhar asked for these to be decided by the design rather than asked (2026-11-28)
 | 2026-11-28 | "Worth seeing a physio" is triggered by new pain on tests or worsening range of motion. |
 | 2026-11-28 | Azhar vets video segments. |
 | 2026-11-28 | Design should be led as a product owner who is a physio expert: make the design calls and explain them, ask only what is genuinely his to decide. |
+| 2026-11-28 | No forced path: the app must be usable without the physio checks, to learn exercises for each muscle (what each does) and to build routines on his own, with the app's suggestions (J11, J12). |
+| 2026-11-28 | Make wireframes with a distinctive visual direction; the current UI looks generic. |
 
 Earlier product decisions are recorded in PRD-003 (D-23) and are not repeated here.
