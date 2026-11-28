@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { expect, test } from "vitest";
-import { exercises, exerciseMedia as media } from "./index.ts";
+import { exerciseMedia as media, libraryExercises as exercises } from "./index.ts";
 
 const pkg = fileURLToPath(new URL("..", import.meta.url));
 const ids = new Set(exercises.map((e) => e.id));

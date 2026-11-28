@@ -1,0 +1,582 @@
+[
+  {
+    "exerciseId": "band_curl",
+    "muscleId": "biceps-brachii",
+    "role": "primary",
+    "sourceId": "src-openstax-ap2e-ch11-5",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.5)."
+    }
+  },
+  {
+    "exerciseId": "band_curl",
+    "muscleId": "brachialis",
+    "role": "secondary",
+    "sourceId": "src-openstax-ap2e-ch11-5",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.5)."
+    }
+  },
+  {
+    "exerciseId": "band_curl",
+    "muscleId": "brachioradialis",
+    "role": "secondary",
+    "sourceId": "src-openstax-ap2e-ch11-5",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.5)."
+    }
+  },
+  {
+    "exerciseId": "concentration_curl",
+    "muscleId": "biceps-brachii",
+    "role": "primary",
+    "sourceId": "src-openstax-ap2e-ch11-5",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.5)."
+    }
+  },
+  {
+    "exerciseId": "concentration_curl",
+    "muscleId": "brachialis",
+    "role": "primary",
+    "sourceId": "src-openstax-ap2e-ch11-5",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.5)."
+    }
+  },
+  {
+    "exerciseId": "concentration_curl",
+    "muscleId": "brachioradialis",
+    "role": "secondary",
+    "sourceId": "src-openstax-ap2e-ch11-5",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.5)."
+    }
+  },
+  {
+    "exerciseId": "chin_up",
+    "muscleId": "latissimus-dorsi",
+    "role": "primary",
+    "sourceId": "src-youdas-2010",
+    "review": {
+      "state": "draft",
+      "notes": "Exercise measured in src-youdas-2010; role also judged from muscle action."
+    }
+  },
+  {
+    "exerciseId": "chin_up",
+    "muscleId": "biceps-brachii",
+    "role": "primary",
+    "sourceId": "src-youdas-2010",
+    "review": {
+      "state": "draft",
+      "notes": "Exercise measured in src-youdas-2010; role also judged from muscle action."
+    }
+  },
+  {
+    "exerciseId": "chin_up",
+    "muscleId": "brachialis",
+    "role": "secondary",
+    "sourceId": "src-youdas-2010",
+    "review": {
+      "state": "draft",
+      "notes": "Exercise measured in src-youdas-2010; role also judged from muscle action."
+    }
+  },
+  {
+    "exerciseId": "chin_up",
+    "muscleId": "brachioradialis",
+    "role": "secondary",
+    "sourceId": "src-youdas-2010",
+    "review": {
+      "state": "draft",
+      "notes": "Exercise measured in src-youdas-2010; role also judged from muscle action."
+    }
+  },
+  {
+    "exerciseId": "chin_up",
+    "muscleId": "trapezius-lower",
+    "role": "secondary",
+    "sourceId": "src-youdas-2010",
+    "review": {
+      "state": "draft",
+      "notes": "Exercise measured in src-youdas-2010; role also judged from muscle action."
+    }
+  },
+  {
+    "exerciseId": "chin_up",
+    "muscleId": "rhomboids",
+    "role": "secondary",
+    "sourceId": "src-youdas-2010",
+    "review": {
+      "state": "draft",
+      "notes": "Exercise measured in src-youdas-2010; role also judged from muscle action."
+    }
+  },
+  {
+    "exerciseId": "chin_up",
+    "muscleId": "forearm-flexors",
+    "role": "stabiliser",
+    "sourceId": "src-openstax-ap2e-ch11-5",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.5)."
+    }
+  },
+  {
+    "exerciseId": "chin_up",
+    "muscleId": "rectus-abdominis",
+    "role": "stabiliser",
+    "sourceId": "src-openstax-ap2e-11-4",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.4)."
+    }
+  },
+  {
+    "exerciseId": "reverse_curl",
+    "muscleId": "brachioradialis",
+    "role": "primary",
+    "sourceId": "src-openstax-ap2e-ch11-5",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.5)."
+    }
+  },
+  {
+    "exerciseId": "reverse_curl",
+    "muscleId": "brachialis",
+    "role": "primary",
+    "sourceId": "src-openstax-ap2e-ch11-5",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.5)."
+    }
+  },
+  {
+    "exerciseId": "reverse_curl",
+    "muscleId": "biceps-brachii",
+    "role": "secondary",
+    "sourceId": "src-openstax-ap2e-ch11-5",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.5)."
+    }
+  },
+  {
+    "exerciseId": "reverse_curl",
+    "muscleId": "forearm-extensors",
+    "role": "secondary",
+    "sourceId": "src-openstax-ap2e-ch11-5",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.5)."
+    }
+  },
+  {
+    "exerciseId": "wrist_curl",
+    "muscleId": "forearm-flexors",
+    "role": "primary",
+    "sourceId": "src-openstax-ap2e-ch11-5",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.5)."
+    }
+  },
+  {
+    "exerciseId": "wrist_extension",
+    "muscleId": "forearm-extensors",
+    "role": "primary",
+    "sourceId": "src-openstax-ap2e-ch11-5",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.5)."
+    }
+  },
+  {
+    "exerciseId": "adductor_squeeze",
+    "muscleId": "adductor-longus",
+    "role": "primary",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.6)."
+    }
+  },
+  {
+    "exerciseId": "adductor_squeeze",
+    "muscleId": "gracilis",
+    "role": "primary",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.6)."
+    }
+  },
+  {
+    "exerciseId": "adductor_squeeze",
+    "muscleId": "adductor-magnus",
+    "role": "secondary",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.6)."
+    }
+  },
+  {
+    "exerciseId": "side_lying_hip_adduction",
+    "muscleId": "adductor-longus",
+    "role": "primary",
+    "sourceId": "src-serner-2014",
+    "review": {
+      "state": "draft",
+      "notes": "Exercise measured in src-serner-2014; role also judged from muscle action."
+    }
+  },
+  {
+    "exerciseId": "side_lying_hip_adduction",
+    "muscleId": "adductor-magnus",
+    "role": "primary",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.6)."
+    }
+  },
+  {
+    "exerciseId": "side_lying_hip_adduction",
+    "muscleId": "gracilis",
+    "role": "secondary",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.6)."
+    }
+  },
+  {
+    "exerciseId": "side_lying_hip_adduction",
+    "muscleId": "external-oblique",
+    "role": "stabiliser",
+    "sourceId": "src-openstax-ap2e-11-4",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.4)."
+    }
+  },
+  {
+    "exerciseId": "standing_hip_adduction",
+    "muscleId": "adductor-longus",
+    "role": "primary",
+    "sourceId": "src-serner-2014",
+    "review": {
+      "state": "draft",
+      "notes": "Exercise measured in src-serner-2014; role also judged from muscle action."
+    }
+  },
+  {
+    "exerciseId": "standing_hip_adduction",
+    "muscleId": "adductor-magnus",
+    "role": "primary",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.6)."
+    }
+  },
+  {
+    "exerciseId": "standing_hip_adduction",
+    "muscleId": "gracilis",
+    "role": "secondary",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.6)."
+    }
+  },
+  {
+    "exerciseId": "standing_hip_adduction",
+    "muscleId": "gluteus-medius",
+    "role": "stabiliser",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.6)."
+    }
+  },
+  {
+    "exerciseId": "sumo_squat",
+    "muscleId": "vastus-lateralis",
+    "role": "primary",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.6)."
+    }
+  },
+  {
+    "exerciseId": "sumo_squat",
+    "muscleId": "vastus-medialis",
+    "role": "primary",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.6)."
+    }
+  },
+  {
+    "exerciseId": "sumo_squat",
+    "muscleId": "vastus-intermedius",
+    "role": "primary",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.6)."
+    }
+  },
+  {
+    "exerciseId": "sumo_squat",
+    "muscleId": "gluteus-maximus",
+    "role": "primary",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.6)."
+    }
+  },
+  {
+    "exerciseId": "sumo_squat",
+    "muscleId": "adductor-magnus",
+    "role": "primary",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.6)."
+    }
+  },
+  {
+    "exerciseId": "sumo_squat",
+    "muscleId": "adductor-longus",
+    "role": "secondary",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.6)."
+    }
+  },
+  {
+    "exerciseId": "sumo_squat",
+    "muscleId": "gracilis",
+    "role": "secondary",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.6)."
+    }
+  },
+  {
+    "exerciseId": "sumo_squat",
+    "muscleId": "rectus-femoris",
+    "role": "secondary",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.6)."
+    }
+  },
+  {
+    "exerciseId": "sumo_squat",
+    "muscleId": "erector-spinae",
+    "role": "stabiliser",
+    "sourceId": "src-openstax-ap2e-11-3",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.4)."
+    }
+  },
+  {
+    "exerciseId": "copenhagen_plank",
+    "muscleId": "adductor-longus",
+    "role": "primary",
+    "sourceId": "src-serner-2014",
+    "review": {
+      "state": "draft",
+      "notes": "Exercise measured in src-serner-2014; role also judged from muscle action."
+    }
+  },
+  {
+    "exerciseId": "copenhagen_plank",
+    "muscleId": "adductor-magnus",
+    "role": "primary",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.6)."
+    }
+  },
+  {
+    "exerciseId": "copenhagen_plank",
+    "muscleId": "gracilis",
+    "role": "primary",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.6)."
+    }
+  },
+  {
+    "exerciseId": "copenhagen_plank",
+    "muscleId": "external-oblique",
+    "role": "secondary",
+    "sourceId": "src-openstax-ap2e-11-4",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.4)."
+    }
+  },
+  {
+    "exerciseId": "copenhagen_plank",
+    "muscleId": "internal-oblique",
+    "role": "secondary",
+    "sourceId": "src-openstax-ap2e-11-4",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.4)."
+    }
+  },
+  {
+    "exerciseId": "copenhagen_plank",
+    "muscleId": "gluteus-medius",
+    "role": "stabiliser",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.6)."
+    }
+  },
+  {
+    "exerciseId": "copenhagen_plank",
+    "muscleId": "quadratus-lumborum",
+    "role": "stabiliser",
+    "sourceId": "src-openstax-ap2e-11-4",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.4)."
+    }
+  },
+  {
+    "exerciseId": "heel_walk",
+    "muscleId": "tibialis-anterior",
+    "role": "primary",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.6)."
+    }
+  },
+  {
+    "exerciseId": "heel_walk",
+    "muscleId": "extensor-digitorum-longus",
+    "role": "secondary",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.6)."
+    }
+  },
+  {
+    "exerciseId": "seated_dorsiflexion",
+    "muscleId": "tibialis-anterior",
+    "role": "primary",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.6)."
+    }
+  },
+  {
+    "exerciseId": "seated_dorsiflexion",
+    "muscleId": "extensor-digitorum-longus",
+    "role": "secondary",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.6)."
+    }
+  },
+  {
+    "exerciseId": "calf_raise",
+    "muscleId": "fibularis-longus",
+    "role": "secondary",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.6)."
+    }
+  },
+  {
+    "exerciseId": "dumbbell_calf_raise",
+    "muscleId": "fibularis-longus",
+    "role": "secondary",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.6)."
+    }
+  },
+  {
+    "exerciseId": "banded_calf_raise",
+    "muscleId": "fibularis-longus",
+    "role": "secondary",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.6)."
+    }
+  },
+  {
+    "exerciseId": "tibialis_raise",
+    "muscleId": "extensor-digitorum-longus",
+    "role": "secondary",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.6)."
+    }
+  },
+  {
+    "exerciseId": "banded_tibialis_raise",
+    "muscleId": "extensor-digitorum-longus",
+    "role": "secondary",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.6)."
+    }
+  },
+  {
+    "exerciseId": "triceps_pushdown",
+    "muscleId": "anconeus",
+    "role": "secondary",
+    "sourceId": "src-openstax-ap2e-ch11-5",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.5)."
+    }
+  },
+  {
+    "exerciseId": "triceps_kickback",
+    "muscleId": "anconeus",
+    "role": "secondary",
+    "sourceId": "src-openstax-ap2e-ch11-5",
+    "review": {
+      "state": "draft",
+      "notes": "Inferred from muscle action (OpenStax AP2e 11.5)."
+    }
+  }
+]

@@ -155,7 +155,7 @@
     "equipment": ["bodyweight"],
     "loads": ["knee", "hip"],
     "avoidIf": ["knee"],
-    "primaryMuscles": ["hamstrings"],
+    "primaryMuscles": ["quads"],
     "cues": [
       "Feet fixed in a long stance",
       "Lower straight down",
@@ -376,6 +376,7 @@
       "sets": [3, 3],
       "amount": [8, 12]
     },
+    "progressionId": "nordic_curl",
     "demo": {
       "status": "film-it"
     }
@@ -533,6 +534,7 @@
       "sets": [2, 3],
       "amount": [12, 20]
     },
+    "progressionId": "lateral_band_walk",
     "demo": {
       "status": "film-it"
     }
@@ -1064,6 +1066,7 @@
       "sets": [3, 3],
       "amount": [10, 15]
     },
+    "progressionId": "bench_dip",
     "demo": {
       "status": "film-it"
     }
@@ -1083,6 +1086,7 @@
       "sets": [2, 3],
       "amount": [10, 15]
     },
+    "progressionId": "close_grip_pushup",
     "demo": {
       "status": "film-it"
     }
@@ -1323,7 +1327,7 @@
     "equipment": ["bodyweight"],
     "loads": ["shoulder", "wrist", "hip"],
     "avoidIf": ["wrist", "shoulder"],
-    "primaryMuscles": ["quads"],
+    "primaryMuscles": ["abdominals"],
     "cues": ["Hands under the shoulders", "Drive knees alternately", "Hips stay low"],
     "level": 1,
     "unit": "seconds",
@@ -1395,6 +1399,7 @@
       "amount": [10, 20]
     },
     "regressionId": "dead_bug",
+    "progressionId": "cable_crunch",
     "demo": {
       "status": "film-it"
     }
@@ -1414,6 +1419,7 @@
       "sets": [2, 2],
       "amount": [8, 12]
     },
+    "progressionId": "bird_dog",
     "demo": {
       "status": "film-it"
     }
@@ -1492,6 +1498,7 @@
       "sets": [1, 1],
       "amount": [5, 10]
     },
+    "progressionId": "step_down",
     "demo": {
       "status": "film-it"
     }
@@ -1579,6 +1586,7 @@
       "sets": [2, 3],
       "amount": [20, 45]
     },
+    "progressionId": "step_down",
     "demo": {
       "status": "film-it"
     }
@@ -1598,6 +1606,7 @@
       "sets": [2, 3],
       "amount": [10, 15]
     },
+    "progressionId": "leg_extension",
     "demo": {
       "status": "film-it"
     }
@@ -1617,6 +1626,7 @@
       "sets": [2, 2],
       "amount": [20, 40]
     },
+    "progressionId": "inchworm",
     "demo": {
       "status": "film-it"
     }
@@ -1636,6 +1646,7 @@
       "sets": [2, 2],
       "amount": [20, 40]
     },
+    "progressionId": "knee_to_wall",
     "demo": {
       "status": "film-it"
     }
@@ -1647,7 +1658,7 @@
     "equipment": ["bodyweight"],
     "loads": ["hip", "knee"],
     "avoidIf": ["knee"],
-    "primaryMuscles": ["quads"],
+    "primaryMuscles": ["hip_flexors"],
     "cues": ["Pad under the knee", "Tuck the pelvis, tall chest", "Shift forward gently"],
     "level": 1,
     "unit": "seconds",
@@ -1655,6 +1666,7 @@
       "sets": [2, 2],
       "amount": [20, 40]
     },
+    "progressionId": "worlds_greatest_stretch",
     "demo": {
       "status": "film-it"
     }
@@ -1674,6 +1686,7 @@
       "sets": [2, 2],
       "amount": [20, 40]
     },
+    "progressionId": "kneeling_hip_flexor_stretch",
     "demo": {
       "status": "film-it"
     }
@@ -1712,6 +1725,7 @@
       "sets": [2, 2],
       "amount": [10, 15]
     },
+    "progressionId": "knee_to_wall",
     "demo": {
       "status": "film-it"
     }
@@ -1788,6 +1802,7 @@
       "sets": [2, 2],
       "amount": [8, 12]
     },
+    "progressionId": "worlds_greatest_stretch",
     "demo": {
       "status": "film-it"
     }
@@ -1818,7 +1833,7 @@
     "equipment": ["bodyweight"],
     "loads": ["hip", "knee", "ankle", "foot", "achilles", "calf"],
     "avoidIf": ["knee", "ankle", "foot", "achilles", "calf", "hip"],
-    "primaryMuscles": ["quads"],
+    "primaryMuscles": ["hip_flexors"],
     "cues": ["Quick light steps", "Lift the knees to hip height", "Tall posture"],
     "level": 1,
     "unit": "seconds",
@@ -1826,6 +1841,7 @@
       "sets": [2, 2],
       "amount": [20, 30]
     },
+    "progressionId": "a_skip",
     "demo": {
       "status": "film-it"
     }
@@ -1864,6 +1880,7 @@
       "sets": [2, 2],
       "amount": [20, 40]
     },
+    "progressionId": "jump_rope",
     "demo": {
       "status": "film-it"
     }
@@ -2053,7 +2070,7 @@
     "equipment": ["bodyweight"],
     "loads": ["knee", "hip", "ankle", "achilles", "foot", "groin"],
     "avoidIf": ["knee", "ankle", "achilles", "foot", "groin", "hip"],
-    "primaryMuscles": ["adductors"],
+    "primaryMuscles": ["glutes"],
     "cues": ["Push off the outside leg", "Land on one foot, hold it", "Hips and knees soft"],
     "level": 3,
     "unit": "reps",
@@ -2764,6 +2781,318 @@
       "sets": [1, 1],
       "amount": [30, 60]
     },
+    "demo": {
+      "status": "film-it"
+    }
+  },
+  {
+    "id": "band_curl",
+    "name": "Band Biceps Curl",
+    "sessionTypes": ["upper_strength"],
+    "equipment": ["band"],
+    "loads": ["elbow"],
+    "avoidIf": ["elbow"],
+    "primaryMuscles": ["biceps"],
+    "cues": [
+      "Stand on the band, palms forward",
+      "Elbows stay by your sides",
+      "Lower slowly against the band"
+    ],
+    "level": 1,
+    "unit": "reps",
+    "progressionId": "dumbbell_curl",
+    "demo": {
+      "status": "film-it"
+    },
+    "credit": {
+      "source": "everkinetic",
+      "licence": "CC-BY-SA-4.0",
+      "author": "Everkinetic",
+      "attribution": "Exercise data: Everkinetic (everkinetic.com), CC BY-SA 4.0",
+      "sourcePage": "https://github.com/everkinetic/data/blob/master/dist/md/quick-alternating-biceps-curls-with-band.md"
+    }
+  },
+  {
+    "id": "concentration_curl",
+    "name": "Dumbbell Concentration Curl",
+    "sessionTypes": ["upper_strength"],
+    "equipment": ["dumbbell", "gym"],
+    "loads": ["elbow"],
+    "avoidIf": ["elbow"],
+    "primaryMuscles": ["biceps"],
+    "cues": [
+      "Seated, elbow braced on the inner thigh",
+      "Curl without moving the upper arm",
+      "Lower all the way, slowly"
+    ],
+    "level": 1,
+    "unit": "reps",
+    "regressionId": "dumbbell_curl",
+    "demo": {
+      "status": "film-it"
+    },
+    "credit": {
+      "source": "everkinetic",
+      "licence": "CC-BY-SA-4.0",
+      "author": "Everkinetic",
+      "attribution": "Exercise data: Everkinetic (everkinetic.com), CC BY-SA 4.0",
+      "sourcePage": "https://github.com/everkinetic/data/blob/master/dist/md/concentration-curls-with-dumbbell.md"
+    }
+  },
+  {
+    "id": "chin_up",
+    "name": "Chin-Up",
+    "sessionTypes": ["upper_strength"],
+    "equipment": ["gym"],
+    "loads": ["shoulder", "elbow"],
+    "avoidIf": ["shoulder", "elbow"],
+    "primaryMuscles": ["lats", "biceps"],
+    "cues": [
+      "Palms facing you, shoulder width",
+      "Pull your chest toward the bar",
+      "Lower to straight arms with control"
+    ],
+    "level": 2,
+    "unit": "reps",
+    "regressionId": "lat_pulldown",
+    "demo": {
+      "status": "film-it"
+    },
+    "credit": {
+      "source": "wger",
+      "licence": "CC0-1.0",
+      "author": "BFad07",
+      "attribution": "Exercise data: BFad07 via wger (wger.de), CC0",
+      "sourcePage": "https://wger.de/en/exercise/152/view-base"
+    }
+  },
+  {
+    "id": "reverse_curl",
+    "name": "Dumbbell Reverse Curl",
+    "sessionTypes": ["upper_strength"],
+    "equipment": ["dumbbell", "gym"],
+    "loads": ["elbow", "wrist"],
+    "avoidIf": ["elbow", "wrist"],
+    "primaryMuscles": ["forearms", "biceps"],
+    "cues": ["Palms face down, light weight", "Wrists stay straight", "Elbows still, lower slowly"],
+    "level": 1,
+    "unit": "reps",
+    "regressionId": "hammer_curl",
+    "demo": {
+      "status": "film-it"
+    },
+    "credit": {
+      "source": "wger",
+      "licence": "CC0-1.0",
+      "author": "BFad07",
+      "attribution": "Exercise data: BFad07 via wger (wger.de), CC0",
+      "sourcePage": "https://wger.de/en/exercise/495/view-base"
+    }
+  },
+  {
+    "id": "wrist_curl",
+    "name": "Dumbbell Wrist Curl",
+    "sessionTypes": ["upper_strength"],
+    "equipment": ["dumbbell", "gym"],
+    "loads": ["wrist", "elbow"],
+    "avoidIf": ["wrist"],
+    "primaryMuscles": ["forearms"],
+    "cues": ["Forearm on your thigh, palm up", "Only the wrist moves", "Lower the weight slowly"],
+    "level": 1,
+    "unit": "reps",
+    "progressionId": "farmer_carry",
+    "demo": {
+      "status": "film-it"
+    },
+    "credit": {
+      "source": "wger",
+      "licence": "CC-BY-SA-4.0",
+      "author": "wakanda90",
+      "attribution": "Exercise data: wakanda90 via wger (wger.de), CC BY-SA 4.0",
+      "sourcePage": "https://wger.de/en/exercise/1205/view-base"
+    }
+  },
+  {
+    "id": "wrist_extension",
+    "name": "Dumbbell Wrist Extension",
+    "sessionTypes": ["upper_strength"],
+    "equipment": ["dumbbell", "band", "gym"],
+    "loads": ["wrist", "elbow"],
+    "avoidIf": ["wrist"],
+    "primaryMuscles": ["forearms"],
+    "cues": [
+      "Forearm on your thigh, palm down",
+      "Lift the back of the hand",
+      "Lower slowly, under control"
+    ],
+    "level": 1,
+    "unit": "reps",
+    "progressionId": "reverse_curl",
+    "demo": {
+      "status": "film-it"
+    },
+    "credit": {
+      "source": "wger",
+      "licence": "CC-BY-SA-4.0",
+      "author": "Deflation",
+      "attribution": "Exercise data: Deflation via wger (wger.de), CC BY-SA 4.0",
+      "sourcePage": "https://wger.de/en/exercise/1881/view-base"
+    }
+  },
+  {
+    "id": "adductor_squeeze",
+    "name": "Adductor Squeeze",
+    "sessionTypes": ["lower_strength", "mobility"],
+    "equipment": ["bodyweight"],
+    "loads": ["groin"],
+    "avoidIf": [],
+    "primaryMuscles": ["adductors"],
+    "cues": [
+      "Lie on your back, knees bent",
+      "Ball or pillow between the knees",
+      "Squeeze steadily, keep breathing"
+    ],
+    "level": 1,
+    "unit": "seconds",
+    "progressionId": "side_lying_hip_adduction",
+    "demo": {
+      "status": "film-it"
+    }
+  },
+  {
+    "id": "side_lying_hip_adduction",
+    "name": "Side-Lying Hip Adduction",
+    "sessionTypes": ["lower_strength"],
+    "equipment": ["bodyweight"],
+    "loads": ["groin", "hip"],
+    "avoidIf": ["groin"],
+    "primaryMuscles": ["adductors"],
+    "cues": [
+      "Lie on your side, top foot planted in front",
+      "Lift the bottom leg, knee straight",
+      "Lower slowly, no rolling back"
+    ],
+    "level": 1,
+    "unit": "reps",
+    "regressionId": "adductor_squeeze",
+    "progressionId": "copenhagen_plank",
+    "demo": {
+      "status": "film-it"
+    }
+  },
+  {
+    "id": "standing_hip_adduction",
+    "name": "Standing Hip Adduction",
+    "sessionTypes": ["lower_strength"],
+    "equipment": ["band", "gym"],
+    "loads": ["groin", "hip"],
+    "avoidIf": ["groin"],
+    "primaryMuscles": ["adductors"],
+    "cues": [
+      "Band or cable at the ankle, side on",
+      "Pull the leg across in front",
+      "Stand tall, return slowly"
+    ],
+    "level": 1,
+    "unit": "reps",
+    "regressionId": "side_lying_hip_adduction",
+    "demo": {
+      "status": "film-it"
+    },
+    "credit": {
+      "source": "wger",
+      "licence": "CC-BY-SA-4.0",
+      "author": "barry",
+      "attribution": "Exercise data: barry via wger (wger.de), CC BY-SA 4.0",
+      "sourcePage": "https://wger.de/en/exercise/1724/view-base"
+    }
+  },
+  {
+    "id": "sumo_squat",
+    "name": "Sumo Squat",
+    "sessionTypes": ["lower_strength"],
+    "equipment": ["bodyweight", "dumbbell", "gym"],
+    "loads": ["knee", "hip", "groin"],
+    "avoidIf": ["knee", "groin"],
+    "primaryMuscles": ["adductors", "quads"],
+    "cues": [
+      "Wide stance, toes turned out",
+      "Knees follow the toes",
+      "Sit straight down, chest up"
+    ],
+    "level": 1,
+    "unit": "reps",
+    "regressionId": "bodyweight_squat",
+    "demo": {
+      "status": "film-it"
+    },
+    "credit": {
+      "source": "wger",
+      "licence": "CC-BY-SA-4.0",
+      "author": "sophialj",
+      "attribution": "Exercise data: sophialj via wger (wger.de), CC BY-SA 4.0",
+      "sourcePage": "https://wger.de/en/exercise/632/view-base"
+    }
+  },
+  {
+    "id": "copenhagen_plank",
+    "name": "Copenhagen Plank",
+    "sessionTypes": ["lower_strength", "back_core"],
+    "equipment": ["bodyweight"],
+    "loads": ["groin", "hip", "knee", "shoulder"],
+    "avoidIf": ["groin", "knee"],
+    "primaryMuscles": ["adductors"],
+    "cues": [
+      "Side plank, top leg on a bench",
+      "Start with the knee on the bench",
+      "Hips high, body in a straight line"
+    ],
+    "level": 2,
+    "unit": "seconds",
+    "regressionId": "side_lying_hip_adduction",
+    "demo": {
+      "status": "film-it"
+    },
+    "credit": {
+      "source": "wger",
+      "licence": "CC-BY-SA-4.0",
+      "author": "RiccaBaro",
+      "attribution": "Exercise data: RiccaBaro via wger (wger.de), CC BY-SA 4.0",
+      "sourcePage": "https://wger.de/en/exercise/1605/view-base"
+    }
+  },
+  {
+    "id": "heel_walk",
+    "name": "Heel Walk",
+    "sessionTypes": ["mobility", "warmup"],
+    "equipment": ["bodyweight"],
+    "loads": ["ankle"],
+    "avoidIf": [],
+    "primaryMuscles": ["tibialis"],
+    "cues": ["Walk on your heels, toes lifted", "Small steps, tall posture", "Keep the knees soft"],
+    "level": 1,
+    "unit": "meters",
+    "regressionId": "tibialis_raise",
+    "demo": {
+      "status": "film-it"
+    }
+  },
+  {
+    "id": "seated_dorsiflexion",
+    "name": "Seated Weighted Dorsiflexion",
+    "sessionTypes": ["mobility"],
+    "equipment": ["dumbbell", "gym"],
+    "loads": ["ankle"],
+    "avoidIf": [],
+    "primaryMuscles": ["tibialis"],
+    "cues": [
+      "Seated, light weight across the toes",
+      "Pull the toes up, heel stays down",
+      "Lower slowly"
+    ],
+    "level": 1,
+    "unit": "reps",
+    "regressionId": "banded_tibialis_raise",
     "demo": {
       "status": "film-it"
     }

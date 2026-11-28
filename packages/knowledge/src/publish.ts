@@ -1,11 +1,11 @@
-import { exercises, goals } from "@openphysio/catalog";
+import { goals, libraryExercises } from "@openphysio/catalog";
 import type { KnowledgeData, Review } from "./types.ts";
 
 const SHIPS = new Set<Review["state"]>(["source-checked", "clinician-reviewed"]);
 
 type Ctx = { exerciseIds: ReadonlySet<string>; goalIds: ReadonlySet<string> };
 export const catalogCtx: Ctx = {
-  exerciseIds: new Set(exercises.map((e) => e.id)),
+  exerciseIds: new Set(libraryExercises.map((e) => e.id)),
   goalIds: new Set(goals.map((g) => g.id)),
 };
 

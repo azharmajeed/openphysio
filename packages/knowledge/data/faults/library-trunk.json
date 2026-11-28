@@ -1,0 +1,1380 @@
+[
+  {
+    "id": "fault-deadlift-round-back",
+    "exerciseId": "deadlift",
+    "description": "The lower back rounds as the bar leaves the floor.",
+    "whyItMatters": "A rounded back under a heavy bar moves load from the hips onto the spine and its discs, a common cause of lifting back pain. Coaching convention, grade C.",
+    "cueId": "cue-deadlift-round-back",
+    "severity": "high",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-deadlift-bar-drift",
+    "exerciseId": "deadlift",
+    "description": "The bar drifts forward, away from the legs.",
+    "whyItMatters": "A bar far from the body adds leverage on the lower back and makes the lift harder for the hips. Coaching convention, grade C.",
+    "cueId": "cue-deadlift-bar-drift",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-deadlift-hips-first",
+    "exerciseId": "deadlift",
+    "description": "The hips shoot up first, so the back does the lifting.",
+    "whyItMatters": "When the hips rise before the chest the lift turns into a stiff-legged back pull, which loads the lower back more. Coaching convention, grade C.",
+    "cueId": "cue-deadlift-hips-first",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-deadlift-lean-back",
+    "exerciseId": "deadlift",
+    "description": "Leaning back or arching hard at the top.",
+    "whyItMatters": "Over-arching at lockout squeezes the lower back joints without any extra benefit. Coaching convention, grade C.",
+    "cueId": "cue-deadlift-lean-back",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-hollow-hold-back-arch",
+    "exerciseId": "hollow_hold",
+    "description": "The lower back lifts off the floor.",
+    "whyItMatters": "When the back arches the belly muscles stop holding the pelvis and the load moves onto the lower back, which can irritate a sore back. Coaching convention, grade C.",
+    "cueId": "cue-hollow-hold-back-arch",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-hollow-hold-neck-strain",
+    "exerciseId": "hollow_hold",
+    "description": "The chin pokes forward and the neck takes the strain.",
+    "whyItMatters": "Straining the neck causes neck ache and ends the hold before the belly muscles are worked. Coaching convention, grade C.",
+    "cueId": "cue-hollow-hold-neck-strain",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-hollow-hold-breath-hold",
+    "exerciseId": "hollow_hold",
+    "description": "Holding the breath to keep the position.",
+    "whyItMatters": "Breath-holding raises blood pressure, and the position falls apart once you breathe. Coaching convention, grade C.",
+    "cueId": "cue-hollow-hold-breath-hold",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-back-extension-overextend",
+    "exerciseId": "back_extension",
+    "description": "Arching past a straight line at the top.",
+    "whyItMatters": "Bending the back past straight adds load on the lower spine, and active back extension already loads it heavily. Coaching convention, grade C.",
+    "cueId": "cue-back-extension-overextend",
+    "severity": "high",
+    "sourceId": "src-callaghan-1998",
+    "review": {
+      "state": "draft",
+      "notes": "Callaghan 1998 shows active trunk extension loads the lower spine most; the overextension fault itself is convention."
+    }
+  },
+  {
+    "id": "fault-back-extension-jerk-up",
+    "exerciseId": "back_extension",
+    "description": "Swinging or jerking up from the bottom.",
+    "whyItMatters": "Momentum puts sudden load on the lower back and takes work away from the back and hip muscles. Coaching convention, grade C.",
+    "cueId": "cue-back-extension-jerk-up",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-back-extension-pad-high",
+    "exerciseId": "back_extension",
+    "description": "The pad sits on the belly, so the hips cannot hinge.",
+    "whyItMatters": "With the hips blocked, all the bending happens in the lower back instead of the hips. Coaching convention, grade C.",
+    "cueId": "cue-back-extension-pad-high",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-cable-pallof-press-twist",
+    "exerciseId": "cable_pallof_press",
+    "description": "The trunk turns toward the cable as the arms press out.",
+    "whyItMatters": "Letting the cable twist you removes the anti-rotation work the exercise is for. Coaching convention, grade C.",
+    "cueId": "cue-cable-pallof-press-twist",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-cable-pallof-press-arch",
+    "exerciseId": "cable_pallof_press",
+    "description": "The lower back arches and the ribs flare as the arms extend.",
+    "whyItMatters": "Arching shifts load into the lower back and takes the belly muscles out of the job. Coaching convention, grade C.",
+    "cueId": "cue-cable-pallof-press-arch",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-cable-pallof-press-too-heavy",
+    "exerciseId": "cable_pallof_press",
+    "description": "Choosing a weight so heavy the body leans or steps.",
+    "whyItMatters": "A load you cannot hold still turns the drill into a balance fight and teaches the twist you are trying to resist. Coaching convention, grade C.",
+    "cueId": "cue-cable-pallof-press-too-heavy",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-mountain-climber-hips-high",
+    "exerciseId": "mountain_climber",
+    "description": "The hips pike up high as the knees drive.",
+    "whyItMatters": "Raised hips take the belly muscles out of the drill and turn it into a stepping motion. Coaching convention, grade C.",
+    "cueId": "cue-mountain-climber-hips-high",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-mountain-climber-back-sag",
+    "exerciseId": "mountain_climber",
+    "description": "The lower back sags toward the floor.",
+    "whyItMatters": "A sagging back hangs on the lower spine joints and can cause back ache. Coaching convention, grade C.",
+    "cueId": "cue-mountain-climber-back-sag",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-mountain-climber-hands-forward",
+    "exerciseId": "mountain_climber",
+    "description": "The hands sit ahead of the shoulders.",
+    "whyItMatters": "Hands too far forward load the shoulders and wrists more. Coaching convention, grade C.",
+    "cueId": "cue-mountain-climber-hands-forward",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-hanging-leg-raise-swing",
+    "exerciseId": "hanging_leg_raise",
+    "description": "The body swings, using momentum to lift the legs.",
+    "whyItMatters": "Swinging lets momentum lift the legs, so the belly muscles do little and the shoulders take jerky load. Coaching convention, grade C.",
+    "cueId": "cue-hanging-leg-raise-swing",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-hanging-leg-raise-no-curl",
+    "exerciseId": "hanging_leg_raise",
+    "description": "The legs lift only from the hips with no pelvic curl.",
+    "whyItMatters": "Without curling the pelvis the hip flexors do the work and pull on the lower back. Coaching convention, grade C.",
+    "cueId": "cue-hanging-leg-raise-no-curl",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-hanging-leg-raise-drop",
+    "exerciseId": "hanging_leg_raise",
+    "description": "The legs drop fast on the way down.",
+    "whyItMatters": "Dropping skips the lowering half of the exercise and starts the next swing. Coaching convention, grade C.",
+    "cueId": "cue-hanging-leg-raise-drop",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-cable-crunch-hip-hinge",
+    "exerciseId": "cable_crunch",
+    "description": "Sitting back on the heels instead of curling the trunk.",
+    "whyItMatters": "Hinging at the hips moves the weight with the hip flexors and arms, so the belly muscles do little. Coaching convention, grade C.",
+    "cueId": "cue-cable-crunch-hip-hinge",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-cable-crunch-arm-pull",
+    "exerciseId": "cable_crunch",
+    "description": "Pulling the rope down with the arms.",
+    "whyItMatters": "The arms take the load instead of the belly muscles. Coaching convention, grade C.",
+    "cueId": "cue-cable-crunch-arm-pull",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-crunch-neck-pull",
+    "exerciseId": "crunch",
+    "description": "The hands pull the head forward.",
+    "whyItMatters": "Pulling on the head strains the neck and lets the arms do the work. Coaching convention, grade C.",
+    "cueId": "cue-crunch-neck-pull",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-crunch-full-sit-up",
+    "exerciseId": "crunch",
+    "description": "Sitting all the way up instead of lifting the shoulder blades.",
+    "whyItMatters": "Coming fully up uses the hip flexors and loads the lower back more, without extra benefit for the belly muscles. Coaching convention, grade C.",
+    "cueId": "cue-crunch-full-sit-up",
+    "severity": "low",
+    "sourceId": "src-mcgill-1998",
+    "review": {
+      "state": "draft",
+      "notes": "McGill 1998 discusses sit-ups loading the spine more than curl-ups; check before upgrading. The fault wording is convention."
+    }
+  },
+  {
+    "id": "fault-crunch-rush",
+    "exerciseId": "crunch",
+    "description": "Bouncing up and down fast.",
+    "whyItMatters": "Fast reps use momentum and keep pulling on the neck. Coaching convention, grade C.",
+    "cueId": "cue-crunch-rush",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-terminal-knee-extension-partial",
+    "exerciseId": "terminal_knee_extension",
+    "description": "The knee never fully straightens.",
+    "whyItMatters": "The last part of straightening is what this drill targets; stopping short misses it. Coaching convention, grade C.",
+    "cueId": "cue-terminal-knee-extension-partial",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-terminal-knee-extension-snap-back",
+    "exerciseId": "terminal_knee_extension",
+    "description": "Snapping the knee back hard into lockout.",
+    "whyItMatters": "Forcing the knee past straight strains the back of the knee, which matters if it is already sore. Coaching convention, grade C.",
+    "cueId": "cue-terminal-knee-extension-snap-back",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-terminal-knee-extension-hip-shift",
+    "exerciseId": "terminal_knee_extension",
+    "description": "Leaning the hips back instead of moving the knee.",
+    "whyItMatters": "Moving from the hip lets the band move without the thigh muscles working. Coaching convention, grade C.",
+    "cueId": "cue-terminal-knee-extension-hip-shift",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-spanish-squat-too-deep",
+    "exerciseId": "spanish_squat",
+    "description": "Sinking deeper than is comfortable for the knee.",
+    "whyItMatters": "Going deeper than tolerated raises the load on the front of the knee, which can flare knee pain. Coaching convention, grade C.",
+    "cueId": "cue-spanish-squat-too-deep",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-spanish-squat-knees-forward",
+    "exerciseId": "spanish_squat",
+    "description": "The knees push forward instead of leaning back into the band.",
+    "whyItMatters": "Without the band holding the shins upright, the drill becomes an ordinary squat with more knee strain. Coaching convention, grade C.",
+    "cueId": "cue-spanish-squat-knees-forward",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-spanish-squat-breath-hold",
+    "exerciseId": "spanish_squat",
+    "description": "Holding the breath during the hold.",
+    "whyItMatters": "Breath-holding during hard effort raises blood pressure.",
+    "cueId": "cue-spanish-squat-breath-hold",
+    "severity": "low",
+    "sourceId": "src-macdougall-1985",
+    "review": {
+      "state": "draft",
+      "notes": "MacDougall 1985 shows breath-holding under heavy load raises blood pressure sharply; applying it to this hold is inference."
+    }
+  },
+  {
+    "id": "fault-single-leg-balance-locked-knee",
+    "exerciseId": "single_leg_balance",
+    "description": "The standing knee is locked straight.",
+    "whyItMatters": "A locked knee takes the ankle and hip muscles out of the balance work. Coaching convention, grade C.",
+    "cueId": "cue-single-leg-balance-locked-knee",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-single-leg-balance-hip-drop",
+    "exerciseId": "single_leg_balance",
+    "description": "The hip of the lifted leg drops or the body leans sideways.",
+    "whyItMatters": "This means the outer hip is not holding the pelvis level, the control the drill should train. Coaching convention, grade C.",
+    "cueId": "cue-single-leg-balance-hip-drop",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-single-leg-balance-no-support",
+    "exerciseId": "single_leg_balance",
+    "description": "Practising balance with nothing nearby to hold.",
+    "whyItMatters": "A fall is the real risk, especially after an injury or in older age. Coaching convention, grade C.",
+    "cueId": "cue-single-leg-balance-no-support",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-hamstring-stretch-round-back",
+    "exerciseId": "hamstring_stretch",
+    "description": "Rounding the back to reach further instead of hinging at the hips.",
+    "whyItMatters": "Rounding stretches the back, not the hamstrings, and can irritate a sore lower back. Coaching convention, grade C.",
+    "cueId": "cue-hamstring-stretch-round-back",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-hamstring-stretch-bounce",
+    "exerciseId": "hamstring_stretch",
+    "description": "Bouncing to reach further.",
+    "whyItMatters": "Bouncing tugs on the muscle and can strain it, especially if it was recently injured. Coaching convention, grade C.",
+    "cueId": "cue-hamstring-stretch-bounce",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-hamstring-stretch-too-far",
+    "exerciseId": "hamstring_stretch",
+    "description": "Pushing into a strong or sharp pull.",
+    "whyItMatters": "Stretching into pain gives no extra benefit and can aggravate an injury; tingling may mean a nerve is irritated. Coaching convention, grade C.",
+    "cueId": "cue-hamstring-stretch-too-far",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-calf-stretch-heel-up",
+    "exerciseId": "calf_stretch",
+    "description": "The back heel lifts off the floor.",
+    "whyItMatters": "With the heel up the calf is barely stretched. Coaching convention, grade C.",
+    "cueId": "cue-calf-stretch-heel-up",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-calf-stretch-toe-out",
+    "exerciseId": "calf_stretch",
+    "description": "The back foot turns out.",
+    "whyItMatters": "A turned-out foot lets the arch roll in and takes stretch off the calf. Coaching convention, grade C.",
+    "cueId": "cue-calf-stretch-toe-out",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-kneeling-hip-flexor-stretch-back-arch",
+    "exerciseId": "kneeling_hip_flexor_stretch",
+    "description": "Arching the lower back instead of tucking the pelvis.",
+    "whyItMatters": "Arching takes the stretch off the front of the hip and squeezes the lower back. Coaching convention, grade C.",
+    "cueId": "cue-kneeling-hip-flexor-stretch-back-arch",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-kneeling-hip-flexor-stretch-knee-pain",
+    "exerciseId": "kneeling_hip_flexor_stretch",
+    "description": "Kneeling on a hard floor with no padding.",
+    "whyItMatters": "Pressure on the kneecap can hurt, especially with knee pain. Coaching convention, grade C.",
+    "cueId": "cue-kneeling-hip-flexor-stretch-knee-pain",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-kneeling-hip-flexor-stretch-lunge-deep",
+    "exerciseId": "kneeling_hip_flexor_stretch",
+    "description": "Lunging the front knee far forward to feel more.",
+    "whyItMatters": "Lunging deeper moves the body forward without stretching the hip more, and loads the front knee. Coaching convention, grade C.",
+    "cueId": "cue-kneeling-hip-flexor-stretch-lunge-deep",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-quad-stretch-knee-forward",
+    "exerciseId": "quad_stretch",
+    "description": "The bent knee drifts forward or out to the side.",
+    "whyItMatters": "Letting the knee drift takes stretch off the front of the thigh. Coaching convention, grade C.",
+    "cueId": "cue-quad-stretch-knee-forward",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-quad-stretch-back-arch",
+    "exerciseId": "quad_stretch",
+    "description": "Arching the lower back while pulling the foot.",
+    "whyItMatters": "Arching tilts the pelvis, takes the stretch off the front of the hip and squeezes the lower back. Coaching convention, grade C.",
+    "cueId": "cue-quad-stretch-back-arch",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-quad-stretch-yank-ankle",
+    "exerciseId": "quad_stretch",
+    "description": "Yanking the heel hard into the bottom.",
+    "whyItMatters": "Forcing the knee to bend fully can strain a sore knee. Coaching convention, grade C.",
+    "cueId": "cue-quad-stretch-yank-ankle",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-knee-to-wall-heel-lift",
+    "exerciseId": "knee_to_wall",
+    "description": "The heel lifts as the knee moves forward.",
+    "whyItMatters": "Once the heel lifts the ankle stops bending, so the drill no longer works ankle range. Coaching convention, grade C.",
+    "cueId": "cue-knee-to-wall-heel-lift",
+    "severity": "low",
+    "sourceId": "src-bennell-1998",
+    "review": {
+      "state": "draft",
+      "notes": "Bennell 1998 used a heel-down lunge for the measure; applying it to the drill is convention."
+    }
+  },
+  {
+    "id": "fault-knee-to-wall-knee-in",
+    "exerciseId": "knee_to_wall",
+    "description": "The knee collapses inward instead of moving over the middle toes.",
+    "whyItMatters": "Letting the knee fall in rolls the foot flat and twists the knee, so the ankle is not worked straight. Coaching convention, grade C.",
+    "cueId": "cue-knee-to-wall-knee-in",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-knee-to-wall-front-pinch",
+    "exerciseId": "knee_to_wall",
+    "description": "Pushing through a pinching pain at the front of the ankle.",
+    "whyItMatters": "A pinch at the front of the ankle can mean the joint is being jammed rather than stretched. Coaching convention, grade C.",
+    "cueId": "cue-knee-to-wall-front-pinch",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-ankle-circles-leg-moves",
+    "exerciseId": "ankle_circles",
+    "description": "The whole leg swings instead of just the ankle.",
+    "whyItMatters": "Moving from the knee or hip leaves the ankle barely moving. Coaching convention, grade C.",
+    "cueId": "cue-ankle-circles-leg-moves",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-ankle-circles-small-fast",
+    "exerciseId": "ankle_circles",
+    "description": "Small, fast circles.",
+    "whyItMatters": "Tiny quick circles miss most of the ankle's range. Coaching convention, grade C.",
+    "cueId": "cue-ankle-circles-small-fast",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-arm-circles-shrug",
+    "exerciseId": "arm_circles",
+    "description": "The shoulders hike up toward the ears.",
+    "whyItMatters": "Shrugging tenses the neck instead of warming up the shoulder. Coaching convention, grade C.",
+    "cueId": "cue-arm-circles-shrug",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-arm-circles-big-fast",
+    "exerciseId": "arm_circles",
+    "description": "Starting with large, fast circles.",
+    "whyItMatters": "Jumping straight to big fast circles can pinch a sore shoulder before it is warm. Coaching convention, grade C.",
+    "cueId": "cue-arm-circles-big-fast",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-leg-swing-torso-swing",
+    "exerciseId": "leg_swing",
+    "description": "The upper body rocks along with the leg.",
+    "whyItMatters": "Rocking the trunk moves the lower back instead of the hip. Coaching convention, grade C.",
+    "cueId": "cue-leg-swing-torso-swing",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-leg-swing-force-range",
+    "exerciseId": "leg_swing",
+    "description": "Kicking hard to the top of the range from the first swing.",
+    "whyItMatters": "Flinging the leg before it is warm can strain the hamstring or hip flexor. Coaching convention, grade C.",
+    "cueId": "cue-leg-swing-force-range",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-inchworm-back-sag",
+    "exerciseId": "inchworm",
+    "description": "The lower back sags in the plank position.",
+    "whyItMatters": "A sagging back loads the lower spine instead of the belly muscles. Coaching convention, grade C.",
+    "cueId": "cue-inchworm-back-sag",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-inchworm-knees-locked",
+    "exerciseId": "inchworm",
+    "description": "Forcing the legs straight while walking the hands out.",
+    "whyItMatters": "Locking the knees with tight hamstrings rounds and strains the lower back. Coaching convention, grade C.",
+    "cueId": "cue-inchworm-knees-locked",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-hip-circles-trunk-lean",
+    "exerciseId": "hip_circles",
+    "description": "The trunk leans and sways to make the circle.",
+    "whyItMatters": "Leaning moves the spine rather than the hip, and can tip you off balance. Coaching convention, grade C.",
+    "cueId": "cue-hip-circles-trunk-lean",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-hip-circles-rushed",
+    "exerciseId": "hip_circles",
+    "description": "Rushed, small circles.",
+    "whyItMatters": "Quick small circles warm up little of the hip's range. Coaching convention, grade C.",
+    "cueId": "cue-hip-circles-rushed",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-worlds-greatest-stretch-short-lunge",
+    "exerciseId": "worlds_greatest_stretch",
+    "description": "The lunge is too short, so the back hip barely opens.",
+    "whyItMatters": "A short stance gives little stretch to the front of the back hip. Coaching convention, grade C.",
+    "cueId": "cue-worlds-greatest-stretch-short-lunge",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-worlds-greatest-stretch-arm-only",
+    "exerciseId": "worlds_greatest_stretch",
+    "description": "Only the arm lifts, without the chest turning.",
+    "whyItMatters": "Lifting the arm alone skips the upper-body rotation the drill is for. Coaching convention, grade C.",
+    "cueId": "cue-worlds-greatest-stretch-arm-only",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-worlds-greatest-stretch-knee-cave",
+    "exerciseId": "worlds_greatest_stretch",
+    "description": "The front knee caves inward.",
+    "whyItMatters": "A caving front knee twists the knee under load. Coaching convention, grade C.",
+    "cueId": "cue-worlds-greatest-stretch-knee-cave",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-high-knees-lean-back",
+    "exerciseId": "high_knees",
+    "description": "Leaning back to lift the knees higher.",
+    "whyItMatters": "Leaning back takes the hips out of running posture and loads the lower back. Coaching convention, grade C.",
+    "cueId": "cue-high-knees-lean-back",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-high-knees-heavy-heels",
+    "exerciseId": "high_knees",
+    "description": "Landing heavily on the heels.",
+    "whyItMatters": "Heel landings send more jarring through the knees and shins and slow the drill. Coaching convention, grade C.",
+    "cueId": "cue-high-knees-heavy-heels",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-butt-kicks-lean-forward",
+    "exerciseId": "butt_kicks",
+    "description": "Bending forward at the waist.",
+    "whyItMatters": "Bending forward breaks running posture and turns the drill into a shuffle. Coaching convention, grade C.",
+    "cueId": "cue-butt-kicks-lean-forward",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-butt-kicks-heavy-heels",
+    "exerciseId": "butt_kicks",
+    "description": "Landing heavily on the heels.",
+    "whyItMatters": "Heavy landings jar the knees and shins. Coaching convention, grade C.",
+    "cueId": "cue-butt-kicks-heavy-heels",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-jumping-jack-stiff-land",
+    "exerciseId": "jumping_jack",
+    "description": "Landing stiff-legged or flat-footed.",
+    "whyItMatters": "Stiff landings send more impact into the knees, shins and Achilles. Coaching convention, grade C.",
+    "cueId": "cue-jumping-jack-stiff-land",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-jumping-jack-knee-in",
+    "exerciseId": "jumping_jack",
+    "description": "The knees cave inward when the feet land wide.",
+    "whyItMatters": "Caving knees twist the knee joint with every landing. Coaching convention, grade C.",
+    "cueId": "cue-jumping-jack-knee-in",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-glute-activation-walk-knees-in",
+    "exerciseId": "glute_activation_walk",
+    "description": "The knees cave in toward the band.",
+    "whyItMatters": "Letting the band pull the knees in removes the outer-hip work and practises the knee collapse the drill aims to prevent. Coaching convention, grade C.",
+    "cueId": "cue-glute-activation-walk-knees-in",
+    "severity": "medium",
+    "sourceId": "src-powers-2010",
+    "review": {
+      "state": "draft",
+      "notes": "Powers 2010 links hip control to knee valgus; applying it to this exercise is inference."
+    }
+  },
+  {
+    "id": "fault-glute-activation-walk-upright",
+    "exerciseId": "glute_activation_walk",
+    "description": "Standing fully upright with straight legs.",
+    "whyItMatters": "An upright stance may give the outer glutes less work than a slight squat. Coaching convention, grade C.",
+    "cueId": "cue-glute-activation-walk-upright",
+    "severity": "low",
+    "sourceId": "src-berry-2015",
+    "review": {
+      "state": "draft",
+      "notes": "Berry 2015 compared postures during resisted side stepping; check whether it supports the squat-posture advice before upgrading."
+    }
+  },
+  {
+    "id": "fault-glute-activation-walk-trunk-sway",
+    "exerciseId": "glute_activation_walk",
+    "description": "The trunk sways side to side with each step.",
+    "whyItMatters": "Swaying uses body weight to move instead of the hip muscles. Coaching convention, grade C.",
+    "cueId": "cue-glute-activation-walk-trunk-sway",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-pogo-hop-knee-bend",
+    "exerciseId": "pogo_hop",
+    "description": "Bending deep at the knees on each bounce.",
+    "whyItMatters": "Deep knee bends turn the drill into a squat jump and take the spring away from the calf and Achilles. Coaching convention, grade C.",
+    "cueId": "cue-pogo-hop-knee-bend",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-pogo-hop-heel-land",
+    "exerciseId": "pogo_hop",
+    "description": "The heels crash into the floor.",
+    "whyItMatters": "Heel landings jar the knees and shins and lose the springy rebound. Coaching convention, grade C.",
+    "cueId": "cue-pogo-hop-heel-land",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-pogo-hop-tired",
+    "exerciseId": "pogo_hop",
+    "description": "Carrying on when tired and the landings get loud.",
+    "whyItMatters": "Tired calves absorb less, so the Achilles and shins take more load, an injury risk if they are already sore. Coaching convention, grade C.",
+    "cueId": "cue-pogo-hop-tired",
+    "severity": "high",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-single-leg-pogo-knee-cave",
+    "exerciseId": "single_leg_pogo",
+    "description": "The knee drifts inward on landing.",
+    "whyItMatters": "A caving knee twists the knee and loads it unevenly with each landing. Coaching convention, grade C.",
+    "cueId": "cue-single-leg-pogo-knee-cave",
+    "severity": "medium",
+    "sourceId": "src-hewett-2005",
+    "review": {
+      "state": "draft",
+      "notes": "Hewett 2005 links knee valgus at landing to later ACL injury in female athletes; applying it to this drill is inference."
+    }
+  },
+  {
+    "id": "fault-single-leg-pogo-heel-land",
+    "exerciseId": "single_leg_pogo",
+    "description": "Landing on the heel.",
+    "whyItMatters": "Heel landings jar the knee and lose the springy rebound. Coaching convention, grade C.",
+    "cueId": "cue-single-leg-pogo-heel-land",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-single-leg-pogo-tired",
+    "exerciseId": "single_leg_pogo",
+    "description": "Carrying on when the calf is tired or the Achilles aches.",
+    "whyItMatters": "Hopping on one leg puts a large load through the Achilles; a tired or sore tendon is at risk. Coaching convention, grade C.",
+    "cueId": "cue-single-leg-pogo-tired",
+    "severity": "high",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-jump-rope-jump-high",
+    "exerciseId": "jump_rope",
+    "description": "Jumping high over the rope.",
+    "whyItMatters": "Big jumps mean harder landings for the calves, Achilles and shins without extra benefit. Coaching convention, grade C.",
+    "cueId": "cue-jump-rope-jump-high",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-jump-rope-arm-swing",
+    "exerciseId": "jump_rope",
+    "description": "Swinging the rope from the shoulders.",
+    "whyItMatters": "Big arm swings tire the shoulders and break the rhythm. Coaching convention, grade C.",
+    "cueId": "cue-jump-rope-arm-swing",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-jump-rope-heel-land",
+    "exerciseId": "jump_rope",
+    "description": "Landing on the heels or flat-footed.",
+    "whyItMatters": "Heel landings jar the knees and shins. Coaching convention, grade C.",
+    "cueId": "cue-jump-rope-heel-land",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-a-skip-lean-back",
+    "exerciseId": "a_skip",
+    "description": "Leaning back as the knee drives up.",
+    "whyItMatters": "Leaning back breaks the running posture the drill is meant to build. Coaching convention, grade C.",
+    "cueId": "cue-a-skip-lean-back",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-a-skip-reach-out",
+    "exerciseId": "a_skip",
+    "description": "The foot lands out in front of the body.",
+    "whyItMatters": "Reaching out ahead acts as a brake and sends more load into the knee. Coaching convention, grade C.",
+    "cueId": "cue-a-skip-reach-out",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-a-skip-same-arm",
+    "exerciseId": "a_skip",
+    "description": "The arms swing out of time with the legs.",
+    "whyItMatters": "Mismatched arms throw off rhythm and coordination. Coaching convention, grade C.",
+    "cueId": "cue-a-skip-same-arm",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-squat-jump-stiff-land",
+    "exerciseId": "squat_jump",
+    "description": "Landing with straight, stiff legs.",
+    "whyItMatters": "Stiff landings send impact into the knees, hips and lower back instead of the muscles absorbing it. Coaching convention, grade C.",
+    "cueId": "cue-squat-jump-stiff-land",
+    "severity": "high",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-squat-jump-knee-cave",
+    "exerciseId": "squat_jump",
+    "description": "The knees cave in on take-off or landing.",
+    "whyItMatters": "Knees caving in on landing predicted ACL injury in a study of female athletes; it twists and strains the knee.",
+    "cueId": "cue-squat-jump-knee-cave",
+    "severity": "high",
+    "sourceId": "src-hewett-2005",
+    "review": {
+      "state": "draft",
+      "notes": "Hewett 2005 links knee valgus at landing to later ACL injury in female athletes; applying it to this drill is inference."
+    }
+  },
+  {
+    "id": "fault-squat-jump-tired",
+    "exerciseId": "squat_jump",
+    "description": "Carrying on when tired and the landings get heavy.",
+    "whyItMatters": "Tired legs land stiffer and with knees caving, which raises knee and tendon load. Coaching convention, grade C.",
+    "cueId": "cue-squat-jump-tired",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-box-jump-jump-down",
+    "exerciseId": "box_jump",
+    "description": "Jumping back down off the box.",
+    "whyItMatters": "Dropping down lands you from a height with full impact, the riskiest part of the drill for the Achilles and knees. Coaching convention, grade C.",
+    "cueId": "cue-box-jump-jump-down",
+    "severity": "high",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-box-jump-box-too-high",
+    "exerciseId": "box_jump",
+    "description": "Choosing a box so high you land in a deep squat.",
+    "whyItMatters": "Landing in a deep tuck risks catching a shin on the edge and does not mean a higher jump. Coaching convention, grade C.",
+    "cueId": "cue-box-jump-box-too-high",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-box-jump-knee-cave",
+    "exerciseId": "box_jump",
+    "description": "The knees cave in on landing on the box.",
+    "whyItMatters": "Knees caving in on landing predicted ACL injury in a study of female athletes; it twists and strains the knee.",
+    "cueId": "cue-box-jump-knee-cave",
+    "severity": "high",
+    "sourceId": "src-hewett-2005",
+    "review": {
+      "state": "draft",
+      "notes": "Hewett 2005 links knee valgus at landing to later ACL injury in female athletes; applying it to this drill is inference."
+    }
+  },
+  {
+    "id": "fault-broad-jump-stiff-land",
+    "exerciseId": "broad_jump",
+    "description": "Landing stiff-legged or on the heels.",
+    "whyItMatters": "Stiff heel landings send the impact through the knees and lower back. Coaching convention, grade C.",
+    "cueId": "cue-broad-jump-stiff-land",
+    "severity": "high",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-broad-jump-knee-cave",
+    "exerciseId": "broad_jump",
+    "description": "The knees cave inward on landing.",
+    "whyItMatters": "Knees caving in on landing predicted ACL injury in a study of female athletes; it twists and strains the knee.",
+    "cueId": "cue-broad-jump-knee-cave",
+    "severity": "high",
+    "sourceId": "src-hewett-2005",
+    "review": {
+      "state": "draft",
+      "notes": "Hewett 2005 links knee valgus at landing to later ACL injury in female athletes; applying it to this drill is inference."
+    }
+  },
+  {
+    "id": "fault-broad-jump-no-stick",
+    "exerciseId": "broad_jump",
+    "description": "Stumbling forward instead of sticking the landing.",
+    "whyItMatters": "A stumble means the legs could not absorb the landing, so the jump was beyond your control. Coaching convention, grade C.",
+    "cueId": "cue-broad-jump-no-stick",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-lateral-bound-knee-cave",
+    "exerciseId": "lateral_bound",
+    "description": "The landing knee collapses inward.",
+    "whyItMatters": "A caving knee on a single-leg side landing twists the knee and strains its ligaments. Coaching convention, grade C.",
+    "cueId": "cue-lateral-bound-knee-cave",
+    "severity": "high",
+    "sourceId": "src-hewett-2005",
+    "review": {
+      "state": "draft",
+      "notes": "Hewett 2005 links knee valgus at landing to later ACL injury in female athletes; applying it to this drill is inference."
+    }
+  },
+  {
+    "id": "fault-lateral-bound-stiff-land",
+    "exerciseId": "lateral_bound",
+    "description": "Landing stiff and upright.",
+    "whyItMatters": "A stiff landing sends the sideways impact into the knee and ankle instead of the hip muscles. Coaching convention, grade C.",
+    "cueId": "cue-lateral-bound-stiff-land",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-lateral-bound-too-far",
+    "exerciseId": "lateral_bound",
+    "description": "Bounding further than you can stop.",
+    "whyItMatters": "If you cannot hold the landing the ankle can roll. Coaching convention, grade C.",
+    "cueId": "cue-lateral-bound-too-far",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-split-jump-knee-slam",
+    "exerciseId": "split_jump",
+    "description": "The back knee slams into the floor.",
+    "whyItMatters": "Hitting the floor with the knee bruises the kneecap. Coaching convention, grade C.",
+    "cueId": "cue-split-jump-knee-slam",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-split-jump-front-knee-cave",
+    "exerciseId": "split_jump",
+    "description": "The front knee caves inward on landing.",
+    "whyItMatters": "A caving knee twists the knee joint under impact. Coaching convention, grade C.",
+    "cueId": "cue-split-jump-front-knee-cave",
+    "severity": "high",
+    "sourceId": "src-hewett-2005",
+    "review": {
+      "state": "draft",
+      "notes": "Hewett 2005 links knee valgus at landing to later ACL injury in female athletes; applying it to this drill is inference."
+    }
+  },
+  {
+    "id": "fault-split-jump-lean-forward",
+    "exerciseId": "split_jump",
+    "description": "The trunk pitches forward on landing.",
+    "whyItMatters": "Leaning forward shifts load to the front knee and the lower back. Coaching convention, grade C.",
+    "cueId": "cue-split-jump-lean-forward",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-single-leg-hop-knee-cave",
+    "exerciseId": "single_leg_hop",
+    "description": "The landing knee collapses inward.",
+    "whyItMatters": "A caving knee on a one-leg landing strains the knee ligaments, a pattern linked to ACL injury. Coaching convention, grade C.",
+    "cueId": "cue-single-leg-hop-knee-cave",
+    "severity": "high",
+    "sourceId": "src-hewett-2005",
+    "review": {
+      "state": "draft",
+      "notes": "Hewett 2005 links knee valgus at landing to later ACL injury in female athletes; applying it to this drill is inference."
+    }
+  },
+  {
+    "id": "fault-single-leg-hop-stiff-land",
+    "exerciseId": "single_leg_hop",
+    "description": "Landing with a straight, stiff knee.",
+    "whyItMatters": "Stiff landings send impact into the knee and lower back. Coaching convention, grade C.",
+    "cueId": "cue-single-leg-hop-stiff-land",
+    "severity": "high",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-single-leg-hop-chain-hops",
+    "exerciseId": "single_leg_hop",
+    "description": "Hopping again before the landing is steady.",
+    "whyItMatters": "Chaining unsteady landings lets fatigue and poor knee position build up. Coaching convention, grade C.",
+    "cueId": "cue-single-leg-hop-chain-hops",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-depth-drop-landing-knee-cave",
+    "exerciseId": "depth_drop_landing",
+    "description": "The knees cave in as the feet hit the floor.",
+    "whyItMatters": "Knees caving in on landing predicted ACL injury in a study of female athletes; it twists and strains the knee.",
+    "cueId": "cue-depth-drop-landing-knee-cave",
+    "severity": "high",
+    "sourceId": "src-hewett-2005",
+    "review": {
+      "state": "draft",
+      "notes": "Hewett 2005 measured knee valgus on drop-jump landings and linked it to later ACL injury in female athletes."
+    }
+  },
+  {
+    "id": "fault-depth-drop-landing-stiff-land",
+    "exerciseId": "depth_drop_landing",
+    "description": "Landing stiff-legged with little hip or knee bend.",
+    "whyItMatters": "Stiff landings put higher forces through the knees. Coaching convention, grade C.",
+    "cueId": "cue-depth-drop-landing-stiff-land",
+    "severity": "high",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-depth-drop-landing-heel-land",
+    "exerciseId": "depth_drop_landing",
+    "description": "Landing heels first.",
+    "whyItMatters": "Heel-first landings jar the knees, hips and back. Coaching convention, grade C.",
+    "cueId": "cue-depth-drop-landing-heel-land",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-depth-drop-landing-box-high",
+    "exerciseId": "depth_drop_landing",
+    "description": "Stepping off a box too high to land with control.",
+    "whyItMatters": "A higher drop means a harder landing; if you cannot freeze on landing, the box is too high. Coaching convention, grade C.",
+    "cueId": "cue-depth-drop-landing-box-high",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-skater-hop-knee-cave",
+    "exerciseId": "skater_hop",
+    "description": "The landing knee collapses inward.",
+    "whyItMatters": "A caving knee on a sideways landing twists the knee and strains its ligaments. Coaching convention, grade C.",
+    "cueId": "cue-skater-hop-knee-cave",
+    "severity": "high",
+    "sourceId": "src-hewett-2005",
+    "review": {
+      "state": "draft",
+      "notes": "Hewett 2005 links knee valgus at landing to later ACL injury in female athletes; applying it to this drill is inference."
+    }
+  },
+  {
+    "id": "fault-skater-hop-upright",
+    "exerciseId": "skater_hop",
+    "description": "Landing upright with a straight leg.",
+    "whyItMatters": "An upright landing takes the glutes out and sends the impact into the knee. Coaching convention, grade C.",
+    "cueId": "cue-skater-hop-upright",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  },
+  {
+    "id": "fault-skater-hop-rushed",
+    "exerciseId": "skater_hop",
+    "description": "Hopping again before the landing is steady.",
+    "whyItMatters": "Rushing turns it into a wobbly shuffle and risks rolling the ankle. Coaching convention, grade C.",
+    "cueId": "cue-skater-hop-rushed",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention. Source covers technique in general, not this exact fault."
+    }
+  }
+]

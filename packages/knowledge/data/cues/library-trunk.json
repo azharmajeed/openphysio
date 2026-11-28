@@ -1,0 +1,1062 @@
+[
+  {
+    "id": "cue-deadlift-round-back",
+    "exerciseId": "deadlift",
+    "text": "Brace and keep your back flat before the bar moves.",
+    "phase": "setup",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-deadlift-bar-drift",
+    "exerciseId": "deadlift",
+    "text": "Keep the bar close, brushing your legs all the way.",
+    "phase": "ascent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-deadlift-hips-first",
+    "exerciseId": "deadlift",
+    "text": "Push the floor away; hips and chest rise together.",
+    "phase": "ascent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-deadlift-lean-back",
+    "exerciseId": "deadlift",
+    "text": "Stand tall at the top; squeeze glutes, ribs down.",
+    "phase": "top",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-hollow-hold-back-arch",
+    "exerciseId": "hollow_hold",
+    "text": "Press the low back down; raise the legs if it lifts.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-hollow-hold-neck-strain",
+    "exerciseId": "hollow_hold",
+    "text": "Tuck the chin slightly, eyes toward your knees.",
+    "phase": "setup",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-hollow-hold-breath-hold",
+    "exerciseId": "hollow_hold",
+    "text": "Breathe in short, steady breaths while holding the shape.",
+    "phase": "breathing",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-back-extension-overextend",
+    "exerciseId": "back_extension",
+    "text": "Rise only to a straight line from head to heels.",
+    "phase": "top",
+    "sourceId": "src-callaghan-1998",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-back-extension-jerk-up",
+    "exerciseId": "back_extension",
+    "text": "Rise and lower slowly, no bouncing at the bottom.",
+    "phase": "ascent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-back-extension-pad-high",
+    "exerciseId": "back_extension",
+    "text": "Set the pad below your hip bones so hips hinge.",
+    "phase": "setup",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-cable-pallof-press-twist",
+    "exerciseId": "cable_pallof_press",
+    "text": "Press straight out; chest stays square, no turning.",
+    "phase": "ascent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-cable-pallof-press-arch",
+    "exerciseId": "cable_pallof_press",
+    "text": "Ribs down, glutes tight as you press.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-cable-pallof-press-too-heavy",
+    "exerciseId": "cable_pallof_press",
+    "text": "Pick a weight you can hold without leaning.",
+    "phase": "setup",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-mountain-climber-hips-high",
+    "exerciseId": "mountain_climber",
+    "text": "Keep hips level with shoulders, body in one line.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-mountain-climber-back-sag",
+    "exerciseId": "mountain_climber",
+    "text": "Brace the belly so your lower back stays flat.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-mountain-climber-hands-forward",
+    "exerciseId": "mountain_climber",
+    "text": "Stack your shoulders directly over your hands.",
+    "phase": "setup",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-hanging-leg-raise-swing",
+    "exerciseId": "hanging_leg_raise",
+    "text": "Stop the swing before each rep; lift slowly.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-hanging-leg-raise-no-curl",
+    "exerciseId": "hanging_leg_raise",
+    "text": "Curl the pelvis up toward your ribs at the top.",
+    "phase": "top",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-hanging-leg-raise-drop",
+    "exerciseId": "hanging_leg_raise",
+    "text": "Lower the legs slowly under control.",
+    "phase": "descent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-cable-crunch-hip-hinge",
+    "exerciseId": "cable_crunch",
+    "text": "Keep hips still; curl ribs toward your pelvis.",
+    "phase": "descent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-cable-crunch-arm-pull",
+    "exerciseId": "cable_crunch",
+    "text": "Hold the rope by your head; arms stay fixed.",
+    "phase": "setup",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-crunch-neck-pull",
+    "exerciseId": "crunch",
+    "text": "Hands light behind the head, chin off the chest.",
+    "phase": "ascent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-crunch-full-sit-up",
+    "exerciseId": "crunch",
+    "text": "Lift only your shoulder blades off the floor.",
+    "phase": "top",
+    "sourceId": "src-mcgill-1998",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-crunch-rush",
+    "exerciseId": "crunch",
+    "text": "Curl up slowly and lower with control.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-terminal-knee-extension-partial",
+    "exerciseId": "terminal_knee_extension",
+    "text": "Straighten the knee fully and squeeze the thigh.",
+    "phase": "top",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-terminal-knee-extension-snap-back",
+    "exerciseId": "terminal_knee_extension",
+    "text": "Straighten firmly, but do not snap the knee back.",
+    "phase": "top",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-terminal-knee-extension-hip-shift",
+    "exerciseId": "terminal_knee_extension",
+    "text": "Stay tall; only the knee moves.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-spanish-squat-too-deep",
+    "exerciseId": "spanish_squat",
+    "text": "Sit only as deep as the knee feels comfortable.",
+    "phase": "bottom",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-spanish-squat-knees-forward",
+    "exerciseId": "spanish_squat",
+    "text": "Lean back into the band; shins stay upright.",
+    "phase": "setup",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-spanish-squat-breath-hold",
+    "exerciseId": "spanish_squat",
+    "text": "Breathe slowly and steadily the whole time.",
+    "phase": "breathing",
+    "sourceId": "src-macdougall-1985",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-single-leg-balance-locked-knee",
+    "exerciseId": "single_leg_balance",
+    "text": "Keep a soft bend in the standing knee.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-single-leg-balance-hip-drop",
+    "exerciseId": "single_leg_balance",
+    "text": "Keep your hips level and stand tall.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-single-leg-balance-no-support",
+    "exerciseId": "single_leg_balance",
+    "text": "Stand near a wall or counter you can grab.",
+    "phase": "setup",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-hamstring-stretch-round-back",
+    "exerciseId": "hamstring_stretch",
+    "text": "Hinge from the hips with a long, flat back.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-hamstring-stretch-bounce",
+    "exerciseId": "hamstring_stretch",
+    "text": "Ease into the stretch and hold still; never bounce.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-hamstring-stretch-too-far",
+    "exerciseId": "hamstring_stretch",
+    "text": "Stop at a mild stretch, never pain or tingling.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-calf-stretch-heel-up",
+    "exerciseId": "calf_stretch",
+    "text": "Keep the back heel pressed flat on the floor.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-calf-stretch-toe-out",
+    "exerciseId": "calf_stretch",
+    "text": "Point the back toes straight at the wall.",
+    "phase": "setup",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-kneeling-hip-flexor-stretch-back-arch",
+    "exerciseId": "kneeling_hip_flexor_stretch",
+    "text": "Tuck the tailbone under before you shift forward.",
+    "phase": "setup",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-kneeling-hip-flexor-stretch-knee-pain",
+    "exerciseId": "kneeling_hip_flexor_stretch",
+    "text": "Put a folded towel or pad under the knee.",
+    "phase": "setup",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-kneeling-hip-flexor-stretch-lunge-deep",
+    "exerciseId": "kneeling_hip_flexor_stretch",
+    "text": "Shift forward gently; keep the chest tall.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-quad-stretch-knee-forward",
+    "exerciseId": "quad_stretch",
+    "text": "Keep both knees side by side, pointing down.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-quad-stretch-back-arch",
+    "exerciseId": "quad_stretch",
+    "text": "Tuck the pelvis and stand tall.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-quad-stretch-yank-ankle",
+    "exerciseId": "quad_stretch",
+    "text": "Pull gently; stop at a mild stretch.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-knee-to-wall-heel-lift",
+    "exerciseId": "knee_to_wall",
+    "text": "Keep the heel down the whole time.",
+    "phase": "whole",
+    "sourceId": "src-bennell-1998",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-knee-to-wall-knee-in",
+    "exerciseId": "knee_to_wall",
+    "text": "Drive the knee forward over your middle toes.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-knee-to-wall-front-pinch",
+    "exerciseId": "knee_to_wall",
+    "text": "Stop before any pinch at the front of the ankle.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-ankle-circles-leg-moves",
+    "exerciseId": "ankle_circles",
+    "text": "Keep the shin still; only the foot circles.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-ankle-circles-small-fast",
+    "exerciseId": "ankle_circles",
+    "text": "Draw slow, big circles in both directions.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-arm-circles-shrug",
+    "exerciseId": "arm_circles",
+    "text": "Keep shoulders down and neck relaxed.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-arm-circles-big-fast",
+    "exerciseId": "arm_circles",
+    "text": "Start small and slow, then grow the circles.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-leg-swing-torso-swing",
+    "exerciseId": "leg_swing",
+    "text": "Hold a wall and keep your torso still.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-leg-swing-force-range",
+    "exerciseId": "leg_swing",
+    "text": "Start with small swings and grow them gradually.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-inchworm-back-sag",
+    "exerciseId": "inchworm",
+    "text": "Brace in the plank; body in one line.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-inchworm-knees-locked",
+    "exerciseId": "inchworm",
+    "text": "Bend the knees as needed to reach the floor.",
+    "phase": "descent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-hip-circles-trunk-lean",
+    "exerciseId": "hip_circles",
+    "text": "Stand tall, hold support; only the hip moves.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-hip-circles-rushed",
+    "exerciseId": "hip_circles",
+    "text": "Make slow, large circles in both directions.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-worlds-greatest-stretch-short-lunge",
+    "exerciseId": "worlds_greatest_stretch",
+    "text": "Take a long lunge, back knee straight or down.",
+    "phase": "setup",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-worlds-greatest-stretch-arm-only",
+    "exerciseId": "worlds_greatest_stretch",
+    "text": "Turn your chest to follow the hand upward.",
+    "phase": "top",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-worlds-greatest-stretch-knee-cave",
+    "exerciseId": "worlds_greatest_stretch",
+    "text": "Keep the front knee over your middle toes.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-high-knees-lean-back",
+    "exerciseId": "high_knees",
+    "text": "Stay tall with a slight forward lean.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-high-knees-heavy-heels",
+    "exerciseId": "high_knees",
+    "text": "Land lightly on the balls of your feet.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-butt-kicks-lean-forward",
+    "exerciseId": "butt_kicks",
+    "text": "Stay tall with hips under your shoulders.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-butt-kicks-heavy-heels",
+    "exerciseId": "butt_kicks",
+    "text": "Stay light and quick on the balls of the feet.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-jumping-jack-stiff-land",
+    "exerciseId": "jumping_jack",
+    "text": "Land softly on the balls of the feet, knees soft.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-jumping-jack-knee-in",
+    "exerciseId": "jumping_jack",
+    "text": "Land with knees pointing over your toes.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-glute-activation-walk-knees-in",
+    "exerciseId": "glute_activation_walk",
+    "text": "Push the knees out against the band each step.",
+    "phase": "whole",
+    "sourceId": "src-powers-2010",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-glute-activation-walk-upright",
+    "exerciseId": "glute_activation_walk",
+    "text": "Sit slightly into a quarter squat, chest up.",
+    "phase": "setup",
+    "sourceId": "src-berry-2015",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-glute-activation-walk-trunk-sway",
+    "exerciseId": "glute_activation_walk",
+    "text": "Keep your shoulders level; only the legs move.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-pogo-hop-knee-bend",
+    "exerciseId": "pogo_hop",
+    "text": "Keep knees nearly straight; bounce from the ankles.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-pogo-hop-heel-land",
+    "exerciseId": "pogo_hop",
+    "text": "Stay on the balls of your feet.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-pogo-hop-tired",
+    "exerciseId": "pogo_hop",
+    "text": "Stop when hops get loud, slow or sloppy.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-single-leg-pogo-knee-cave",
+    "exerciseId": "single_leg_pogo",
+    "text": "Keep the knee over your middle toes.",
+    "phase": "whole",
+    "sourceId": "src-hewett-2005",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-single-leg-pogo-heel-land",
+    "exerciseId": "single_leg_pogo",
+    "text": "Bounce on the ball of the foot, heel just off.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-single-leg-pogo-tired",
+    "exerciseId": "single_leg_pogo",
+    "text": "Stop at the first Achilles ache or sloppy hop.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-jump-rope-jump-high",
+    "exerciseId": "jump_rope",
+    "text": "Jump just high enough to clear the rope.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-jump-rope-arm-swing",
+    "exerciseId": "jump_rope",
+    "text": "Keep elbows near your sides; turn with the wrists.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-jump-rope-heel-land",
+    "exerciseId": "jump_rope",
+    "text": "Land quietly on the balls of your feet.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-a-skip-lean-back",
+    "exerciseId": "a_skip",
+    "text": "Stay tall, hips under shoulders.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-a-skip-reach-out",
+    "exerciseId": "a_skip",
+    "text": "Strike the foot down under your hips.",
+    "phase": "descent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-a-skip-same-arm",
+    "exerciseId": "a_skip",
+    "text": "Swing the arm opposite the lifting knee.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-squat-jump-stiff-land",
+    "exerciseId": "squat_jump",
+    "text": "Land softly and sink into the hips and knees.",
+    "phase": "descent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-squat-jump-knee-cave",
+    "exerciseId": "squat_jump",
+    "text": "Keep knees tracking over your toes, take-off and landing.",
+    "phase": "whole",
+    "sourceId": "src-hewett-2005",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-squat-jump-tired",
+    "exerciseId": "squat_jump",
+    "text": "Stop the set when landings get heavy or sloppy.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-box-jump-jump-down",
+    "exerciseId": "box_jump",
+    "text": "Step down from the box, one foot at a time.",
+    "phase": "descent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-box-jump-box-too-high",
+    "exerciseId": "box_jump",
+    "text": "Pick a box you land on in a half squat.",
+    "phase": "setup",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-box-jump-knee-cave",
+    "exerciseId": "box_jump",
+    "text": "Land with knees pushed out over your toes.",
+    "phase": "top",
+    "sourceId": "src-hewett-2005",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-broad-jump-stiff-land",
+    "exerciseId": "broad_jump",
+    "text": "Land softly on mid-foot, hips back, knees bent.",
+    "phase": "descent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-broad-jump-knee-cave",
+    "exerciseId": "broad_jump",
+    "text": "Land with knees over your toes, feet hip-width.",
+    "phase": "bottom",
+    "sourceId": "src-hewett-2005",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-broad-jump-no-stick",
+    "exerciseId": "broad_jump",
+    "text": "Jump only as far as you can land still.",
+    "phase": "bottom",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-lateral-bound-knee-cave",
+    "exerciseId": "lateral_bound",
+    "text": "Land with the knee over your middle toes.",
+    "phase": "bottom",
+    "sourceId": "src-hewett-2005",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-lateral-bound-stiff-land",
+    "exerciseId": "lateral_bound",
+    "text": "Sink into the hip as you land, knee soft.",
+    "phase": "bottom",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-lateral-bound-too-far",
+    "exerciseId": "lateral_bound",
+    "text": "Bound only as far as you can hold still.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-split-jump-knee-slam",
+    "exerciseId": "split_jump",
+    "text": "Land softly; back knee stays off the floor.",
+    "phase": "bottom",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-split-jump-front-knee-cave",
+    "exerciseId": "split_jump",
+    "text": "Front knee tracks over the middle toes.",
+    "phase": "bottom",
+    "sourceId": "src-hewett-2005",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-split-jump-lean-forward",
+    "exerciseId": "split_jump",
+    "text": "Keep your torso upright as you land.",
+    "phase": "bottom",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-single-leg-hop-knee-cave",
+    "exerciseId": "single_leg_hop",
+    "text": "Land with your knee over the middle toes.",
+    "phase": "bottom",
+    "sourceId": "src-hewett-2005",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-single-leg-hop-stiff-land",
+    "exerciseId": "single_leg_hop",
+    "text": "Land soft: bend hip and knee together.",
+    "phase": "bottom",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-single-leg-hop-chain-hops",
+    "exerciseId": "single_leg_hop",
+    "text": "Stick each landing before the next hop.",
+    "phase": "bottom",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-depth-drop-landing-knee-cave",
+    "exerciseId": "depth_drop_landing",
+    "text": "Land with knees pushed out over your toes.",
+    "phase": "bottom",
+    "sourceId": "src-hewett-2005",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-depth-drop-landing-stiff-land",
+    "exerciseId": "depth_drop_landing",
+    "text": "Land softly: hips back, knees bend.",
+    "phase": "bottom",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-depth-drop-landing-heel-land",
+    "exerciseId": "depth_drop_landing",
+    "text": "Land on the balls of the feet, then heels.",
+    "phase": "bottom",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-depth-drop-landing-box-high",
+    "exerciseId": "depth_drop_landing",
+    "text": "Use a low box you can land and freeze from.",
+    "phase": "setup",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-skater-hop-knee-cave",
+    "exerciseId": "skater_hop",
+    "text": "Land with the knee over your middle toes.",
+    "phase": "bottom",
+    "sourceId": "src-hewett-2005",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-skater-hop-upright",
+    "exerciseId": "skater_hop",
+    "text": "Sink into the hip as you land.",
+    "phase": "bottom",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-skater-hop-rushed",
+    "exerciseId": "skater_hop",
+    "text": "Stick each landing before pushing off again.",
+    "phase": "bottom",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  }
+]

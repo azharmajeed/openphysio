@@ -1,0 +1,38 @@
+[
+  {
+    "id": "src-hewett-2005",
+    "type": "review",
+    "citation": "Hewett TE, Myer GD, Ford KR, Heidt RS Jr, Colosimo AJ, McLean SG, van den Bogert AJ, Paterno MV, Succop P. Biomechanical measures of neuromuscular control and valgus loading of the knee predict anterior cruciate ligament injury risk in female athletes: a prospective study. Am J Sports Med. 2005;33(4):492-501.",
+    "doi": "10.1177/0363546504269591",
+    "year": 2005,
+    "licence": "Citation only; no source text reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "Prospective cohort of female athletes (listed as review type like the other single studies). Knee valgus (knees caving in) and higher knee loads when landing from a drop jump predicted later ACL injury. DOI checked on Crossref."
+    }
+  },
+  {
+    "id": "src-behm-2016",
+    "type": "review",
+    "citation": "Behm DG, Blazevich AJ, Kay AD, McHugh M. Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review. Appl Physiol Nutr Metab. 2016;41(1):1-11.",
+    "doi": "10.1139/apnm-2015-0235",
+    "year": 2016,
+    "licence": "Citation only; no source text reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "Systematic review: stretching gives a short-term increase in range of motion; long static holds just before activity can slightly reduce strength and power. Does not cover long-term flexibility gains. DOI checked on Crossref."
+    }
+  },
+  {
+    "id": "src-bennell-1998",
+    "type": "review",
+    "citation": "Bennell KL, Talbot RC, Wajswelner H, Techovanich W, Kelly DH, Hall AJ. Intra-rater and inter-rater reliability of a weight-bearing lunge measure of ankle dorsiflexion. Aust J Physiother. 1998;44(3):175-180.",
+    "doi": "10.1016/S0004-9514(14)60377-9",
+    "year": 1998,
+    "licence": "Citation only; no source text reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "Reliability study: the knee-to-wall (weight-bearing lunge) position gives a reliable measure of ankle dorsiflexion. Supports it as a test, not that the drill improves range. DOI checked on Crossref."
+    }
+  }
+]
