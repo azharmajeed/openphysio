@@ -4,6 +4,7 @@ import playData from "./play.json" with { type: "json" };
 
 export * from "./evidence/index.ts";
 export * from "./goals.ts";
+export { default as exerciseMedia } from "./media.json" with { type: "json" };
 
 export const name = "@openphysio/catalog";
 
