@@ -79,6 +79,7 @@ function Screens() {
       <Stack.Screen name="scan/index" options={{ title: "Import scan" }} />
       <Stack.Screen name="scan/[id]" options={{ title: "Review scan" }} />
       <Stack.Screen name="channels" options={{ title: "Channels" }} />
+      <Stack.Screen name="today-points" options={{ ...sheetOptions }} />
       {__DEV__ && <Stack.Screen name="gallery" options={{ title: "Gallery" }} />}
       {__DEV__ && <Stack.Screen name="gallery-sheet" options={{ ...sheetOptions }} />}
     </Stack>

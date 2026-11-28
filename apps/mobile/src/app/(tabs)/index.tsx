@@ -1,4 +1,4 @@
-import { getExercise } from "@openphysio/catalog";
+import { playRules } from "@openphysio/catalog";
 import { ADAPT_CONFIG, daysLeftInWeek, type AdaptResult } from "@openphysio/core";
 import { useFocusEffect, useRouter } from "expo-router";
 import { CalendarDays, ChevronRight, Play } from "lucide-react-native";
@@ -6,17 +6,22 @@ import { useCallback, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Icon } from "@/components/ui/icon";
 import { Text } from "@/components/ui/text";
+import { Ring } from "../../components/Ring";
+import { StatTile } from "../../components/StatTile";
+import { WeekStrip } from "../../components/WeekStrip";
 import { BandCard } from "../../health/BandCard";
 import { proposeNextWeek, reviewedWeek } from "../../lib/adaptdb";
-import { describeItem, ymd } from "../../lib/plan";
+import { plural, ymd } from "../../lib/plan";
 import { allPlanned, type Planned } from "../../lib/plandb";
+import { usePlay } from "../../play/usePlay";
+import { todaySummary } from "../../today/todaySummary";
 
-/** UI0 spike: Today in the kit. UI2a turns it into the tile layout of TP-003. */
 export default function Today() {
   const router = useRouter();
+  const play = usePlay();
   const [all, setAll] = useState<Planned[] | null>(null);
   const [review, setReview] = useState(false);
   useFocusEffect(
@@ -27,57 +32,62 @@ export default function Today() {
       );
     }, []),
   );
-  if (!all) return null;
-  const today = all.filter((s) => s.date === ymd(new Date()));
+  if (!all || !play) return null;
+  const todayStr = ymd(new Date());
+  const today = all.filter((s) => s.date === todayStr);
+  const sum = todaySummary(play, all, todayStr, playRules);
 
   return (
-    <ScrollView className="bg-background" contentContainerClassName="gap-4 p-4">
+    <ScrollView className="bg-background" contentContainerClassName="gap-3 p-4">
       <Text variant="muted">{new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })}</Text>
 
       {review && (
         <Pressable onPress={() => router.push("/checkin")}>
-          <Card className="flex-row items-center gap-3 px-4 py-4">
-            <View className="flex-1 gap-1">
-              <Text className="font-semibold">Review next week</Text>
-              <Text variant="muted">Your plan has suggested changes based on this week.</Text>
-            </View>
+          <Card className="flex-row items-center gap-3 px-4 py-2">
+            <Text className="flex-1 text-sm font-semibold">Review next week</Text>
             <Icon as={ChevronRight} className="text-muted-foreground size-5" />
           </Card>
         </Pressable>
       )}
 
+      <Card className="items-center gap-2 py-4">
+        <Ring size={132} {...sum.ring} />
+        <Text variant="muted" className="text-xs">Sessions this week</Text>
+      </Card>
+
+      <View className="flex-row gap-3">
+        <StatTile className="flex-1" value={String(sum.streak)} label="week streak" />
+        <Pressable className="flex-1" onPress={() => router.push("/today-points")} accessibilityRole="button" accessibilityHint="Shows what earned today's points">
+          <StatTile value={String(sum.points)} label="points this week" />
+        </Pressable>
+      </View>
+
+      {sum.weekSessions.length > 0 && (
+        <Card className="px-3 py-2">
+          <WeekStrip start={play.thisWeek.weekStart} today={todayStr} sessions={sum.weekSessions} onDayPress={() => router.push("/plan")} />
+        </Card>
+      )}
+
       {today.map((s) => (
-        <Card key={s.id} className="gap-4 py-5">
-          <CardHeader className="px-5">
+        <Card key={s.id} className="flex-row items-center gap-3 px-4 py-3">
+          <View className="flex-1 gap-1">
             <Badge variant={s.status === "done" ? "secondary" : "outline"} className="self-start">
               <Text>{s.status === "done" ? "Done" : s.type.replace(/_/g, " ")}</Text>
             </Badge>
-            <CardTitle className="text-lg">{s.title}</CardTitle>
-            <CardDescription>
-              {s.items.length} exercises{s.warmup.length ? ` · ${s.warmup.length} warm-up` : ""}
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="gap-2 px-5">
-            {s.items.map((i, n) => (
-              <View key={n} className="flex-row justify-between gap-3">
-                <Text className="flex-1" numberOfLines={1}>
-                  {getExercise(i.exerciseId)?.name ?? i.exerciseId}
-                </Text>
-                <Text variant="muted">{describeItem(i)}</Text>
-              </View>
-            ))}
-            {s.status === "planned" && (
-              <Button className="mt-2 self-start" onPress={() => router.push(`/session/${s.id}`)}>
-                <Icon as={Play} className="text-primary-foreground size-4" />
-                <Text>Start</Text>
-              </Button>
-            )}
-          </CardContent>
+            <Text className="font-semibold" numberOfLines={1}>{s.title}</Text>
+            <Text variant="muted" className="text-xs">{plural(s.items.length, "exercise")}</Text>
+          </View>
+          {s.status === "planned" && (
+            <Button size="sm" onPress={() => router.push(`/session/${s.id}`)}>
+              <Icon as={Play} className="text-primary-foreground size-4" />
+              <Text>Start</Text>
+            </Button>
+          )}
         </Card>
       ))}
 
       {today.length === 0 && (
-        <Card className="items-start gap-3 px-5 py-5">
+        <Card className="items-start gap-2 px-4 py-4">
           <Text className="font-semibold">{all.length === 0 ? "No plan yet" : "Rest day"}</Text>
           <Text variant="muted">
             {all.length === 0 ? "Your 4-week plan uses your goals, equipment, injuries and history." : "Nothing planned today. Recovery is part of the plan."}

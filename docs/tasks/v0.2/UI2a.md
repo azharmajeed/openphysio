@@ -1,7 +1,7 @@
 # UI2a: Today: load gauge, session card, streak and points, week strip
 Project / milestone / feature: OpenPhysio / v0.2 / PRD-002
 Lane: UI
-Status: Ready
+Status: In review
 Approved scope reference: docs/tasks/v0.2/README.md, docs/tasks/EXECUTION.md
 Approved product specification ID/version: PRD-002 0.2-draft, v0.2 slice (D-18)
 Approved technical plan ID/version: TP-003 v1 sections 2 and 5 (D-19); kit D-16
@@ -32,3 +32,13 @@ Execution budget and retry limit: one implementation run + one repair after revi
 When to request a product or consequential technical decision: per EXECUTION.md escalation conditions
 Completion condition: validated result + PR -> In review
 Merge authority: orchestrator into v0.1 after review (D-9); Azhar for v0.1 -> main
+
+## Checkpoint (implementer, In review)
+- Done: Today rebuilt as tiles: week ring (state from `todaySummary`), streak and points tiles, WeekStrip, compact session cards, slim review banner, Band card on the kit (below the fold). Points sheet (`today-points` route, `src/today/PointsSheet.tsx`) lists today's ledger. `(tabs)/index.tsx` was already off the allowlist; `BandCard.tsx` removed from it.
+- Validation: lint (0 errors), typecheck, `expo export -p android` pass; `pnpm test` 41 files / 358 tests pass (new: `src/today/todaySummary.test.ts`).
+- Evidence: `docs/evidence/UI2a/` (today and points sheet, light and dark, emulator, seeded plan with one finished session). Everything down to the second session card fits without scrolling at 1080x2400; the Band card is below the fold.
+- Deviation: a thin route file `apps/mobile/src/app/today-points.tsx` (expo-router needs the route under `app/`); the sheet itself is in `src/today/`.
+- Open: the tab header's Progress icon is invisible in dark mode (existing `(tabs)/_layout.tsx`, out of scope).
+
+## Checkpoint (repair after review)
+- Points sheet now groups today's ledger by event (count and summed points, first-seen order) via pure `groupLedger` in `src/today/todaySummary.ts`, with a unit test. Rebased on origin/v0.1. `points-sheet-light.png` retaken. Progress icon and header ripple go to UI2d.
