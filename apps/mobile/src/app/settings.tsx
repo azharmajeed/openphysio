@@ -41,6 +41,7 @@ export default function Settings() {
       <Link href="/profile" style={{ marginBottom: 16, color: "#2563eb" }}>Edit profile</Link>
       <Link href="/health" style={{ marginBottom: 16, color: "#2563eb" }}>Import band data</Link>
       <Link href="/scan" style={{ marginBottom: 16, color: "#2563eb" }}>Import scan</Link>
+      {__DEV__ && <Link href="/gallery" style={{ marginBottom: 16, color: "#2563eb" }}>Component gallery (dev)</Link>}
       <Text>Server URL</Text>
       <TextInput style={input} value={url} onChangeText={setUrl} autoCapitalize="none" keyboardType="url" />
       <Text>Token</Text>

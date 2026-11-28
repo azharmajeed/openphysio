@@ -1,7 +1,7 @@
 # UI1b: Base components on the kit, dev-only gallery screen
 Project / milestone / feature: OpenPhysio / v0.2 / PRD-002
 Lane: UI
-Status: Ready
+Status: In review
 Approved scope reference: docs/tasks/v0.2/README.md, docs/tasks/EXECUTION.md
 Approved product specification ID/version: PRD-002 0.2-draft, v0.2 slice (D-18)
 Approved technical plan ID/version: TP-003 v1 sections 2–4 (D-19); kit D-16
@@ -33,3 +33,18 @@ Execution budget and retry limit: one implementation run + one repair after revi
 When to request a product or consequential technical decision: per EXECUTION.md escalation conditions; any new native dependency (needs a dev-client rebuild: ask the orchestrator first)
 Completion condition: validated result + PR -> In review
 Merge authority: orchestrator into v0.1 after review (D-9); Azhar for v0.1 -> main
+
+## Checkpoint
+# UI1b / run 1
+Agent/runtime/model, if reported: Claude Sonnet subagent, ponytail lite
+Execution host and checkout: C:\w\UI1b
+Base commit / current branch / latest commit: 30b88ed / feat/ui1b-components / see PR
+Work completed: kit components (input, switch, tabs, dialog, separator, skeleton, avatar, toggle, toggle-group); StatTile, Ring, WeekStrip, EmptyState, ErrorState, IconButton; button sizes sm 32 / md 40 / lg 48 (hitSlop to 44); sheetOptions + gallery-sheet route; dev-only /gallery linked from Settings.
+Validation performed and results: pnpm lint, mobile typecheck, unit tests pass (the colour-lint test timed out once under load, passes alone); expo export see PR.
+Artifacts, preview, and PR links: screenshots NOT taken (see blockers).
+Open decisions/blockers: the emulator's com.openphysio.app is the v0.1.0 release APK (not debuggable, no dev launcher), so Metro cannot attach. Needs a dev-client install (gradle assembleDebug x86_64) before gallery and UI1a-followup screenshots can be taken.
+Next action: install dev client, take screenshots into docs/evidence/UI1b and docs/evidence/UI1a-followup.
+Task state and reason: In review (code), screenshots outstanding.
+
+# UI1b / orchestrator note
+Gallery screenshots taken by the orchestrator on the emulator after installing the new dev client (docs/evidence/UI1b/gallery-dark.png, gallery-light.png). Known follow-up: the theme does not switch live while the app is open; it applies on the next launch (UI2d).
