@@ -11,6 +11,7 @@ import { loadForm } from "../lib/store";
 import migrations from "../migrations";
 import { useSyncOnForeground } from "../sync";
 import "../run/task";
+import { sheetOptions } from "../components/sheet";
 
 export default function RootLayout() {
   const { success, error } = useMigrations(db, migrations);
@@ -74,6 +75,8 @@ function Screens() {
       <Stack.Screen name="scan/index" options={{ title: "Import scan" }} />
       <Stack.Screen name="scan/[id]" options={{ title: "Review scan" }} />
       <Stack.Screen name="channels" options={{ title: "Channels" }} />
+      {__DEV__ && <Stack.Screen name="gallery" options={{ title: "Gallery" }} />}
+      {__DEV__ && <Stack.Screen name="gallery-sheet" options={{ ...sheetOptions }} />}
     </Stack>
   );
 }

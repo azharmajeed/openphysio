@@ -1,0 +1,164 @@
+import { useRouter } from "expo-router";
+import { Plus, RefreshCw } from "lucide-react-native";
+import { useState, type ReactNode } from "react";
+import { ScrollView, View } from "react-native";
+import { EmptyState, ErrorState } from "@/components/EmptyState";
+import { IconButton } from "@/components/IconButton";
+import { Ring } from "@/components/Ring";
+import { StatTile } from "@/components/StatTile";
+import { WeekStrip } from "@/components/WeekStrip";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Separator } from "@/components/ui/separator";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Switch } from "@/components/ui/switch";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Text } from "@/components/ui/text";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { addDays, ymd } from "../lib/plan";
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <View className="gap-3">
+      <Text variant="large">{title}</Text>
+      {children}
+    </View>
+  );
+}
+
+/** Dev-only: every base component in its states (linked from Settings when __DEV__). */
+export default function Gallery() {
+  const router = useRouter();
+  const [on, setOn] = useState(true);
+  const [seg, setSeg] = useState("week");
+  const [tab, setTab] = useState("a");
+  const today = ymd(new Date());
+  const start = addDays(today, -2);
+  const sessions = [
+    { date: start, type: "gym", status: "done" },
+    { date: addDays(start, 1), type: "run", status: "done" },
+    { date: addDays(start, 1), type: "mobility", status: "done" },
+    { date: addDays(start, 2), type: "gym", status: "planned" },
+    { date: addDays(start, 4), type: "swim", status: "planned" },
+  ];
+
+  return (
+    <ScrollView className="bg-background" contentContainerClassName="gap-6 p-4 pb-12">
+      <Section title="Buttons (sm 32, md 40, lg 48)">
+        <View className="flex-row flex-wrap items-center gap-2">
+          <Button size="sm"><Text>Small</Text></Button>
+          <Button><Text>Medium</Text></Button>
+          <Button size="lg"><Text>Large</Text></Button>
+          <Button variant="outline"><Text>Outline</Text></Button>
+          <Button variant="secondary"><Text>Secondary</Text></Button>
+          <Button variant="destructive"><Text>Destructive</Text></Button>
+          <Button disabled><Text>Disabled</Text></Button>
+        </View>
+        <View className="flex-row items-center gap-2">
+          <IconButton icon={Plus} label="Add" />
+          <IconButton icon={RefreshCw} label="Refresh" variant="outline" />
+        </View>
+      </Section>
+
+      <Section title="StatTile">
+        <View className="flex-row gap-3">
+          <StatTile className="flex-1" value="82" label="Readiness" state="good" trend="up" />
+          <StatTile className="flex-1" value="61" label="Load" state="watch" trend="down" />
+          <StatTile className="flex-1" value="5" label="Day streak" />
+        </View>
+        <StatTile value="3" label="Pain flags" state="stop" />
+      </Section>
+
+      <Section title="Ring">
+        <View className="flex-row gap-4">
+          <Ring value={0.8} label="80%" state="good" />
+          <Ring value={0.5} label="50%" state="watch" />
+          <Ring value={0.2} label="20%" state="stop" />
+          <Ring value={0.65} label="65%" size={72} />
+        </View>
+      </Section>
+
+      <Section title="WeekStrip">
+        <Card className="p-3">
+          <WeekStrip start={start} today={today} sessions={sessions} onDayPress={() => {}} />
+        </Card>
+      </Section>
+
+      <Section title="EmptyState / ErrorState">
+        <Card>
+          <EmptyState message="No sessions yet." action={{ label: "Generate plan", onPress: () => {} }} />
+        </Card>
+        <Card>
+          <ErrorState message="Could not load your plan." action={{ label: "Retry", onPress: () => {} }} />
+        </Card>
+      </Section>
+
+      <Section title="Input / Switch">
+        <Input placeholder="Server URL" />
+        <Input placeholder="Disabled" editable={false} />
+        <View className="flex-row items-center gap-3">
+          <Switch checked={on} onCheckedChange={setOn} />
+          <Text>{on ? "On" : "Off"}</Text>
+        </View>
+      </Section>
+
+      <Section title="Segmented control (toggle group)">
+        <ToggleGroup type="single" value={seg} onValueChange={(v) => v && setSeg(v)} variant="outline">
+          <ToggleGroupItem value="week" isFirst><Text>Week</Text></ToggleGroupItem>
+          <ToggleGroupItem value="month"><Text>Month</Text></ToggleGroupItem>
+          <ToggleGroupItem value="year" isLast><Text>Year</Text></ToggleGroupItem>
+        </ToggleGroup>
+      </Section>
+
+      <Section title="Tabs">
+        <Tabs value={tab} onValueChange={setTab}>
+          <TabsList>
+            <TabsTrigger value="a"><Text>One</Text></TabsTrigger>
+            <TabsTrigger value="b"><Text>Two</Text></TabsTrigger>
+          </TabsList>
+          <TabsContent value="a"><Text className="pt-2">First tab</Text></TabsContent>
+          <TabsContent value="b"><Text className="pt-2">Second tab</Text></TabsContent>
+        </Tabs>
+      </Section>
+
+      <Section title="Badge / Avatar / Separator / Skeleton">
+        <View className="flex-row items-center gap-2">
+          <Badge><Text>Default</Text></Badge>
+          <Badge variant="secondary"><Text>Secondary</Text></Badge>
+          <Badge variant="outline"><Text>Outline</Text></Badge>
+          <Avatar alt="Azhar"><AvatarFallback><Text>AM</Text></AvatarFallback></Avatar>
+        </View>
+        <Separator />
+        <View className="gap-2">
+          <Skeleton className="h-4 w-3/4" />
+          <Skeleton className="h-4 w-1/2" />
+        </View>
+      </Section>
+
+      <Section title="Dialog / Sheet">
+        <View className="flex-row gap-2">
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button variant="outline"><Text>Open dialog</Text></Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Delete session?</DialogTitle>
+                <DialogDescription>This cannot be undone.</DialogDescription>
+              </DialogHeader>
+              <DialogFooter>
+                <DialogClose asChild><Button variant="outline"><Text>Cancel</Text></Button></DialogClose>
+                <DialogClose asChild><Button variant="destructive"><Text>Delete</Text></Button></DialogClose>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
+          <Button variant="outline" onPress={() => router.push("/gallery-sheet")}><Text>Open sheet</Text></Button>
+        </View>
+      </Section>
+    </ScrollView>
+  );
+}
