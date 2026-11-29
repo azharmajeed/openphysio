@@ -10,6 +10,8 @@
     "android:apk": "expo prebuild --platform android --no-install && cd android && .\\gradlew.bat assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon"
   },
   "dependencies": {
+    "@expo-google-fonts/archivo": "^0.4.2",
+    "@expo-google-fonts/archivo-narrow": "^0.4.2",
     "@expo/vector-icons": "^15.0.2",
     "@openphysio/catalog": "workspace:*",
     "@openphysio/core": "workspace:*",
@@ -35,6 +37,7 @@
     "expo-crypto": "~58.0.7",
     "expo-dev-client": "~58.0.21",
     "expo-file-system": "~58.0.13",
+    "expo-font": "~58.0.11",
     "expo-linking": "~58.0.16",
     "expo-location": "~58.0.20",
     "expo-notifications": "~58.1.8",
