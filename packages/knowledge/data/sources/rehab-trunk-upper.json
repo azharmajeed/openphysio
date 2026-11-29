@@ -1,0 +1,226 @@
+[
+  {
+    "id": "src-george-2021-lbp-cpg",
+    "type": "guideline",
+    "citation": "George SZ, Fritz JM, Silfies SP, et al. Interventions for the management of acute and chronic low back pain: revision 2021. J Orthop Sports Phys Ther. 2021;51(11):CPG1-CPG60.",
+    "doi": "10.2519/jospt.2021.0304",
+    "year": 2021,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "A",
+    "summary": "Guideline: staying active and exercise are recommended for non-specific back pain, and no single exercise type is clearly best.",
+    "review": {
+      "state": "draft",
+      "notes": "K26: DOI checked on Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-qaseem-2017-lbp",
+    "type": "guideline",
+    "citation": "Qaseem A, Wilt TJ, McLean RM, Forciea MA. Noninvasive treatments for acute, subacute, and chronic low back pain: a clinical practice guideline from the American College of Physicians. Ann Intern Med. 2017;166(7):514-530.",
+    "doi": "10.7326/M16-2367",
+    "year": 2017,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "A",
+    "summary": "Guideline: non-drug treatment comes first for back pain, and exercise is among the recommended options for long-lasting pain.",
+    "review": {
+      "state": "draft",
+      "notes": "K26: DOI checked on Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-foster-2018-lbp",
+    "type": "review",
+    "citation": "Foster NE, Anema JR, Cherkin D, et al. Prevention and treatment of low back pain: evidence, challenges, and promising directions. Lancet. 2018;391(10137):2368-2383.",
+    "doi": "10.1016/S0140-6736(18)30489-6",
+    "year": 2018,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "B",
+    "summary": "Review: for most back pain, advice to stay active, education and exercise are the core of care.",
+    "review": {
+      "state": "draft",
+      "notes": "K26: DOI checked on Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-dahm-2010-bed-rest",
+    "type": "review",
+    "citation": "Dahm KT, Brurberg KG, Jamtvedt G, Hagen KB. Advice to rest in bed versus advice to stay active for acute low-back pain and sciatica. Cochrane Database Syst Rev. 2010;(6):CD007612.",
+    "doi": "10.1002/14651858.CD007612.pub2",
+    "year": 2010,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "A",
+    "summary": "Cochrane review: for acute back pain, advice to stay active gave outcomes at least as good as, and often better than, advice to rest in bed.",
+    "review": {
+      "state": "draft",
+      "notes": "K26: DOI checked on Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-blanpied-2017-neck",
+    "type": "guideline",
+    "citation": "Blanpied PR, Gross AR, Elliott JM, et al. Neck pain: revision 2017. J Orthop Sports Phys Ther. 2017;47(7):A1-A83.",
+    "doi": "10.2519/jospt.2017.0302",
+    "year": 2017,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "A",
+    "summary": "Guideline: strengthening and endurance exercise for the neck and shoulder girdle, with mobility work, is recommended for neck pain.",
+    "review": {
+      "state": "draft",
+      "notes": "K26: DOI checked on Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-bier-2018-neck",
+    "type": "guideline",
+    "citation": "Bier JD, Scholten-Peeters WGM, Staal JB, et al. Clinical practice guideline for physical therapy assessment and treatment in patients with nonspecific neck pain. Phys Ther. 2018;98(3):162-171.",
+    "doi": "10.1093/ptj/pzx118",
+    "year": 2018,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "A",
+    "summary": "Guideline: exercise therapy and staying active are recommended for non-specific neck pain.",
+    "review": {
+      "state": "draft",
+      "notes": "K26: DOI checked on Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-gross-2015-neck-exercise",
+    "type": "review",
+    "citation": "Gross A, Kay TM, Paquin JP, et al. Exercises for mechanical neck disorders. Cochrane Database Syst Rev. 2015;(1):CD004250.",
+    "doi": "10.1002/14651858.CD004250.pub5",
+    "year": 2015,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "A",
+    "summary": "Cochrane review: strengthening of the neck and shoulder girdle probably helps long-lasting neck pain.",
+    "review": {
+      "state": "draft",
+      "notes": "K26: DOI checked on Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-lewis-2016-rcrsp",
+    "type": "review",
+    "citation": "Lewis J. Rotator cuff related shoulder pain: assessment, management and uncertainties. Man Ther. 2016;23:57-68.",
+    "doi": "10.1016/j.math.2016.03.009",
+    "year": 2016,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "B",
+    "summary": "Narrative review: loaded exercise guided by symptoms, with advice on adjusting activity, is the mainstay for rotator cuff related shoulder pain.",
+    "review": {
+      "state": "draft",
+      "notes": "K26: DOI checked on Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-diercks-2014-sap",
+    "type": "guideline",
+    "citation": "Diercks R, Bron C, Dorrestijn O, et al. Guideline for diagnosis and treatment of subacromial pain syndrome: a multidisciplinary review by the Dutch Orthopaedic Association. Acta Orthop. 2014;85(3):314-322.",
+    "doi": "10.3109/17453674.2014.920991",
+    "year": 2014,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "A",
+    "summary": "Guideline: non-surgical care with exercise and advice to stay active comes first for shoulder pain under the acromion.",
+    "review": {
+      "state": "draft",
+      "notes": "K26: DOI checked on Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-pieters-2020-shoulder",
+    "type": "review",
+    "citation": "Pieters L, Lewis J, Kuppens K, et al. An update of systematic reviews examining the effectiveness of conservative physical therapy interventions for subacromial shoulder pain. J Orthop Sports Phys Ther. 2020;50(3):131-141.",
+    "doi": "10.2519/jospt.2020.8498",
+    "year": 2020,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "B",
+    "summary": "Review update: exercise therapy is supported for subacromial shoulder pain, with limited extra benefit from adding other physical treatments.",
+    "review": {
+      "state": "draft",
+      "notes": "K26: DOI checked on Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-littlewood-2012-rc-exercise",
+    "type": "review",
+    "citation": "Littlewood C, Ashton J, Chance-Larsen K, May S, Sturrock B. Exercise for rotator cuff tendinopathy: a systematic review. Physiotherapy. 2012;98(2):101-109.",
+    "doi": "10.1016/j.physio.2011.08.002",
+    "year": 2012,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "B",
+    "summary": "Review: exercise appears helpful for rotator cuff tendon pain, but trial quality is low and no programme is clearly best.",
+    "review": {
+      "state": "draft",
+      "notes": "K26: DOI checked on Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-doiron-cadrin-2020-rc-cpg",
+    "type": "review",
+    "citation": "Doiron-Cadrin P, Lafrance S, Saulnier M, et al. Shoulder rotator cuff disorders: a systematic review of clinical practice guidelines and semantic analyses of recommendations. Arch Phys Med Rehabil. 2020;101(7):1233-1242.",
+    "doi": "10.1016/j.apmr.2019.12.017",
+    "year": 2020,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "B",
+    "summary": "Review of guidelines: exercise is consistently recommended for rotator cuff problems.",
+    "review": {
+      "state": "draft",
+      "notes": "K26: DOI checked on Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-coombes-2015-let",
+    "type": "review",
+    "citation": "Coombes BK, Bisset L, Vicenzino B. Management of lateral elbow tendinopathy: one size does not fit all. J Orthop Sports Phys Ther. 2015;45(11):938-949.",
+    "doi": "10.2519/jospt.2015.5841",
+    "year": 2015,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "B",
+    "summary": "Review: exercise for the forearm muscles is a main treatment for outer elbow tendon pain, and the best approach differs between people.",
+    "review": {
+      "state": "draft",
+      "notes": "K26: DOI checked on Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-cullinane-2014-let-eccentric",
+    "type": "review",
+    "citation": "Cullinane FL, Boocock MG, Trevelyan FC. Is eccentric exercise an effective treatment for lateral epicondylitis? A systematic review. Clin Rehabil. 2014;28(1):3-19.",
+    "doi": "10.1177/0269215513491974",
+    "year": 2014,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "B",
+    "summary": "Systematic review: evidence for slow lowering exercise in tennis elbow is limited and of low quality, with no clear edge over other exercise.",
+    "review": {
+      "state": "draft",
+      "notes": "K26: DOI checked on Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-tyler-2010-let",
+    "type": "RCT",
+    "citation": "Tyler TF, Thomas GC, Nicholas SJ, McHugh MP. Addition of isolated wrist extensor eccentric exercise to standard treatment for chronic lateral epicondylosis: a prospective randomized trial. J Shoulder Elbow Surg. 2010;19(6):917-922.",
+    "doi": "10.1016/j.jse.2010.04.041",
+    "year": 2010,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "B",
+    "summary": "Trial: adding slow lowering exercise for the wrist extensors to standard care improved symptoms in long-lasting tennis elbow.",
+    "review": {
+      "state": "draft",
+      "notes": "K26: DOI checked on Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-bisset-2006-tennis-elbow",
+    "type": "RCT",
+    "citation": "Bisset L, Beller E, Jull G, et al. Mobilisation with movement and exercise, corticosteroid injection, or wait and see for tennis elbow: randomised trial. BMJ. 2006;333(7575):939.",
+    "doi": "10.1136/bmj.38961.584653.AE",
+    "year": 2006,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "B",
+    "summary": "Trial: physiotherapy with exercise beat waiting in the short term, and injection gave early relief but worse results at one year.",
+    "review": {
+      "state": "draft",
+      "notes": "K26: DOI checked on Crossref; not yet source-checked by Azhar."
+    }
+  }
+]

@@ -184,6 +184,7 @@ export const INJURY_TYPES = [
   "low-back-pain",
   "hamstring-strain",
   "rotator-cuff-shoulder-pain",
+  "lateral-elbow-tendinopathy",
 ] as const;
 export type InjuryType = (typeof INJURY_TYPES)[number];
 export const IRRITABILITY = ["low", "moderate", "high"] as const;
