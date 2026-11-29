@@ -1,1 +1,36 @@
-[]
+[
+  {
+    "id": "pain-model-general",
+    "scope": {},
+    "bands": [
+      { "pain": { "min": 0, "max": 10 }, "kinds": ["sharp", "swelling", "giving_way"], "advice": "stop" },
+      { "pain": { "min": 0, "max": 5 }, "kinds": ["ache"], "advice": "continue" },
+      { "pain": { "min": 6, "max": 10 }, "kinds": ["ache"], "advice": "easier-variant" }
+    ],
+    "acceptable": { "duringMax": 5, "afterMax": 5 },
+    "nextMorning": {
+      "askAfterHours": { "min": 10, "max": 14 },
+      "settledMaxPain": 2,
+      "worseRise": 2,
+      "flareRise": 3
+    },
+    "flare": { "loadFactor": 0.5, "protectedOnly": true, "retest": true },
+    "seePhysio": [
+      { "pattern": "new-pain-on-test" },
+      { "pattern": "range-worsening" },
+      { "pattern": "pain-not-settling", "afterDays": 14 },
+      { "pattern": "flares-repeat", "afterDays": 28 }
+    ],
+    "sourceIds": [
+      "src-silbernagel-2007-pain-monitoring",
+      "src-thomee-1997-pfps",
+      "src-smith-2017-painful-exercise",
+      "src-ioc-load-2016"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C). The sources support a moderate pain ceiling during exercise and a next-morning check; the exact numbers (afterMax, settled, worse and flare rises, ask window, flare load factor, afterDays) are our choices for Azhar to confirm."
+    }
+  }
+]
