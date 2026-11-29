@@ -1,0 +1,268 @@
+[
+  {
+    "id": "src-vuurberg-2018-ankle",
+    "type": "guideline",
+    "citation": "Vuurberg G, Hoorntje A, Wink LM, et al. Diagnosis, treatment and prevention of ankle sprains: update of an evidence-based clinical guideline. Br J Sports Med. 2018;52(15):956.",
+    "doi": "10.1136/bjsports-2017-098106",
+    "year": 2018,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "A",
+    "summary": "Guideline update: after a sprain, functional treatment with early weight-bearing and exercise is preferred over long immobilisation.",
+    "review": {
+      "state": "draft",
+      "notes": "K25: DOI checked on Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-collins-2018-pfp-consensus",
+    "type": "guideline",
+    "citation": "Collins NJ, Barton CJ, van Middelkoop M, et al. 2018 Consensus statement on exercise therapy and physical interventions to treat patellofemoral pain. Br J Sports Med. 2018;52(18):1170-1178.",
+    "doi": "10.1136/bjsports-2018-099397",
+    "year": 2018,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "A",
+    "summary": "Consensus: exercise for the hip and knee together is recommended for front-of-knee pain, and exercise load should be tailored to the person.",
+    "review": {
+      "state": "draft",
+      "notes": "K25: DOI checked on Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-willy-2019-pfp-cpg",
+    "type": "guideline",
+    "citation": "Willy RW, Hoglund LT, Barton CJ, et al. Patellofemoral pain: clinical practice guidelines. J Orthop Sports Phys Ther. 2019;49(9):CPG1-CPG95.",
+    "doi": "10.2519/jospt.2019.0302",
+    "year": 2019,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "A",
+    "summary": "Guideline: strengthening the hip and knee muscles is recommended for front-of-knee pain, with attention to the activities that provoke it.",
+    "review": {
+      "state": "draft",
+      "notes": "K25: DOI checked on Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-martin-2018-achilles-cpg",
+    "type": "guideline",
+    "citation": "Martin RL, Chimenti R, Cuddeford T, et al. Achilles pain, stiffness, and muscle power deficits: midportion Achilles tendinopathy revision 2018. J Orthop Sports Phys Ther. 2018;48(5):A1-A38.",
+    "doi": "10.2519/jospt.2018.0302",
+    "year": 2018,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "A",
+    "summary": "Guideline: progressive calf loading is the core treatment for midportion Achilles problems, with load adjusted to symptoms.",
+    "review": {
+      "state": "draft",
+      "notes": "K25: DOI checked on Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-kongsgaard-2009-patellar",
+    "type": "RCT",
+    "citation": "Kongsgaard M, Kovanen V, Aagaard P, et al. Corticosteroid injections, eccentric decline squat training and heavy slow resistance training in patellar tendinopathy. Scand J Med Sci Sports. 2009;19(6):790-802.",
+    "doi": "10.1111/j.1600-0838.2009.00949.x",
+    "year": 2009,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "B",
+    "summary": "Trial: slow heavy thigh strength training improved patellar tendon pain and function, with benefits holding longer than an injection.",
+    "review": {
+      "state": "draft",
+      "notes": "K25: DOI checked on Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-malliaras-2015-patellar",
+    "type": "review",
+    "citation": "Malliaras P, Cook J, Purdam C, Rio E. Patellar tendinopathy: clinical diagnosis, load management, and advice for challenging case presentations. J Orthop Sports Phys Ther. 2015;45(11):887-898.",
+    "doi": "10.2519/jospt.2015.5987",
+    "year": 2015,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "C",
+    "summary": "Clinical commentary: reduce the tendon's most provocative loads, then build capacity step by step; this is expert guidance, not trial evidence.",
+    "review": {
+      "state": "draft",
+      "notes": "K25: DOI checked on Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-cook-purdam-2009",
+    "type": "review",
+    "citation": "Cook JL, Purdam CR. Is tendon pathology a continuum? A pathology model to explain the clinical presentation of load-induced tendinopathy. Br J Sports Med. 2009;43(6):409-416.",
+    "doi": "10.1136/bjsm.2008.051193",
+    "year": 2009,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "C",
+    "summary": "Model paper: tendon problems respond to load being reduced then rebuilt; fast, spring-like loading is the hardest on a reactive tendon.",
+    "review": {
+      "state": "draft",
+      "notes": "K25: DOI checked on Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-askling-2014-hamstring",
+    "type": "RCT",
+    "citation": "Askling CM, Tengvar M, Tarassova O, Thorstensson A. Acute hamstring injuries in Swedish elite sprinters and jumpers: a prospective randomised controlled clinical trial comparing two rehabilitation protocols. Br J Sports Med. 2014;48(7):532-539.",
+    "doi": "10.1136/bjsports-2013-093214",
+    "year": 2014,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "B",
+    "summary": "Trial in elite athletes: a programme of lengthening-type hamstring exercises returned them to sport sooner than a conventional programme.",
+    "review": {
+      "state": "draft",
+      "notes": "K25: DOI checked on Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-mendiguchia-2017-hamstring",
+    "type": "review",
+    "citation": "Mendiguchia J, Martinez-Ruiz E, Edouard P, et al. A multifactorial, criteria-based progressive algorithm for hamstring injury treatment. Med Sci Sports Exerc. 2017;49(7):1482-1492.",
+    "doi": "10.1249/MSS.0000000000001241",
+    "year": 2017,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "C",
+    "summary": "Proposed criteria-based programme: move on by how the muscle responds, not by days alone; expert method backed by a small trial.",
+    "review": {
+      "state": "draft",
+      "notes": "K25: DOI checked on Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-sherry-2004-hamstring",
+    "type": "RCT",
+    "citation": "Sherry MA, Best TM. A comparison of 2 rehabilitation programs in the treatment of acute hamstring strains. J Orthop Sports Phys Ther. 2004;34(3):116-125.",
+    "doi": "10.2519/jospt.2004.34.3.116",
+    "year": 2004,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "B",
+    "summary": "Small trial: trunk and pelvis stability work with progressive agility did better at preventing re-injury than stretching and strengthening alone.",
+    "review": {
+      "state": "draft",
+      "notes": "K25: DOI checked on Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-holmich-1999-groin",
+    "type": "RCT",
+    "citation": "Holmich P, Uhrskou P, Ulnits L, et al. Effectiveness of active physical training as treatment for long-standing adductor-related groin pain in athletes: randomised trial. Lancet. 1999;353(9151):439-443.",
+    "doi": "10.1016/S0140-6736(98)03340-6",
+    "year": 1999,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "B",
+    "summary": "Trial: an active programme of adductor and trunk strengthening worked far better than passive treatment for long-standing groin pain in athletes.",
+    "review": {
+      "state": "draft",
+      "notes": "K25: DOI checked on Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-weir-2015-doha",
+    "type": "guideline",
+    "citation": "Weir A, Brukner P, Delahunt E, et al. Doha agreement meeting on terminology and definitions in groin pain in athletes. Br J Sports Med. 2015;49(12):768-774.",
+    "doi": "10.1136/bjsports-2015-094869",
+    "year": 2015,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "A",
+    "summary": "Consensus: groin pain in athletes has several distinct sources, so terms and treatment should match the source.",
+    "review": {
+      "state": "draft",
+      "notes": "K25: DOI checked on Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-griffin-2016-warwick",
+    "type": "guideline",
+    "citation": "Griffin DR, Dickenson EJ, O'Donnell J, et al. The Warwick Agreement on femoroacetabular impingement syndrome (FAI syndrome): an international consensus statement. Br J Sports Med. 2016;50(19):1169-1176.",
+    "doi": "10.1136/bjsports-2016-096743",
+    "year": 2016,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "A",
+    "summary": "Consensus: for hip pain of this kind, physiotherapist-led exercise and activity advice is a sensible first treatment.",
+    "review": {
+      "state": "draft",
+      "notes": "K25: DOI checked on Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-kemp-2020-hip-pain",
+    "type": "guideline",
+    "citation": "Kemp JL, Risberg MA, Mosler A, et al. Physiotherapist-led treatment for young to middle-aged active adults with hip-related pain: consensus recommendations from the International Hip-related Pain Research Network, Zurich 2018. Br J Sports Med. 2020;54(9):504-511.",
+    "doi": "10.1136/bjsports-2019-101458",
+    "year": 2020,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "A",
+    "summary": "Consensus: treat hip-related pain with education, load management and progressive strength and movement work.",
+    "review": {
+      "state": "draft",
+      "notes": "K25: DOI checked on Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-grimaldi-2015-gluteal",
+    "type": "review",
+    "citation": "Grimaldi A, Mellor R, Hodges P, et al. Gluteal tendinopathy: a review of mechanisms, assessment and management. Sports Med. 2015;45(8):1107-1119.",
+    "doi": "10.1007/s40279-015-0336-5",
+    "year": 2015,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "B",
+    "summary": "Review: side-of-hip tendon pain eases with load management, avoiding compressive positions such as crossing the legs, and graded strengthening.",
+    "review": {
+      "state": "draft",
+      "notes": "K25: DOI checked on Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-dixon-2009-calf",
+    "type": "review",
+    "citation": "Dixon JB. Gastrocnemius vs. soleus strain: how to differentiate and deal with calf muscle injuries. Curr Rev Musculoskelet Med. 2009;2(2):74-77.",
+    "doi": "10.1007/s12178-009-9045-8",
+    "year": 2009,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "C",
+    "summary": "Narrative review: calf strains are managed by protection, then graded loading and a staged return; trial evidence is thin.",
+    "review": {
+      "state": "draft",
+      "notes": "K25: DOI checked on Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-martin-2014-heel-pain",
+    "type": "guideline",
+    "citation": "Martin RL, Davenport TE, Reischl SF, et al. Heel pain, plantar fasciitis: revision 2014. J Orthop Sports Phys Ther. 2014;44(11):A1-A33.",
+    "doi": "10.2519/jospt.2014.0303",
+    "year": 2014,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "A",
+    "summary": "Guideline: heel and foot pain is treated with load advice, calf and foot stretching and strengthening, and supportive measures.",
+    "review": {
+      "state": "draft",
+      "notes": "K25: DOI checked on Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-rathleff-2015-plantar",
+    "type": "RCT",
+    "citation": "Rathleff MS, Molgaard CM, Fredberg U, et al. High-load strength training improves outcome in patients with plantar fasciitis: a randomized controlled trial with 12-month follow-up. Scand J Med Sci Sports. 2015;25(3):e292-e300.",
+    "doi": "10.1111/sms.12313",
+    "year": 2015,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "B",
+    "summary": "Trial: slow heavy calf raises helped plantar heel pain more than stretching alone.",
+    "review": {
+      "state": "draft",
+      "notes": "K25: DOI checked on Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-ardern-2016-rts",
+    "type": "guideline",
+    "citation": "Ardern CL, Glasgow P, Schneiders A, et al. 2016 Consensus statement on return to sport from the First World Congress in Sports Physical Therapy, Bern. Br J Sports Med. 2016;50(14):853-864.",
+    "doi": "10.1136/bjsports-2016-096278",
+    "year": 2016,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "A",
+    "summary": "Consensus: return to sport is a staged process judged by how the person copes with load, not by time alone.",
+    "review": {
+      "state": "draft",
+      "notes": "K25: DOI checked on Crossref; not yet source-checked by Azhar."
+    }
+  }
+]

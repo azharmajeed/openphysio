@@ -1,1 +1,292 @@
-[]
+[
+  {
+    "id": "rehab-groin-1",
+    "scope": {
+      "bodyArea": "groin"
+    },
+    "order": 1,
+    "name": "Settle and keep moving",
+    "aim": "Protect a sore groin for a short time while keeping walking going; avoid fast changes of direction and wide-leg positions.",
+    "include": [
+      {
+        "quality": "muscular-endurance",
+        "loadType": "isometric",
+        "muscleGroupId": "adductors",
+        "doseGuidelineIds": [
+          "dose-adductors-muscular-endurance"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "muscular-endurance",
+        "pattern": "isolation",
+        "muscleGroupId": "abductors",
+        "doseGuidelineIds": [
+          "dose-abductors-muscular-endurance"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric",
+        "stretch"
+      ],
+      "impacts": [
+        "moderate",
+        "high"
+      ],
+      "patterns": [
+        "squat",
+        "core"
+      ]
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 3
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-ardern-2016-rts",
+      "src-holmich-1999-groin",
+      "src-weir-2015-doha"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline, and general stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-groin-2",
+    "scope": {
+      "bodyArea": "groin"
+    },
+    "order": 2,
+    "name": "Restore movement and basic strength",
+    "aim": "Start gentle adductor holds and hip work within the pain limits, with running, jumping and stretching still left out.",
+    "include": [
+      {
+        "quality": "strength",
+        "loadType": "isometric",
+        "muscleGroupId": "adductors",
+        "doseGuidelineIds": [
+          "dose-adductors-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "isolation",
+        "muscleGroupId": "abductors",
+        "doseGuidelineIds": [
+          "dose-abductors-strength"
+        ],
+        "protected": false
+      },
+      {
+        "quality": "strength",
+        "pattern": "hinge",
+        "muscleGroupId": "glutes",
+        "doseGuidelineIds": [
+          "dose-glutes-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric",
+        "stretch"
+      ],
+      "impacts": [
+        "moderate",
+        "high"
+      ],
+      "patterns": [
+        "core"
+      ]
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 7
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-ardern-2016-rts",
+      "src-holmich-1999-groin",
+      "src-weir-2015-doha"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline, and general stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-groin-3",
+    "scope": {
+      "bodyArea": "groin"
+    },
+    "order": 3,
+    "name": "Build capacity",
+    "aim": "Build adductor and hip strength with progressively harder work, with jumping and fast changes of direction still left out.",
+    "include": [
+      {
+        "quality": "strength",
+        "loadType": "isometric",
+        "muscleGroupId": "adductors",
+        "doseGuidelineIds": [
+          "dose-adductors-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "loadType": "dynamic",
+        "pattern": "isolation",
+        "muscleGroupId": "adductors",
+        "doseGuidelineIds": [
+          "dose-adductors-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "hinge",
+        "muscleGroupId": "glutes",
+        "doseGuidelineIds": [
+          "dose-glutes-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-ardern-2016-rts",
+      "src-holmich-1999-groin",
+      "src-weir-2015-doha"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline, and general stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-groin-4",
+    "scope": {
+      "bodyArea": "groin"
+    },
+    "order": 4,
+    "name": "Return to normal activity",
+    "aim": "Return to running, changes of direction and normal training with adductor strength work kept in the week.",
+    "include": [
+      {
+        "quality": "strength",
+        "loadType": "dynamic",
+        "pattern": "isolation",
+        "muscleGroupId": "adductors",
+        "doseGuidelineIds": [
+          "dose-adductors-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "loadType": "isometric",
+        "muscleGroupId": "adductors",
+        "doseGuidelineIds": [
+          "dose-adductors-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "hinge",
+        "muscleGroupId": "glutes",
+        "doseGuidelineIds": [
+          "dose-glutes-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [],
+      "impacts": [],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 2,
+      "afterMax": 2
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 1
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-ardern-2016-rts",
+      "src-holmich-1999-groin",
+      "src-weir-2015-doha"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline, and general stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  }
+]

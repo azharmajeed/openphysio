@@ -1,1 +1,259 @@
-[]
+[
+  {
+    "id": "rehab-foot-1",
+    "scope": {
+      "bodyArea": "foot"
+    },
+    "order": 1,
+    "name": "Settle and keep moving",
+    "aim": "Let a sore foot settle by cutting back running and impact, keeping everyday walking and gentle movement going.",
+    "include": [
+      {
+        "quality": "muscular-endurance",
+        "pattern": "isolation",
+        "muscleGroupId": "tibialis",
+        "doseGuidelineIds": [
+          "dose-tibialis-muscular-endurance"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "tissue-capacity",
+        "loadType": "isometric",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-tissue-capacity"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "moderate",
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 3
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-ardern-2016-rts",
+      "src-martin-2014-heel-pain",
+      "src-rathleff-2015-plantar"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline, and general stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-foot-2",
+    "scope": {
+      "bodyArea": "foot"
+    },
+    "order": 2,
+    "name": "Restore movement and basic strength",
+    "aim": "Start calf and shin strength work and single-leg balance within the pain limits.",
+    "include": [
+      {
+        "quality": "strength",
+        "loadType": "dynamic",
+        "pattern": "isolation",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "loadType": "isometric",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "moderate",
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 7
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-ardern-2016-rts",
+      "src-martin-2014-heel-pain",
+      "src-rathleff-2015-plantar"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline, and general stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-foot-3",
+    "scope": {
+      "bodyArea": "foot"
+    },
+    "order": 3,
+    "name": "Build capacity",
+    "aim": "Raise load on the calf and foot muscles step by step, with jumping still left out.",
+    "include": [
+      {
+        "quality": "strength",
+        "loadType": "dynamic",
+        "pattern": "isolation",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "isolation",
+        "muscleGroupId": "tibialis",
+        "doseGuidelineIds": [
+          "dose-tibialis-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-ardern-2016-rts",
+      "src-martin-2014-heel-pain",
+      "src-rathleff-2015-plantar"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline, and general stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-foot-4",
+    "scope": {
+      "bodyArea": "foot"
+    },
+    "order": 4,
+    "name": "Return to normal activity",
+    "aim": "Return to normal training with calf strength work kept in the week.",
+    "include": [
+      {
+        "quality": "strength",
+        "loadType": "dynamic",
+        "pattern": "isolation",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "loadType": "isometric",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [],
+      "impacts": [],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 2,
+      "afterMax": 2
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 1
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-ardern-2016-rts",
+      "src-martin-2014-heel-pain",
+      "src-rathleff-2015-plantar"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline, and general stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  }
+]
