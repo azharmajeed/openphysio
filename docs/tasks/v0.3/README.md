@@ -1,6 +1,8 @@
 # v0.3 tasks: plans from physio knowledge and AI
 
 > **TP-005 approved ([D-25](../../decisions/D-25.md), 2026-11-29).** Tasks stay Draft until their contract (`docs/tasks/v0.3/<ID>.md`, template section 4) is written; the contract moves a task to Ready.
+>
+> **Ready (contracts written 2026-11-29):** slice 0: [UI1d](UI1d.md), [UI1e](UI1e.md), [UI2c](UI2c.md), [UI2d](UI2d.md), [QA1](../v0.2/QA1.md) (v0.3 addendum), [K20](K20.md), [C20](C20.md), [A10](A10.md). Everything else is Draft.
 
 PRD: PRD-003 v0.3.2 ([D-23](../../decisions/D-23.md), [D-24](../../decisions/D-24.md), [D-25](../../decisions/D-25.md)), AC-1 to AC-22
 Plan: [TP-005](../../tech/TP-005.md)
