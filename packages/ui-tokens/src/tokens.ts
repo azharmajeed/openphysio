@@ -3,50 +3,52 @@
 
 export const colors = {
   "light": {
-    "background": "#f9fafb",
-    "foreground": "#0e1216",
+    "background": "#f2f4f1",
+    "foreground": "#1d2b33",
     "card": "#ffffff",
-    "cardForeground": "#0e1216",
+    "cardForeground": "#1d2b33",
     "popover": "#ffffff",
-    "popoverForeground": "#0e1216",
-    "primary": "#0076cc",
-    "primaryForeground": "#fcfcfc",
-    "secondary": "#eceff2",
-    "secondaryForeground": "#1e2226",
-    "muted": "#eceff2",
-    "mutedForeground": "#5f6469",
-    "accent": "#eceff2",
-    "accentForeground": "#1e2226",
-    "destructive": "#df2225",
-    "border": "#dfe1e4",
-    "input": "#dfe1e4",
-    "ring": "#0076cc",
-    "good": "#007f35",
-    "watch": "#9a6100",
-    "stop": "#df2225"
+    "popoverForeground": "#1d2b33",
+    "primary": "#2346c8",
+    "primaryForeground": "#ffffff",
+    "secondary": "#e6eae6",
+    "secondaryForeground": "#1d2b33",
+    "muted": "#e6eae6",
+    "mutedForeground": "#4a5a62",
+    "accent": "#e6eae6",
+    "accentForeground": "#1d2b33",
+    "destructive": "#c2362f",
+    "border": "#cdd4d0",
+    "input": "#cdd4d0",
+    "ring": "#2346c8",
+    "skin": "#e8c9a4",
+    "good": "#2f7d55",
+    "watch": "#a0610e",
+    "stop": "#c2362f"
   },
   "dark": {
-    "background": "#060709",
-    "foreground": "#f5f5f5",
-    "card": "#121416",
-    "cardForeground": "#f5f5f5",
-    "popover": "#121416",
-    "popoverForeground": "#f5f5f5",
-    "primary": "#30aff8",
-    "primaryForeground": "#060709",
-    "secondary": "#1f2225",
-    "secondaryForeground": "#f5f5f5",
-    "muted": "#1f2225",
-    "mutedForeground": "#9a9fa5",
-    "accent": "#1f2225",
-    "accentForeground": "#f5f5f5",
-    "destructive": "#fc5855",
-    "border": "rgba(255, 255, 255, 0.1)",
-    "input": "rgba(255, 255, 255, 0.15)",
-    "ring": "#30aff8",
-    "good": "#47c86e",
-    "watch": "#f0b135",
-    "stop": "#fc5855"
+    "background": "#121c24",
+    "foreground": "#e4eae6",
+    "card": "#1a2630",
+    "cardForeground": "#e4eae6",
+    "popover": "#1a2630",
+    "popoverForeground": "#e4eae6",
+    "primary": "#7d97ff",
+    "primaryForeground": "#0e1630",
+    "secondary": "#22313c",
+    "secondaryForeground": "#e4eae6",
+    "muted": "#22313c",
+    "mutedForeground": "#9daab0",
+    "accent": "#22313c",
+    "accentForeground": "#e4eae6",
+    "destructive": "#f0776e",
+    "border": "#2c3b46",
+    "input": "#2c3b46",
+    "ring": "#7d97ff",
+    "skin": "#c9a47a",
+    "good": "#62c08e",
+    "watch": "#e0a64a",
+    "stop": "#f0776e"
   }
 } as const;
 
@@ -77,33 +79,56 @@ export const sessionTypeColors = {
 } as const;
 
 export const spacing = {
-  "0": 0,
   "1": 4,
   "2": 8,
   "3": 12,
   "4": 16,
   "5": 20,
-  "6": 24,
-  "8": 32,
-  "10": 40,
-  "12": 48
+  "7": 28,
+  "10": 40
 } as const;
-export const fontSize = {
-  "xs": 12,
-  "sm": 14,
-  "base": 16,
-  "lg": 18,
-  "xl": 20,
-  "2xl": 24,
-  "3xl": 30,
-  "display": 40
+/** Type scale: [size, line height] in px. Display roles use the condensed face. */
+export const type = {
+  "caption": [
+    13,
+    18
+  ],
+  "body": [
+    15,
+    22
+  ],
+  "body-large": [
+    17,
+    24
+  ],
+  "title": [
+    22,
+    26
+  ],
+  "screen-title": [
+    30,
+    32
+  ],
+  "metric": [
+    44,
+    44
+  ],
+  "counter": [
+    72,
+    68
+  ]
 } as const;
 export const radius = {
   "base": 12,
   "sm": 8,
   "md": 10,
   "lg": 12,
-  "xl": 16
+  "xl": 16,
+  "media": 20,
+  "sheet": 24,
+  "button": 14,
+  "chip": 10,
+  "row": 0
 } as const;
 export const duration = {
   "fast": 120,

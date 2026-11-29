@@ -1,5 +1,7 @@
 import { useRouter } from "expo-router";
-import { Plus, RefreshCw } from "lucide-react-native";
+import { colors } from "@openphysio/ui-tokens";
+import { Uniwind, useUniwind } from "uniwind";
+import { Mic, Plus, RefreshCw } from "lucide-react-native";
 import { useState, type ReactNode } from "react";
 import { ScrollView, View } from "react-native";
 import { EmptyState, ErrorState } from "@/components/EmptyState";
@@ -33,6 +35,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 /** Dev-only: every base component in its states (linked from Settings when __DEV__). */
 export default function Gallery() {
   const router = useRouter();
+  const { theme } = useUniwind();
   const [on, setOn] = useState(true);
   const [seg, setSeg] = useState("week");
   const [tab, setTab] = useState("a");
@@ -48,7 +51,27 @@ export default function Gallery() {
 
   return (
     <ScrollView className="bg-background" contentContainerClassName="gap-6 p-4 pb-12">
-      <Section title="Buttons (sm 32, md 40, lg 48)">
+      <Section title="Theme (gallery only)">
+        <Button variant="quiet" onPress={() => Uniwind.setTheme(theme === "dark" ? "light" : "dark")}>
+          <Text>Switch to {theme === "dark" ? "light" : "dark"}</Text>
+        </Button>
+      </Section>
+
+      <Section title="Type scale">
+        <View className="gap-2">
+          <Text variant="caption">Caption 13/18 - Source: Cochrane 2020</Text>
+          <Text variant="body">Body 15/22 - Keep the knee tracking over your toes.</Text>
+          <Text variant="body-large">Body large 17/24 - Goblet squat</Text>
+          <Text variant="title">Title 22/26 - Single-leg Romanian deadlift</Text>
+          <Text variant="screen-title">Screen title 30/32</Text>
+          <Text variant="metric">0123456789 44</Text>
+          <Text variant="counter">72</Text>
+        </View>
+      </Section>
+
+      <Section title="Buttons (primary and quiet 52, lg 48, md 40, sm 32)">
+        <Button variant="primary" size="xl"><Text>Start session</Text></Button>
+        <Button variant="quiet" size="xl"><Text>Add to routine</Text></Button>
         <View className="flex-row flex-wrap items-center gap-2">
           <Button size="sm"><Text>Small</Text></Button>
           <Button><Text>Medium</Text></Button>
@@ -98,6 +121,10 @@ export default function Gallery() {
       </Section>
 
       <Section title="Input / Switch">
+        <View className="justify-center">
+          <Input placeholder="Ask or search" />
+          <View className="absolute right-3"><Mic size={20} color={colors[theme].foreground} /></View>
+        </View>
         <Input placeholder="Server URL" />
         <Input placeholder="Disabled" editable={false} />
         <View className="flex-row items-center gap-3">
@@ -107,10 +134,10 @@ export default function Gallery() {
       </Section>
 
       <Section title="Segmented control (toggle group)">
-        <ToggleGroup type="single" value={seg} onValueChange={(v) => v && setSeg(v)} variant="outline">
-          <ToggleGroupItem value="week" isFirst><Text>Week</Text></ToggleGroupItem>
+        <ToggleGroup type="single" value={seg} onValueChange={(v) => v && setSeg(v)}>
+          <ToggleGroupItem value="week"><Text>Week</Text></ToggleGroupItem>
           <ToggleGroupItem value="month"><Text>Month</Text></ToggleGroupItem>
-          <ToggleGroupItem value="year" isLast><Text>Year</Text></ToggleGroupItem>
+          <ToggleGroupItem value="year"><Text>Year</Text></ToggleGroupItem>
         </ToggleGroup>
       </Section>
 
@@ -130,6 +157,8 @@ export default function Gallery() {
           <Badge><Text>Default</Text></Badge>
           <Badge variant="secondary"><Text>Secondary</Text></Badge>
           <Badge variant="outline"><Text>Outline</Text></Badge>
+          <Badge variant="rehab"><Text>Rehab</Text></Badge>
+          <Badge variant="source"><Text>Source: grade B</Text></Badge>
           <Avatar alt="Azhar"><AvatarFallback><Text>AM</Text></AvatarFallback></Avatar>
         </View>
         <Separator />

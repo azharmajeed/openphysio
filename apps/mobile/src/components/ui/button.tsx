@@ -5,7 +5,7 @@ import { Platform, Pressable } from 'react-native';
 
 const buttonVariants = cva(
   cn(
-    'group shrink-0 flex-row items-center justify-center gap-2 rounded-md shadow-none',
+    'group shrink-0 flex-row items-center justify-center gap-2 rounded-button shadow-none',
     Platform.select({
       web: "focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive whitespace-nowrap outline-none transition-all focus-visible:ring-[3px] disabled:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
     })
@@ -38,11 +38,20 @@ const buttonVariants = cva(
           Platform.select({ web: 'hover:bg-accent dark:hover:bg-accent/50' })
         ),
         link: '',
+        primary: cn(
+          'bg-primary active:bg-primary/90',
+          Platform.select({ web: 'hover:bg-primary/90' })
+        ),
+        quiet: cn(
+          'border-border bg-card active:bg-muted border',
+          Platform.select({ web: 'hover:bg-muted' })
+        ),
       },
       size: {
         default: cn('h-10 px-4 py-2', Platform.select({ web: 'has-[>svg]:px-3' })),
-        sm: cn('h-8 gap-1.5 rounded-md px-3', Platform.select({ web: 'has-[>svg]:px-2.5' })),
-        lg: cn('h-12 rounded-md px-6', Platform.select({ web: 'has-[>svg]:px-4' })),
+        xl: cn('h-[52px] px-6', Platform.select({ web: 'has-[>svg]:px-4' })),
+        sm: cn('h-8 gap-1.5 rounded-button px-3', Platform.select({ web: 'has-[>svg]:px-2.5' })),
+        lg: cn('h-12 rounded-button px-6', Platform.select({ web: 'has-[>svg]:px-4' })),
         icon: 'h-10 w-10',
       },
     },
@@ -55,7 +64,7 @@ const buttonVariants = cva(
 
 const buttonTextVariants = cva(
   cn(
-    'text-foreground text-sm font-medium',
+    'text-foreground font-body-medium text-sm',
     Platform.select({ web: 'pointer-events-none transition-colors' })
   ),
   {
@@ -69,6 +78,8 @@ const buttonTextVariants = cva(
         ),
         secondary: 'text-secondary-foreground',
         ghost: 'group-active:text-accent-foreground',
+        primary: 'text-primary-foreground',
+        quiet: 'text-foreground',
         link: cn(
           'text-primary group-active:underline',
           Platform.select({ web: 'underline-offset-4 hover:underline group-hover:underline' })
@@ -78,6 +89,7 @@ const buttonTextVariants = cva(
         default: '',
         sm: '',
         lg: '',
+        xl: 'text-[17px]',
         icon: '',
       },
     },
