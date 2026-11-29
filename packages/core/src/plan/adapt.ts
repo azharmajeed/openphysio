@@ -1,6 +1,6 @@
 import { painAdvice, spikeGuard, type SpikeMetric } from "../safety/index.ts";
 import type { BodyArea, PainKind } from "../types/index.ts";
-import type { PlanExercise, PlanHistory, PlanItem, PlannedSessionRow } from "./generate.ts";
+import { LEGACY_SPIKE, type PlanExercise, type PlanHistory, type PlanItem, type PlannedSessionRow } from "./generate.ts";
 
 /**
  * Every threshold the weekly adaptation uses. Tuning defaults, not clinical limits:
@@ -224,7 +224,7 @@ function grow(i: PlanItem, all: PlanItem[], input: AdaptInput, date: string): Pl
   const c = ADAPT_CONFIG;
   const at = Date.parse(`${date}T12:00:00Z`);
   const capped = (metric: SpikeMetric, planned: number, history: { at: number; value: number }[]) =>
-    spikeGuard({ metric, planned, history, now: at, starter: 0 }).capped;
+    spikeGuard({ metric, planned, history, now: at, starter: 0, ...LEGACY_SPIKE }).capped;
   if (i.distanceM) {
     const amount = Math.round(i.amount * c.progressRunRatio);
     const m = (i.distanceM * amount) / i.amount;

@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import type { BodyArea, InjuryStatus, PainKind } from "../types/index.ts";
 import { filterForInjuries } from "./injury-filter.ts";
-import { SPIKE_WINDOW_MS, spikeGuard } from "./spike-guard.ts";
+import { spikeGuard } from "./spike-guard.ts";
 import { painAdvice } from "./pain-monitor.ts";
 
 const ex = (id: string, avoidIf: BodyArea[]) => ({ id, avoidIf });
@@ -35,7 +35,8 @@ describe("filterForInjuries", () => {
 
 describe("spikeGuard", () => {
   const now = 100 * 86_400_000;
-  const base = { metric: "run_distance_m" as const, now, starter: 2000 };
+  const SPIKE_WINDOW_MS = 30 * 86_400_000;
+  const base = { metric: "run_distance_m" as const, now, starter: 2000, maxRatio: 1.1, windowDays: 30 };
   const h = (value: number, ageMs = 0) => [{ at: now - ageMs, value }];
 
   test("exactly 10% over is allowed", () => {
@@ -45,7 +46,7 @@ describe("spikeGuard", () => {
   test("just over 10% is capped", () => {
     const r = spikeGuard({ ...base, planned: 11001, history: h(10000) });
     expect(r).toMatchObject({ value: 11000, capped: true });
-    expect(r.reason).toContain("1.10 x 10000");
+    expect(r.reason).toContain("1.1 x 10000");
   });
   test("uses largest value, not latest", () => {
     const history = [...h(10000, 5 * 86_400_000), ...h(4000, 1)];
@@ -65,11 +66,11 @@ describe("spikeGuard", () => {
     expect(spikeGuard({ ...base, planned: 5000, history: h(0) }).value).toBe(2000);
   });
   test("foot contacts floor to whole numbers", () => {
-    const r = spikeGuard({ metric: "foot_contacts", now, starter: 20, planned: 100, history: h(25) });
+    const r = spikeGuard({ ...base, metric: "foot_contacts", starter: 20, planned: 100, history: h(25) });
     expect(r.value).toBe(27); // 27.5 -> 27
   });
   test("hard sets: 1.1 x 30 is exactly 33 despite float error", () => {
-    const r = spikeGuard({ metric: "hard_sets", now, starter: 4, planned: 33, history: h(30) });
+    const r = spikeGuard({ ...base, metric: "hard_sets", starter: 4, planned: 33, history: h(30) });
     expect(r).toMatchObject({ value: 33, capped: false });
   });
   test("cites sources", () => {

@@ -1,5 +1,5 @@
 import { newRow } from "../db/row.ts";
-import { filterForInjuries, spikeGuard, SPIKE_WINDOW_MS } from "../safety/index.ts";
+import { filterForInjuries, spikeGuard } from "../safety/index.ts";
 import type { NutritionGoal } from "../nutrition/index.ts";
 import type {
   BodyArea,
@@ -168,6 +168,12 @@ export const PLAN_CONFIG = {
   restSourceId: "src-ioc-load-2016",
 } as const;
 const DAY_MS = 86_400_000;
+/**
+ * Legacy spike limit for the old generator and adapter, until C22 and C23 read it from LoadLimit records.
+ * New code must not use it.
+ */
+export const LEGACY_SPIKE = { maxRatio: 1.1, windowDays: 30 } as const;
+const SPIKE_WINDOW_MS = LEGACY_SPIKE.windowDays * DAY_MS;
 const DAYS = [0, 1, 2, 3, 4, 5, 6];
 
 const minToM = (min: number) => (min * 1000) / RUN_PACE_MIN_PER_KM;
@@ -457,6 +463,7 @@ export function generateBlock(input: GenerateBlockInput): PlanBlockResult {
       items.reduce((n, i) => n + (i.muscles.includes(m) ? i.sets : 0), 0);
     for (const m of new Set(items.flatMap((i) => i.muscles))) {
       const g = spikeGuard({
+        ...LEGACY_SPIKE,
         metric: "hard_sets",
         planned: total(m),
         history: sets[m] ?? [],
@@ -485,6 +492,7 @@ export function generateBlock(input: GenerateBlockInput): PlanBlockResult {
     const e = pickFor(staged(cands(d, dow), noRunHistory, w), d.id, w, new Set());
     if (!e) return undefined;
     const g = spikeGuard({
+        ...LEGACY_SPIKE,
       metric: "run_distance_m",
       planned: minToM(desiredMin),
       history: weekRuns,
@@ -513,6 +521,7 @@ export function generateBlock(input: GenerateBlockInput): PlanBlockResult {
     const deload = w === DELOAD_WEEK;
     const desired = Math.floor(PLYO_START_CONTACTS * 1.1 ** Math.min(w, 2) * (deload ? DELOAD : 1));
     const g = spikeGuard({
+        ...LEGACY_SPIKE,
       metric: "foot_contacts",
       planned: desired,
       history: plyo,

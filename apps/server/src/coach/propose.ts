@@ -3,6 +3,7 @@ import {
   buildHistory,
   filterForInjuries,
   injury,
+  LEGACY_SPIKE,
   plannedSession,
   RUN_PACE_MIN_PER_KM,
   setLog,
@@ -90,7 +91,7 @@ function spike(db: BetterSQLite3Database, now: number, items: PlanItem[], old: P
   }
   for (const c of checks) {
     if (c.planned <= c.before) continue;
-    const r = spikeGuard({ metric: c.metric, planned: c.planned, history: c.hist, now, starter: c.starter });
+    const r = spikeGuard({ metric: c.metric, planned: c.planned, history: c.hist, now, starter: c.starter, ...LEGACY_SPIKE });
     if (!r.capped) continue;
     const max = Math.max(0, ...c.hist.map((x) => x.value));
     return max > 0
