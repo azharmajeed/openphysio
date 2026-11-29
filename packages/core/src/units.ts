@@ -7,3 +7,6 @@ export const SECONDS_PER_MINUTE = 60;
 export const METERS_PER_KM = 1000;
 /** Guards float error when flooring (e.g. 1.1 * 30). */
 export const FLOAT_EPSILON = 1e-9;
+export const MS_PER_SECOND = 1000;
+export const PERCENT = 100;
+export const RAD_TO_DEG = 180 / Math.PI;
