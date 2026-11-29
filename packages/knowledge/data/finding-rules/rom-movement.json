@@ -1,1 +1,1025 @@
-[]
+[
+  {
+    "id": "finding-ankle-dorsiflexion-wall-below-band",
+    "scope": {
+      "testId": "test-ankle-dorsiflexion-wall"
+    },
+    "when": "below-band",
+    "label": "Limited ankle dorsiflexion",
+    "meaning": "Your ankle does not bend forward as far as most people's. This can make squats, lunges and running feel tight and push the knees or hips to compensate.",
+    "implies": [
+      {
+        "quality": "mobility",
+        "weight": 0.6,
+        "bodyArea": "ankle"
+      }
+    ],
+    "park": [
+      "open-flare"
+    ],
+    "sourceIds": [
+      "src-bennell-1998-wblt",
+      "src-powden-2015-wblt",
+      "src-hoch-2011-wblt-asymmetry"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-ankle-dorsiflexion-wall-asymmetric",
+    "scope": {
+      "testId": "test-ankle-dorsiflexion-wall"
+    },
+    "when": "asymmetric",
+    "label": "Ankle dorsiflexion differs side to side",
+    "meaning": "One ankle bends forward noticeably less than the other. The tighter side is a sensible place to start.",
+    "implies": [
+      {
+        "quality": "mobility",
+        "weight": 0.5,
+        "bodyArea": "ankle"
+      }
+    ],
+    "park": [
+      "open-flare"
+    ],
+    "sourceIds": [
+      "src-bennell-1998-wblt",
+      "src-powden-2015-wblt",
+      "src-hoch-2011-wblt-asymmetry"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-ankle-dorsiflexion-wall-painful",
+    "scope": {
+      "testId": "test-ankle-dorsiflexion-wall"
+    },
+    "when": "painful",
+    "label": "Ankle pain on the lunge",
+    "meaning": "The test brought on pain, so the app stops measuring this and treats the area with care. If it keeps happening or is getting worse, it is worth having a physio look at it.",
+    "implies": [
+      {
+        "quality": "tissue-capacity",
+        "weight": 0.4,
+        "bodyArea": "ankle"
+      }
+    ],
+    "park": [
+      "open-flare",
+      "pain-on-test"
+    ],
+    "sourceIds": [
+      "src-bennell-1998-wblt",
+      "src-powden-2015-wblt",
+      "src-hoch-2011-wblt-asymmetry"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: shared wording for a painful test; the pain level that stops each test is on the test record."
+    }
+  },
+  {
+    "id": "finding-hip-flexion-below-band",
+    "scope": {
+      "testId": "test-hip-flexion"
+    },
+    "when": "below-band",
+    "label": "Limited hip flexion",
+    "meaning": "Your hip does not fold up as far as is typical. Deep squats, lunges and some running positions may feel blocked or pinchy.",
+    "implies": [
+      {
+        "quality": "mobility",
+        "weight": 0.5,
+        "bodyArea": "hip"
+      }
+    ],
+    "park": [
+      "open-flare"
+    ],
+    "sourceIds": [
+      "src-roach-miles-1991-hip-rom",
+      "src-boone-azen-1979-rom"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-hip-flexion-asymmetric",
+    "scope": {
+      "testId": "test-hip-flexion"
+    },
+    "when": "asymmetric",
+    "label": "Hip flexion differs side to side",
+    "meaning": "One hip folds up noticeably less than the other.",
+    "implies": [
+      {
+        "quality": "mobility",
+        "weight": 0.4,
+        "bodyArea": "hip"
+      }
+    ],
+    "park": [
+      "open-flare"
+    ],
+    "sourceIds": [
+      "src-roach-miles-1991-hip-rom",
+      "src-boone-azen-1979-rom"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-hip-flexion-painful",
+    "scope": {
+      "testId": "test-hip-flexion"
+    },
+    "when": "painful",
+    "label": "Hip or groin pain on hip flexion",
+    "meaning": "The test brought on pain, so the app stops measuring this and treats the area with care. If it keeps happening or is getting worse, it is worth having a physio look at it.",
+    "implies": [
+      {
+        "quality": "tissue-capacity",
+        "weight": 0.4,
+        "bodyArea": "hip"
+      }
+    ],
+    "park": [
+      "open-flare",
+      "pain-on-test"
+    ],
+    "sourceIds": [
+      "src-roach-miles-1991-hip-rom",
+      "src-boone-azen-1979-rom"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: shared wording for a painful test; the pain level that stops each test is on the test record."
+    }
+  },
+  {
+    "id": "finding-hip-internal-rotation-below-band",
+    "scope": {
+      "testId": "test-hip-internal-rotation"
+    },
+    "when": "below-band",
+    "label": "Limited hip rotation",
+    "meaning": "Your hip turns inward less than is typical. This can limit deep squats and change how the knees track.",
+    "implies": [
+      {
+        "quality": "mobility",
+        "weight": 0.5,
+        "bodyArea": "hip"
+      }
+    ],
+    "park": [
+      "open-flare"
+    ],
+    "sourceIds": [
+      "src-roach-miles-1991-hip-rom",
+      "src-boone-azen-1979-rom"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-hip-internal-rotation-asymmetric",
+    "scope": {
+      "testId": "test-hip-internal-rotation"
+    },
+    "when": "asymmetric",
+    "label": "Hip rotation differs side to side",
+    "meaning": "One hip turns inward noticeably less than the other.",
+    "implies": [
+      {
+        "quality": "mobility",
+        "weight": 0.4,
+        "bodyArea": "hip"
+      }
+    ],
+    "park": [
+      "open-flare"
+    ],
+    "sourceIds": [
+      "src-roach-miles-1991-hip-rom",
+      "src-boone-azen-1979-rom"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-hip-internal-rotation-painful",
+    "scope": {
+      "testId": "test-hip-internal-rotation"
+    },
+    "when": "painful",
+    "label": "Hip pain on rotation",
+    "meaning": "The test brought on pain, so the app stops measuring this and treats the area with care. If it keeps happening or is getting worse, it is worth having a physio look at it.",
+    "implies": [
+      {
+        "quality": "tissue-capacity",
+        "weight": 0.4,
+        "bodyArea": "hip"
+      }
+    ],
+    "park": [
+      "open-flare",
+      "pain-on-test"
+    ],
+    "sourceIds": [
+      "src-roach-miles-1991-hip-rom",
+      "src-boone-azen-1979-rom"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: shared wording for a painful test; the pain level that stops each test is on the test record."
+    }
+  },
+  {
+    "id": "finding-straight-leg-raise-below-band",
+    "scope": {
+      "testId": "test-straight-leg-raise"
+    },
+    "when": "below-band",
+    "label": "Tight hamstrings on the leg raise",
+    "meaning": "Your leg lifts less than is typical, which usually means the back of the thigh is tight. It can limit hinging and running stride.",
+    "implies": [
+      {
+        "quality": "mobility",
+        "weight": 0.5,
+        "bodyArea": "hamstring"
+      }
+    ],
+    "park": [
+      "open-flare"
+    ],
+    "sourceIds": [
+      "src-davis-2008-hamstring"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-straight-leg-raise-asymmetric",
+    "scope": {
+      "testId": "test-straight-leg-raise"
+    },
+    "when": "asymmetric",
+    "label": "Leg raise differs side to side",
+    "meaning": "One leg lifts noticeably less than the other.",
+    "implies": [
+      {
+        "quality": "mobility",
+        "weight": 0.4,
+        "bodyArea": "hamstring"
+      }
+    ],
+    "park": [
+      "open-flare"
+    ],
+    "sourceIds": [
+      "src-davis-2008-hamstring"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-straight-leg-raise-painful",
+    "scope": {
+      "testId": "test-straight-leg-raise"
+    },
+    "when": "painful",
+    "label": "Pain on the leg raise",
+    "meaning": "The test brought on pain, so the app stops measuring this and treats the area with care. If it keeps happening or is getting worse, it is worth having a physio look at it.",
+    "implies": [
+      {
+        "quality": "tissue-capacity",
+        "weight": 0.4,
+        "bodyArea": "hamstring"
+      }
+    ],
+    "park": [
+      "open-flare",
+      "pain-on-test"
+    ],
+    "sourceIds": [
+      "src-davis-2008-hamstring"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: shared wording for a painful test; the pain level that stops each test is on the test record."
+    }
+  },
+  {
+    "id": "finding-thomas-asymmetric",
+    "scope": {
+      "testId": "test-thomas"
+    },
+    "when": "asymmetric",
+    "label": "Hip flexors tighter on one side",
+    "meaning": "The hanging thigh on one side sits higher than the other, which often means the muscles at the front of that hip are tighter. Sitting a lot can do this.",
+    "implies": [
+      {
+        "quality": "mobility",
+        "weight": 0.4,
+        "bodyArea": "hip",
+        "muscleGroupId": "hip_flexors"
+      }
+    ],
+    "park": [
+      "open-flare"
+    ],
+    "sourceIds": [
+      "src-eimiller-2024-thomas"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-thomas-painful",
+    "scope": {
+      "testId": "test-thomas"
+    },
+    "when": "painful",
+    "label": "Hip or back pain on the Thomas test",
+    "meaning": "The test brought on pain, so the app stops measuring this and treats the area with care. If it keeps happening or is getting worse, it is worth having a physio look at it.",
+    "implies": [
+      {
+        "quality": "tissue-capacity",
+        "weight": 0.4,
+        "bodyArea": "hip"
+      }
+    ],
+    "park": [
+      "open-flare",
+      "pain-on-test"
+    ],
+    "sourceIds": [
+      "src-eimiller-2024-thomas"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: shared wording for a painful test; the pain level that stops each test is on the test record."
+    }
+  },
+  {
+    "id": "finding-thoracic-rotation-asymmetric",
+    "scope": {
+      "testId": "test-thoracic-rotation"
+    },
+    "when": "asymmetric",
+    "label": "Upper back turns less to one side",
+    "meaning": "Your upper back rotates noticeably less in one direction. That can load the lower back or shoulder when you twist or throw.",
+    "implies": [
+      {
+        "quality": "mobility",
+        "weight": 0.4,
+        "bodyArea": "upper_back"
+      }
+    ],
+    "park": [
+      "open-flare"
+    ],
+    "sourceIds": [
+      "src-johnson-2012-thoracic-rotation"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-thoracic-rotation-painful",
+    "scope": {
+      "testId": "test-thoracic-rotation"
+    },
+    "when": "painful",
+    "label": "Back or shoulder pain on the open book",
+    "meaning": "The test brought on pain, so the app stops measuring this and treats the area with care. If it keeps happening or is getting worse, it is worth having a physio look at it.",
+    "implies": [
+      {
+        "quality": "tissue-capacity",
+        "weight": 0.4,
+        "bodyArea": "upper_back"
+      }
+    ],
+    "park": [
+      "open-flare",
+      "pain-on-test"
+    ],
+    "sourceIds": [
+      "src-johnson-2012-thoracic-rotation"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: shared wording for a painful test; the pain level that stops each test is on the test record."
+    }
+  },
+  {
+    "id": "finding-shoulder-flexion-below-band",
+    "scope": {
+      "testId": "test-shoulder-flexion"
+    },
+    "when": "below-band",
+    "label": "Limited overhead shoulder movement",
+    "meaning": "Your arm does not reach as far overhead as is typical. Overhead presses and pull-ups may pinch or make the back arch to compensate.",
+    "implies": [
+      {
+        "quality": "mobility",
+        "weight": 0.5,
+        "bodyArea": "shoulder"
+      }
+    ],
+    "park": [
+      "open-flare"
+    ],
+    "sourceIds": [
+      "src-boone-azen-1979-rom",
+      "src-vandenhoorn-2025-shoulder-camera"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-shoulder-flexion-asymmetric",
+    "scope": {
+      "testId": "test-shoulder-flexion"
+    },
+    "when": "asymmetric",
+    "label": "Overhead reach differs side to side",
+    "meaning": "One arm reaches overhead noticeably less than the other.",
+    "implies": [
+      {
+        "quality": "mobility",
+        "weight": 0.4,
+        "bodyArea": "shoulder"
+      }
+    ],
+    "park": [
+      "open-flare"
+    ],
+    "sourceIds": [
+      "src-boone-azen-1979-rom",
+      "src-vandenhoorn-2025-shoulder-camera"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-shoulder-flexion-painful",
+    "scope": {
+      "testId": "test-shoulder-flexion"
+    },
+    "when": "painful",
+    "label": "Shoulder pain overhead",
+    "meaning": "The test brought on pain, so the app stops measuring this and treats the area with care. If it keeps happening or is getting worse, it is worth having a physio look at it.",
+    "implies": [
+      {
+        "quality": "tissue-capacity",
+        "weight": 0.4,
+        "bodyArea": "shoulder"
+      }
+    ],
+    "park": [
+      "open-flare",
+      "pain-on-test"
+    ],
+    "sourceIds": [
+      "src-boone-azen-1979-rom",
+      "src-vandenhoorn-2025-shoulder-camera"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: shared wording for a painful test; the pain level that stops each test is on the test record."
+    }
+  },
+  {
+    "id": "finding-shoulder-rotation-below-band",
+    "scope": {
+      "testId": "test-shoulder-rotation"
+    },
+    "when": "below-band",
+    "label": "Limited shoulder rotation",
+    "meaning": "Your forearm does not rotate up as far as is typical. Overhead and throwing positions may feel tight.",
+    "implies": [
+      {
+        "quality": "mobility",
+        "weight": 0.5,
+        "bodyArea": "shoulder"
+      }
+    ],
+    "park": [
+      "open-flare"
+    ],
+    "sourceIds": [
+      "src-boone-azen-1979-rom",
+      "src-vandenhoorn-2025-shoulder-camera"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-shoulder-rotation-asymmetric",
+    "scope": {
+      "testId": "test-shoulder-rotation"
+    },
+    "when": "asymmetric",
+    "label": "Shoulder rotation differs side to side",
+    "meaning": "One shoulder rotates noticeably less than the other.",
+    "implies": [
+      {
+        "quality": "mobility",
+        "weight": 0.4,
+        "bodyArea": "shoulder"
+      }
+    ],
+    "park": [
+      "open-flare"
+    ],
+    "sourceIds": [
+      "src-boone-azen-1979-rom",
+      "src-vandenhoorn-2025-shoulder-camera"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-shoulder-rotation-painful",
+    "scope": {
+      "testId": "test-shoulder-rotation"
+    },
+    "when": "painful",
+    "label": "Shoulder pain on rotation",
+    "meaning": "The test brought on pain, so the app stops measuring this and treats the area with care. If it keeps happening or is getting worse, it is worth having a physio look at it.",
+    "implies": [
+      {
+        "quality": "tissue-capacity",
+        "weight": 0.4,
+        "bodyArea": "shoulder"
+      }
+    ],
+    "park": [
+      "open-flare",
+      "pain-on-test"
+    ],
+    "sourceIds": [
+      "src-boone-azen-1979-rom",
+      "src-vandenhoorn-2025-shoulder-camera"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: shared wording for a painful test; the pain level that stops each test is on the test record."
+    }
+  },
+  {
+    "id": "finding-bodyweight-squat-above-band",
+    "scope": {
+      "testId": "test-bodyweight-squat"
+    },
+    "when": "above-band",
+    "label": "Shallow squat",
+    "meaning": "You stop higher than level thighs. Tight ankles or hips, or simply not being used to the movement, often show up this way.",
+    "implies": [
+      {
+        "quality": "mobility",
+        "weight": 0.3,
+        "bodyArea": "ankle"
+      },
+      {
+        "quality": "mobility",
+        "weight": 0.3,
+        "bodyArea": "hip"
+      },
+      {
+        "quality": "strength",
+        "weight": 0.2,
+        "muscleGroupId": "glutes"
+      }
+    ],
+    "park": [
+      "open-flare",
+      "pain-on-test"
+    ],
+    "sourceIds": [
+      "src-macrum-2012-squat-dorsiflexion",
+      "src-yue-2026-blazepose-knee"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-bodyweight-squat-painful",
+    "scope": {
+      "testId": "test-bodyweight-squat"
+    },
+    "when": "painful",
+    "label": "Pain during the squat",
+    "meaning": "The test brought on pain, so the app stops measuring this and treats the area with care. If it keeps happening or is getting worse, it is worth having a physio look at it.",
+    "implies": [
+      {
+        "quality": "tissue-capacity",
+        "weight": 0.4,
+        "bodyArea": "knee"
+      }
+    ],
+    "park": [
+      "open-flare",
+      "pain-on-test"
+    ],
+    "sourceIds": [
+      "src-macrum-2012-squat-dorsiflexion",
+      "src-yue-2026-blazepose-knee"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: shared wording for a painful test; the pain level that stops each test is on the test record."
+    }
+  },
+  {
+    "id": "finding-single-leg-squat-below-band",
+    "scope": {
+      "testId": "test-single-leg-squat"
+    },
+    "when": "below-band",
+    "label": "Knee drifts inward on one leg",
+    "meaning": "Your knee falls inward as you squat on one leg. This often goes with weaker hip muscles on the outside and is a common focus for knee care.",
+    "implies": [
+      {
+        "quality": "strength",
+        "weight": 0.5,
+        "muscleGroupId": "abductors"
+      },
+      {
+        "quality": "strength",
+        "weight": 0.4,
+        "muscleGroupId": "glutes"
+      }
+    ],
+    "park": [
+      "open-flare",
+      "pain-on-test"
+    ],
+    "sourceIds": [
+      "src-ugalde-2015-single-leg-squat",
+      "src-crossley-2011-single-leg-squat"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-single-leg-squat-asymmetric",
+    "scope": {
+      "testId": "test-single-leg-squat"
+    },
+    "when": "asymmetric",
+    "label": "Single-leg control differs side to side",
+    "meaning": "One leg controls the squat noticeably better than the other.",
+    "implies": [
+      {
+        "quality": "strength",
+        "weight": 0.4,
+        "muscleGroupId": "glutes"
+      }
+    ],
+    "park": [
+      "open-flare",
+      "pain-on-test"
+    ],
+    "sourceIds": [
+      "src-ugalde-2015-single-leg-squat",
+      "src-crossley-2011-single-leg-squat"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-single-leg-squat-painful",
+    "scope": {
+      "testId": "test-single-leg-squat"
+    },
+    "when": "painful",
+    "label": "Pain during the single-leg squat",
+    "meaning": "The test brought on pain, so the app stops measuring this and treats the area with care. If it keeps happening or is getting worse, it is worth having a physio look at it.",
+    "implies": [
+      {
+        "quality": "tissue-capacity",
+        "weight": 0.4,
+        "bodyArea": "knee"
+      }
+    ],
+    "park": [
+      "open-flare",
+      "pain-on-test"
+    ],
+    "sourceIds": [
+      "src-ugalde-2015-single-leg-squat",
+      "src-crossley-2011-single-leg-squat"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: shared wording for a painful test; the pain level that stops each test is on the test record."
+    }
+  },
+  {
+    "id": "finding-split-squat-asymmetric",
+    "scope": {
+      "testId": "test-split-squat"
+    },
+    "when": "asymmetric",
+    "label": "Split squat depth differs side to side",
+    "meaning": "You go noticeably lower with one front leg than the other. The weaker or tighter side is worth working first.",
+    "implies": [
+      {
+        "quality": "strength",
+        "weight": 0.3,
+        "muscleGroupId": "quads"
+      },
+      {
+        "quality": "strength",
+        "weight": 0.3,
+        "muscleGroupId": "glutes"
+      }
+    ],
+    "park": [
+      "open-flare",
+      "pain-on-test"
+    ],
+    "sourceIds": [
+      "src-yue-2026-blazepose-knee",
+      "src-crossley-2011-single-leg-squat"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-split-squat-painful",
+    "scope": {
+      "testId": "test-split-squat"
+    },
+    "when": "painful",
+    "label": "Pain during the split squat",
+    "meaning": "The test brought on pain, so the app stops measuring this and treats the area with care. If it keeps happening or is getting worse, it is worth having a physio look at it.",
+    "implies": [
+      {
+        "quality": "tissue-capacity",
+        "weight": 0.4,
+        "bodyArea": "knee"
+      }
+    ],
+    "park": [
+      "open-flare",
+      "pain-on-test"
+    ],
+    "sourceIds": [
+      "src-yue-2026-blazepose-knee",
+      "src-crossley-2011-single-leg-squat"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: shared wording for a painful test; the pain level that stops each test is on the test record."
+    }
+  },
+  {
+    "id": "finding-hip-hinge-painful",
+    "scope": {
+      "testId": "test-hip-hinge"
+    },
+    "when": "painful",
+    "label": "Back or hip pain on the hinge",
+    "meaning": "The test brought on pain, so the app stops measuring this and treats the area with care. If it keeps happening or is getting worse, it is worth having a physio look at it.",
+    "implies": [
+      {
+        "quality": "tissue-capacity",
+        "weight": 0.4,
+        "bodyArea": "lower_back"
+      }
+    ],
+    "park": [
+      "open-flare",
+      "pain-on-test"
+    ],
+    "sourceIds": [
+      "src-yue-2026-blazepose-knee",
+      "src-sabo-2024-vision-goniometry"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: shared wording for a painful test; the pain level that stops each test is on the test record."
+    }
+  },
+  {
+    "id": "finding-pushup-form-below-band",
+    "scope": {
+      "testId": "test-pushup-form"
+    },
+    "when": "below-band",
+    "label": "Body line sags or folds in the push-up",
+    "meaning": "Your hips drop or rise away from a straight line. Trunk and shoulder control may be the limit, not arm strength.",
+    "implies": [
+      {
+        "quality": "strength",
+        "weight": 0.4,
+        "muscleGroupId": "abdominals"
+      },
+      {
+        "quality": "strength",
+        "weight": 0.2,
+        "muscleGroupId": "shoulders"
+      }
+    ],
+    "park": [
+      "open-flare",
+      "pain-on-test"
+    ],
+    "sourceIds": [
+      "src-yue-2026-blazepose-knee"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-pushup-form-painful",
+    "scope": {
+      "testId": "test-pushup-form"
+    },
+    "when": "painful",
+    "label": "Pain during the push-up",
+    "meaning": "The test brought on pain, so the app stops measuring this and treats the area with care. If it keeps happening or is getting worse, it is worth having a physio look at it.",
+    "implies": [
+      {
+        "quality": "tissue-capacity",
+        "weight": 0.4,
+        "bodyArea": "shoulder"
+      }
+    ],
+    "park": [
+      "open-flare",
+      "pain-on-test"
+    ],
+    "sourceIds": [
+      "src-yue-2026-blazepose-knee"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: shared wording for a painful test; the pain level that stops each test is on the test record."
+    }
+  },
+  {
+    "id": "finding-single-leg-balance-below-band",
+    "scope": {
+      "testId": "test-single-leg-balance"
+    },
+    "when": "below-band",
+    "label": "Short single-leg balance time",
+    "meaning": "You come off balance sooner than is typical for your age. Ankle, hip and foot control are common limits, and balance work usually improves it quickly.",
+    "implies": [
+      {
+        "quality": "strength",
+        "weight": 0.3,
+        "muscleGroupId": "abductors"
+      },
+      {
+        "quality": "tissue-capacity",
+        "weight": 0.3,
+        "bodyArea": "ankle"
+      }
+    ],
+    "park": [
+      "open-flare",
+      "pain-on-test"
+    ],
+    "sourceIds": [
+      "src-springer-2007-single-leg-stance"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-single-leg-balance-asymmetric",
+    "scope": {
+      "testId": "test-single-leg-balance"
+    },
+    "when": "asymmetric",
+    "label": "Balance time differs side to side",
+    "meaning": "You hold one side much longer than the other.",
+    "implies": [
+      {
+        "quality": "tissue-capacity",
+        "weight": 0.3,
+        "bodyArea": "ankle"
+      }
+    ],
+    "park": [
+      "open-flare",
+      "pain-on-test"
+    ],
+    "sourceIds": [
+      "src-springer-2007-single-leg-stance"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-single-leg-balance-painful",
+    "scope": {
+      "testId": "test-single-leg-balance"
+    },
+    "when": "painful",
+    "label": "Pain during the balance test",
+    "meaning": "The test brought on pain, so the app stops measuring this and treats the area with care. If it keeps happening or is getting worse, it is worth having a physio look at it.",
+    "implies": [
+      {
+        "quality": "tissue-capacity",
+        "weight": 0.4,
+        "bodyArea": "ankle"
+      }
+    ],
+    "park": [
+      "open-flare",
+      "pain-on-test"
+    ],
+    "sourceIds": [
+      "src-springer-2007-single-leg-stance"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: shared wording for a painful test; the pain level that stops each test is on the test record."
+    }
+  }
+]
