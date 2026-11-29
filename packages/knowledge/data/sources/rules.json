@@ -1,0 +1,190 @@
+[
+  {
+    "id": "src-bell-deload-2022",
+    "type": "study",
+    "citation": "Bell et al. Coaches' perceptions, practices and experiences of deloading in strength and physique sports. Front Sports Act Living, 2022.",
+    "doi": "10.3389/fspor.2022.1073223",
+    "pmid": "36619355",
+    "year": 2022,
+    "grade": "C",
+    "summary": "Coaches describe a planned easier period, usually a week or less, programmed every few weeks; the size of the cut varies a lot.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K24: DOI/PMID checked on Crossref or PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-ratamess-2009",
+    "type": "guideline",
+    "citation": "ACSM position stand: progression models in resistance training for healthy adults. Med Sci Sports Exerc, 2009.",
+    "doi": "10.1249/MSS.0b013e3181915670",
+    "pmid": "19204579",
+    "year": 2009,
+    "grade": "A",
+    "summary": "Sets out how to order exercises, space sessions and progress load for strength training.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K24: DOI/PMID checked on Crossref or PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-schoenfeld-volume-2017",
+    "type": "review",
+    "citation": "Schoenfeld et al. Dose-response relationship between weekly resistance training volume and increases in muscle mass. J Sports Sci, 2017.",
+    "doi": "10.1080/02640414.2016.1210197",
+    "pmid": "27433992",
+    "year": 2017,
+    "grade": "B",
+    "summary": "More weekly sets per muscle group tends to build more muscle, with a graded rather than all-or-nothing effect.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K24: DOI/PMID checked on Crossref or PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-ralston-volume-2017",
+    "type": "review",
+    "citation": "Ralston et al. The effect of weekly set volume on strength gain: a meta-analysis. Sports Med, 2017.",
+    "doi": "10.1007/s40279-017-0762-7",
+    "pmid": "28755103",
+    "year": 2017,
+    "grade": "B",
+    "summary": "Strength gains rise with weekly sets, but with diminishing returns, so modest volume works for most people.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K24: DOI/PMID checked on Crossref or PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-watson-sleep-2015",
+    "type": "guideline",
+    "citation": "Watson et al. Recommended amount of sleep for a healthy adult: AASM and SRS joint consensus. Sleep, 2015.",
+    "doi": "10.5665/sleep.4886",
+    "pmid": "25979105",
+    "year": 2015,
+    "grade": "A",
+    "summary": "Adults should regularly sleep seven or more hours; regularly sleeping under six is not recommended.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K24: DOI/PMID checked on Crossref or PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-buchheit-hr-2014",
+    "type": "review",
+    "citation": "Buchheit. Monitoring training status with HR measures: do all roads lead to Rome? Front Physiol, 2014.",
+    "doi": "10.3389/fphys.2014.00073",
+    "year": 2014,
+    "grade": "B",
+    "summary": "A raised resting heart rate can point to fatigue, but it is a noisy signal that needs a personal baseline.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K24: DOI/PMID checked on Crossref or PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-nielsen-2014",
+    "type": "study",
+    "citation": "Nielsen et al. Excessive progression in weekly running distance and risk of running-related injuries. J Orthop Sports Phys Ther, 2014.",
+    "doi": "10.2519/jospt.2014.5164",
+    "year": 2014,
+    "grade": "B",
+    "summary": "Big week-on-week rises in running distance were linked to injury for some injury types, so a fixed percent rule is only a rough guide.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K24: DOI/PMID checked on Crossref or PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-davies-plyo-2015",
+    "type": "review",
+    "citation": "Davies, Riemann, Manske. Current concepts of plyometric exercise. Int J Sports Phys Ther, 2015.",
+    "pmid": "26618058",
+    "year": 2015,
+    "grade": "C",
+    "summary": "Clinical commentary on how to start and progress jumping work; it is expert guidance, not trial evidence.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K24: DOI/PMID checked on Crossref or PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-stojanovic-plyo-2017",
+    "type": "review",
+    "citation": "Stojanovic et al. Effect of plyometric training on vertical jump performance in female athletes: systematic review and meta-analysis. Sports Med, 2017.",
+    "doi": "10.1007/s40279-016-0634-6",
+    "pmid": "27704484",
+    "year": 2017,
+    "grade": "B",
+    "summary": "Jump training raised jump height in trained female athletes; the pattern is assumed to carry over to other people.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K24: DOI/PMID checked on Crossref or PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-garber-2011",
+    "type": "guideline",
+    "citation": "Garber et al. ACSM position stand: quantity and quality of exercise for fitness in healthy adults. Med Sci Sports Exerc, 2011.",
+    "doi": "10.1249/MSS.0b013e318213fefb",
+    "year": 2011,
+    "grade": "A",
+    "summary": "Covers aerobic, strength and flexibility work, including stretching on most days of the week.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K24: DOI/PMID checked on Crossref or PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-donnelly-2009",
+    "type": "guideline",
+    "citation": "Donnelly et al. ACSM position stand: physical activity for weight loss and prevention of regain in adults. Med Sci Sports Exerc, 2009.",
+    "doi": "10.1249/MSS.0b013e3181949333",
+    "year": 2009,
+    "grade": "A",
+    "summary": "Activity plus a modest energy deficit gives steady weight loss; more activity helps keep it off.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K24: DOI/PMID checked on Crossref or PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-hayden-2021",
+    "type": "review",
+    "citation": "Hayden et al. Exercise therapy for chronic low back pain. Cochrane Database Syst Rev, 2021.",
+    "doi": "10.1002/14651858.CD009790.pub2",
+    "year": 2021,
+    "grade": "B",
+    "summary": "Exercise therapy eases chronic low back pain a little compared with doing nothing; no single type stands out.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K24: DOI/PMID checked on Crossref or PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-peace-love-2020",
+    "type": "review",
+    "citation": "Dubois, Esculier. Soft-tissue injuries simply need PEACE and LOVE. Br J Sports Med, 2020.",
+    "doi": "10.1136/bjsports-2019-101253",
+    "year": 2020,
+    "grade": "C",
+    "summary": "Protect briefly, then load early and gradually, with optimism and a progressive return to activity.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K24: DOI/PMID checked on Crossref or PubMed; not yet source-checked by Azhar."
+    }
+  }
+]

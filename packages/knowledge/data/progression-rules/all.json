@@ -1,1 +1,46 @@
-[]
+[
+  {
+    "id": "progression-general",
+    "scope": {},
+    "progress": {
+      "rpeMax": 8,
+      "completionMin": 0.75,
+      "minSessions": 2
+    },
+    "regress": {
+      "rpeMin": 9,
+      "completionMax": 0.5,
+      "painMin": 6
+    },
+    "steps": {
+      "addSets": 1,
+      "removeSets": 1,
+      "runTimeRatio": 1.05
+    },
+    "readiness": [
+      {
+        "metric": "sleep-hours",
+        "direction": "below",
+        "threshold": 6,
+        "action": "regress"
+      },
+      {
+        "metric": "resting-hr-above-baseline-bpm",
+        "direction": "above",
+        "threshold": 5,
+        "action": "regress"
+      }
+    ],
+    "sourceIds": [
+      "src-ioc-load-2016",
+      "src-watson-sleep-2015",
+      "src-buchheit-hr-2014",
+      "src-ratamess-2009"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Grade C: every threshold is a coaching convention (as ADAPT_CONFIG said). Six hours is the not-recommended line in the AASM/SRS consensus. Old heart-rate rule was 8% over baseline; the schema takes bpm, so 5 bpm (about equal at 60 bpm). regress.completionMax 0.5 is new (schema requires one). painMin 6 matches the pain-monitor limit of 5 (K27 owns it); keep in step."
+    }
+  }
+]
