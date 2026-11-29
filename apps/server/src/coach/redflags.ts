@@ -1,6 +1,6 @@
 // Pure red-flag check, run before any model call. Patterns, negation words and the stop reply live in
-// packages/knowledge/data/safety/red-flags.json. General guidance, not a diagnosis.
-import { loadRedFlags } from "@openphysio/knowledge";
+// packages/catalog/knowledge/red-flags.json (next to red-flags.md). General guidance, not a diagnosis.
+import { loadRedFlags } from "@openphysio/catalog/knowledge";
 
 const data = loadRedFlags();
 
