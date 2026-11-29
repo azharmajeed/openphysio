@@ -1,4 +1,4 @@
-import type { BodyArea, PainKind } from "@openphysio/core";
+import type { BodyArea, Impact, LoadType, MovementPattern, PainKind } from "@openphysio/core";
 import type { Equipment, SessionType } from "@openphysio/catalog";
 
 export const REVIEW_STATES = ["draft", "source-checked", "clinician-reviewed", "rejected"] as const;
@@ -186,9 +186,6 @@ export const INJURY_TYPES = [
   "rotator-cuff-shoulder-pain",
 ] as const;
 export type InjuryType = (typeof INJURY_TYPES)[number];
-export const MOVEMENT_PATTERNS = ["squat", "hinge", "lunge", "push", "pull", "carry", "rotation", "gait"] as const;
-export const LOAD_TYPES = ["dynamic", "isometric", "plyometric", "cardio", "stretch"] as const;
-export const IMPACTS = ["low", "moderate", "high"] as const;
 export const IRRITABILITY = ["low", "moderate", "high"] as const;
 export const SIDE_HANDLING = ["one-side", "both-sides-compare", "not-sided"] as const;
 
@@ -313,8 +310,8 @@ export type LoadLimit = Cited & {
 
 export type RehabInclude = {
   quality?: Quality;
-  pattern?: (typeof MOVEMENT_PATTERNS)[number];
-  loadType?: (typeof LOAD_TYPES)[number];
+  pattern?: MovementPattern;
+  loadType?: LoadType;
   muscleGroupId?: string;
   doseGuidelineIds: string[];
   /** Survives a full week first. */
@@ -332,9 +329,9 @@ export type RehabStage = Cited & {
   aim: string;
   include: RehabInclude[];
   exclude: {
-    loadTypes: (typeof LOAD_TYPES)[number][];
-    impacts: (typeof IMPACTS)[number][];
-    patterns: (typeof MOVEMENT_PATTERNS)[number][];
+    loadTypes: LoadType[];
+    impacts: Impact[];
+    patterns: MovementPattern[];
   };
   /** Pain (0 to 10) allowed during and after work in this stage. */
   pain: { duringMax: number; afterMax: number };

@@ -1,5 +1,5 @@
 // Schema and cross-reference checks for the v2 record types (K20). Called from validate().
-import { BODY_AREAS, PAIN_KINDS } from "@openphysio/core";
+import { BODY_AREAS, IMPACT_LEVELS, LOAD_TYPES, MOVEMENT_PATTERNS, PAIN_KINDS } from "@openphysio/core";
 import type { Ctx } from "./publish.ts";
 import {
   AGE_BANDS,
@@ -7,18 +7,15 @@ import {
   EXPERIENCE_LEVELS,
   FINDING_CONDITIONS,
   GRADES,
-  IMPACTS,
   INJURY_TYPES,
   IRRITABILITY,
   LANDMARKS,
   LOAD_METRICS,
-  LOAD_TYPES,
   LOG_METRICS,
   METRIC_UNITS,
   MEASURE_KINDS,
   MEASURE_UNITS,
   MODALITIES,
-  MOVEMENT_PATTERNS,
   PAIN_ADVICE,
   PARK_CONDITIONS,
   PHASES,
@@ -257,7 +254,7 @@ export function validateV2(d: KnowledgeData, ctx: Ctx): string[] {
       bad(typeof i.protected === "boolean", `${r.id}: include.protected must be true or false`);
     }
     all(r.id, "exclude.loadTypes", r.exclude.loadTypes, LOAD_TYPES);
-    all(r.id, "exclude.impacts", r.exclude.impacts, IMPACTS);
+    all(r.id, "exclude.impacts", r.exclude.impacts, IMPACT_LEVELS);
     all(r.id, "exclude.patterns", r.exclude.patterns, MOVEMENT_PATTERNS);
     within(r.id, "pain.duringMax", r.pain.duringMax, 0, 10);
     within(r.id, "pain.afterMax", r.pain.afterMax, 0, 10);
