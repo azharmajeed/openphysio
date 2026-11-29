@@ -1,0 +1,92 @@
+[
+  {
+    "id": "src-schoenfeld-2021-continuum",
+    "type": "review",
+    "citation": "Schoenfeld et al. Loading recommendations for muscle strength, hypertrophy, and local endurance: a re-examination of the repetition continuum. Sports (Basel), 2021.",
+    "doi": "10.3390/sports9020032",
+    "pmid": "33671664",
+    "year": 2021,
+    "grade": "B",
+    "summary": "Heavy loads suit maximal strength, while muscle size and local endurance can be gained across a wide range of loads.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K21: DOI and PMID checked on Crossref and PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-schoenfeld-frequency-2016",
+    "type": "review",
+    "citation": "Schoenfeld, Ogborn, Krieger. Effects of resistance training frequency on measures of muscle hypertrophy: a systematic review and meta-analysis. Sports Med, 2016.",
+    "doi": "10.1007/s40279-016-0543-8",
+    "pmid": "27102172",
+    "year": 2016,
+    "grade": "B",
+    "summary": "Training a major muscle group twice a week grew muscle more than once a week when total volume was matched.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K21: DOI and PMID checked on Crossref and PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-kongsgaard-2009-hsr",
+    "type": "RCT",
+    "citation": "Kongsgaard et al. Corticosteroid injections, eccentric decline squat training and heavy slow resistance training in patellar tendinopathy. Scand J Med Sci Sports, 2009.",
+    "doi": "10.1111/j.1600-0838.2009.00949.x",
+    "pmid": "19793213",
+    "year": 2009,
+    "grade": "B",
+    "summary": "Twelve weeks of heavy slow resistance training eased patellar tendon symptoms, with benefits lasting to the half-year follow-up.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K21: DOI and PMID checked on Crossref and PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-beyer-2015-hsr",
+    "type": "RCT",
+    "citation": "Beyer et al. Heavy slow resistance versus eccentric training as treatment for Achilles tendinopathy: a randomized controlled trial. Am J Sports Med, 2015.",
+    "doi": "10.1177/0363546515584760",
+    "pmid": "26018970",
+    "year": 2015,
+    "grade": "B",
+    "summary": "Heavy slow resistance and eccentric training helped Achilles tendinopathy equally; people stuck with the heavy slow plan better.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K21: DOI and PMID checked on Crossref and PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-vandyk-2019-nordic",
+    "type": "review",
+    "citation": "van Dyk, Behan, Whiteley. Including the Nordic hamstring exercise in injury prevention programmes halves the rate of hamstring injuries: a systematic review and meta-analysis of 8459 athletes. Br J Sports Med, 2019.",
+    "doi": "10.1136/bjsports-2018-100045",
+    "pmid": "30808663",
+    "year": 2019,
+    "grade": "B",
+    "summary": "Programmes that include the Nordic hamstring exercise had about half the hamstring injuries of those without.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K21: DOI and PMID checked on Crossref and PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-petersen-2011-nordic",
+    "type": "RCT",
+    "citation": "Petersen et al. Preventive effect of eccentric training on acute hamstring injuries in men's soccer: a cluster-randomized controlled trial. Am J Sports Med, 2011.",
+    "doi": "10.1177/0363546511419277",
+    "pmid": "21825112",
+    "year": 2011,
+    "grade": "B",
+    "summary": "Adding a gradual Nordic hamstring programme cut new hamstring injuries in men's football.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K21: DOI and PMID checked on Crossref and PubMed; not yet source-checked by Azhar."
+    }
+  }
+]
