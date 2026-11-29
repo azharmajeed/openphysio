@@ -21,9 +21,9 @@ One file per decision (`D-<n>.md`, template: `docs/templates/WORK-TEMPLATES.md` 
 | --- | --- | --- | --- | --- |
 | D-11 | Hosting for friends | Small VPS | Laptop + tunnel, Fly.io | Deferred to the v0.4 gate |
 | D-12 | Friend sign-in | Passkey + Google (orchestrator now suggests invite code + device token first) | Email code | Deferred to the v0.4 gate |
-| D-13 | Camera at the gym | Opt-in only | — | Deferred to the v0.3 gate |
-| D-14 | Monthly GPU and paid API cap | — | — | Deferred to the v0.3 gate |
-| D-15 | Phone model download budget | ~3 GB | — | Deferred to the v0.3 gate |
+| D-13 | Camera at the gym | Opt-in only | — | Closed by [D-25](D-25.md): camera in the assessment only in v0.3 |
+| D-14 | Monthly GPU and paid API cap | — | — | Closed by [D-25](D-25.md): $30 AI default (setting), $0 GPU |
+| D-15 | Phone model download budget | ~3 GB | — | Closed by [D-25](D-25.md): about 300 MB default (setting) |
 | D-16 | UI kit | Reusables on Uniwind | HeroUI Native | Decided by the UI0 spike |
 | D-17 | Video pipeline inputs | Own, CC and permitted videos | — | Deferred to the v0.4 gate |
 | D-18 | Approve PRD-002 for v0.2? | Approve the v0.2 slice | Everything; edits | Decided ([D-18](D-18.md)) |
@@ -33,6 +33,6 @@ One file per decision (`D-<n>.md`, template: `docs/templates/WORK-TEMPLATES.md` 
 | D-22 | Build path for native UI libraries | Windows, then WSL, then GitHub Actions | — | Decided ([D-22](D-22.md)) |
 | D-23 | Approve PRD-003 (v0.3)? | Approve | Revise | Decided ([D-23](D-23.md)) |
 | D-24 | Approve PRD-003 amendment 0.3.1 (free path, library, routines, next-morning check)? | Amend v0.3 | Defer | Decided ([D-24](D-24.md)) |
-| D-25 | Approve TP-005 and the v0.3 task graph; models, spend cap (closes D-14), voice evaluation, D-13, D-15, release order, body map, PR #62 content, safety-record review | See [D-25](D-25.md), 12 questions | — | Open |
+| D-25 | Approve TP-005 and the v0.3 task graph; models, spend cap (closes D-14), voice evaluation, D-13, D-15, release order, body map, PR #62 content, safety-record review | See [D-25](D-25.md), 12 questions | — | Decided ([D-25](D-25.md)): all recommendations, plus own keys and limits as settings |
 
 Decided so far (2026-11-09): Android first on Pixel 8a; single user (Azhar); open source and self-hostable with a possible paid hosted layer later; no paid video subscriptions; injuries always considered; scans of both medical reports and old workout logs; expand to running and swimming; private GitHub repo.

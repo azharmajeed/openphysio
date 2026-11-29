@@ -1,5 +1,11 @@
 # Handoff — OpenPhysio (2026-11-09)
 
+## Current state (2026-11-29): v0.3 technical plan approved
+- **PRD-003 v0.3.2** (D-25 amendment): people can add their own keys for their own models; every limit (spend caps, live-agent cap, video cache) is an app setting with the recommended values as defaults.
+- **TP-005 v1 approved** (D-25, all 12 recommendations): knowledge records for planning, assessment, dose and pain; one validator on phone and server; offline rule composer; OpenRouter structured-output loop; camera pose for assessment; voice everywhere; live-agent evaluation (Gemini Live vs cascade). D-13, D-14 and D-15 closed.
+- **Task graph:** `docs/tasks/v0.3/README.md`, 57 tasks in slices 0–4. All Draft until contracts are written.
+- **Next:** write contracts for slice 0 (UI1d, UI1e, UI2c, UI2d, QA1, K20, C20, A10) → Ready → first wave UI1d + K20 with Sonnet implementers.
+
 ## Current state (2026-11-28): building paused for a requirements reset
 - **Why:** Azhar's phone review: plans must come from physio knowledge and AI, not hard-coded goal templates; no profile tab to change priorities; session cards should show movement demos. See `docs/retro/2026-11-28-retro.md` (what is built, what went wrong, requirements review and open questions).
 - **Hard rule (Azhar, 2026-11-28):** no hard-coded plans. Plans are driven by the knowledge base and AI; the user's choices drive priorities. This extends the 2026-11-09 no-hard-coding rule from code to product data (goal templates, priorities and plan constants count as hard-coding).

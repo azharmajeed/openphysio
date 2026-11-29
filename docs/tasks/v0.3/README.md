@@ -1,8 +1,8 @@
 # v0.3 tasks: plans from physio knowledge and AI
 
-> **Draft. Nothing here starts** until Azhar approves TP-005 ([D-25](../../decisions/D-25.md)). After approval, each task gets a contract (`docs/tasks/v0.3/<ID>.md`, template section 4) that moves it to Ready.
+> **TP-005 approved ([D-25](../../decisions/D-25.md), 2026-11-29).** Tasks stay Draft until their contract (`docs/tasks/v0.3/<ID>.md`, template section 4) is written; the contract moves a task to Ready.
 
-PRD: PRD-003 v0.3.1 ([D-23](../../decisions/D-23.md), [D-24](../../decisions/D-24.md)), AC-1 to AC-22
+PRD: PRD-003 v0.3.2 ([D-23](../../decisions/D-23.md), [D-24](../../decisions/D-24.md), [D-25](../../decisions/D-25.md)), AC-1 to AC-22
 Plan: [TP-005](../../tech/TP-005.md)
 Replaces the earlier PRD-002 v0.3 list (camera counting and local AI); see "Superseded" at the end.
 
@@ -49,7 +49,8 @@ Replaces the earlier PRD-002 v0.3 list (camera counting and local AI); see "Supe
 | M34 | Plan screen v3: 4-week outline and week, "My routines" section, offers (assessment, re-test), connection badge | Mobile | M32 | S | AC-1, AC-7 | Screenshots approved; works offline | Sonnet |
 | M35 | Manual editor: add, remove, move, swap, shorten, outline editor, catalogue picker; warnings inline | Mobile | M32 | M | AC-3 | Warnings shown before confirm; only red-flag and injury conflicts block | Sonnet |
 | M36 | Today v3, next-morning check card and notification, flare flow (J9), weekly review (J7) on the composer | Mobile | M34, C23 | M | AC-10, AC-22 | Morning check never shown without injuries; weekly review produces a validated proposal | Sonnet |
-| S21 | OpenRouter provider, spend ledger, monthly cap, consent state, `/ai/usage`; AI off by default (mock in tests, no paid calls) | Server | — | M | AC-8 | Stubbed tests: structured output, 402, cap refusal, ledger totals | Sonnet |
+| S21 | OpenRouter provider, spend ledger, caps read from settings (defaults in `settings/defaults.json`, D-25), consent state, `/ai/usage`; AI off by default (mock in tests, no paid calls) | Server | C20 | M | AC-8 | Stubbed tests: structured output, 402, refusal at the cap from settings, changing the cap setting changes the refusal point, ledger totals | Sonnet |
+| S27 | Own keys for own models (D-25): provider adapters (OpenRouter, OpenAI, Anthropic, Google, OpenAI-compatible incl. local Ollama), encrypted key storage on the server, test call, models per job, cost estimate with editable prices | Server | S21 | M | AC-8 | Keys stored encrypted and never returned; each adapter passes stubbed structured-output tests; caps apply to every provider | Sonnet |
 | G1 | Device gate: slice 1 | Release | slice 1 | S | AC-1, 3, 5–7, 10–12, 16, 22 | Azhar signs off | Opus |
 
 ### Slice 2: free path (library and routines)
@@ -87,13 +88,13 @@ Replaces the earlier PRD-002 v0.3 list (camera counting and local AI); see "Supe
 | S24 | AI extraction and suggestions endpoints (fast model) wired into the mic sheet and routine builder | Server | S21, VC1, M42 | S | AC-16, AC-20 | Falls back to the on-phone parser when off | Sonnet |
 | S25 | AI eval suite: golden profiles through the planner; schema, verdicts, citations, AC-6, cost (recorded in CI; live only as an approved batch) | Server | S22 | S | AC-2, AC-6 | Report generated from recorded runs | Sonnet |
 | S26 | Physio report import: scan pipeline with a clinician-findings schema; items confirmed one by one; stored with who and when | Server | S21, A16 | S | AC-14 | Imported findings show their source | Sonnet |
-| M37 | AI settings: switch on, consent screen with the exact data list and a sample, models per job, spend and minutes this month, who drafts (AI or rules) | Mobile | S21, M31 | S | AC-8 | No call before consent; spend shown | Sonnet |
+| M37 | AI settings: switch on, consent screen with the exact data list and a sample (per provider), add your own key and model, models per job, spend and minutes this month, caps and cache size editable with defaults shown, who drafts (AI or rules) | Mobile | S27, M31 | M | AC-8 | No call before consent; spend shown; a changed cap takes effect on the server | Sonnet |
 | VC2 | Cascade voice in Coach: recognition → fast model → Android TTS; speech stops TTS | Voice | VC1, S23 | S | AC-16, AC-17 | Talk and interrupt in Coach | Sonnet |
 | VC3 | Live agent evaluation: Gemini Live (server-issued short-lived token, WebSocket, PCM audio) vs event-driven cascade; three scenarios; metrics in TP-005 8.2 | Voice | S21, VC2, A12 | M | AC-17 | Results recorded; Azhar picks a route (decision record) | Opus |
 | VC4 | Live agent on the chosen route in the assessment guide and session player: tools, reconnect, minute cap, mute, safety speech | Voice | VC3, A14, UI2c | M | AC-17 | Hands-free run of a test and a rest period; interrupt and mute work | Opus |
 | G4 | Device gate: slice 4 and v0.3 sign-off | Release | all | S | AC-2, 4, 8, 16, 17 + full regression | Azhar signs off v0.3 | Opus |
 
-Totals: 56 tasks, including 5 device gates. Owners: 33 Sonnet, 23 Opus (the Opus count includes the gates; K29a and K29b are Sonnet with an Opus review of the safety fields).
+Totals: 57 tasks, including 5 device gates. Owners: 34 Sonnet, 23 Opus (the Opus count includes the gates; K29a and K29b are Sonnet with an Opus review of the safety fields).
 
 ## Dependencies
 
@@ -144,7 +145,8 @@ flowchart LR
     S21 --> S22
     C22 --> S22 --> S23 & S25
     M32 --> S23
-    S21 --> S24 & S26 & M37
+    S21 --> S24 & S26 & S27
+    S27 --> M37
     VC1 --> S24
     S23 --> VC2 --> VC3 --> VC4
     A12 --> VC3
@@ -173,7 +175,7 @@ Start with **two implementers plus review** (AGENTS.md). Suggested first wave af
 | 1 Plans from knowledge | K21–K27, C21–C24, M30–M32, M34–M36, A13, VC1, S21, G1 | AC-1, 3, 5, 6, 7, 10, 11, 12, 16 (on-phone), 22 | The core promise: a physio-like plan with reasons, no templates, offline. Screening comes here because AC-12 applies to any app-generated plan |
 | 2 Free path | BM1, M40–M42, K28, S20, G2 | AC-9, 18–21 | Low risk, high daily value; can overlap slice 1 since most of it is screens after M30 |
 | 3 Assessment | K29a, K29b, A11, A12, A14–A16, M33, G3 | AC-13–15 | Needs the spike's answer and Azhar's phone time; findings feed the composer from slice 1 |
-| 4 AI and voice | S22–S26, M37, VC2–VC4, G4 | AC-2, 4, 8, 16, 17 | AI proposes on top of a validator and composer that already work; the live agent needs the evaluation and Azhar's route choice |
+| 4 AI and voice | S22–S27, M37, VC2–VC4, G4 | AC-2, 4, 8, 16, 17 | AI proposes on top of a validator and composer that already work; the live agent needs the evaluation and Azhar's route choice |
 
 ## Superseded (PRD-002 v0.3 list, D-20)
 
