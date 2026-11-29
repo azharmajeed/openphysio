@@ -53,3 +53,12 @@ test("a detector built from the records behaves as the server tests require", ()
   for (const s of RED_FLAG_HITS) expect(detect(s), s).toBe(true);
   for (const s of RED_FLAG_MISSES) expect(detect(s), s).toBe(false);
 });
+
+test("pain bands never overlap and cover 0 to 10 for every pain kind", () => {
+  for (const m of all.painModels)
+    for (const kind of ["ache", "sharp", "swelling", "giving_way"] as const) {
+      const bands = m.bands.filter((b) => !b.kinds || b.kinds.includes(kind));
+      for (let score = 0; score <= 10; score++)
+        expect(bands.filter((b) => score >= b.pain.min && score <= b.pain.max), `${m.id} ${kind} ${score}`).toHaveLength(1);
+    }
+});

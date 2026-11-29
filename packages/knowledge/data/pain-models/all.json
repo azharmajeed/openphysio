@@ -5,7 +5,7 @@
     "bands": [
       { "pain": { "min": 0, "max": 10 }, "kinds": ["sharp", "swelling", "giving_way"], "advice": "stop" },
       { "pain": { "min": 0, "max": 5 }, "kinds": ["ache"], "advice": "continue" },
-      { "pain": { "min": 5, "max": 10 }, "kinds": ["ache"], "advice": "easier-variant" }
+      { "pain": { "min": 6, "max": 10 }, "kinds": ["ache"], "advice": "easier-variant" }
     ],
     "acceptable": { "duringMax": 5, "afterMax": 5 },
     "nextMorning": {
