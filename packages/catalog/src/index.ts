@@ -1,4 +1,4 @@
-import type { BodyArea, PlayRules } from "@openphysio/core";
+import type { BodyArea, Impact, LoadType, MovementPattern, PlayRules } from "@openphysio/core";
 import data from "./exercises.json" with { type: "json" };
 import playData from "./play.json" with { type: "json" };
 
@@ -50,6 +50,10 @@ export type Exercise = {
   equipment: Equipment[];
   /** Body areas this exercise stresses. */
   loads: BodyArea[];
+  /** Movement facts that knowledge records key on (TP-005 4.2). */
+  pattern: MovementPattern;
+  loadType: LoadType;
+  impact: Impact;
   /** If the user has an active injury in any of these areas, exclude the exercise. */
   avoidIf: BodyArea[];
   primaryMuscles: string[];

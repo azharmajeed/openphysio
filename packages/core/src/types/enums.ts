@@ -48,3 +48,54 @@ export type ScanStatus = (typeof SCAN_STATUSES)[number];
 
 export const SCAN_KINDS = ["medical", "log"] as const;
 export type ScanKind = (typeof SCAN_KINDS)[number];
+
+// Catalogue movement facts that knowledge records key on (TP-005 4.2).
+export const MOVEMENT_PATTERNS = [
+  "squat",
+  "hinge",
+  "lunge",
+  "push",
+  "pull",
+  "carry",
+  "rotation",
+  "gait",
+  "core",
+  "isolation",
+  "mobility",
+  "jump",
+  "cardio",
+] as const;
+export type MovementPattern = (typeof MOVEMENT_PATTERNS)[number];
+
+export const LOAD_TYPES = ["dynamic", "isometric", "plyometric", "cardio", "stretch"] as const;
+export type LoadType = (typeof LOAD_TYPES)[number];
+
+export const IMPACT_LEVELS = ["low", "moderate", "high"] as const;
+export type Impact = (typeof IMPACT_LEVELS)[number];
+
+export const PLAN_SOURCES = ["auto", "rules", "manual", "chat", "routine", "legacy"] as const;
+export type PlanSource = (typeof PLAN_SOURCES)[number];
+
+export const PROFILE_PATHS = ["plan", "free"] as const;
+export type ProfilePath = (typeof PROFILE_PATHS)[number];
+
+export const DRAFTERS = ["ai", "rules"] as const;
+export type Drafter = (typeof DRAFTERS)[number];
+
+export const EXPERIENCE_LEVELS = ["new", "some", "experienced"] as const;
+export type Experience = (typeof EXPERIENCE_LEVELS)[number];
+
+export const IRRITABILITY = ["low", "moderate", "high"] as const;
+export type Irritability = (typeof IRRITABILITY)[number];
+
+export const ASSESSMENT_KINDS = ["full", "retest"] as const;
+export type AssessmentKind = (typeof ASSESSMENT_KINDS)[number];
+
+export const FINDING_STATUSES = ["addressed", "parked", "open"] as const;
+export type FindingStatus = (typeof FINDING_STATUSES)[number];
+
+export const FINDING_SOURCES = ["app", "clinician"] as const;
+export type FindingSource = (typeof FINDING_SOURCES)[number];
+
+export const PROPOSAL_STATUSES = ["pending", "applied", "rejected", "superseded"] as const;
+export type ProposalStatus = (typeof PROPOSAL_STATUSES)[number];

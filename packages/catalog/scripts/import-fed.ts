@@ -1,7 +1,7 @@
 // Builds src/exercises.json from free-exercise-db (public domain) + scripts/curated.ts.
 // Run: pnpm --filter @openphysio/catalog import:fed (needs network). Commit the output.
 import { writeFileSync } from "node:fs";
-import { CREDITS, rows } from "./curated.ts";
+import { CREDITS, FACTS, rows } from "./curated.ts";
 
 const FED_URL =
   "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/dist/exercises.json";
@@ -56,6 +56,7 @@ const out = rows.map((r) => {
     sessionTypes: [...r.t].map((c) => TYPES[c]),
     equipment: list(r.o.eq ?? equip(f?.equipment ?? null)),
     loads: list(r.loads),
+    ...FACTS[r.id],
     avoidIf: list(r.avoid),
     // `o.m` wins over free-exercise-db: it carries the audited fixes (MUSCLE_FIX in curated.ts).
     primaryMuscles: r.o.m ? list(r.o.m) : f ? f.primaryMuscles.map((m) => MUSCLES[m] ?? m) : [],

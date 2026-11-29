@@ -6,6 +6,8 @@ import { migrate } from "drizzle-orm/sqlite-proxy/migrator";
 import { expect, test } from "vitest";
 import * as s from "./schema.ts";
 import { newRow } from "./row.ts";
+import { syncedTables } from "../sync/index.ts";
+import { v3Rows } from "../sync/v3rows.ts";
 
 // node:sqlite behind drizzle's sqlite-proxy: no native build, same SQL as expo-sqlite.
 const sqlite = new DatabaseSync(":memory:");
@@ -61,6 +63,9 @@ test("migrations apply and every table round-trips a row", async () => {
     [s.scanImport, { ...newRow(), kind: "log", fileRef: "f.jpg", extracted: { a: 1 } }],
     [s.coachNote, { ...newRow(), at: 1, body: "hi" }],
     [s.syncState, { key: "lastPulledAt", value: "0" }],
+    ...Object.entries(v3Rows).map(
+      ([n, row]) => [syncedTables[n as keyof typeof syncedTables], row] as const,
+    ),
   ] as const;
 
   for (const [table, row] of rows) {
