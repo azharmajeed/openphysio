@@ -74,9 +74,10 @@ export function symmetry(left: number, right: number, asymmetryPercent?: number)
 
 /**
  * Change over time. A change inside the method's error band (`MeasurementMethod.errorBand`, same unit) is "no clear
- * change", so noise is not shown as progress or as getting worse. Without a band every difference counts.
+ * change", so noise is not shown as progress or as getting worse. The band is required: with no known error the caller must not
+ * compare (MeasurementMethod.errorBand is optional, so a method without one cannot claim a change).
  */
-export function compareReadings(before: number, after: number, errorBand = 0): "no-clear-change" | "increased" | "decreased" {
+export function compareReadings(before: number, after: number, errorBand: number): "no-clear-change" | "increased" | "decreased" {
   const change = after - before;
   return Math.abs(change) <= errorBand ? "no-clear-change" : change > 0 ? "increased" : "decreased";
 }

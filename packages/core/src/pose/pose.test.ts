@@ -133,8 +133,8 @@ describe("compareReadings", () => {
     expect(compareReadings(95, 111, 15)).toBe("increased");
     expect(compareReadings(111, 95, 15)).toBe("decreased");
   });
-  it("without a band only an identical reading is no change", () => {
-    expect(compareReadings(5, 5)).toBe("no-clear-change");
-    expect(compareReadings(5, 6)).toBe("increased");
+  it("a zero band still treats an identical reading as no change", () => {
+    expect(compareReadings(5, 5, 0)).toBe("no-clear-change");
+    expect(compareReadings(5, 6, 0)).toBe("increased");
   });
 });
