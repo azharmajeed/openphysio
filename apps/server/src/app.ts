@@ -19,11 +19,13 @@ export function createApp({
   db,
   ai = mockProvider,
   dataDir = "./data",
+  firstRunCapUsd,
 }: {
   token: string;
   db: BetterSQLite3Database;
   ai?: AiProvider;
   dataDir?: string;
+  firstRunCapUsd?: number;
 }) {
   const app = new Hono();
   const expected = digest(token);
@@ -41,7 +43,7 @@ export function createApp({
   app.get("/api/ping", (c) => c.json({ pong: true }));
 
   app.route("/api/sync", syncRoutes(db));
-  app.route("/api/ai", aiRoutes(ai));
+  app.route("/api/ai", aiRoutes(ai, db, firstRunCapUsd));
   app.route("/api/coach", coachRoutes(db, ai));
   app.route("/api/knowledge", knowledgeRoutes());
   app.route("/api/learn", learnRoutes(db));
