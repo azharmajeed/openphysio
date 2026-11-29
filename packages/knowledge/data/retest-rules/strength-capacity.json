@@ -1,1 +1,27 @@
-[]
+[
+  {
+    "id": "retest-strength-capacity",
+    "scope": {},
+    "cadenceWeeks": {
+      "min": 4,
+      "max": 6
+    },
+    "onFlare": true,
+    "testIds": [
+      "test-single-leg-calf-raise",
+      "test-single-leg-bridge",
+      "test-side-plank",
+      "test-pushup-max-reps",
+      "test-single-leg-hop-distance"
+    ],
+    "sourceIds": [
+      "src-reid-2007-hop",
+      "src-mcgill-1999-endurance"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: four to six weeks is the PRD-003 cadence. The hop study re-tested people six weeks after the earlier tests and the trunk study re-tested at eight weeks; the lower end allows time for training to show beyond the test error. A flare triggers a re-test once settled, matching the pain model's flare rule. The short set is the single-leg tests that are inexpensive and quick (calf raises, bridge, side plank, push-ups) plus hop distance, which the app offers only when the stage and irritability allow it. Range-of-motion and movement tests marked for re-test are added from their own records. Review."
+    }
+  }
+]

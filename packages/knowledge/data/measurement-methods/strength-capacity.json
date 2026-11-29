@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "id": "method-count",
+    "kind": "count",
+    "unit": "reps",
+    "errorBand": 6,
+    "weakAt": [],
+    "sourceIds": [
+      "src-hebert-losier-2017-heel-rise"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: band is the between-day limit of agreement for single-leg heel rises (about 6 reps); other counts may be noisier. Counting by tap, voice or number pad; camera counting is not used."
+    }
+  }
+]

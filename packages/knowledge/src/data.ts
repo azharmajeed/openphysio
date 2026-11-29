@@ -46,6 +46,8 @@ import sourcesRehabLower from "../data/sources/rehab-lower.json" with { type: "j
 import sourcesSuggestions from "../data/sources/suggestions.json" with { type: "json" };
 // K29a assessment sources.
 import sourcesAssessmentRom from "../data/sources/assessment-rom.json" with { type: "json" };
+// K29b assessment sources.
+import sourcesAssessmentStrength from "../data/sources/assessment-strength.json" with { type: "json" };
 import musclesLibrary from "../data/muscles/library.json" with { type: "json" };
 import exerciseMusclesLibrary from "../data/exercise-muscles/library.json" with { type: "json" };
 import cuesLibraryLower from "../data/cues/library-lower.json" with { type: "json" };
@@ -108,7 +110,7 @@ import notesAll from "../data/notes/all.json" with { type: "json" };
 import redFlagsData from "../data/safety/red-flags.json" with { type: "json" };
 
 export const all = {
-  sources: [...sourcesGeneral, ...sourcesAnatomyLower, ...sourcesAnatomyUpper, ...sourcesTechniqueLower, ...sourcesTechniqueUpper, ...sourcesTechniqueTrunk, ...sourcesVideos, ...sourcesLibrary, ...sourcesLibraryLower, ...sourcesLibraryUpper, ...sourcesLibraryTrunk, ...sourcesEvidence, ...sourcesRules, ...sourcesSafety, ...sourcesDosesLower, ...sourcesDosesUpperTrunk, ...sourcesDosesModalities, ...sourcesRehabLower, ...sourcesAssessmentRom, ...sourcesRehabTrunkUpper, ...sourcesSuggestions],
+  sources: [...sourcesGeneral, ...sourcesAnatomyLower, ...sourcesAnatomyUpper, ...sourcesTechniqueLower, ...sourcesTechniqueUpper, ...sourcesTechniqueTrunk, ...sourcesVideos, ...sourcesLibrary, ...sourcesLibraryLower, ...sourcesLibraryUpper, ...sourcesLibraryTrunk, ...sourcesEvidence, ...sourcesRules, ...sourcesSafety, ...sourcesDosesLower, ...sourcesDosesUpperTrunk, ...sourcesDosesModalities, ...sourcesRehabLower, ...sourcesAssessmentRom, ...sourcesRehabTrunkUpper, ...sourcesSuggestions, ...sourcesAssessmentStrength],
   muscles: [...musclesHipTrunk, ...musclesLowerLimb, ...musclesUpperLimb, ...musclesNeckShoulder, ...musclesLibrary],
   muscleGroups: [...muscleGroupsAll, ...muscleGroupsLower, ...muscleGroupsUpper],
   exerciseMuscles: [...exerciseMusclesLowerBody, ...exerciseMusclesLibrary],
