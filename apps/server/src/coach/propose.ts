@@ -57,15 +57,7 @@ function history(db: BetterSQLite3Database, now: number) {
     ? db
         .select()
         .from(setLog)
-        .where(
-          and(
-            isNull(setLog.deletedAt),
-            inArray(
-              setLog.workoutId,
-              ws.map((w) => w.id),
-            ),
-          ),
-        )
+        .where(and(isNull(setLog.deletedAt), inArray(setLog.workoutId, ws.map((w) => w.id))))
         .all()
     : [];
   const h = buildHistory(ws, sets, historyLookup);
@@ -73,88 +65,32 @@ function history(db: BetterSQLite3Database, now: number) {
   return {
     runs: hist(h.runs.map((r) => ({ at: r.at, v: r.distanceM }))),
     contacts: hist(h.plyoContacts.map((r) => ({ at: r.at, v: r.contacts }))),
-    hard: Object.fromEntries(
-      Object.entries(h.hardSetsByMuscle).map(([m, xs]) => [
-        m,
-        hist(xs.map((r) => ({ at: r.at, v: r.sets }))),
-      ]),
-    ),
+    hard: Object.fromEntries(Object.entries(h.hardSetsByMuscle).map(([m, xs]) => [m, hist(xs.map((r) => ({ at: r.at, v: r.sets })))])),
   };
 }
 
 /** Item for exercise `e` with the given dose, with the load numbers the spike guard needs. */
 function build(old: PlanItem, e: Exercise, sets: number, amount: number): PlanItem {
-  const out: PlanItem = {
-    ...old,
-    footContacts: undefined,
-    distanceM: undefined,
-    exerciseId: e.id,
-    unit: e.unit,
-    sets,
-    amount,
-    muscles: [...e.primaryMuscles],
-  };
+  const out: PlanItem = { ...old, footContacts: undefined, distanceM: undefined, exerciseId: e.id, unit: e.unit, sets, amount, muscles: [...e.primaryMuscles] };
   if (e.footContactsPerRep) out.footContacts = e.footContactsPerRep * sets * amount;
   if (old.distanceM && e.unit === "minutes") out.distanceM = (amount * 1000) / RUN_PACE_MIN_PER_KM;
   return out;
 }
 
 /** First spike-guard failure for the new item (only metrics that rise vs the old item), as a user-facing sentence. */
-function spike(
-  db: BetterSQLite3Database,
-  now: number,
-  items: PlanItem[],
-  old: PlanItem,
-  nu: PlanItem,
-): string | undefined {
+function spike(db: BetterSQLite3Database, now: number, items: PlanItem[], old: PlanItem, nu: PlanItem): string | undefined {
   const h = history(db, now);
-  const checks: {
-    metric: SpikeMetric;
-    label: string;
-    planned: number;
-    before: number;
-    hist: Hist;
-    starter: number;
-  }[] = [];
-  if (nu.distanceM)
-    checks.push({
-      metric: "run_distance_m",
-      label: "run distance",
-      planned: nu.distanceM,
-      before: old.distanceM ?? 0,
-      hist: h.runs,
-      starter: STARTER.runDistanceM,
-    });
-  if (nu.footContacts)
-    checks.push({
-      metric: "foot_contacts",
-      label: "foot contacts",
-      planned: nu.footContacts,
-      before: old.footContacts ?? 0,
-      hist: h.contacts,
-      starter: STARTER.footContacts,
-    });
+  const checks: { metric: SpikeMetric; label: string; planned: number; before: number; hist: Hist; starter: number }[] = [];
+  if (nu.distanceM) checks.push({ metric: "run_distance_m", label: "run distance", planned: nu.distanceM, before: old.distanceM ?? 0, hist: h.runs, starter: STARTER.runDistanceM });
+  if (nu.footContacts) checks.push({ metric: "foot_contacts", label: "foot contacts", planned: nu.footContacts, before: old.footContacts ?? 0, hist: h.contacts, starter: STARTER.footContacts });
   for (const m of nu.muscles) {
     const total = items.reduce((n, x) => n + (x.muscles.includes(m) ? x.sets : 0), 0);
     const before = total - nu.sets + (old.muscles.includes(m) ? old.sets : 0);
-    checks.push({
-      metric: "hard_sets",
-      label: `${words(m)} sets`,
-      planned: total,
-      before,
-      hist: h.hard[m] ?? [],
-      starter: STARTER.hardSetsPerMuscle,
-    });
+    checks.push({ metric: "hard_sets", label: `${words(m)} sets`, planned: total, before, hist: h.hard[m] ?? [], starter: STARTER.hardSetsPerMuscle });
   }
   for (const c of checks) {
     if (c.planned <= c.before) continue;
-    const r = spikeGuard({
-      metric: c.metric,
-      planned: c.planned,
-      history: c.hist,
-      now,
-      starter: c.starter,
-    });
+    const r = spikeGuard({ metric: c.metric, planned: c.planned, history: c.hist, now, starter: c.starter });
     if (!r.capped) continue;
     const max = Math.max(0, ...c.hist.map((x) => x.value));
     return max > 0
@@ -163,11 +99,7 @@ function spike(
   }
 }
 
-export function validateProposal(
-  db: BetterSQLite3Database,
-  input: Record<string, unknown>,
-  now = Date.now(),
-): Outcome {
+export function validateProposal(db: BetterSQLite3Database, input: Record<string, unknown>, now = Date.now()): Outcome {
   const s = db
     .select()
     .from(plannedSession)
@@ -176,22 +108,13 @@ export function validateProposal(
   if (!s) return refuse("that session is not in your plan");
   if (s.status !== "planned") return refuse(`that session is already ${s.status}`);
   const reason = typeof input.reason === "string" ? input.reason : "";
-  const mk = (
-    change: Omit<AdaptChange, "sessionId" | "reason">,
-    session: PlannedSessionRow,
-  ): Outcome => ({
+  const mk = (change: Omit<AdaptChange, "sessionId" | "reason">, session: PlannedSessionRow): Outcome => ({
     ok: true,
-    proposal: {
-      change: { sessionId: s.id, reason, ...change },
-      session: { ...session, updatedAt: now },
-    },
+    proposal: { change: { sessionId: s.id, reason, ...change }, session: { ...session, updatedAt: now } },
   });
 
   if (input.kind === "move") {
-    const to =
-      typeof input.toDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(input.toDate)
-        ? input.toDate
-        : "";
+    const to = typeof input.toDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(input.toDate) ? input.toDate : "";
     if (!to) return refuse("toDate must be YYYY-MM-DD");
     if (to < new Date(now).toISOString().slice(0, 10)) return refuse("that date is in the past");
     if (to === s.date) return refuse("the session is already on that date");
@@ -210,16 +133,10 @@ export function validateProposal(
   } else if (input.kind === "volume") {
     target = getExercise(old.exerciseId);
     if (!target) return refuse(`${old.exerciseId} is not in the exercise catalogue`);
-    const num = (v: unknown, d: number) =>
-      v === undefined
-        ? d
-        : typeof v === "number" && Number.isFinite(v) && v >= 1
-          ? Math.round(v)
-          : NaN;
+    const num = (v: unknown, d: number) => (v === undefined ? d : typeof v === "number" && Number.isFinite(v) && v >= 1 ? Math.round(v) : NaN);
     sets = num(input.sets, old.sets);
     amount = num(input.amount, old.amount);
-    if (Number.isNaN(sets) || Number.isNaN(amount))
-      return refuse("sets and amount must be whole numbers of at least 1");
+    if (Number.isNaN(sets) || Number.isNaN(amount)) return refuse("sets and amount must be whole numbers of at least 1");
     if (sets === old.sets && amount === old.amount) return refuse("that is the current volume");
   } else return refuse("kind must be swap, volume or move");
 
@@ -227,26 +144,18 @@ export function validateProposal(
   const injuries = db.select().from(injury).where(isNull(injury.deletedAt)).all();
   const raising = input.kind === "swap" || sets > old.sets || amount > old.amount;
   const blocked = filterForInjuries([target], injuries).excluded[0];
-  if (blocked && raising)
-    return refuse(`${words(target.id)} is not safe with your injury (${blocked.reason})`);
+  if (blocked && raising) return refuse(`${words(target.id)} is not safe with your injury (${blocked.reason})`);
 
-  if (input.kind === "swap")
-    amount = Math.min(Math.max(amount, target.rx.amount[0]), target.rx.amount[1]);
+  if (input.kind === "swap") amount = Math.min(Math.max(amount, target.rx.amount[0]), target.rx.amount[1]);
   const nu = build(old, target, sets, amount);
   const items = s.items.map((i, k) => (k === idx ? nu : i));
   const why = spike(db, now, items, old, nu);
   if (why) return refuse(why);
 
-  const dose = (i: PlanItem) =>
-    i.distanceM || i.sets === 1 ? `${i.amount} ${i.unit}` : `${i.sets} x ${i.amount} ${i.unit}`;
+  const dose = (i: PlanItem) => (i.distanceM || i.sets === 1 ? `${i.amount} ${i.unit}` : `${i.sets} x ${i.amount} ${i.unit}`);
   return mk(
     input.kind === "swap"
-      ? {
-          kind: "swap",
-          exerciseId: old.exerciseId,
-          from: words(old.exerciseId),
-          to: words(nu.exerciseId),
-        }
+      ? { kind: "swap", exerciseId: old.exerciseId, from: words(old.exerciseId), to: words(nu.exerciseId) }
       : { kind: "volume", exerciseId: old.exerciseId, from: dose(old), to: dose(nu) },
     { ...s, items },
   );

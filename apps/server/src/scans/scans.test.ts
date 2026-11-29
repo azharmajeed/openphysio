@@ -164,9 +164,7 @@ test("log: session time is local noon of the date in the uploader's timezone (de
     ["-300", -300],
   ] as const) {
     const s = setup(async () => log);
-    const row = await (
-      await s.upload("log", "04/02 squats 8x20 8x22.5, mystery machine 10", "image/jpeg", true, tz)
-    ).json();
+    const row = await (await s.upload("log", "04/02 squats 8x20 8x22.5, mystery machine 10", "image/jpeg", true, tz)).json();
     await s.decide(row.id, { approve: [row.extracted.items[0].itemId], reject: [] });
     expect((await s.db.select().from(workout))[0]!.startedAt).toBe(noonUtc - shift * 60_000);
   }
