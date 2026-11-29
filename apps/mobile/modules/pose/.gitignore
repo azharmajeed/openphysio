@@ -1,0 +1,4 @@
+# Root .gitignore ignores android/ (Expo prebuild output); this module's android/ is source.
+!android/
+android/.cxx/
+android/build/

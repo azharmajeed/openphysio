@@ -1,0 +1,163 @@
+buildscript {
+  repositories {
+    google()
+    mavenCentral()
+  }
+  dependencies {
+    classpath "com.android.tools.build:gradle:9.2.1"
+  }
+}
+
+def reactNativeArchitectures() {
+  def value = rootProject.getProperties().get("reactNativeArchitectures")
+  return value ? value.split(",") : ["armeabi-v7a", "x86", "x86_64", "arm64-v8a"]
+}
+
+def isNewArchitectureEnabled() {
+  return rootProject.hasProperty("newArchEnabled") && rootProject.getProperty("newArchEnabled") == "true"
+}
+
+apply plugin: "com.android.library"
+apply plugin: "org.jetbrains.kotlin.android"
+apply from: "../nitrogen/generated/android/OpenPhysioPose+autolinking.gradle"
+apply from: "./fix-prefab.gradle"
+
+if (isNewArchitectureEnabled()) {
+  apply plugin: "com.facebook.react"
+}
+
+def getExtOrDefault(name) {
+  return rootProject.ext.has(name) ? rootProject.ext.get(name) : project.properties["OpenPhysioPose_" + name]
+}
+
+def getExtOrIntegerDefault(name) {
+  return rootProject.ext.has(name) ? rootProject.ext.get(name) : (project.properties["OpenPhysioPose_" + name]).toInteger()
+}
+
+// MediaPipe pose models (Apache-2.0), fetched only from Google's official model storage at build
+// time so the binaries are not committed. Version 1, float16. md5 from the storage headers.
+def poseModels = [
+  [name: "pose_landmarker_lite.task", md5: "04a75ddf7c811ac7a1a4523266dd7d88"],
+  [name: "pose_landmarker_full.task", md5: "83879689d373d143be094c972355e48e"],
+]
+def modelDir = layout.buildDirectory.dir("generated/pose-models")
+
+def downloadPoseModels = tasks.register("downloadPoseModels") {
+  outputs.dir(modelDir)
+  doLast {
+    def dir = modelDir.get().asFile
+    dir.mkdirs()
+    poseModels.each { m ->
+      def file = new File(dir, m.name)
+      def md5 = { f -> java.security.MessageDigest.getInstance("MD5").digest(f.bytes).encodeHex().toString() }
+      if (file.exists() && md5(file) == m.md5) return
+      def variant = m.name.replace(".task", "")
+      def url = "https://storage.googleapis.com/mediapipe-models/pose_landmarker/${variant}/float16/1/${m.name}"
+      logger.lifecycle("Downloading ${url}")
+      new URL(url).withInputStream { input -> file.withOutputStream { out -> out << input } }
+      def got = md5(file)
+      if (got != m.md5) {
+        file.delete()
+        throw new GradleException("${m.name}: md5 ${got} does not match ${m.md5}")
+      }
+    }
+  }
+}
+
+android {
+  namespace "com.margelo.nitro.openphysio.pose"
+
+  ndkVersion getExtOrDefault("ndkVersion")
+  compileSdkVersion getExtOrIntegerDefault("compileSdkVersion")
+
+  defaultConfig {
+    minSdkVersion getExtOrIntegerDefault("minSdkVersion")
+    targetSdkVersion getExtOrIntegerDefault("targetSdkVersion")
+    buildConfigField "boolean", "IS_NEW_ARCHITECTURE_ENABLED", isNewArchitectureEnabled().toString()
+
+    externalNativeBuild {
+      cmake {
+        cppFlags "-frtti -fexceptions -Wall -Wextra -fstack-protector-all"
+        arguments "-DANDROID_STL=c++_shared", "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"
+        abiFilters (*reactNativeArchitectures())
+        buildTypes {
+          debug { cppFlags "-O1 -g" }
+          release { cppFlags "-O2" }
+        }
+      }
+    }
+  }
+
+  externalNativeBuild {
+    cmake {
+      path "CMakeLists.txt"
+    }
+  }
+
+  packagingOptions {
+    excludes = [
+      "META-INF",
+      "META-INF/**",
+      "**/libc++_shared.so",
+      "**/libNitroModules.so",
+      "**/libfbjni.so",
+      "**/libjsi.so",
+      "**/libfolly_json.so",
+      "**/libfolly_runtime.so",
+      "**/libglog.so",
+      "**/libhermes.so",
+      "**/libhermes-executor-debug.so",
+      "**/libhermes_executor.so",
+      "**/libreactnative.so",
+      "**/libreactnativejni.so",
+      "**/libturbomodulejsijni.so",
+      "**/libreact_nativemodule_core.so",
+      "**/libjscexecutor.so"
+    ]
+  }
+
+  buildFeatures {
+    buildConfig true
+    prefab true
+  }
+
+  buildTypes {
+    release {
+      minifyEnabled false
+    }
+  }
+
+  lintOptions {
+    disable "GradleCompatible"
+  }
+
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_1_8
+    targetCompatibility JavaVersion.VERSION_1_8
+  }
+
+  sourceSets {
+    main {
+      assets.srcDirs += [modelDir]
+      if (isNewArchitectureEnabled()) {
+        java.srcDirs += ["${project.buildDir}/generated/source/codegen/java"]
+      }
+    }
+  }
+}
+
+tasks.named("preBuild") { dependsOn(downloadPoseModels) }
+
+repositories {
+  mavenCentral()
+  google()
+}
+
+dependencies {
+  implementation "com.facebook.react:react-native:+"
+  implementation "androidx.camera:camera-core:1.7.0-rc02"
+  // MediaPipe Tasks (Apache-2.0): PoseLandmarker
+  implementation "com.google.mediapipe:tasks-vision:1.2.3"
+  implementation project(":react-native-nitro-modules")
+  implementation project(":react-native-vision-camera")
+}
