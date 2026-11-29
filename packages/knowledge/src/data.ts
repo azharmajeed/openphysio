@@ -63,6 +63,9 @@ import progressionRulesAll from "../data/progression-rules/all.json" with { type
 import sessionRulesAll from "../data/session-rules/all.json" with { type: "json" };
 // load-limits: K24
 import loadLimitsAll from "../data/load-limits/all.json" with { type: "json" };
+// nutrition-rules: K20b
+import negationAll from "../data/negation/all.json" with { type: "json" };
+import nutritionRulesAll from "../data/nutrition-rules/all.json" with { type: "json" };
 // rehab-stages: K25 lower-*, K26 trunk-upper
 import rehabStagesLowerHip from "../data/rehab-stages/lower-hip.json" with { type: "json" };
 import rehabStagesLowerKnee from "../data/rehab-stages/lower-knee.json" with { type: "json" };
@@ -110,6 +113,8 @@ export const all = {
   progressionRules: [...progressionRulesAll],
   sessionRules: [...sessionRulesAll],
   loadLimits: [...loadLimitsAll],
+  nutritionRules: [...nutritionRulesAll],
+  negationLists: [...negationAll],
   rehabStages: [...rehabStagesLowerHip, ...rehabStagesLowerKnee, ...rehabStagesLowerAnkle, ...rehabStagesLowerFoot, ...rehabStagesLowerAchilles, ...rehabStagesLowerCalf, ...rehabStagesLowerHamstring, ...rehabStagesLowerGroin, ...rehabStagesTrunkUpper],
   painModels: [...painModelsAll],
   screeningItems: [...safetyScreening],

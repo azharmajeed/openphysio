@@ -1,0 +1,26 @@
+[
+  {
+    "id": "negation-english",
+    "words": [
+      "no",
+      "not",
+      "never",
+      "without",
+      "nor",
+      "denies",
+      "deny",
+      "don't",
+      "doesn't",
+      "didn't",
+      "haven't",
+      "hasn't",
+      "hadn't",
+      "zero",
+      "free of"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Moved unchanged from data/safety/red-flags.json (K20b). red-flags.json stays until C24."
+    }
+  }
+]
