@@ -1,1 +1,314 @@
-[]
+[
+  {
+    "id": "ref-ankle-dorsiflexion-wall-18-39",
+    "scope": {
+      "testId": "test-ankle-dorsiflexion-wall",
+      "ageBand": "18-39"
+    },
+    "unit": "degrees",
+    "limitedBelow": 35,
+    "typical": {
+      "min": 38,
+      "max": 50
+    },
+    "asymmetryPercent": 10,
+    "sourceIds": [
+      "src-bennell-1998-wblt",
+      "src-powden-2015-wblt",
+      "src-hoch-2011-wblt-asymmetry"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: angle is the shin from vertical. Cut-offs are a screening convention informed by the lunge literature; the 10 percent gap is about the smallest real change (4.6 degrees on about 40). The tape version in cm uses the same test but has no band here. Camera error (about 15 degrees, worst at the ankle) is larger than the band: camera readings flag only big gaps. Review the numbers."
+    }
+  },
+  {
+    "id": "ref-hip-flexion-18-39",
+    "scope": {
+      "testId": "test-hip-flexion",
+      "ageBand": "18-39"
+    },
+    "unit": "degrees",
+    "limitedBelow": 100,
+    "typical": {
+      "min": 110,
+      "max": 130
+    },
+    "asymmetryPercent": 10,
+    "sourceIds": [
+      "src-roach-miles-1991-hip-rom",
+      "src-boone-azen-1979-rom"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: angle is the thigh from flat, knee bent. Typical band from the population goniometer tables (about 120 degrees); the limited cut-off and the 10 percent gap are our screening convention. Camera error is similar in size to the gap. Review."
+    }
+  },
+  {
+    "id": "ref-hip-internal-rotation-18-39",
+    "scope": {
+      "testId": "test-hip-internal-rotation",
+      "ageBand": "18-39"
+    },
+    "unit": "degrees",
+    "limitedBelow": 25,
+    "typical": {
+      "min": 30,
+      "max": 45
+    },
+    "asymmetryPercent": 15,
+    "sourceIds": [
+      "src-roach-miles-1991-hip-rom",
+      "src-boone-azen-1979-rom"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: angle is the shin from vertical, seated. Typical band from population goniometer tables; limited cut-off and the 15 percent gap are our screening convention, wider than other tests because the angles are small. Only inward rotation of the hip is tested; outward rotation is not in this record set. Review."
+    }
+  },
+  {
+    "id": "ref-straight-leg-raise-18-39",
+    "scope": {
+      "testId": "test-straight-leg-raise",
+      "ageBand": "18-39"
+    },
+    "unit": "degrees",
+    "limitedBelow": 70,
+    "typical": {
+      "min": 75,
+      "max": 90
+    },
+    "asymmetryPercent": 10,
+    "sourceIds": [
+      "src-davis-2008-hamstring"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: angle is the raised leg from flat, lifted actively. The source compares hamstring tests but gives no normative table for this form, so both bands and the gap are a screening convention (a raised leg of about 80 degrees is widely taught as ordinary). Camera error is the same size as the typical band: use for left versus right and change over time. Review."
+    }
+  },
+  {
+    "id": "ref-thomas-all",
+    "scope": {
+      "testId": "test-thomas"
+    },
+    "unit": "degrees",
+    "limitedBelow": 0,
+    "typical": {
+      "min": 0,
+      "max": 360
+    },
+    "asymmetryPercent": 10,
+    "sourceIds": [
+      "src-eimiller-2024-thomas"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: left and right comparison only. No defensible reference range was found: the source covers repeatability, not healthy values. The open band never flags; only the 10 percent side gap is used. The camera angle is unsigned, so it cannot tell a thigh resting below flat from one held above it; read it only as a rough side-to-side comparison. Review."
+    }
+  },
+  {
+    "id": "ref-thoracic-rotation-all",
+    "scope": {
+      "testId": "test-thoracic-rotation"
+    },
+    "unit": "degrees",
+    "limitedBelow": 0,
+    "typical": {
+      "min": 0,
+      "max": 360
+    },
+    "asymmetryPercent": 15,
+    "sourceIds": [
+      "src-johnson-2012-thoracic-rotation"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: left and right comparison only. The source shows the measure is repeatable but gives no reference range we can rely on. The open band never flags; only the 15 percent side gap is used (wider than other tests because the angle is hard to read). There is no camera method: a flat rotation of the trunk cannot be read from a side-on or front-on triplet, so the inclinometer comes first. Review."
+    }
+  },
+  {
+    "id": "ref-shoulder-flexion-18-39",
+    "scope": {
+      "testId": "test-shoulder-flexion",
+      "ageBand": "18-39"
+    },
+    "unit": "degrees",
+    "limitedBelow": 150,
+    "typical": {
+      "min": 160,
+      "max": 180
+    },
+    "asymmetryPercent": 10,
+    "sourceIds": [
+      "src-boone-azen-1979-rom",
+      "src-vandenhoorn-2025-shoulder-camera"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: angle between trunk and raised arm (straight overhead is about 180 degrees). Typical band from the goniometer table (about 165); limited cut-off and 10 percent gap are our screening convention. Camera is better here than at most joints (agrees well with clinician estimates for flexion). Review."
+    }
+  },
+  {
+    "id": "ref-shoulder-rotation-18-39",
+    "scope": {
+      "testId": "test-shoulder-rotation",
+      "ageBand": "18-39"
+    },
+    "unit": "degrees",
+    "limitedBelow": 70,
+    "typical": {
+      "min": 80,
+      "max": 100
+    },
+    "asymmetryPercent": 10,
+    "sourceIds": [
+      "src-boone-azen-1979-rom",
+      "src-vandenhoorn-2025-shoulder-camera"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: angle is the forearm from the straight-ahead position; a forearm pointing up is about 90 degrees. This is outward rotation only; inward rotation is not in this record set. The camera angle is unsigned, so the person must turn the forearm upward. Typical band from the goniometer table; limited cut-off and gap are our screening convention. The camera agreed worst with clinicians on rotation, so treat this reading as rough. Review."
+    }
+  },
+  {
+    "id": "ref-bodyweight-squat-18-39",
+    "scope": {
+      "testId": "test-bodyweight-squat",
+      "ageBand": "18-39"
+    },
+    "unit": "degrees",
+    "limitedBelow": 0,
+    "typical": {
+      "min": 50,
+      "max": 95
+    },
+    "sourceIds": [
+      "src-macrum-2012-squat-dorsiflexion",
+      "src-yue-2026-blazepose-knee"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: angle is at the knee at the bottom (thigh to shin, so a smaller angle is deeper; level thighs read about 65 to 80 degrees). Because smaller is deeper, only the above-band condition applies: a reading above the band means a shallow squat. There is no limited-below band, so limitedBelow is 0. The band is a screening convention for a squat down to about level thighs. Knee valgus and trunk lean are not read by this record (one camera angle per test); use the self-rating. Review."
+    }
+  },
+  {
+    "id": "ref-single-leg-squat-18-39",
+    "scope": {
+      "testId": "test-single-leg-squat",
+      "ageBand": "18-39"
+    },
+    "unit": "degrees",
+    "limitedBelow": 160,
+    "typical": {
+      "min": 165,
+      "max": 180
+    },
+    "asymmetryPercent": 5,
+    "sourceIds": [
+      "src-ugalde-2015-single-leg-squat",
+      "src-crossley-2011-single-leg-squat"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: angle is at the knee from the front (straight is about 180; the knee falling inward reads lower). The cut-offs and the gap are our screening convention: the sources link a poor single-leg squat to knee valgus and weak hip abductors but give no angle cut-offs. Camera error (about 15 degrees) is larger than the band, so the app should flag only clear collapse and rely on the self-rating for the rest. Review."
+    }
+  },
+  {
+    "id": "ref-split-squat-all",
+    "scope": {
+      "testId": "test-split-squat"
+    },
+    "unit": "degrees",
+    "limitedBelow": 0,
+    "typical": {
+      "min": 0,
+      "max": 360
+    },
+    "asymmetryPercent": 15,
+    "sourceIds": [
+      "src-yue-2026-blazepose-knee",
+      "src-crossley-2011-single-leg-squat"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: left and right comparison only. No defensible depth band exists for a split squat. The open band never flags; only a 15 percent side gap in front-knee angle is used. Review."
+    }
+  },
+  {
+    "id": "ref-pushup-form-18-39",
+    "scope": {
+      "testId": "test-pushup-form",
+      "ageBand": "18-39"
+    },
+    "unit": "degrees",
+    "limitedBelow": 155,
+    "typical": {
+      "min": 165,
+      "max": 180
+    },
+    "sourceIds": [
+      "src-yue-2026-blazepose-knee"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: angle at the hip between shoulder and ankle (a straight body line is about 180). Below the band means the hips sag or pike. No source gives a cut-off, so the band is our screening convention, and it is about as narrow as the camera error (about 15 degrees): flag only clear sag or pike. The record covers the body line, not elbow position or shoulder blade control. Review."
+    }
+  },
+  {
+    "id": "ref-single-leg-balance-18-39",
+    "scope": {
+      "testId": "test-single-leg-balance",
+      "ageBand": "18-39"
+    },
+    "unit": "seconds",
+    "limitedBelow": 30,
+    "typical": {
+      "min": 38,
+      "max": 45
+    },
+    "asymmetryPercent": 20,
+    "sourceIds": [
+      "src-springer-2007-single-leg-stance"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: eyes open, best of a few tries, capped at the longest time to run. The source gives times by age band (not copied here); these bands are rounded screening conventions informed by it. Review."
+    }
+  },
+  {
+    "id": "ref-single-leg-balance-40-59",
+    "scope": {
+      "testId": "test-single-leg-balance",
+      "ageBand": "40-59"
+    },
+    "unit": "seconds",
+    "limitedBelow": 25,
+    "typical": {
+      "min": 33,
+      "max": 45
+    },
+    "asymmetryPercent": 20,
+    "sourceIds": [
+      "src-springer-2007-single-leg-stance"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: as for 18 to 39 with slightly lower bands (the source shows a small fall with age before 60). Review. No band for under 18 or 60 and over: the app reports Knowledge missing there rather than guess."
+    }
+  }
+]
