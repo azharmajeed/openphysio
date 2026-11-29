@@ -11,7 +11,7 @@ const monthStart = (now: number) => {
   return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1);
 };
 
-async function rawSetting(db: Db, key: string) {
+export async function rawSetting(db: Db, key: string) {
   const [row] = await db.select().from(appSetting).where(eq(appSetting.id, key));
   return row && row.deletedAt === null ? { value: row.value } : undefined;
 }

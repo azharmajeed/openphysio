@@ -29,7 +29,12 @@ export function createProvider(
     });
   }
   if (cfg.aiProvider === "anthropic")
-    return anthropicProvider({ apiKey: cfg.anthropicApiKey, model: cfg.aiModel });
+    return anthropicProvider({
+      apiKey: cfg.anthropicApiKey,
+      model: cfg.aiModel,
+      db,
+      firstRunCapUsd: cfg.openrouterMonthlyCapUsd,
+    });
   if (cfg.aiProvider === "mock") return mockProvider;
   throw new Error(`unknown AI_PROVIDER "${cfg.aiProvider}" (use mock, anthropic or openrouter)`);
 }
