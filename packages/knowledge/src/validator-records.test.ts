@@ -7,10 +7,13 @@ import { fixture } from "./fixture.test-data.ts";
 import { select } from "./select.ts";
 import type { DoseGuideline, KnowledgeData, LoadLimit, RehabStage, SessionRule } from "./types.ts";
 
+// core reads only the `session` kind of SessionRule
+const sessionOnly = (l: SessionRule[]) => l.filter((r): r is Extract<SessionRule, { kind: "session" }> => r.kind === "session");
+
 const asRecords = (d: KnowledgeData): ValidatorRecords => ({
   doseGuidelines: d.doseGuidelines,
   loadLimits: d.loadLimits,
-  sessionRules: d.sessionRules,
+  sessionRules: sessionOnly(d.sessionRules),
   rehabStages: d.rehabStages,
   otherRecordIds: d.goals.map((g) => g.id),
 });
@@ -21,7 +24,7 @@ describe("validator records", () => {
     const records: ValidatorRecords = asRecords(fixture());
     const _d: ValidatorRecords["doseGuidelines"] = [] as DoseGuideline[];
     const _l: ValidatorRecords["loadLimits"] = [] as LoadLimit[];
-    const _s: ValidatorRecords["sessionRules"] = [] as SessionRule[];
+    const _s: ValidatorRecords["sessionRules"] = [] as Extract<SessionRule, { kind: "session" }>[];
     const _r: ValidatorRecords["rehabStages"] = [] as RehabStage[];
     void [_d, _l, _s, _r];
     expect(typeof validate).toBe("function");

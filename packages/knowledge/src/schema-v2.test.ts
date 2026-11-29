@@ -12,7 +12,7 @@ const first = <K extends keyof KnowledgeData>(d: KnowledgeData, k: K) => d[k][0]
 test("the v2 fixture is valid and covers every new type", () => {
   const d = fixture();
   expect(validate(d)).toEqual([]);
-  for (const k of ["goals", "doseGuidelines", "progressionRules", "sessionRules", "loadLimits", "rehabStages", "painModels", "screeningItems", "assessmentTests", "measurementMethods", "referenceValues", "findingRules", "retestRules", "suggestionRules", "notes"] as const)
+  for (const k of ["goals", "doseGuidelines", "progressionRules", "sessionRules", "loadLimits", "nutritionRules", "negationLists", "rehabStages", "painModels", "screeningItems", "assessmentTests", "measurementMethods", "referenceValues", "findingRules", "retestRules", "suggestionRules", "notes"] as const)
     expect(d[k].length, k).toBeGreaterThan(0);
 });
 
@@ -33,9 +33,22 @@ test("validate catches broken v2 records", () => {
     ["intensity out of range", (d) => (first(d, "doseGuidelines").intensity.range = { min: 7, max: 12 }), "within 0 to 10"],
     ["progression bands overlap", (d) => (first(d, "progressionRules").regress.rpeMin = 5), "below the regress band"],
     ["session rest not time", (d) => (first(d, "sessionRules").restBetweenHardSessions.unit = "kg"), "not valid here"],
+    ["session rule unknown kind", (d) => (first(d, "sessionRules").kind = "nope"), "unknown session rule kind"],
+    ["priority weights rise", (d) => (d.sessionRules[1] as unknown as { rankWeights: number[] }).rankWeights.push(0.9), "must not rise"],
+    ["priority weight out of range", (d) => (d.sessionRules[1] as unknown as { beyondWeight: number }).beyondWeight = 2, "rank weight must be"],
+    ["periodisation phase count", (d) => (d.sessionRules[2] as unknown as { phases: unknown[] }).phases.pop(), "one phase per week"],
+    ["periodisation without deload", (d) => ((d.sessionRules[2] as unknown as { phases: { focus: string }[] }).phases[1]!.focus = "build"), "needs a deload week"],
+    ["periodisation retest outside block", (d) => ((d.sessionRules[2] as unknown as { retestWeek: number }).retestWeek = 5), "retestWeek must fall"],
+    ["light session fraction", (d) => ((d.sessionRules[3] as unknown as { doseFraction: number }).doseFraction = 1), "doseFraction must be between"],
+    ["load weekly minimum above maximum", (d) => (first(d, "loadLimits").weeklyMin = { min: 20, max: 20, unit: "sets" }), "must not exceed the weekly maximum"],
+    ["pace on wrong metric", (d) => (d.loadLimits[1]!.metric = "hard-sets"), "assumedPace only applies"],
+    ["pace out of range", (d) => (d.loadLimits[1]!.assumedPace!.minutesPerKilometer = 40), "assumedPace must be"],
+    ["nutrition rule out of range", (d) => (d.nutritionRules[0]!.trendAdjustKcal = 0), "trendAdjustKcal must be"],
+    ["goal weight change out of range", (d) => (d.goals[0]!.nutrition = { weightChangePercentPerWeek: { min: 0, max: 9 } }), "weight change"],
     ["session unknown exercise", (d) => (first(d, "sessionRules").warmup.exerciseIds = ["nope"]), "not in catalogue"],
     ["load unit does not fit metric", (d) => (first(d, "loadLimits").weeklyMax.unit = "meters"), "not valid here"],
     ["deload week outside block", (d) => (first(d, "loadLimits").deload.week = 9), "inside the block"],
+    ["stage include with only a quality", (d) => { const i = first(d, "rehabStages").include[0]; delete i.muscleGroupId; delete i.loadType; delete i.pattern; i.quality = "strength"; }, "not only a quality"],
     ["stage without includes", (d) => (first(d, "rehabStages").include = []), "at least one include"],
     ["stage without criteria", (d) => (first(d, "rehabStages").progressCriteria = []), "needs progress criteria"],
     ["stage unknown dose", (d) => (first(d, "rehabStages").include[0].doseGuidelineIds = ["nope"]), "dose guideline nope"],
@@ -59,6 +72,8 @@ test("validate catches broken v2 records", () => {
     ["finding without testId", (d) => (first(d, "findingRules").scope = {}), "scope.testId is required"],
     ["retest unknown test", (d) => (first(d, "retestRules").testIds = ["nope"]), "test nope unknown"],
     ["suggestion unknown group", (d) => (d.suggestionRules[0]!.rule = { kind: "gap", muscleGroupId: "nope", afterDays: 5 }), "muscle group nope unknown"],
+    ["negation list empty", (d) => (d.negationLists[0]!.words = []), "needs words"],
+    ["negation list repeats", (d) => (d.negationLists[0]!.words = ["no", "no"]), "words repeat"],
     ["note unknown source", (d) => (d.notes[0]!.sourceIds = ["nope"]), "source nope unknown"],
     ["dose in prose", (d) => (first(d, "rehabStages").aim = "Do 3 sets of bridges."), "dose in words"],
     ["dose in test steps", (d) => (first(d, "assessmentTests").steps = ["Hold for 30 seconds."]), "dose in words"],
@@ -99,6 +114,12 @@ test("select: most specific wins, then the general record, else a gap reason", (
   expect(select("rehabStages", { bodyArea: "hip", stageId: "other" }, d).record).toBeUndefined();
   expect(select("loadLimits", { injured: true }, d).record?.id).toBe("fx-load");
   expect(select("loadLimits", { injured: false }, d).record).toBeUndefined();
+  // `where` filters by non-scope fields before specificity is applied
+  expect(select("loadLimits", { modality: "run" }, d, { metric: "run-distance" }).record?.id).toBe("fx-pace");
+  expect(select("loadLimits", { modality: "run" }, d, { metric: "hard-sets" }).record).toBeUndefined();
+  expect(select("sessionRules", {}, d, { kind: "light-session" }).record?.id).toBe("fx-light");
+  expect(select("sessionRules", {}, d, { kind: "priority" }).record?.id).toBe("fx-priority");
+  expect(select("nutritionRules", {}, d).record?.id).toBe("fx-nutrition");
 });
 
 test("publish ships v2 records only when reviewed and their references ship", () => {
@@ -134,4 +155,9 @@ test("review page lists v2 records grouped by type and file", () => {
   expect(html).toContain("fx-stage");
   expect(html).toContain("src-test");
   expect(html).toContain("Grade C");
+});
+
+test("the negation record keeps exactly the words red-flags.json has", async () => {
+  const { all, redFlags } = await import("./data.ts");
+  expect(all.negationLists.flatMap((r) => r.words)).toEqual(redFlags.negation);
 });
