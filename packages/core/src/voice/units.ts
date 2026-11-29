@@ -28,3 +28,24 @@ export const NUMBER_WORDS: Record<string, number> = {
 };
 export const DECIMAL_WORDS = ["point", "dot"];
 export const HUNDRED_WORDS = ["hundred"];
+
+// Sides, durations and dates (C24).
+export const SIDE_WORDS = { left: ["left"], right: ["right"], both: ["both", "bilateral", "bilaterally"] } as const;
+
+/** Duration units: word -> seconds per unit. */
+export const DURATION_UNITS: Record<string, number> = {
+  s: 1, sec: 1, secs: 1, second: 1, seconds: 1,
+  min: 60, mins: 60, minute: 60, minutes: 60,
+  hour: 3600, hours: 3600, hr: 3600, hrs: 3600,
+};
+
+export const MONTHS = [
+  "january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december",
+] as const;
+
+/** Relative-date units: word -> [unit, size]. */
+export const DATE_UNITS: Record<string, "day" | "week" | "month" | "year"> = {
+  day: "day", days: "day", week: "week", weeks: "week", month: "month", months: "month", year: "year", years: "year",
+};
+/** Vague counts: word -> a guess, always flagged uncertain. */
+export const VAGUE_COUNTS: Record<string, number> = { couple: 2, few: 3, several: 4 };
