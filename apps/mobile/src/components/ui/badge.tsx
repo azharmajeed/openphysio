@@ -26,6 +26,8 @@ const badgeVariants = cva(
           'bg-destructive border-transparent',
           Platform.select({ web: '[a&]:hover:bg-destructive/90' })
         ),
+        rehab: 'bg-skin border-transparent',
+        source: 'bg-transparent',
         outline: Platform.select({ web: '[a&]:hover:bg-accent [a&]:hover:text-accent-foreground' }),
       },
     },
@@ -35,13 +37,15 @@ const badgeVariants = cva(
   }
 );
 
-const badgeTextVariants = cva('text-xs font-medium', {
+const badgeTextVariants = cva('font-body-medium text-xs', {
   variants: {
     variant: {
       default: 'text-primary-foreground',
       secondary: 'text-secondary-foreground',
       destructive: 'text-white',
       outline: 'text-foreground',
+      rehab: 'text-[#1D2B33]',
+      source: 'text-muted-foreground',
     },
   },
   defaultVariants: {

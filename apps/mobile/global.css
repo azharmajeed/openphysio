@@ -9,57 +9,69 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  --radius-media: 20px;
+  --radius-sheet: 24px;
+  --radius-button: 14px;
+  --radius-chip: 10px;
+  --radius-row: 0px;
+  --font-body: Archivo_400Regular;
+  --font-body-medium: Archivo_500Medium;
+  --font-body-bold: Archivo_700Bold;
+  --font-display: ArchivoNarrow_600SemiBold;
+  --font-display-bold: ArchivoNarrow_700Bold;
   --spacing-hairline: hairlineWidth();
 }
 
 @layer theme {
   :root {
     @variant light {
-      --color-background: oklch(0.985 0.002 250);
-      --color-foreground: oklch(0.18 0.01 250);
-      --color-card: oklch(1 0 0);
-      --color-card-foreground: oklch(0.18 0.01 250);
-      --color-popover: oklch(1 0 0);
-      --color-popover-foreground: oklch(0.18 0.01 250);
-      --color-primary: oklch(0.55 0.17 245);
-      --color-primary-foreground: oklch(0.99 0 0);
-      --color-secondary: oklch(0.95 0.005 250);
-      --color-secondary-foreground: oklch(0.25 0.01 250);
-      --color-muted: oklch(0.95 0.005 250);
-      --color-muted-foreground: oklch(0.5 0.01 250);
-      --color-accent: oklch(0.95 0.005 250);
-      --color-accent-foreground: oklch(0.25 0.01 250);
-      --color-destructive: oklch(0.58 0.22 27);
-      --color-border: oklch(0.91 0.005 250);
-      --color-input: oklch(0.91 0.005 250);
-      --color-ring: oklch(0.55 0.17 245);
-      --color-good: oklch(0.52 0.15 150);
-      --color-watch: oklch(0.54 0.13 75);
-      --color-stop: oklch(0.58 0.22 27);
+      --color-background: #F2F4F1;
+      --color-foreground: #1D2B33;
+      --color-card: #FFFFFF;
+      --color-card-foreground: #1D2B33;
+      --color-popover: #FFFFFF;
+      --color-popover-foreground: #1D2B33;
+      --color-primary: #2346C8;
+      --color-primary-foreground: #FFFFFF;
+      --color-secondary: #E6EAE6;
+      --color-secondary-foreground: #1D2B33;
+      --color-muted: #E6EAE6;
+      --color-muted-foreground: #4A5A62;
+      --color-accent: #E6EAE6;
+      --color-accent-foreground: #1D2B33;
+      --color-destructive: #C2362F;
+      --color-border: #CDD4D0;
+      --color-input: #CDD4D0;
+      --color-ring: #2346C8;
+      --color-skin: #E8C9A4;
+      --color-good: #2F7D55;
+      --color-watch: #A0610E;
+      --color-stop: #C2362F;
     }
 
     @variant dark {
-      --color-background: oklch(0.13 0.005 250);
-      --color-foreground: oklch(0.97 0 0);
-      --color-card: oklch(0.19 0.006 250);
-      --color-card-foreground: oklch(0.97 0 0);
-      --color-popover: oklch(0.19 0.006 250);
-      --color-popover-foreground: oklch(0.97 0 0);
-      --color-primary: oklch(0.72 0.15 240);
-      --color-primary-foreground: oklch(0.13 0.005 250);
-      --color-secondary: oklch(0.25 0.008 250);
-      --color-secondary-foreground: oklch(0.97 0 0);
-      --color-muted: oklch(0.25 0.008 250);
-      --color-muted-foreground: oklch(0.7 0.01 250);
-      --color-accent: oklch(0.25 0.008 250);
-      --color-accent-foreground: oklch(0.97 0 0);
-      --color-destructive: oklch(0.68 0.2 25);
-      --color-border: oklch(1 0 0 / 10%);
-      --color-input: oklch(1 0 0 / 15%);
-      --color-ring: oklch(0.72 0.15 240);
-      --color-good: oklch(0.74 0.17 150);
-      --color-watch: oklch(0.8 0.15 80);
-      --color-stop: oklch(0.68 0.2 25);
+      --color-background: #121C24;
+      --color-foreground: #E4EAE6;
+      --color-card: #1A2630;
+      --color-card-foreground: #E4EAE6;
+      --color-popover: #1A2630;
+      --color-popover-foreground: #E4EAE6;
+      --color-primary: #7D97FF;
+      --color-primary-foreground: #0E1630;
+      --color-secondary: #22313C;
+      --color-secondary-foreground: #E4EAE6;
+      --color-muted: #22313C;
+      --color-muted-foreground: #9DAAB0;
+      --color-accent: #22313C;
+      --color-accent-foreground: #E4EAE6;
+      --color-destructive: #F0776E;
+      --color-border: #2C3B46;
+      --color-input: #2C3B46;
+      --color-ring: #7D97FF;
+      --color-skin: #C9A47A;
+      --color-good: #62C08E;
+      --color-watch: #E0A64A;
+      --color-stop: #F0776E;
     }
   }
 }

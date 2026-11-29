@@ -8,5 +8,11 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env) {
     aiProvider: env.AI_PROVIDER || "mock",
     anthropicApiKey: env.ANTHROPIC_API_KEY || "",
     aiModel: env.AI_MODEL || "claude-sonnet-5-5",
+    openrouterApiKey: env.OPENROUTER_API_KEY || "",
+    openrouterModel: env.OPENROUTER_MODEL || "",
+    // First-run default only; the synced `ai.monthlyCapUsd` setting wins once it exists.
+    openrouterMonthlyCapUsd: env.OPENROUTER_MONTHLY_CAP_USD
+      ? Number(env.OPENROUTER_MONTHLY_CAP_USD)
+      : undefined,
   };
 }

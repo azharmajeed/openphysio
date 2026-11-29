@@ -1,1 +1,59 @@
-[]
+[
+  {
+    "id": "session-rule-general",
+    "scope": {},
+    "order": [
+      "power",
+      "strength",
+      "accessory",
+      "conditioning",
+      "mobility"
+    ],
+    "restBetweenHardSessions": {
+      "min": 0,
+      "max": 0,
+      "unit": "hours"
+    },
+    "maxSessionsPerDay": 2,
+    "maxHardSessionsPerDay": 1,
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-ioc-load-2016"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Grade C convention. Order follows the exercise-order guidance in the ACSM stand; one hard session a day plus one light one is the old PLAN_CONFIG rule. Code had no minimum gap between hard sessions (0). Same-muscle spacing lives in the dose records."
+    }
+  },
+  {
+    "id": "session-rule-injured",
+    "scope": {
+      "injured": true
+    },
+    "order": [
+      "rehab",
+      "power",
+      "strength",
+      "accessory",
+      "conditioning",
+      "mobility"
+    ],
+    "restBetweenHardSessions": {
+      "min": 0,
+      "max": 0,
+      "unit": "hours"
+    },
+    "maxSessionsPerDay": 2,
+    "maxHardSessionsPerDay": 1,
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-ioc-load-2016"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Grade C. Rehab work goes first while an injury is active (TP-005 5.3); other limits match the general rule."
+    }
+  }
+]

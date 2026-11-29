@@ -1,1 +1,157 @@
-[]
+[
+  {
+    "id": "load-run-distance",
+    "scope": {
+      "modality": "run"
+    },
+    "metric": "run-distance",
+    "starter": {
+      "min": 6,
+      "max": 6,
+      "unit": "kilometers"
+    },
+    "spike": {
+      "maxRatio": 1.1,
+      "windowDays": 30
+    },
+    "sourceIds": [
+      "src-frandsen-2025-bjsm",
+      "src-ioc-load-2016",
+      "src-nielsen-2014"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "Spike guard: one run against the longest run of the last 30 days, which is what the Frandsen source measures (grade B, running only). The 6 km starter is a grade C convention. Weekly totals showed no clear link in that source, so the cap is per run."
+    }
+  },
+  {
+    "id": "load-foot-contacts",
+    "scope": {
+      "modality": "plyometric"
+    },
+    "metric": "foot-contacts",
+    "starter": {
+      "min": 80,
+      "max": 80,
+      "unit": "contacts"
+    },
+    "spike": {
+      "maxRatio": 1.1,
+      "windowDays": 30
+    },
+    "sourceIds": [
+      "src-davies-plyo-2015",
+      "src-ioc-load-2016"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Grade C. Starter and the 10% step are conventions extended from running; Davies supports graded contact counts but no number was checked. The old first-week 70 contacts has no field and merges into the 80 starter."
+    }
+  },
+  {
+    "id": "load-hard-sets",
+    "scope": {
+      "modality": "strength"
+    },
+    "metric": "hard-sets",
+    "starter": {
+      "min": 6,
+      "max": 6,
+      "unit": "sets"
+    },
+    "spike": {
+      "maxRatio": 1.1,
+      "windowDays": 30
+    },
+    "sourceIds": [
+      "src-schoenfeld-volume-2017",
+      "src-ralston-volume-2017",
+      "src-ioc-load-2016"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Grade C. Starter is per muscle group and per session (as the old STARTER), deliberately below the volume where studies show most gain. The 10% step is a convention extended from running."
+    }
+  },
+  {
+    "id": "load-deload",
+    "scope": {},
+    "metric": "hard-sets",
+    "deload": {
+      "blockWeeks": 4,
+      "week": 4,
+      "factor": 0.65
+    },
+    "sourceIds": [
+      "src-bell-deload-2022"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Grade C. Coaches deload for about a week every 4 to 6 weeks (Bell); the 0.65 factor is a convention, no source gives a percent. Old DELOAD_WEEK 3 was zero-based, so it is week 4 of 4 here."
+    }
+  },
+  {
+    "id": "load-hard-sessions-injured",
+    "scope": {
+      "injured": true
+    },
+    "metric": "hard-sessions",
+    "weeklyMax": {
+      "min": 4,
+      "max": 4,
+      "unit": "sessions"
+    },
+    "sourceIds": [
+      "src-ioc-load-2016",
+      "src-peace-love-2020"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Grade C convention (PLAN_CONFIG.injuredMaxHardSessionsPerWeek)."
+    }
+  },
+  {
+    "id": "load-rest-days-general",
+    "scope": {},
+    "metric": "rest-days",
+    "starter": {
+      "min": 1,
+      "max": 1,
+      "unit": "days"
+    },
+    "sourceIds": [
+      "src-ioc-load-2016"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Grade C. The value is a MINIMUM of rest days per week, held in starter because LoadLimit has no weekly minimum field (see PR)."
+    }
+  },
+  {
+    "id": "load-rest-days-injured",
+    "scope": {
+      "injured": true
+    },
+    "metric": "rest-days",
+    "starter": {
+      "min": 2,
+      "max": 2,
+      "unit": "days"
+    },
+    "sourceIds": [
+      "src-ioc-load-2016",
+      "src-peace-love-2020"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Grade C. Minimum rest days per week while injured, held in starter (see load-rest-days-general)."
+    }
+  }
+]
