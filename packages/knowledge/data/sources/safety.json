@@ -1,0 +1,73 @@
+[
+  {
+    "id": "src-finucane-2020-red-flags",
+    "type": "guideline",
+    "citation": "Finucane LM, Downie A, Mercer C, Greenhalgh SM, Boissonnault WG, Pool-Goudzwaard AL, Beneciuk JM, Leech RL, Selfe J. International framework for red flags for potential serious spinal pathologies. J Orthop Sports Phys Ther. 2020;50(7):350-372.",
+    "doi": "10.2519/jospt.2020.9971",
+    "pmid": "32438853",
+    "year": 2020,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "A",
+    "summary": "International consensus on which history and symptom red flags justify medical review in people with back and neck pain.",
+    "review": { "state": "draft" }
+  },
+  {
+    "id": "src-bredin-2013-parq",
+    "type": "review",
+    "citation": "Bredin SSD, Gledhill N, Jamnik VK, Warburton DER. PAR-Q+ and ePARmed-X+: new risk stratification and physical activity clearance strategy for physicians and patients alike. Can Fam Physician. 2013;59(3):273-277.",
+    "pmid": "23486800",
+    "year": 2013,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "B",
+    "summary": "Describes the PAR-Q+ readiness screen and when a yes answer should lead to a medical check before activity.",
+    "review": { "state": "draft", "notes": "No DOI listed on PubMed; PMID checked." }
+  },
+  {
+    "id": "src-warburton-2011-parq",
+    "type": "review",
+    "citation": "Warburton DER, Jamnik VK, Bredin SSD, McKenzie DC, Stone J, Shephard RJ, Gledhill N. Evidence-based risk assessment and recommendations for physical activity clearance: an introduction. Appl Physiol Nutr Metab. 2011;36(Suppl 1):S1-S2.",
+    "doi": "10.1139/H11-060",
+    "pmid": "21800937",
+    "year": 2011,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "B",
+    "summary": "Introduces the evidence review behind the PAR-Q+ and its clearance recommendations.",
+    "review": { "state": "draft" }
+  },
+  {
+    "id": "src-silbernagel-2007-pain-monitoring",
+    "type": "RCT",
+    "citation": "Silbernagel KG, Thomeé R, Eriksson BI, Karlsson J. Continued sports activity, using a pain-monitoring model, during rehabilitation in patients with Achilles tendinopathy: a randomized controlled study. Am J Sports Med. 2007;35(6):897-906.",
+    "doi": "10.1177/0363546506298279",
+    "pmid": "17307888",
+    "year": 2007,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "B",
+    "summary": "Trial of a pain-monitoring model: some pain during rehab is allowed if it stays moderate and has settled by the next morning.",
+    "review": { "state": "draft" }
+  },
+  {
+    "id": "src-thomee-1997-pfps",
+    "type": "study",
+    "citation": "Thomeé R. A comprehensive treatment approach for patellofemoral pain syndrome in young women. Phys Ther. 1997;77(12):1690-1703.",
+    "doi": "10.1093/ptj/77.12.1690",
+    "pmid": "9413448",
+    "year": 1997,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "B",
+    "summary": "Treatment approach that keeps exercise pain moderate and checks the response afterwards.",
+    "review": { "state": "draft" }
+  },
+  {
+    "id": "src-smith-2017-painful-exercise",
+    "type": "review",
+    "citation": "Smith BE, Hendrick P, Smith TO, Bateman M, Moffatt F, Rathleff MS, Selfe J, Logan P. Should exercises be painful in the management of chronic musculoskeletal pain? A systematic review and meta-analysis. Br J Sports Med. 2017;51(23):1679-1687.",
+    "doi": "10.1136/bjsports-2016-097383",
+    "pmid": "28596288",
+    "year": 2017,
+    "licence": "Copyrighted; cited and paraphrased",
+    "grade": "B",
+    "summary": "Review finding that exercise within a tolerable level of pain is not worse than pain-free exercise for chronic musculoskeletal pain.",
+    "review": { "state": "draft" }
+  }
+]
