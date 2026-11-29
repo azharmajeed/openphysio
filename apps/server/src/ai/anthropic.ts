@@ -1,40 +1,42 @@
+import { checkExtract, httpJson, meter, type AdapterOpts } from "./adapters.ts";
 import { AiUnavailableError, type AiProvider, type Block, type ToolCall } from "./types.ts";
 
 const URL = "https://api.anthropic.com/v1/messages";
 
-export function anthropicProvider(opts: {
-  apiKey: string;
-  model: string;
-  fetch?: typeof fetch;
-  maxTokens?: number;
-}): AiProvider {
-  const f = opts.fetch ?? fetch;
-  async function call(body: Record<string, unknown>): Promise<Block[]> {
-    if (!opts.apiKey) throw new AiUnavailableError("ANTHROPIC_API_KEY is not set on the server");
-    const res = await f(URL, {
-      method: "POST",
-      headers: {
-        "x-api-key": opts.apiKey,
-        "anthropic-version": "2023-06-01",
-        "content-type": "application/json",
-      },
-      body: JSON.stringify({ model: opts.model, max_tokens: opts.maxTokens ?? 1024, ...body }),
-    });
-    if (!res.ok)
-      throw new Error(`Anthropic API ${res.status}: ${(await res.text()).slice(0, 200)}`);
-    return ((await res.json()) as { content: Block[] }).content;
+export function anthropicProvider(o: AdapterOpts): AiProvider {
+  const f = o.fetch ?? fetch;
+  const m = meter({ ...o, provider: "anthropic" });
+  async function call(feature: string, body: Record<string, unknown>): Promise<Block[]> {
+    if (!o.apiKey) throw new AiUnavailableError("ANTHROPIC_API_KEY is not set on the server");
+    await m.before();
+    const json = (await httpJson(
+      f,
+      "Anthropic",
+      URL,
+      { "x-api-key": o.apiKey, "anthropic-version": "2023-06-01" },
+      { model: o.model, max_tokens: o.maxTokens ?? 1024, ...body },
+    )) as unknown as {
+      content: Block[];
+      usage?: { input_tokens?: number; output_tokens?: number };
+    };
+    await m.after(feature, json.usage?.input_tokens ?? 0, json.usage?.output_tokens ?? 0);
+    return json.content;
   }
   return {
-    async chat({ system, messages, tools }) {
-      const content = await call({ system, messages, ...(tools?.length ? { tools } : {}) });
+    async chat({ system, messages, tools, feature }) {
+      const content = await call(feature ?? "chat", {
+        system,
+        messages,
+        ...(tools?.length ? { tools } : {}),
+      });
       const text = content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
       const toolCalls = content.flatMap((b): ToolCall[] =>
         b.type === "tool_use" ? [{ id: b.id, name: b.name, input: b.input }] : [],
       );
       return { text, toolCalls };
     },
-    async extract({ system, input, schema }) {
-      const content = await call({
+    async extract({ system, input, schema, feature }) {
+      const content = await call(feature ?? "extract", {
         system,
         messages: [{ role: "user", content: input }],
         tools: [
@@ -44,11 +46,7 @@ export function anthropicProvider(opts: {
       });
       const out = content.find((b) => b.type === "tool_use" && b.name === "extract");
       if (out?.type !== "tool_use") throw new Error("model returned no extract tool call");
-      // ponytail: required-keys check only, not full JSON Schema validation; add ajv if schemas get strict.
-      const required = Array.isArray(schema.required) ? (schema.required as string[]) : [];
-      const missing = required.filter((k) => !(k in out.input));
-      if (missing.length) throw new Error(`extract result missing keys: ${missing.join(", ")}`);
-      return out.input;
+      return checkExtract(schema, out.input);
     },
   };
 }
