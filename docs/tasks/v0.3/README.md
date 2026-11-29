@@ -2,7 +2,7 @@
 
 > **TP-005 approved ([D-25](../../decisions/D-25.md), 2026-11-29).** Tasks stay Draft until their contract (`docs/tasks/v0.3/<ID>.md`, template section 4) is written; the contract moves a task to Ready.
 >
-> **Ready (contracts written 2026-11-29):** slice 0: [UI1d](UI1d.md), [UI1e](UI1e.md), [UI2c](UI2c.md), [UI2d](UI2d.md), [QA1](../v0.2/QA1.md) (v0.3 addendum), [K20](K20.md), [C20](C20.md), [A10](A10.md). Everything else is Draft.
+> **Ready (contracts written 2026-11-29):** slice 0: [UI1d](UI1d.md), [UI1e](UI1e.md), [UI2c](UI2c.md), [UI2d](UI2d.md), [QA1](../v0.2/QA1.md) (v0.3 addendum), [K20](K20.md), [C20](C20.md), [A10](A10.md); slice 1: [K21](K21.md), [K22](K22.md), [K23](K23.md), [K24](K24.md), [K25](K25.md), [K26](K26.md), [K27](K27.md), [C21](C21.md), [C22](C22.md), [C23](C23.md), [C24](C24.md), [M30](M30.md), [M31](M31.md), [A13](A13.md), [VC1](VC1.md), [M32](M32.md), [M34](M34.md), [M35](M35.md), [M36](M36.md), [S21](S21.md), [S27](S27.md). Everything else is Draft. Merges into `v0.1`: orchestrator after review and green CI (D-26).
 
 PRD: PRD-003 v0.3.2 ([D-23](../../decisions/D-23.md), [D-24](../../decisions/D-24.md), [D-25](../../decisions/D-25.md)), AC-1 to AC-22
 Plan: [TP-005](../../tech/TP-005.md)
@@ -177,7 +177,7 @@ Start with **two implementers plus review** (AGENTS.md). Suggested first wave af
 | 1 Plans from knowledge | K21–K27, C21–C24, M30–M32, M34–M36, A13, VC1, S21, G1 | AC-1, 3, 5, 6, 7, 10, 11, 12, 16 (on-phone), 22 | The core promise: a physio-like plan with reasons, no templates, offline. Screening comes here because AC-12 applies to any app-generated plan |
 | 2 Free path | BM1, M40–M42, K28, S20, G2 | AC-9, 18–21 | Low risk, high daily value; can overlap slice 1 since most of it is screens after M30 |
 | 3 Assessment | K29a, K29b, A11, A12, A14–A16, M33, G3 | AC-13–15 | Needs the spike's answer and Azhar's phone time; findings feed the composer from slice 1 |
-| 4 AI and voice | S22–S27, M37, VC2–VC4, G4 | AC-2, 4, 8, 16, 17 | AI proposes on top of a validator and composer that already work; the live agent needs the evaluation and Azhar's route choice |
+| 4 AI and voice | S22–S26, M37, VC2–VC4, G4 (S27 runs earlier in the server lane) | AC-2, 4, 8, 16, 17 | AI proposes on top of a validator and composer that already work; the live agent needs the evaluation and Azhar's route choice |
 
 ## Superseded (PRD-002 v0.3 list, D-20)
 
