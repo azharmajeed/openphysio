@@ -26,3 +26,11 @@ Execution budget and retry limit: one implementation run + one repair after revi
 When to request a product or consequential technical decision: per EXECUTION.md escalation conditions
 Completion condition: validated result + PR -> In review
 Merge authority: orchestrator into v0.1 after review (D-9); Azhar for v0.1 -> main
+
+## v0.3 addendum (2026-11-29, TP-005 v1, D-25)
+QA1 runs in v0.3 slice 0 (`docs/tasks/v0.3/README.md`) after UI1d. Changes to the contract above:
+- Dependencies: UI1d merged (instead of UI0).
+- Approved product specification: PRD-003 0.3.2; technical plan: TP-005 v1 section 13.2 (layer 6).
+- Flow (a) goes through the current intake; it will be rewritten by M30 and A13 when the intake is replaced. Flow (f) checks both themes once UI2d has merged (until then, light only).
+- Merge authority: Azhar (AGENTS.md).
+- Agent: Claude Sonnet 5.5 subagent, ponytail lite.
