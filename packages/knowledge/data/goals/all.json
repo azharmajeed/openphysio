@@ -1,1 +1,481 @@
-[]
+[
+  {
+    "id": "run_faster_longer",
+    "label": "Run faster and longer",
+    "description": "Build running endurance and speed while keeping the legs and calves ready for the extra impact.",
+    "needs": [
+      {
+        "quality": "aerobic",
+        "weight": 0.5
+      },
+      {
+        "quality": "tissue-capacity",
+        "weight": 0.2,
+        "muscleGroupId": "calves"
+      },
+      {
+        "quality": "strength",
+        "weight": 0.15,
+        "muscleGroupId": "glutes"
+      },
+      {
+        "quality": "strength",
+        "weight": 0.15,
+        "muscleGroupId": "hamstrings"
+      }
+    ],
+    "progressMeasures": [
+      {
+        "kind": "log",
+        "metric": "run-distance"
+      },
+      {
+        "kind": "log",
+        "metric": "weekly-minutes"
+      }
+    ],
+    "modalities": [
+      "run",
+      "strength",
+      "mobility"
+    ],
+    "sourceIds": [
+      "src-who-2020",
+      "src-ioc-load-2016",
+      "src-frandsen-2025-bjsm"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Need weights are a coaching choice (grade C). Forward test refs for K29: calf-raise endurance, single-leg hop distance."
+    }
+  },
+  {
+    "id": "swim_more",
+    "label": "Swim more",
+    "description": "Swim more often and for longer, with shoulders and upper back that hold up to the volume.",
+    "needs": [
+      {
+        "quality": "aerobic",
+        "weight": 0.7
+      },
+      {
+        "quality": "muscular-endurance",
+        "weight": 0.2,
+        "muscleGroupId": "upper_back"
+      },
+      {
+        "quality": "mobility",
+        "weight": 0.1,
+        "bodyArea": "shoulder"
+      }
+    ],
+    "progressMeasures": [
+      {
+        "kind": "log",
+        "metric": "weekly-minutes"
+      },
+      {
+        "kind": "log",
+        "metric": "session-count"
+      }
+    ],
+    "modalities": [
+      "swim",
+      "strength",
+      "mobility"
+    ],
+    "sourceIds": [
+      "src-who-2020",
+      "src-ioc-load-2016"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Need weights are a coaching choice (grade C). Forward test ref for K29: shoulder range of motion."
+    }
+  },
+  {
+    "id": "jump_higher",
+    "label": "Jump higher",
+    "description": "Raise jump height with power work, leg strength and tendons that tolerate landing.",
+    "needs": [
+      {
+        "quality": "power",
+        "weight": 0.45,
+        "muscleGroupId": "quads"
+      },
+      {
+        "quality": "power",
+        "weight": 0.15,
+        "muscleGroupId": "glutes"
+      },
+      {
+        "quality": "strength",
+        "weight": 0.25,
+        "muscleGroupId": "glutes"
+      },
+      {
+        "quality": "tissue-capacity",
+        "weight": 0.15,
+        "muscleGroupId": "calves"
+      }
+    ],
+    "progressMeasures": [
+      {
+        "kind": "log",
+        "metric": "weekly-hard-sets"
+      },
+      {
+        "kind": "log",
+        "metric": "session-count"
+      }
+    ],
+    "modalities": [
+      "plyometric",
+      "strength",
+      "isometric"
+    ],
+    "sourceIds": [
+      "src-stojanovic-plyo-2017",
+      "src-davies-plyo-2015",
+      "src-ratamess-2009"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Need weights are a coaching choice (grade C). Forward test refs for K29: countermovement jump height, single-leg hop."
+    }
+  },
+  {
+    "id": "stronger_back",
+    "label": "Stronger back for long sitting, and fitter",
+    "description": "Build trunk and back strength to cope with long sitting, with regular cardio on top.",
+    "needs": [
+      {
+        "quality": "strength",
+        "weight": 0.3,
+        "muscleGroupId": "lower_back"
+      },
+      {
+        "quality": "strength",
+        "weight": 0.25,
+        "muscleGroupId": "abdominals"
+      },
+      {
+        "quality": "strength",
+        "weight": 0.15,
+        "muscleGroupId": "glutes"
+      },
+      {
+        "quality": "strength",
+        "weight": 0.1,
+        "muscleGroupId": "upper_back"
+      },
+      {
+        "quality": "aerobic",
+        "weight": 0.2
+      }
+    ],
+    "progressMeasures": [
+      {
+        "kind": "log",
+        "metric": "weekly-hard-sets"
+      },
+      {
+        "kind": "log",
+        "metric": "weekly-minutes"
+      }
+    ],
+    "modalities": [
+      "strength",
+      "isometric",
+      "run",
+      "swim",
+      "mobility"
+    ],
+    "sourceIds": [
+      "src-hayden-2021",
+      "src-who-2020"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Need weights are a coaching choice (grade C). Forward test refs for K29: trunk endurance holds, hip extension range."
+    }
+  },
+  {
+    "id": "gain_weight",
+    "label": "Gain healthy weight",
+    "description": "Gain weight steadily, mostly as muscle, with enough food and a strength-led plan.",
+    "needs": [
+      {
+        "quality": "body-mass",
+        "weight": 0.4
+      },
+      {
+        "quality": "hypertrophy",
+        "weight": 0.15,
+        "muscleGroupId": "quads"
+      },
+      {
+        "quality": "hypertrophy",
+        "weight": 0.1,
+        "muscleGroupId": "glutes"
+      },
+      {
+        "quality": "hypertrophy",
+        "weight": 0.1,
+        "muscleGroupId": "chest"
+      },
+      {
+        "quality": "hypertrophy",
+        "weight": 0.1,
+        "muscleGroupId": "lats"
+      },
+      {
+        "quality": "strength",
+        "weight": 0.15
+      }
+    ],
+    "progressMeasures": [
+      {
+        "kind": "log",
+        "metric": "body-weight"
+      },
+      {
+        "kind": "log",
+        "metric": "weekly-hard-sets"
+      }
+    ],
+    "modalities": [
+      "strength"
+    ],
+    "nutrition": {
+      "energyBalance": {
+        "min": 10,
+        "max": 20
+      },
+      "proteinGramsPerKg": {
+        "min": 1.4,
+        "max": 2
+      }
+    },
+    "sourceIds": [
+      "src-energy-surplus",
+      "src-issn-protein-2017",
+      "src-schoenfeld-volume-2017"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Need weights are a coaching choice (grade C). The surplus size is a grade C source; protein is grade A. The old weekly weight-change band has no field in Goal.nutrition (see PR)."
+    }
+  },
+  {
+    "id": "injury_recovery",
+    "label": "Injury recovery and rehab",
+    "description": "Rebuild tolerance to load in the injured area through the stages that its rehab record sets, and keep the rest of the body training.",
+    "needs": [
+      {
+        "quality": "tissue-capacity",
+        "weight": 0.5
+      },
+      {
+        "quality": "strength",
+        "weight": 0.25
+      },
+      {
+        "quality": "mobility",
+        "weight": 0.25
+      }
+    ],
+    "progressMeasures": [
+      {
+        "kind": "log",
+        "metric": "weekly-hard-sets"
+      },
+      {
+        "kind": "log",
+        "metric": "session-count"
+      }
+    ],
+    "modalities": [
+      "strength",
+      "isometric",
+      "mobility",
+      "swim",
+      "run",
+      "plyometric"
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-jospt-ankle-2021",
+      "src-ioc-load-2016"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Needs stay general on purpose: the injury and its stage (rehab-stage records) pick the muscle groups and exclusions. Forward test refs for K29: pain-free range and strength tests for the injured area."
+    }
+  },
+  {
+    "id": "general_strength",
+    "label": "General strength",
+    "description": "Get stronger across the whole body with a balanced mix of lifting, some cardio and mobility.",
+    "needs": [
+      {
+        "quality": "strength",
+        "weight": 0.6
+      },
+      {
+        "quality": "muscular-endurance",
+        "weight": 0.1
+      },
+      {
+        "quality": "aerobic",
+        "weight": 0.2
+      },
+      {
+        "quality": "mobility",
+        "weight": 0.1
+      }
+    ],
+    "progressMeasures": [
+      {
+        "kind": "log",
+        "metric": "weekly-hard-sets"
+      },
+      {
+        "kind": "log",
+        "metric": "session-count"
+      }
+    ],
+    "modalities": [
+      "strength",
+      "isometric",
+      "run",
+      "swim",
+      "mobility"
+    ],
+    "sourceIds": [
+      "src-who-2020",
+      "src-ratamess-2009",
+      "src-ralston-volume-2017"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Need weights are a coaching choice (grade C). Forward test refs for K29: squat, push and pull strength-endurance tests."
+    }
+  },
+  {
+    "id": "mobility_flexibility",
+    "label": "Mobility and flexibility",
+    "description": "Improve range of motion at the main joints and own it with strength through the new range.",
+    "needs": [
+      {
+        "quality": "mobility",
+        "weight": 0.3,
+        "bodyArea": "hip"
+      },
+      {
+        "quality": "mobility",
+        "weight": 0.25,
+        "bodyArea": "shoulder"
+      },
+      {
+        "quality": "mobility",
+        "weight": 0.15,
+        "bodyArea": "upper_back"
+      },
+      {
+        "quality": "mobility",
+        "weight": 0.1,
+        "bodyArea": "ankle"
+      },
+      {
+        "quality": "strength",
+        "weight": 0.2
+      }
+    ],
+    "progressMeasures": [
+      {
+        "kind": "log",
+        "metric": "weekly-minutes"
+      },
+      {
+        "kind": "log",
+        "metric": "session-count"
+      }
+    ],
+    "modalities": [
+      "mobility",
+      "strength",
+      "isometric"
+    ],
+    "sourceIds": [
+      "src-garber-2011"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Joint weights are a coaching choice (grade C); range-of-motion findings re-weight them. Forward test refs for K29: hip, shoulder, ankle and thoracic range of motion."
+    }
+  },
+  {
+    "id": "fat_loss",
+    "label": "Fat loss and healthy weight",
+    "description": "Lose body fat gradually while keeping muscle, with strength work, regular cardio and a modest food deficit.",
+    "needs": [
+      {
+        "quality": "body-mass",
+        "weight": 0.4
+      },
+      {
+        "quality": "aerobic",
+        "weight": 0.3
+      },
+      {
+        "quality": "strength",
+        "weight": 0.3
+      }
+    ],
+    "progressMeasures": [
+      {
+        "kind": "log",
+        "metric": "body-weight"
+      },
+      {
+        "kind": "log",
+        "metric": "weekly-minutes"
+      }
+    ],
+    "modalities": [
+      "strength",
+      "run",
+      "swim",
+      "mobility"
+    ],
+    "nutrition": {
+      "energyBalance": {
+        "min": -20,
+        "max": -10
+      },
+      "proteinGramsPerKg": {
+        "min": 1.4,
+        "max": 2
+      }
+    },
+    "sourceIds": [
+      "src-donnelly-2009",
+      "src-issn-protein-2017",
+      "src-who-2020"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Product choice: the deficit is set gentler than the ACSM position stand so strength work stays productive (grade C). Energy band is negative; nutrition code must read it as a loss."
+    }
+  }
+]
