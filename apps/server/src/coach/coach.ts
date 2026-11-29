@@ -199,7 +199,11 @@ export async function coachChat(
             if (!o.ok) refusals.push(o.reason);
             else proposals.push(o.proposal);
             return o.ok
-              ? { type: "tool_result", tool_use_id: c.id, content: "proposed; waiting for the user to tap Apply" }
+              ? {
+                  type: "tool_result",
+                  tool_use_id: c.id,
+                  content: "proposed; waiting for the user to tap Apply",
+                }
               : { type: "tool_result", tool_use_id: c.id, content: o.reason, is_error: true };
           }
           const out = tools.run(c.name, c.input);
