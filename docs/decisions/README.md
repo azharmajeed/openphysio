@@ -33,5 +33,6 @@ One file per decision (`D-<n>.md`, template: `docs/templates/WORK-TEMPLATES.md` 
 | D-22 | Build path for native UI libraries | Windows, then WSL, then GitHub Actions | — | Decided ([D-22](D-22.md)) |
 | D-23 | Approve PRD-003 (v0.3)? | Approve | Revise | Decided ([D-23](D-23.md)) |
 | D-24 | Approve PRD-003 amendment 0.3.1 (free path, library, routines, next-morning check)? | Amend v0.3 | Defer | Decided ([D-24](D-24.md)) |
+| D-25 | Approve TP-005 and the v0.3 task graph; models, spend cap (closes D-14), voice evaluation, D-13, D-15, release order, body map, PR #62 content, safety-record review | See [D-25](D-25.md), 12 questions | — | Open |
 
 Decided so far (2026-11-09): Android first on Pixel 8a; single user (Azhar); open source and self-hostable with a possible paid hosted layer later; no paid video subscriptions; injuries always considered; scans of both medical reports and old workout logs; expand to running and swimming; private GitHub repo.
