@@ -10,3 +10,5 @@ export * from "./nutrition/index.ts";
 export * from "./voice/index.ts";
 export * from "./geo/index.ts";
 export * from "./play/index.ts";
+export * from "./settings/index.ts";
+export * from "./proposal/index.ts";

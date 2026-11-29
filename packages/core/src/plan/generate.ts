@@ -1,7 +1,15 @@
 import { newRow } from "../db/row.ts";
 import { filterForInjuries, spikeGuard, SPIKE_WINDOW_MS } from "../safety/index.ts";
 import type { NutritionGoal } from "../nutrition/index.ts";
-import type { BodyArea, NewPlannedSession, Profile, WorkoutType } from "../types/index.ts";
+import type {
+  BodyArea,
+  Impact,
+  LoadType,
+  MovementPattern,
+  NewPlannedSession,
+  Profile,
+  WorkoutType,
+} from "../types/index.ts";
 
 /** Structural subset of the catalogue Exercise (core must not import @openphysio/catalog). */
 export interface PlanExercise {
@@ -9,6 +17,10 @@ export interface PlanExercise {
   sessionTypes: readonly string[];
   /** Any-of; "bodyweight" is always available; "pool" needs pool access. */
   equipment: readonly string[];
+  /** Movement facts that knowledge records key on (TP-005 4.2). */
+  pattern: MovementPattern;
+  loadType: LoadType;
+  impact: Impact;
   avoidIf: readonly BodyArea[];
   primaryMuscles: readonly string[];
   unit: "reps" | "seconds" | "meters" | "minutes";

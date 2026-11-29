@@ -1,4 +1,4 @@
-import { BODY_AREAS } from "@openphysio/core";
+import { BODY_AREAS, IMPACT_LEVELS, LOAD_TYPES, MOVEMENT_PATTERNS } from "@openphysio/core";
 import { expect, test } from "vitest";
 import { SESSION_TYPES, bySessionType, exercises, getExercise, libraryExercises } from "./index.ts";
 
@@ -81,4 +81,15 @@ test("library additions have no default dose, stay out of the plan engine, and c
 test("a pain swap (regressionId) of a planned exercise is itself plannable", () => {
   for (const e of exercises.filter((x) => x.regressionId))
     expect(getExercise(e.regressionId!), `${e.id} -> ${e.regressionId}`).toBeDefined();
+});
+
+test("every movement has pattern, loadType and impact (TP-005 4.2)", () => {
+  for (const e of libraryExercises) {
+    expect(MOVEMENT_PATTERNS, `${e.id} pattern`).toContain(e.pattern);
+    expect(LOAD_TYPES, `${e.id} loadType`).toContain(e.loadType);
+    expect(IMPACT_LEVELS, `${e.id} impact`).toContain(e.impact);
+    if (e.sessionTypes.includes("plyo")) expect(e.loadType, e.id).toBe("plyometric");
+    if (e.sessionTypes.includes("plyo") || e.sessionTypes.includes("run"))
+      expect(e.impact, e.id).not.toBe("low");
+  }
 });
