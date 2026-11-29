@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { exercises, goals } from "@openphysio/catalog";
 import { describe, expect, test } from "vitest";
-import { SPIKE_FACTOR } from "../safety/index.ts";
+import { LEGACY_SPIKE } from "./generate.ts";
 import type { NewPlannedSession } from "../types/index.ts";
 import {
   generateBlock,
@@ -303,7 +303,7 @@ describe("generateBlock", () => {
     expect(Math.max(...runs.slice(0, 3).map((x) => x.d))).toBeLessThanOrEqual(8800);
     let prior = 8000;
     for (const x of runs) {
-      expect(x.d).toBeLessThanOrEqual(prior * SPIKE_FACTOR + 1e-6);
+      expect(x.d).toBeLessThanOrEqual(prior * LEGACY_SPIKE.maxRatio + 1e-6);
       prior = Math.max(prior, x.d);
     }
   });
