@@ -1,3 +1,6 @@
+import type { BodyArea, Impact, LoadType, MovementPattern, PainKind } from "@openphysio/core";
+import type { Equipment, SessionType } from "@openphysio/catalog";
+
 export const REVIEW_STATES = ["draft", "source-checked", "clinician-reviewed", "rejected"] as const;
 export type ReviewState = (typeof REVIEW_STATES)[number];
 
@@ -11,7 +14,7 @@ export type Review = {
 
 export const GRADES = ["A", "B", "C"] as const; // A guideline/consensus, B review/RCT, C convention
 export type Grade = (typeof GRADES)[number];
-export const SOURCE_TYPES = ["guideline", "review", "RCT", "textbook", "video"] as const;
+export const SOURCE_TYPES = ["guideline", "review", "RCT", "textbook", "video", "study", "web"] as const;
 export const REGIONS = ["lower-limb", "hip-trunk", "upper-limb", "neck-shoulder"] as const;
 export const ROLES = ["primary", "secondary", "stabiliser"] as const;
 export const PHASES = [
@@ -34,6 +37,10 @@ export type Source = {
   url?: string;
   year: number;
   licence: string;
+  /** Evidence grade of the source itself, where known (moved from the catalogue registry). */
+  grade?: Grade;
+  /** Our words, one line. */
+  summary?: string;
   review: Review;
 };
 
@@ -118,6 +125,371 @@ export type VideoSegment = {
   review: Review;
 };
 
+// ---------------------------------------------------------------------------------------------
+// Schema v2 (TP-005 section 4): planning, assessment, dose and pain records.
+// Rules for every record: numbers are structured fields with explicit units (never prose); ranges are
+// { min, max }; scope keys are enums or ids that resolve in validate(); code holds only checking and arithmetic.
+// ---------------------------------------------------------------------------------------------
+
+export type Range = { min: number; max: number };
+
+export const UNITS = [
+  "reps",
+  "sets",
+  "seconds",
+  "minutes",
+  "hours",
+  "days",
+  "weeks",
+  "meters",
+  "kilometers",
+  "centimeters",
+  "contacts",
+  "sessions",
+  "degrees",
+  "kg",
+  "percent",
+  "points",
+] as const;
+export type Unit = (typeof UNITS)[number];
+/** A range with its unit. */
+export type Amount = Range & { unit: Unit };
+
+export const TIME_UNITS: readonly Unit[] = ["seconds", "minutes", "hours"];
+export const DISTANCE_UNITS: readonly Unit[] = ["meters", "kilometers"];
+
+export const QUALITIES = [
+  "strength",
+  "hypertrophy",
+  "muscular-endurance",
+  "power",
+  "aerobic",
+  "mobility",
+  "tissue-capacity",
+  "body-mass",
+] as const;
+export type Quality = (typeof QUALITIES)[number];
+export const MODALITIES = ["strength", "isometric", "plyometric", "run", "swim", "mobility"] as const;
+export type Modality = (typeof MODALITIES)[number];
+export const AGE_BANDS = ["under-18", "18-39", "40-59", "60-plus"] as const;
+export type AgeBand = (typeof AGE_BANDS)[number];
+export const EXPERIENCE_LEVELS = ["beginner", "intermediate", "advanced"] as const;
+export type Experience = (typeof EXPERIENCE_LEVELS)[number];
+export const REFERENCE_SEXES = ["male", "female"] as const;
+export const INJURY_TYPES = [
+  "ankle-sprain",
+  "patellofemoral-pain",
+  "achilles-tendinopathy",
+  "patellar-tendinopathy",
+  "low-back-pain",
+  "hamstring-strain",
+  "rotator-cuff-shoulder-pain",
+] as const;
+export type InjuryType = (typeof INJURY_TYPES)[number];
+export const IRRITABILITY = ["low", "moderate", "high"] as const;
+export const SIDE_HANDLING = ["one-side", "both-sides-compare", "not-sided"] as const;
+
+/**
+ * Where a record applies. An absent key means any. `select` matches on the keys a record has and prefers the
+ * record with the most keys. Ids resolve in validate(): goalId (goals, or catalogue goals), muscleGroupId,
+ * stageId (RehabStage ids), testId (AssessmentTest ids), sessionType (catalogue).
+ */
+export type Scope = {
+  goalId?: string;
+  quality?: Quality;
+  muscleGroupId?: string;
+  modality?: Modality;
+  bodyArea?: BodyArea;
+  injuryType?: InjuryType;
+  stageId?: string;
+  sessionType?: SessionType;
+  testId?: string;
+  ageBand?: AgeBand;
+  experience?: Experience;
+  sex?: (typeof REFERENCE_SEXES)[number];
+  /** True: the user has an active injury in play. */
+  injured?: boolean;
+};
+
+/** Shared by every v2 record. */
+type Cited = { id: string; sourceIds: string[]; grade: Grade; review: Review };
+
+export const TALK_LEVELS = ["easy", "moderate", "hard"] as const;
+/** RPE is 0 to 10, percent-1rm is 0 to 100. */
+export type Intensity =
+  | { kind: "rpe"; range: Range }
+  | { kind: "percent-1rm"; range: Range }
+  | { kind: "talk-test"; level: (typeof TALK_LEVELS)[number] };
+
+/** What a person needs to be good at, with a relative weight (0 to 1). Goals and findings both use it. */
+export type Need = {
+  quality: Quality;
+  weight: number;
+  muscleGroupId?: string;
+  /** Mobility by joint. */
+  bodyArea?: BodyArea;
+};
+
+export const LOG_METRICS = ["weekly-minutes", "weekly-hard-sets", "run-distance", "body-weight", "session-count"] as const;
+export type ProgressMeasure = { kind: "test"; testId: string } | { kind: "log"; metric: (typeof LOG_METRICS)[number] };
+
+export type Goal = Cited & {
+  label: string;
+  description: string;
+  needs: Need[];
+  progressMeasures: ProgressMeasure[];
+  modalities: Modality[];
+  nutrition?: {
+    /** Energy balance against maintenance, in percent (positive is a surplus). */
+    energyBalance?: Range;
+    proteinGramsPerKg?: Range;
+  };
+};
+
+export type DoseGuideline = Cited & {
+  scope: Scope;
+  sets: Range;
+  /** At least one of the four. */
+  work: { reps?: Range; time?: Amount; contacts?: Range; distance?: Amount };
+  intensity: Intensity;
+  /** Per muscle group where the scope names one. */
+  sessionsPerWeek: Range;
+  restBetweenSets?: Amount;
+  tempo?: { downSeconds?: number; pauseSeconds?: number; upSeconds?: number };
+  progressionRuleId?: string;
+};
+
+export const READINESS_METRICS = ["sleep-hours", "resting-hr-above-baseline-bpm"] as const;
+export type ProgressionRule = Cited & {
+  scope: Scope;
+  /** RPE 0 to 10, completion 0 to 1 (share of planned sets done), pain 0 to 10. */
+  progress: { rpeMax: number; completionMin: number; minSessions: number };
+  regress: { rpeMin: number; completionMax: number; painMin: number };
+  steps: { addSets?: number; removeSets?: number; loadPercent?: number; runTimeRatio?: number };
+  readiness: {
+    metric: (typeof READINESS_METRICS)[number];
+    direction: "below" | "above";
+    threshold: number;
+    action: "hold" | "regress";
+  }[];
+};
+
+export const SESSION_ORDER_STAGES = ["rehab", "power", "strength", "accessory", "conditioning", "mobility"] as const;
+export type SessionRule = Cited & {
+  scope: Scope;
+  warmup?: { minutes: Range; exerciseIds: string[] };
+  /** Earlier first. */
+  order: (typeof SESSION_ORDER_STAGES)[number][];
+  restBetweenHardSessions: Amount;
+  maxSessionsPerDay: number;
+  maxHardSessionsPerDay: number;
+};
+
+export const LOAD_METRICS = ["run-distance", "foot-contacts", "hard-sets", "hard-sessions", "rest-days"] as const;
+export type LoadMetric = (typeof LOAD_METRICS)[number];
+/** Units a metric may use. */
+export const METRIC_UNITS: Record<LoadMetric, readonly Unit[]> = {
+  "run-distance": DISTANCE_UNITS,
+  "foot-contacts": ["contacts"],
+  "hard-sets": ["sets"],
+  "hard-sessions": ["sessions"],
+  "rest-days": ["days"],
+};
+export type LoadLimit = Cited & {
+  scope: Scope;
+  metric: LoadMetric;
+  /** Hard weekly ceiling, if any. */
+  weeklyMax?: Amount;
+  /** Starting value with no history. */
+  starter?: Amount;
+  /** Spike guard: this week may not exceed maxRatio times the recent maximum over windowDays. */
+  spike?: { maxRatio: number; windowDays: number };
+  /** Deload: in week `week` of each block of `blockWeeks`, load is multiplied by `factor`. */
+  deload?: { blockWeeks: number; week: number; factor: number };
+};
+
+export type RehabInclude = {
+  quality?: Quality;
+  pattern?: MovementPattern;
+  loadType?: LoadType;
+  muscleGroupId?: string;
+  doseGuidelineIds: string[];
+  /** Survives a full week first. */
+  protected: boolean;
+};
+export type ProgressCriterion =
+  | { kind: "pain"; maxPain: number }
+  | { kind: "test"; testId: string; min?: number; unit: MeasureUnit; symmetryMinPercent?: number }
+  | { kind: "time"; minDays: number };
+export type RehabStage = Cited & {
+  /** bodyArea is required; an absent injuryType means the general stage for the area. */
+  scope: Scope;
+  order: number;
+  name: string;
+  aim: string;
+  include: RehabInclude[];
+  exclude: {
+    loadTypes: LoadType[];
+    impacts: Impact[];
+    patterns: MovementPattern[];
+  };
+  /** Pain (0 to 10) allowed during and after work in this stage. */
+  pain: { duringMax: number; afterMax: number };
+  /** Shown to the person who sets the stage. All must hold. */
+  progressCriteria: ProgressCriterion[];
+};
+
+export const PAIN_ADVICE = ["continue", "easier-variant", "stop"] as const;
+export const SEE_PHYSIO_PATTERNS = ["new-pain-on-test", "range-worsening", "pain-not-settling", "flares-repeat"] as const;
+export type PainModel = Cited & {
+  scope: Scope;
+  /** First band that matches the reported pain (0 to 10) and kind wins. */
+  bands: { pain: Range; kinds?: PainKind[]; advice: (typeof PAIN_ADVICE)[number] }[];
+  acceptable: { duringMax: number; afterMax: number };
+  nextMorning: {
+    askAfterHours: Range;
+    /** Pain at or below this, with no rise, is settled. */
+    settledMaxPain: number;
+    /** A rise of at least this many points over the level before the session is worse, then a flare. */
+    worseRise: number;
+    flareRise: number;
+  };
+  flare: { loadFactor: number; protectedOnly: boolean; retest: boolean };
+  seePhysio: { pattern: (typeof SEE_PHYSIO_PATTERNS)[number]; afterDays?: number }[];
+};
+
+export const SCREENING_KINDS = ["readiness", "red-flag"] as const;
+export type ScreeningItem = Cited & {
+  kind: (typeof SCREENING_KINDS)[number];
+  question: string;
+  answerType: "yes-no" | "scale";
+  /** The answer that stops self-guided planning. */
+  stopWhen: { answer: "yes" | "no" } | { atLeast: number };
+  /** Shown when it stops. */
+  advice: string;
+  /** For transcripts and chat. `requires` is a second pattern that must also match. */
+  phrases?: { pattern: string; requires?: string }[];
+};
+
+export const TEST_CATEGORIES = ["range-of-motion", "movement-quality", "strength-endurance", "capacity"] as const;
+export const CAMERA_VIEWS = ["side-on", "front-on"] as const;
+export const PLANES = ["sagittal", "frontal", "transverse"] as const;
+/** The tested side's landmark, or a reference direction for angles against vertical or horizontal. */
+export const LANDMARKS = [
+  "ear",
+  "shoulder",
+  "elbow",
+  "wrist",
+  "hip",
+  "knee",
+  "ankle",
+  "heel",
+  "foot-index",
+  "vertical-up",
+  "horizontal-forward",
+] as const;
+export type Landmark = (typeof LANDMARKS)[number];
+export const MEASURE_KINDS = ["camera-pose-angle", "phone-inclinometer", "tape", "count", "timer", "self-rating"] as const;
+export type MeasureKind = (typeof MEASURE_KINDS)[number];
+/** What a measurement is expressed in (a subset of UNITS). */
+export const MEASURE_UNITS = ["degrees", "centimeters", "reps", "seconds", "points"] as const;
+export type MeasureUnit = (typeof MEASURE_UNITS)[number];
+export const TEST_STAGES = ["non-loaded", "loaded", "provoking"] as const;
+
+export type MethodUse = {
+  methodId: string;
+  camera?: {
+    view: (typeof CAMERA_VIEWS)[number];
+    /** Angle at the middle landmark. */
+    angle: [Landmark, Landmark, Landmark];
+    plane: (typeof PLANES)[number];
+    /** Phase of the movement to read. */
+    phase: (typeof PHASES)[number];
+    /** 0 to 1. */
+    minConfidence: number;
+    minHoldSeconds: number;
+  };
+  inclinometer?: { segment: string; axis: "x" | "y" | "z" };
+  /** For timer methods. */
+  holdSeconds?: number;
+  /** For count methods. */
+  targetReps?: number;
+};
+
+export type AssessmentTest = Cited & {
+  name: string;
+  category: (typeof TEST_CATEGORIES)[number];
+  bodyArea?: BodyArea;
+  sides: (typeof SIDE_HANDLING)[number];
+  steps: string[];
+  safetyNotes: string[];
+  /** Catalogue equipment needed, empty for none. */
+  kit: Equipment[];
+  demoMediaId?: string;
+  /** In preference order, camera first. */
+  methods: MethodUse[];
+  contraindications: { bodyArea: BodyArea; stageIds?: string[]; irritability?: (typeof IRRITABILITY)[number][] }[];
+  order: { stage: (typeof TEST_STAGES)[number]; uninjuredSideFirst: boolean };
+  /** Stop the test at this pain (0 to 10) or above. */
+  stopAtPain: number;
+  inRetest: boolean;
+};
+
+export type MeasurementMethod = Cited & {
+  kind: MeasureKind;
+  unit: MeasureUnit;
+  /** Plus or minus, in `unit`. Changes inside it read as no clear change. */
+  errorBand?: number;
+  weakAt: BodyArea[];
+};
+
+export type ReferenceValue = Cited & {
+  /** scope.testId is required; ageBand and sex are optional. */
+  scope: Scope;
+  unit: MeasureUnit;
+  /** Below this is limited. */
+  limitedBelow: number;
+  typical: Range;
+  /** Left and right differing by more than this many percent is asymmetric. */
+  asymmetryPercent?: number;
+};
+
+export const FINDING_CONDITIONS = ["below-band", "above-band", "asymmetric", "painful"] as const;
+export const PARK_CONDITIONS = ["open-flare", "pain-on-test", "stage-not-cleared"] as const;
+export type FindingRule = Cited & {
+  /** scope.testId is required. */
+  scope: Scope;
+  when: (typeof FINDING_CONDITIONS)[number];
+  label: string;
+  meaning: string;
+  implies: (Need & { rehabBodyArea?: BodyArea })[];
+  park: (typeof PARK_CONDITIONS)[number][];
+};
+
+export type RetestRule = Cited & {
+  scope: Scope;
+  cadenceWeeks: Range;
+  onFlare: boolean;
+  /** The short re-test. */
+  testIds: string[];
+};
+
+export const SUGGESTION_AXES = ["push-pull", "front-back", "left-right"] as const;
+export type SuggestionRule = Cited & {
+  scope: Scope;
+  /** At most three suggestions are shown; higher weight first. */
+  weight: number;
+  reason: string;
+  rule:
+    | { kind: "balance"; axis: (typeof SUGGESTION_AXES)[number]; maxRatio: number }
+    | { kind: "gap"; muscleGroupId: string; afterDays: number }
+    | { kind: "pairs-with"; muscleGroupId: string; withMuscleGroupId: string }
+    | { kind: "starter"; exerciseIds: string[] };
+};
+
+/** A coaching note: prose with source ids (moved from packages/catalog/knowledge). Prose may carry numbers. */
+export type Note = { id: string; topic: string; sourceIds: string[]; grade: Grade; body: string; review: Review };
+
 export type KnowledgeData = {
   sources: Source[];
   muscles: Muscle[];
@@ -127,4 +499,26 @@ export type KnowledgeData = {
   faults: Fault[];
   claims: Claim[];
   videoSegments: VideoSegment[];
+  notes: Note[];
+  goals: Goal[];
+  doseGuidelines: DoseGuideline[];
+  progressionRules: ProgressionRule[];
+  sessionRules: SessionRule[];
+  loadLimits: LoadLimit[];
+  rehabStages: RehabStage[];
+  painModels: PainModel[];
+  screeningItems: ScreeningItem[];
+  assessmentTests: AssessmentTest[];
+  measurementMethods: MeasurementMethod[];
+  referenceValues: ReferenceValue[];
+  findingRules: FindingRule[];
+  retestRules: RetestRule[];
+  suggestionRules: SuggestionRule[];
+};
+
+/** Red-flag symptom patterns, negation words and the stop reply, in their current shape. K27 converts them to ScreeningItem. */
+export type RedFlagData = {
+  reply: string;
+  negation: string[];
+  symptoms: { label: string; pattern: string; requires?: string }[];
 };

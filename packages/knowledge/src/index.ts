@@ -3,7 +3,11 @@ import { publish } from "./publish.ts";
 
 export * from "./types.ts";
 export { publish } from "./publish.ts";
-export { validate, coverage, BODY_MAP_SLUGS } from "./validate.ts";
+export { select } from "./select.ts";
+export type { ScopedType, Selection } from "./select.ts";
+export { getSource, loadNotes, loadRedFlags, searchNotes } from "./notes.ts";
+export type { Hit } from "./notes.ts";
+export { validate, coverage, BODY_MAP_SLUGS, DOSE_WORDS } from "./validate.ts";
 
 /** Everything, drafts included: for review tooling and tests only. */
 export const allRecords = all;
