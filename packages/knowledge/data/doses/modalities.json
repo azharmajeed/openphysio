@@ -1,1 +1,868 @@
-[]
+[
+  {
+    "id": "dose-run-easy",
+    "scope": {
+      "modality": "run",
+      "quality": "aerobic"
+    },
+    "sets": {
+      "min": 1,
+      "max": 1
+    },
+    "work": {
+      "time": {
+        "min": 20,
+        "max": 45,
+        "unit": "minutes"
+      }
+    },
+    "intensity": {
+      "kind": "talk-test",
+      "level": "easy"
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "sourceIds": [
+      "src-persinger-2004-talk-test",
+      "src-who-2020",
+      "src-garber-2011"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention, grade C: session length and frequency are ours; the talk test (full sentences) is the intensity guide and matches the easy-run template wording. Also used for recovery runs (short end) and easy runs with strides. Role mapping (Scope has no role key): easy, recovery and steady sessions use quality aerobic; long sessions use muscular-endurance; interval and surge sessions use power."
+    }
+  },
+  {
+    "id": "dose-run-easy-beginner",
+    "scope": {
+      "modality": "run",
+      "quality": "aerobic",
+      "experience": "beginner"
+    },
+    "sets": {
+      "min": 5,
+      "max": 8
+    },
+    "work": {
+      "time": {
+        "min": 1,
+        "max": 3,
+        "unit": "minutes"
+      }
+    },
+    "intensity": {
+      "kind": "talk-test",
+      "level": "easy"
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 1,
+      "max": 2,
+      "unit": "minutes"
+    },
+    "sourceIds": [
+      "src-persinger-2004-talk-test",
+      "src-nielsen-2014"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention, grade C: run-walk bouts for new or returning runners: sets are the run bouts, rest is the walk between them; lengthen the bouts over weeks and change one thing at a time (running-progression note). Role mapping (Scope has no role key): easy, recovery and steady sessions use quality aerobic; long sessions use muscular-endurance; interval and surge sessions use power."
+    }
+  },
+  {
+    "id": "dose-run-long",
+    "scope": {
+      "modality": "run",
+      "quality": "muscular-endurance"
+    },
+    "sets": {
+      "min": 1,
+      "max": 1
+    },
+    "work": {
+      "time": {
+        "min": 50,
+        "max": 120,
+        "unit": "minutes"
+      }
+    },
+    "intensity": {
+      "kind": "talk-test",
+      "level": "easy"
+    },
+    "sessionsPerWeek": {
+      "min": 1,
+      "max": 1
+    },
+    "sourceIds": [
+      "src-persinger-2004-talk-test",
+      "src-nielsen-2014",
+      "src-frandsen-2025-bjsm"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention, grade C: one long easy run a week; keep it a modest step above recent runs because sudden jumps are linked to injury (load limits hold the cap). Role mapping (Scope has no role key): easy, recovery and steady sessions use quality aerobic; long sessions use muscular-endurance; interval and surge sessions use power."
+    }
+  },
+  {
+    "id": "dose-run-long-beginner",
+    "scope": {
+      "modality": "run",
+      "quality": "muscular-endurance",
+      "experience": "beginner"
+    },
+    "sets": {
+      "min": 1,
+      "max": 1
+    },
+    "work": {
+      "time": {
+        "min": 30,
+        "max": 60,
+        "unit": "minutes"
+      }
+    },
+    "intensity": {
+      "kind": "talk-test",
+      "level": "easy"
+    },
+    "sessionsPerWeek": {
+      "min": 1,
+      "max": 1
+    },
+    "sourceIds": [
+      "src-persinger-2004-talk-test",
+      "src-nielsen-2014",
+      "src-frandsen-2025-bjsm"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention, grade C: shorter long run while the weekly total is still small. Role mapping (Scope has no role key): easy, recovery and steady sessions use quality aerobic; long sessions use muscular-endurance; interval and surge sessions use power."
+    }
+  },
+  {
+    "id": "dose-run-intervals",
+    "scope": {
+      "modality": "run",
+      "quality": "power"
+    },
+    "sets": {
+      "min": 4,
+      "max": 8
+    },
+    "work": {
+      "time": {
+        "min": 1,
+        "max": 4,
+        "unit": "minutes"
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 7,
+        "max": 9
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 1,
+      "max": 1
+    },
+    "restBetweenSets": {
+      "min": 1,
+      "max": 3,
+      "unit": "minutes"
+    },
+    "sourceIds": [
+      "src-buchheit-laursen-2013-part1",
+      "src-persinger-2004-talk-test"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention, grade C: hard efforts after an easy warm-up and before a cool-down, with easy jogging or walking between. The review shows work and rest length, repeats and intensity are the levers; our ranges are a cautious recreational choice. Covers interval, fartlek (short surges) and hill sessions. Tempo runs (steady, comfortably hard) have no record yet: needs a role scope key. Role mapping (Scope has no role key): easy, recovery and steady sessions use quality aerobic; long sessions use muscular-endurance; interval and surge sessions use power."
+    }
+  },
+  {
+    "id": "dose-swim-endurance",
+    "scope": {
+      "modality": "swim",
+      "quality": "aerobic"
+    },
+    "sets": {
+      "min": 1,
+      "max": 1
+    },
+    "work": {
+      "distance": {
+        "min": 400,
+        "max": 2000,
+        "unit": "meters"
+      }
+    },
+    "intensity": {
+      "kind": "talk-test",
+      "level": "easy"
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "sourceIds": [
+      "src-who-2020",
+      "src-garber-2011"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention, grade C: steady continuous swimming; weekly time follows the general aerobic guideline, per-session lengths are ours from the swim templates. Role mapping (Scope has no role key): easy, recovery and steady sessions use quality aerobic; long sessions use muscular-endurance; interval and surge sessions use power."
+    }
+  },
+  {
+    "id": "dose-swim-endurance-beginner",
+    "scope": {
+      "modality": "swim",
+      "quality": "aerobic",
+      "experience": "beginner"
+    },
+    "sets": {
+      "min": 4,
+      "max": 8
+    },
+    "work": {
+      "distance": {
+        "min": 50,
+        "max": 100,
+        "unit": "meters"
+      }
+    },
+    "intensity": {
+      "kind": "talk-test",
+      "level": "easy"
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 30,
+      "max": 60,
+      "unit": "seconds"
+    },
+    "sourceIds": [
+      "src-who-2020",
+      "src-garber-2011"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention, grade C: short repeats with rests while stroke and breathing are still new; lengthen the repeats before the total. Role mapping (Scope has no role key): easy, recovery and steady sessions use quality aerobic; long sessions use muscular-endurance; interval and surge sessions use power."
+    }
+  },
+  {
+    "id": "dose-swim-intervals",
+    "scope": {
+      "modality": "swim",
+      "quality": "power"
+    },
+    "sets": {
+      "min": 6,
+      "max": 12
+    },
+    "work": {
+      "distance": {
+        "min": 50,
+        "max": 100,
+        "unit": "meters"
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 7,
+        "max": 9
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 1,
+      "max": 1
+    },
+    "restBetweenSets": {
+      "min": 20,
+      "max": 60,
+      "unit": "seconds"
+    },
+    "sourceIds": [
+      "src-buchheit-laursen-2013-part1"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention, grade C: hard repeats with short rests after an easy warm-up. Technique, kick and pull sets have no record yet (no intensity words on those templates): needs a role scope key. Role mapping (Scope has no role key): easy, recovery and steady sessions use quality aerobic; long sessions use muscular-endurance; interval and surge sessions use power."
+    }
+  },
+  {
+    "id": "dose-cardio-general",
+    "scope": {
+      "quality": "aerobic"
+    },
+    "sets": {
+      "min": 1,
+      "max": 1
+    },
+    "work": {
+      "time": {
+        "min": 30,
+        "max": 60,
+        "unit": "minutes"
+      }
+    },
+    "intensity": {
+      "kind": "talk-test",
+      "level": "moderate"
+    },
+    "sessionsPerWeek": {
+      "min": 3,
+      "max": 5
+    },
+    "sourceIds": [
+      "src-who-2020",
+      "src-garber-2011"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft",
+      "notes": "Adult aerobic guideline expressed per session: about 150 minutes or more of moderate activity a week, here spread over 3 to 5 sessions. Moderate means you can talk but not sing. Fallback when no modality is named."
+    }
+  },
+  {
+    "id": "dose-cardio-easy",
+    "scope": {
+      "sessionType": "conditioning",
+      "quality": "aerobic"
+    },
+    "sets": {
+      "min": 1,
+      "max": 1
+    },
+    "work": {
+      "time": {
+        "min": 20,
+        "max": 45,
+        "unit": "minutes"
+      }
+    },
+    "intensity": {
+      "kind": "talk-test",
+      "level": "easy"
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 4
+    },
+    "sourceIds": [
+      "src-persinger-2004-talk-test",
+      "src-who-2020",
+      "src-garber-2011"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention, grade C: easy bike, elliptical, rower or pool-running sessions; rower runs toward the short end. Role mapping (Scope has no role key): easy, recovery and steady sessions use quality aerobic; long sessions use muscular-endurance; interval and surge sessions use power."
+    }
+  },
+  {
+    "id": "dose-cardio-long",
+    "scope": {
+      "sessionType": "conditioning",
+      "quality": "muscular-endurance"
+    },
+    "sets": {
+      "min": 1,
+      "max": 1
+    },
+    "work": {
+      "time": {
+        "min": 45,
+        "max": 90,
+        "unit": "minutes"
+      }
+    },
+    "intensity": {
+      "kind": "talk-test",
+      "level": "easy"
+    },
+    "sessionsPerWeek": {
+      "min": 1,
+      "max": 1
+    },
+    "sourceIds": [
+      "src-persinger-2004-talk-test",
+      "src-who-2020"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention, grade C: one long steady session a week on a low-impact machine or in the pool. Role mapping (Scope has no role key): easy, recovery and steady sessions use quality aerobic; long sessions use muscular-endurance; interval and surge sessions use power."
+    }
+  },
+  {
+    "id": "dose-cardio-intervals",
+    "scope": {
+      "sessionType": "conditioning",
+      "quality": "power"
+    },
+    "sets": {
+      "min": 4,
+      "max": 8
+    },
+    "work": {
+      "time": {
+        "min": 1,
+        "max": 4,
+        "unit": "minutes"
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 7,
+        "max": 9
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 1,
+      "max": 1
+    },
+    "restBetweenSets": {
+      "min": 1,
+      "max": 3,
+      "unit": "minutes"
+    },
+    "sourceIds": [
+      "src-buchheit-laursen-2013-part1",
+      "src-persinger-2004-talk-test"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention, grade C: hard efforts on bike, elliptical, rower or in the pool, with easy pedalling or movement between. Role mapping (Scope has no role key): easy, recovery and steady sessions use quality aerobic; long sessions use muscular-endurance; interval and surge sessions use power."
+    }
+  },
+  {
+    "id": "dose-plyo-general",
+    "scope": {
+      "modality": "plyometric",
+      "quality": "power"
+    },
+    "sets": {
+      "min": 3,
+      "max": 4
+    },
+    "work": {
+      "contacts": {
+        "min": 10,
+        "max": 15
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 5,
+        "max": 7
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 1,
+      "max": 2
+    },
+    "restBetweenSets": {
+      "min": 60,
+      "max": 120,
+      "unit": "seconds"
+    },
+    "sourceIds": [
+      "src-davies-plyo-2015",
+      "src-stojanovic-plyo-2017"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention, grade C: conservative default and the beginner dose: about 30 to 60 foot contacts a session (sets times contacts per set), one or two sessions a week with a day or more between, soft landings on a stable surface, early in the session. Weekly contacts are capped by load limits."
+    }
+  },
+  {
+    "id": "dose-plyo-intermediate",
+    "scope": {
+      "modality": "plyometric",
+      "quality": "power",
+      "experience": "intermediate"
+    },
+    "sets": {
+      "min": 4,
+      "max": 5
+    },
+    "work": {
+      "contacts": {
+        "min": 15,
+        "max": 20
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 6,
+        "max": 8
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 2
+    },
+    "restBetweenSets": {
+      "min": 90,
+      "max": 150,
+      "unit": "seconds"
+    },
+    "sourceIds": [
+      "src-davies-plyo-2015",
+      "src-stojanovic-plyo-2017"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention, grade C: about 60 to 100 contacts a session after several weeks of the beginner dose without lingering soreness or pain; build contacts before adding height or single-leg work."
+    }
+  },
+  {
+    "id": "dose-plyo-advanced",
+    "scope": {
+      "modality": "plyometric",
+      "quality": "power",
+      "experience": "advanced"
+    },
+    "sets": {
+      "min": 5,
+      "max": 6
+    },
+    "work": {
+      "contacts": {
+        "min": 20,
+        "max": 25
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 6,
+        "max": 8
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 90,
+      "max": 180,
+      "unit": "seconds"
+    },
+    "sourceIds": [
+      "src-davies-plyo-2015",
+      "src-stojanovic-plyo-2017"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention, grade C: about 100 to 150 contacts a session for people who already jump regularly; keep hard lower-body days apart."
+    }
+  },
+  {
+    "id": "dose-isometric-patellar-tendon",
+    "scope": {
+      "modality": "isometric",
+      "quality": "tissue-capacity",
+      "injuryType": "patellar-tendinopathy"
+    },
+    "sets": {
+      "min": 4,
+      "max": 6
+    },
+    "work": {
+      "time": {
+        "min": 30,
+        "max": 45,
+        "unit": "seconds"
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 6,
+        "max": 8
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 3,
+      "max": 5
+    },
+    "sourceIds": [
+      "src-rio-2015-isometric",
+      "src-pearson-2020-isometric",
+      "src-oranchuk-2019-isometric"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "Long isometric knee-extension holds for patellar tendon pain. Both small studies (6 players and 16 men) used about 70 to 85 percent of maximal effort and saw less pain on a decline squat afterwards; the RPE band is our translation and the weekly frequency is our convention. Evidence is short-term and small, so treat it as an option for pain relief alongside the loaded work in the tissue-capacity records. Only patellar tendon has this record: no equivalent evidence was found for other tendons."
+    }
+  },
+  {
+    "id": "dose-isometric-strength",
+    "scope": {
+      "modality": "isometric",
+      "quality": "strength"
+    },
+    "sets": {
+      "min": 3,
+      "max": 5
+    },
+    "work": {
+      "time": {
+        "min": 10,
+        "max": 30,
+        "unit": "seconds"
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 7,
+        "max": 9
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 60,
+      "max": 120,
+      "unit": "seconds"
+    },
+    "sourceIds": [
+      "src-oranchuk-2019-isometric"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention, grade C: the review found strength and size gains across intensities and more size at longer muscle lengths; hold lengths, sets and frequency here are ours."
+    }
+  },
+  {
+    "id": "dose-isometric-endurance",
+    "scope": {
+      "modality": "isometric",
+      "quality": "muscular-endurance"
+    },
+    "sets": {
+      "min": 2,
+      "max": 4
+    },
+    "work": {
+      "time": {
+        "min": 15,
+        "max": 45,
+        "unit": "seconds"
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 5,
+        "max": 7
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 4
+    },
+    "restBetweenSets": {
+      "min": 30,
+      "max": 60,
+      "unit": "seconds"
+    },
+    "sourceIds": [
+      "src-mcgill-1998"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention, grade C: trunk and balance holds (plank, side plank, single-leg balance): stop when form fades, not at a fixed clock; the review treats trunk endurance as a main quality for back health."
+    }
+  },
+  {
+    "id": "dose-isometric-general",
+    "scope": {
+      "modality": "isometric"
+    },
+    "sets": {
+      "min": 2,
+      "max": 3
+    },
+    "work": {
+      "time": {
+        "min": 20,
+        "max": 40,
+        "unit": "seconds"
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 5,
+        "max": 7
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 45,
+      "max": 90,
+      "unit": "seconds"
+    },
+    "sourceIds": [
+      "src-oranchuk-2019-isometric"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention, grade C: general default hold dose when no quality is named (wall sit, Spanish squat, adductor squeeze)."
+    }
+  },
+  {
+    "id": "dose-mobility-static",
+    "scope": {
+      "modality": "mobility",
+      "quality": "mobility"
+    },
+    "sets": {
+      "min": 2,
+      "max": 4
+    },
+    "work": {
+      "time": {
+        "min": 15,
+        "max": 30,
+        "unit": "seconds"
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 3,
+        "max": 5
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 3,
+      "max": 7
+    },
+    "sourceIds": [
+      "src-garber-2011",
+      "src-bandy-1997-stretch",
+      "src-behm-2016"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft",
+      "notes": "Static stretching to a point of mild tension, not pain: hold and frequency follow the position stand, and the trial found no extra gain from 60 seconds over 30. Save long holds for after training, not just before power work (Behm). RPE band is our translation of mild tension."
+    }
+  },
+  {
+    "id": "dose-mobility-static-60plus",
+    "scope": {
+      "modality": "mobility",
+      "quality": "mobility",
+      "ageBand": "60-plus"
+    },
+    "sets": {
+      "min": 2,
+      "max": 4
+    },
+    "work": {
+      "time": {
+        "min": 30,
+        "max": 60,
+        "unit": "seconds"
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 3,
+        "max": 5
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 3,
+      "max": 7
+    },
+    "sourceIds": [
+      "src-garber-2011"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft",
+      "notes": "The position stand suggests longer holds for older adults. RPE band is our translation of mild tension."
+    }
+  },
+  {
+    "id": "dose-mobility-dynamic-warmup",
+    "scope": {
+      "modality": "mobility",
+      "quality": "mobility",
+      "sessionType": "warmup"
+    },
+    "sets": {
+      "min": 1,
+      "max": 2
+    },
+    "work": {
+      "reps": {
+        "min": 8,
+        "max": 15
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 2,
+        "max": 4
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 3,
+      "max": 7
+    },
+    "sourceIds": [
+      "src-behm-2016"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention, grade C: slow controlled joint circles and range-of-motion drills inside the warm-up instead of long static holds."
+    }
+  }
+]

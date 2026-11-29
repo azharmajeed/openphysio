@@ -11,10 +11,10 @@ export interface ParsedSet {
 const MAX_REPS = 200;
 const MAX_LOAD_KG = 500;
 
-type Tok = string | number;
+export type Tok = string | number;
 
 /** Words and digits -> tokens, with spoken numbers ("twenty five", "two point five") folded into numbers. */
-function tokenize(text: string): Tok[] {
+export function tokenize(text: string): Tok[] {
   const words = text.toLowerCase().replace(/[^a-z0-9.\s]/g, " ").split(/\s+/).filter(Boolean);
   const out: Tok[] = [];
   for (let i = 0; i < words.length; i++) {
