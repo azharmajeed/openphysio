@@ -1,0 +1,736 @@
+[
+  {
+    "id": "claim-purpose-deadlift",
+    "text": "Strengthens the glutes, hamstrings and back muscles that hinge and straighten the hips, the same pattern you use to lift a bag or a child off the floor.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "deadlift",
+      "gluteus-maximus",
+      "biceps-femoris",
+      "semitendinosus",
+      "semimembranosus",
+      "erector-spinae"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action from OpenStax; the daily-life use is our inference, grade C."
+    }
+  },
+  {
+    "id": "claim-purpose-dead_bug",
+    "text": "Trains the belly muscles to hold the lower back and pelvis still while the arms and legs move, a base for lifting, carrying and running.",
+    "sourceId": "src-openstax-ap2e-11-4",
+    "grade": "C",
+    "subjects": [
+      "dead_bug",
+      "transversus-abdominis",
+      "rectus-abdominis"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action from OpenStax; the daily-life use is our inference, grade C."
+    }
+  },
+  {
+    "id": "claim-purpose-bird_dog",
+    "text": "Trains the deep back muscles and glutes to keep the spine steady while the opposite arm and leg reach, which helps posture and controlled lifting.",
+    "sourceId": "src-stevens-2007",
+    "grade": "C",
+    "subjects": [
+      "bird_dog",
+      "multifidus",
+      "erector-spinae",
+      "gluteus-maximus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Stevens 2007 found multifidus and gluteus maximus most active in four-point lifts; the daily-life use is our inference."
+    }
+  },
+  {
+    "id": "claim-purpose-plank",
+    "text": "Trains the belly muscles to hold the trunk straight against gravity, which helps you keep a steady back when lifting, pushing or running.",
+    "sourceId": "src-ekstrom-2007",
+    "grade": "C",
+    "subjects": [
+      "plank",
+      "rectus-abdominis",
+      "transversus-abdominis",
+      "external-oblique"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Ekstrom 2007 shows belly and back muscle activation in the plank; the daily-life use is our inference."
+    }
+  },
+  {
+    "id": "claim-purpose-side_plank",
+    "text": "Trains the side trunk muscles and outer hip to stop the body bending sideways, useful when carrying a bag in one hand or running on uneven ground.",
+    "sourceId": "src-youdas-2014",
+    "grade": "C",
+    "subjects": [
+      "side_plank",
+      "external-oblique",
+      "internal-oblique",
+      "quadratus-lumborum",
+      "gluteus-medius"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Youdas 2014 shows oblique and gluteus medius activation in side-bridge variations; the daily-life use is our inference."
+    }
+  },
+  {
+    "id": "claim-purpose-hollow_hold",
+    "text": "Trains the front belly muscles to keep the lower back pressed down while the arms and legs reach long, building trunk control for overhead and gymnastic moves.",
+    "sourceId": "src-openstax-ap2e-11-4",
+    "grade": "C",
+    "subjects": [
+      "hollow_hold",
+      "rectus-abdominis",
+      "transversus-abdominis"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action from OpenStax; the daily-life use is our inference, grade C."
+    }
+  },
+  {
+    "id": "claim-purpose-superman",
+    "text": "Strengthens the back muscles and glutes that hold the spine and hips straight, which supports upright posture and lifting.",
+    "sourceId": "src-openstax-ap2e-11-3",
+    "grade": "C",
+    "subjects": [
+      "superman",
+      "erector-spinae",
+      "multifidus",
+      "gluteus-maximus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action from OpenStax; the daily-life use is our inference, grade C."
+    }
+  },
+  {
+    "id": "claim-purpose-back_extension",
+    "text": "Strengthens the back muscles, glutes and hamstrings that straighten the trunk from a forward bend, as when you stand up after leaning over.",
+    "sourceId": "src-openstax-ap2e-11-3",
+    "grade": "C",
+    "subjects": [
+      "back_extension",
+      "erector-spinae",
+      "multifidus",
+      "gluteus-maximus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action from OpenStax; the daily-life use is our inference, grade C."
+    }
+  },
+  {
+    "id": "claim-purpose-cable_pallof_press",
+    "text": "Trains the side trunk muscles to resist being twisted, which helps you stay steady when pushing, carrying or changing direction.",
+    "sourceId": "src-juan-recio-2025",
+    "grade": "C",
+    "subjects": [
+      "cable_pallof_press",
+      "external-oblique",
+      "internal-oblique"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Juan-Recio 2025 describes the Pallof press as a lumbopelvic control exercise; the daily-life use is our inference."
+    }
+  },
+  {
+    "id": "claim-purpose-band_pallof_press",
+    "text": "Trains the side trunk muscles to resist a twisting pull, with a band you can anchor at home, so the trunk stays steady when you push, carry or turn.",
+    "sourceId": "src-juan-recio-2025",
+    "grade": "C",
+    "subjects": [
+      "band_pallof_press",
+      "external-oblique",
+      "internal-oblique"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Juan-Recio 2025 describes the Pallof press as a lumbopelvic control exercise; the daily-life use is our inference."
+    }
+  },
+  {
+    "id": "claim-purpose-mountain_climber",
+    "text": "Works the hip flexors and belly muscles while the arms hold a plank, and raises the heart rate, so it suits warm-ups and conditioning.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "mountain_climber",
+      "iliopsoas",
+      "rectus-abdominis"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action from OpenStax; the daily-life use is our inference, grade C."
+    }
+  },
+  {
+    "id": "claim-purpose-hanging_leg_raise",
+    "text": "Strengthens the belly muscles and hip flexors that lift the legs and curl the pelvis up, and builds grip from hanging.",
+    "sourceId": "src-openstax-ap2e-11-4",
+    "grade": "C",
+    "subjects": [
+      "hanging_leg_raise",
+      "rectus-abdominis",
+      "iliopsoas",
+      "forearm-flexors"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action from OpenStax; the daily-life use is our inference, grade C."
+    }
+  },
+  {
+    "id": "claim-purpose-cable_crunch",
+    "text": "Strengthens the rectus abdominis, the muscle that curls the ribs toward the pelvis, with a load you can set on the cable.",
+    "sourceId": "src-openstax-ap2e-11-4",
+    "grade": "C",
+    "subjects": [
+      "cable_crunch",
+      "rectus-abdominis"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action from OpenStax; the daily-life use is our inference, grade C."
+    }
+  },
+  {
+    "id": "claim-purpose-crunch",
+    "text": "Strengthens the rectus abdominis, which bends the trunk forward, as when you sit up from lying down.",
+    "sourceId": "src-openstax-ap2e-11-4",
+    "grade": "C",
+    "subjects": [
+      "crunch",
+      "rectus-abdominis"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action from OpenStax; the daily-life use is our inference, grade C."
+    }
+  },
+  {
+    "id": "claim-purpose-cat_cow",
+    "text": "A gentle drill that moves the spine through rounding and arching, used to loosen a stiff back and warm it up before exercise.",
+    "sourceId": "src-nsca-essentials-4e",
+    "grade": "C",
+    "subjects": [
+      "cat_cow",
+      "erector-spinae",
+      "rectus-abdominis"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Warm-up and drill purpose is coaching convention, grade C. No source tested this drill."
+    }
+  },
+  {
+    "id": "claim-purpose-backward_walk",
+    "text": "Works the front-thigh muscles that straighten the knee and makes the back muscles work harder than forward walking; often used in knee rehab.",
+    "sourceId": "src-ansari-2018",
+    "grade": "C",
+    "subjects": [
+      "backward_walk",
+      "vastus-lateralis",
+      "vastus-medialis",
+      "erector-spinae"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Ansari 2018 supports higher back muscle activity than forward walking. Quadriceps role and knee-rehab use are convention."
+    }
+  },
+  {
+    "id": "claim-purpose-terminal_knee_extension",
+    "text": "Strengthens the front-thigh muscles over the last part of straightening the knee, which you need to walk with a straight leg and stand steadily.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "terminal_knee_extension",
+      "vastus-lateralis",
+      "vastus-medialis",
+      "vastus-intermedius"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action from OpenStax; the daily-life use is our inference, grade C."
+    }
+  },
+  {
+    "id": "claim-purpose-spanish_squat",
+    "text": "Works the front-thigh muscles in a held, shallow squat, with a band letting you lean back so the shins stay upright.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "spanish_squat",
+      "vastus-lateralis",
+      "vastus-medialis",
+      "vastus-intermedius"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action from OpenStax. Its use for knee (patellar tendon) pain is clinical convention; no source in the registry yet. Question for Azhar: add an isometric tendon-pain source or drop the last sentence. Removed unsourced \"Physios often use it for knee pain\"; needs a tendon-isometrics source to add back."
+    }
+  },
+  {
+    "id": "claim-purpose-single_leg_balance",
+    "text": "Trains the calf, shin and outer hip muscles that keep you steady on one foot, as you are in every walking or running step.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "single_leg_balance",
+      "soleus",
+      "tibialis-anterior",
+      "gluteus-medius"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action from OpenStax; the daily-life use is our inference, grade C."
+    }
+  },
+  {
+    "id": "claim-purpose-straight_leg_raise",
+    "text": "Strengthens the front thigh and hip flexor while the knee stays straight, so a sore knee is not bent under load; a common early knee-rehab exercise.",
+    "sourceId": "src-felicio-2019",
+    "grade": "C",
+    "subjects": [
+      "straight_leg_raise",
+      "rectus-femoris",
+      "iliopsoas",
+      "vastus-medialis"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Felicio 2019: straight leg raise activates the quadriceps in women with and without patellofemoral pain. Rehab use is convention."
+    }
+  },
+  {
+    "id": "claim-purpose-hamstring_stretch",
+    "text": "Stretches the muscles at the back of the thigh, which can give a short-term gain in how far you can bend forward or lift a straight leg.",
+    "sourceId": "src-behm-2016",
+    "grade": "B",
+    "subjects": [
+      "hamstring_stretch",
+      "biceps-femoris",
+      "semitendinosus",
+      "semimembranosus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Behm 2016 (systematic review) supports a short-term gain in range of motion from stretching; the daily-life use is our inference. Long-term flexibility gains not claimed."
+    }
+  },
+  {
+    "id": "claim-purpose-calf_stretch",
+    "text": "Stretches the calf muscles, which can give a short-term gain in ankle bend for squatting, stairs and running.",
+    "sourceId": "src-behm-2016",
+    "grade": "B",
+    "subjects": [
+      "calf_stretch",
+      "gastrocnemius",
+      "soleus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Behm 2016 (systematic review) supports a short-term gain in range of motion from stretching; the daily-life use is our inference. Long-term flexibility gains not claimed."
+    }
+  },
+  {
+    "id": "claim-purpose-kneeling_hip_flexor_stretch",
+    "text": "Stretches the muscles at the front of the hip, which can give a short-term gain in hip range for a longer stride and standing tall after sitting.",
+    "sourceId": "src-behm-2016",
+    "grade": "B",
+    "subjects": [
+      "kneeling_hip_flexor_stretch",
+      "iliopsoas",
+      "rectus-femoris"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Behm 2016 (systematic review) supports a short-term gain in range of motion from stretching; the daily-life use is our inference. Long-term flexibility gains not claimed."
+    }
+  },
+  {
+    "id": "claim-purpose-quad_stretch",
+    "text": "Stretches the front of the thigh across the hip and knee, which can give a short-term gain in how far the knee bends.",
+    "sourceId": "src-behm-2016",
+    "grade": "B",
+    "subjects": [
+      "quad_stretch",
+      "rectus-femoris"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Behm 2016 (systematic review) supports a short-term gain in range of motion from stretching; the daily-life use is our inference. Long-term flexibility gains not claimed."
+    }
+  },
+  {
+    "id": "claim-purpose-knee_to_wall",
+    "text": "Works ankle bend (dorsiflexion), which you need to squat, walk downstairs and run. The same lunge position is a reliable test of ankle bend.",
+    "sourceId": "src-bennell-1998",
+    "grade": "C",
+    "subjects": [
+      "knee_to_wall",
+      "soleus",
+      "gastrocnemius"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Bennell 1998 supports the position as a reliable measure. That the drill improves ankle bend is convention."
+    }
+  },
+  {
+    "id": "claim-purpose-ankle_circles",
+    "text": "Moves the ankle through its range in every direction to warm it up, often used after long sitting or early after an ankle injury.",
+    "sourceId": "src-nsca-essentials-4e",
+    "grade": "C",
+    "subjects": [
+      "ankle_circles",
+      "tibialis-anterior",
+      "gastrocnemius"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Warm-up and drill purpose is coaching convention, grade C. No source tested this drill."
+    }
+  },
+  {
+    "id": "claim-purpose-arm_circles",
+    "text": "Moves the shoulders through growing circles to warm up the shoulder muscles and joint before pushing, pulling or overhead work.",
+    "sourceId": "src-nsca-essentials-4e",
+    "grade": "C",
+    "subjects": [
+      "arm_circles",
+      "deltoid-anterior",
+      "deltoid-lateral",
+      "deltoid-posterior"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Warm-up and drill purpose is coaching convention, grade C. No source tested this drill."
+    }
+  },
+  {
+    "id": "claim-purpose-leg_swing",
+    "text": "Swings the hip forward and back through a growing range to warm up the hip flexors and hamstrings before running or kicking.",
+    "sourceId": "src-nsca-essentials-4e",
+    "grade": "C",
+    "subjects": [
+      "leg_swing",
+      "iliopsoas",
+      "biceps-femoris"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Warm-up and drill purpose is coaching convention, grade C. No source tested this drill."
+    }
+  },
+  {
+    "id": "claim-purpose-inchworm",
+    "text": "A warm-up that stretches the back of the legs and works the shoulders and belly as you walk out into a plank and back.",
+    "sourceId": "src-nsca-essentials-4e",
+    "grade": "C",
+    "subjects": [
+      "inchworm",
+      "biceps-femoris",
+      "semitendinosus",
+      "rectus-abdominis",
+      "serratus-anterior"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Warm-up and drill purpose is coaching convention, grade C. No source tested this drill."
+    }
+  },
+  {
+    "id": "claim-purpose-hip_circles",
+    "text": "Moves the hip through large circles to warm up the muscles around it before running, squatting or lunging.",
+    "sourceId": "src-nsca-essentials-4e",
+    "grade": "C",
+    "subjects": [
+      "hip_circles",
+      "gluteus-medius",
+      "iliopsoas"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Warm-up and drill purpose is coaching convention, grade C. No source tested this drill."
+    }
+  },
+  {
+    "id": "claim-purpose-worlds_greatest_stretch",
+    "text": "A warm-up that opens the front of the hip and the back of the thigh and turns the upper body, in one move before running or lifting.",
+    "sourceId": "src-nsca-essentials-4e",
+    "grade": "C",
+    "subjects": [
+      "worlds_greatest_stretch",
+      "iliopsoas",
+      "biceps-femoris",
+      "external-oblique"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Warm-up and drill purpose is coaching convention, grade C. No source tested this drill."
+    }
+  },
+  {
+    "id": "claim-purpose-high_knees",
+    "text": "A running drill that warms up the hip flexors and calves and practises quick, light foot contacts before running or sport.",
+    "sourceId": "src-nsca-essentials-4e",
+    "grade": "C",
+    "subjects": [
+      "high_knees",
+      "iliopsoas",
+      "rectus-femoris",
+      "gastrocnemius"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Warm-up and drill purpose is coaching convention, grade C. No source tested this drill."
+    }
+  },
+  {
+    "id": "claim-purpose-butt_kicks",
+    "text": "A running drill that warms up the hamstrings and calves and practises bringing the heel up quickly after each step.",
+    "sourceId": "src-nsca-essentials-4e",
+    "grade": "C",
+    "subjects": [
+      "butt_kicks",
+      "biceps-femoris",
+      "semitendinosus",
+      "gastrocnemius"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Warm-up and drill purpose is coaching convention, grade C. No source tested this drill."
+    }
+  },
+  {
+    "id": "claim-purpose-jumping_jack",
+    "text": "A simple whole-body warm-up that raises the heart rate and gets the calves, hips and shoulders moving.",
+    "sourceId": "src-nsca-essentials-4e",
+    "grade": "C",
+    "subjects": [
+      "jumping_jack",
+      "gastrocnemius",
+      "gluteus-medius",
+      "deltoid-lateral"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Warm-up and drill purpose is coaching convention, grade C. No source tested this drill."
+    }
+  },
+  {
+    "id": "claim-purpose-glute_activation_walk",
+    "text": "Works the outer hip muscles that keep the pelvis level and help stop the knee caving in when you walk, run or land.",
+    "sourceId": "src-berry-2015",
+    "grade": "C",
+    "subjects": [
+      "glute_activation_walk",
+      "gluteus-medius",
+      "gluteus-maximus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Berry 2015 shows hip abductor activation in resisted side stepping. The knee-control link is inference (see Powers 2010)."
+    }
+  },
+  {
+    "id": "claim-purpose-pogo_hop",
+    "text": "Trains the calves and Achilles tendon to work like a stiff spring, the quick bounce you use in running and jumping.",
+    "sourceId": "src-nsca-essentials-4e",
+    "grade": "C",
+    "subjects": [
+      "pogo_hop",
+      "gastrocnemius",
+      "soleus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Plyometric purpose is coaching convention, grade C. Muscle roles from OpenStax."
+    }
+  },
+  {
+    "id": "claim-purpose-single_leg_pogo",
+    "text": "Trains the calf, Achilles and outer hip to bounce and balance on one leg, preparing the leg for running, which is a series of single-leg landings.",
+    "sourceId": "src-nsca-essentials-4e",
+    "grade": "C",
+    "subjects": [
+      "single_leg_pogo",
+      "gastrocnemius",
+      "soleus",
+      "gluteus-medius"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Plyometric purpose is coaching convention, grade C. Muscle roles from OpenStax."
+    }
+  },
+  {
+    "id": "claim-purpose-jump_rope",
+    "text": "Builds springy calves and ankles, footwork and fitness with quick small hops; a common warm-up and conditioning drill.",
+    "sourceId": "src-nsca-essentials-4e",
+    "grade": "C",
+    "subjects": [
+      "jump_rope",
+      "gastrocnemius",
+      "soleus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Plyometric purpose is coaching convention, grade C. Muscle roles from OpenStax."
+    }
+  },
+  {
+    "id": "claim-purpose-a_skip",
+    "text": "A running drill that practises driving the knee up and the foot down under the hips, building rhythm and coordination for faster running.",
+    "sourceId": "src-nsca-essentials-4e",
+    "grade": "C",
+    "subjects": [
+      "a_skip",
+      "iliopsoas",
+      "rectus-femoris",
+      "gluteus-maximus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Warm-up and drill purpose is coaching convention, grade C. No source tested this drill."
+    }
+  },
+  {
+    "id": "claim-purpose-squat_jump",
+    "text": "Trains the thighs and glutes to push hard and fast, the power you use to jump, sprint or get up quickly, and practises soft landings.",
+    "sourceId": "src-nsca-essentials-4e",
+    "grade": "C",
+    "subjects": [
+      "squat_jump",
+      "vastus-lateralis",
+      "vastus-medialis",
+      "gluteus-maximus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Plyometric purpose is coaching convention, grade C. Muscle roles from OpenStax."
+    }
+  },
+  {
+    "id": "claim-purpose-box_jump",
+    "text": "Trains explosive leg power for jumping up, while landing on the box keeps the drop and the landing impact small.",
+    "sourceId": "src-nsca-essentials-4e",
+    "grade": "C",
+    "subjects": [
+      "box_jump",
+      "vastus-lateralis",
+      "vastus-medialis",
+      "gluteus-maximus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Plyometric purpose is coaching convention, grade C. Muscle roles from OpenStax."
+    }
+  },
+  {
+    "id": "claim-purpose-broad_jump",
+    "text": "Trains hip and thigh power for jumping forward and sprint starts, and practises absorbing a landing on both feet.",
+    "sourceId": "src-nsca-essentials-4e",
+    "grade": "C",
+    "subjects": [
+      "broad_jump",
+      "gluteus-maximus",
+      "vastus-lateralis",
+      "vastus-medialis"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Plyometric purpose is coaching convention, grade C. Muscle roles from OpenStax."
+    }
+  },
+  {
+    "id": "claim-purpose-lateral_bound",
+    "text": "Trains the glutes and outer hip to push off sideways and land on one leg, as in side steps and changes of direction in sport.",
+    "sourceId": "src-nsca-essentials-4e",
+    "grade": "C",
+    "subjects": [
+      "lateral_bound",
+      "gluteus-medius",
+      "gluteus-maximus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Plyometric purpose is coaching convention, grade C. Muscle roles from OpenStax."
+    }
+  },
+  {
+    "id": "claim-purpose-split_jump",
+    "text": "Trains leg power and control in a lunge stance, switching legs in the air, useful for running, sprinting and racket sports.",
+    "sourceId": "src-nsca-essentials-4e",
+    "grade": "C",
+    "subjects": [
+      "split_jump",
+      "vastus-lateralis",
+      "vastus-medialis",
+      "gluteus-maximus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Plyometric purpose is coaching convention, grade C. Muscle roles from OpenStax."
+    }
+  },
+  {
+    "id": "claim-purpose-single_leg_hop",
+    "text": "Trains single-leg power and the control to land on one leg, which running and most sports demand.",
+    "sourceId": "src-nsca-essentials-4e",
+    "grade": "C",
+    "subjects": [
+      "single_leg_hop",
+      "vastus-lateralis",
+      "vastus-medialis",
+      "gastrocnemius",
+      "soleus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Plyometric purpose is coaching convention, grade C. Muscle roles from OpenStax."
+    }
+  },
+  {
+    "id": "claim-purpose-depth_drop_landing",
+    "text": "Teaches you to absorb a landing softly with the knees over the toes; knees caving in on landing predicted ACL injury in female athletes.",
+    "sourceId": "src-hewett-2005",
+    "grade": "C",
+    "subjects": [
+      "depth_drop_landing",
+      "vastus-lateralis",
+      "vastus-medialis",
+      "gluteus-maximus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Hewett 2005 (prospective cohort, female athletes) supports the second part. That drilling the landing lowers injury risk is not claimed here."
+    }
+  },
+  {
+    "id": "claim-purpose-skater_hop",
+    "text": "Trains the glutes and outer hip to push off and land sideways on one leg, building side-to-side control for running, skating and sport.",
+    "sourceId": "src-nsca-essentials-4e",
+    "grade": "C",
+    "subjects": [
+      "skater_hop",
+      "gluteus-medius",
+      "gluteus-maximus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Plyometric purpose is coaching convention, grade C. Muscle roles from OpenStax."
+    }
+  }
+]

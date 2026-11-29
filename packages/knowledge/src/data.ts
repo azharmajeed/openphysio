@@ -27,14 +27,30 @@ import claimsLowerLimb from "../data/claims/lower-limb.json" with { type: "json"
 import claimsUpperLimb from "../data/claims/upper-limb.json" with { type: "json" };
 import sourcesVideos from "../data/sources/videos.json" with { type: "json" };
 import videoSegmentsAll from "../data/video-segments/all.json" with { type: "json" };
+// v0.3 exercise library content (D-24): library additions, purpose claims, common mistakes.
+import sourcesLibrary from "../data/sources/library.json" with { type: "json" };
+import sourcesLibraryLower from "../data/sources/library-lower.json" with { type: "json" };
+import sourcesLibraryUpper from "../data/sources/library-upper.json" with { type: "json" };
+import sourcesLibraryTrunk from "../data/sources/library-trunk.json" with { type: "json" };
+import musclesLibrary from "../data/muscles/library.json" with { type: "json" };
+import exerciseMusclesLibrary from "../data/exercise-muscles/library.json" with { type: "json" };
+import cuesLibraryLower from "../data/cues/library-lower.json" with { type: "json" };
+import cuesLibraryUpper from "../data/cues/library-upper.json" with { type: "json" };
+import cuesLibraryTrunk from "../data/cues/library-trunk.json" with { type: "json" };
+import faultsLibraryLower from "../data/faults/library-lower.json" with { type: "json" };
+import faultsLibraryUpper from "../data/faults/library-upper.json" with { type: "json" };
+import faultsLibraryTrunk from "../data/faults/library-trunk.json" with { type: "json" };
+import claimsPurposeLower from "../data/claims/purpose-lower.json" with { type: "json" };
+import claimsPurposeUpper from "../data/claims/purpose-upper.json" with { type: "json" };
+import claimsPurposeTrunk from "../data/claims/purpose-trunk.json" with { type: "json" };
 
 export const all = {
-  sources: [...sourcesGeneral, ...sourcesAnatomyLower, ...sourcesAnatomyUpper, ...sourcesTechniqueLower, ...sourcesTechniqueUpper, ...sourcesTechniqueTrunk, ...sourcesVideos],
-  muscles: [...musclesHipTrunk, ...musclesLowerLimb, ...musclesUpperLimb, ...musclesNeckShoulder],
+  sources: [...sourcesGeneral, ...sourcesAnatomyLower, ...sourcesAnatomyUpper, ...sourcesTechniqueLower, ...sourcesTechniqueUpper, ...sourcesTechniqueTrunk, ...sourcesVideos, ...sourcesLibrary, ...sourcesLibraryLower, ...sourcesLibraryUpper, ...sourcesLibraryTrunk],
+  muscles: [...musclesHipTrunk, ...musclesLowerLimb, ...musclesUpperLimb, ...musclesNeckShoulder, ...musclesLibrary],
   muscleGroups: [...muscleGroupsAll, ...muscleGroupsLower, ...muscleGroupsUpper],
-  exerciseMuscles: [...exerciseMusclesLowerBody],
-  cues: [...cuesLowerBody, ...cuesUpperBody, ...cuesTrunk],
-  faults: [...faultsLowerBody, ...faultsUpperBody, ...faultsTrunk],
-  claims: [...claimsHipTrunk, ...claimsLowerLimb, ...claimsUpperLimb],
+  exerciseMuscles: [...exerciseMusclesLowerBody, ...exerciseMusclesLibrary],
+  cues: [...cuesLowerBody, ...cuesUpperBody, ...cuesTrunk, ...cuesLibraryLower, ...cuesLibraryUpper, ...cuesLibraryTrunk],
+  faults: [...faultsLowerBody, ...faultsUpperBody, ...faultsTrunk, ...faultsLibraryLower, ...faultsLibraryUpper, ...faultsLibraryTrunk],
+  claims: [...claimsHipTrunk, ...claimsLowerLimb, ...claimsUpperLimb, ...claimsPurposeLower, ...claimsPurposeUpper, ...claimsPurposeTrunk],
   videoSegments: [...videoSegmentsAll],
 } as KnowledgeData;

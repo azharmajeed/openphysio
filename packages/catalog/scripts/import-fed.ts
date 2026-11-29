@@ -1,7 +1,7 @@
 // Builds src/exercises.json from free-exercise-db (public domain) + scripts/curated.ts.
 // Run: pnpm --filter @openphysio/catalog import:fed (needs network). Commit the output.
 import { writeFileSync } from "node:fs";
-import { rows } from "./curated.ts";
+import { CREDITS, rows } from "./curated.ts";
 
 const FED_URL =
   "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/dist/exercises.json";
@@ -36,6 +36,12 @@ const equip = (e: string | null) =>
 const range = (s: string) => s.split("-").map(Number).slice(0, 2);
 const list = (s: string) => s.split(" ").filter(Boolean);
 
+const credit = (k: string) => {
+  const c = CREDITS[k];
+  if (!c) throw new Error(`unknown credit: ${k}`);
+  return c;
+};
+
 const fed: Fed[] = await (await fetch(FED_URL)).json();
 const byId = new Map(fed.map((f) => [f.id, f]));
 
@@ -51,17 +57,20 @@ const out = rows.map((r) => {
     equipment: list(r.o.eq ?? equip(f?.equipment ?? null)),
     loads: list(r.loads),
     avoidIf: list(r.avoid),
-    primaryMuscles: f ? f.primaryMuscles.map((m) => MUSCLES[m] ?? m) : list(r.o.m ?? ""),
+    // `o.m` wins over free-exercise-db: it carries the audited fixes (MUSCLE_FIX in curated.ts).
+    primaryMuscles: r.o.m ? list(r.o.m) : f ? f.primaryMuscles.map((m) => MUSCLES[m] ?? m) : [],
     cues: r.cues.split("|"),
     level: r.o.lv ?? 1,
     ...(r.o.role ? { role: r.o.role } : {}),
     ...(r.o.int ? { intensity: r.o.int } : {}),
     unit: r.unit,
-    rx: { sets: [s0, s1], amount: [a0, a1] },
+    // Library additions have no default dose (sets ""): doses come from knowledge records (D-23).
+    ...(r.sets ? { rx: { sets: [s0, s1], amount: [a0, a1] } } : {}),
     ...(r.o.fc ? { footContactsPerRep: r.o.fc } : {}),
     ...(r.o.reg ? { regressionId: r.o.reg } : {}),
     ...(r.o.prog ? { progressionId: r.o.prog } : {}),
     demo: { status: "film-it" },
+    ...(r.o.credit ? { credit: credit(r.o.credit) } : {}),
   };
 });
 writeFileSync(

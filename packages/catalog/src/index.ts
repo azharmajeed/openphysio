@@ -71,9 +71,25 @@ export type Exercise = {
   demo: { status: "film-it" };
   /** Evidence registry id (docs/research/sources.md) where the entry makes a health claim. */
   sourceId?: string;
+  /** Data source of a library addition (wger or Everkinetic), shown with the exercise. */
+  credit?: {
+    source: string;
+    licence: string;
+    author: string;
+    attribution: string;
+    sourcePage: string;
+  };
 };
 
-export const exercises = data as Exercise[];
+/** A library entry: library additions (v0.3) carry no default dose; doses come from knowledge records (D-23). */
+export type LibraryExercise = Omit<Exercise, "rx"> & { rx?: Exercise["rx"] };
+
+/** Everything the exercise library shows (J11, AC-19). Run, swim and other templates have a `role`. */
+export const libraryExercises = data as LibraryExercise[];
+/** What the plan engine and logging use: entries with a default dose. */
+export const exercises = libraryExercises.filter((e): e is Exercise => e.rx !== undefined);
+const libraryById = new Map(libraryExercises.map((e) => [e.id, e]));
+export const getLibraryExercise = (id: string) => libraryById.get(id);
 
 const byId = new Map(exercises.map((e) => [e.id, e]));
 export const getExercise = (id: string) => byId.get(id);
@@ -83,5 +99,10 @@ export const bySessionType = (t: SessionType) =>
 /** Exercise lookup for core's buildHistory: muscles, and whether any of its session types counts toward load. */
 export const historyLookup = (id: string) => {
   const e = byId.get(id);
-  return e && { primaryMuscles: e.primaryMuscles, countsTowardLoad: e.sessionTypes.some((t) => SESSION_TYPE_META[t].countsTowardLoad) };
+  return (
+    e && {
+      primaryMuscles: e.primaryMuscles,
+      countsTowardLoad: e.sessionTypes.some((t) => SESSION_TYPE_META[t].countsTowardLoad),
+    }
+  );
 };

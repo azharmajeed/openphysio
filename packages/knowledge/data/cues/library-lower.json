@@ -1,0 +1,827 @@
+[
+  {
+    "id": "cue-goblet-squat-knees-in",
+    "exerciseId": "goblet_squat",
+    "text": "Push your knees out over your toes.",
+    "phase": "ascent",
+    "sourceId": "src-powers-2010",
+    "review": {
+      "state": "draft",
+      "notes": "Wording is ours; fix is convention."
+    }
+  },
+  {
+    "id": "cue-goblet-squat-chest-drops",
+    "exerciseId": "goblet_squat",
+    "text": "Keep the weight at your chest, elbows down.",
+    "phase": "descent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-goblet-squat-heels-lift",
+    "exerciseId": "goblet_squat",
+    "text": "Keep your heels down; squat only as deep as that allows.",
+    "phase": "bottom",
+    "sourceId": "src-schoenfeld-2010",
+    "review": {
+      "state": "draft",
+      "notes": "Wording is ours; fix is convention."
+    }
+  },
+  {
+    "id": "cue-back-squat-back-rounds",
+    "exerciseId": "back_squat",
+    "text": "Brace hard and stop before your back rounds.",
+    "phase": "bottom",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-back-squat-knees-in",
+    "exerciseId": "back_squat",
+    "text": "Drive your knees out as you stand.",
+    "phase": "ascent",
+    "sourceId": "src-powers-2010",
+    "review": {
+      "state": "draft",
+      "notes": "Wording is ours; fix is convention."
+    }
+  },
+  {
+    "id": "cue-back-squat-hips-first",
+    "exerciseId": "back_squat",
+    "text": "Lift chest and hips at the same speed.",
+    "phase": "ascent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-leg-press-low-back-lifts",
+    "exerciseId": "leg_press",
+    "text": "Lower only while your hips stay on the seat.",
+    "phase": "bottom",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-leg-press-knees-lock",
+    "exerciseId": "leg_press",
+    "text": "Stop just short of straight knees.",
+    "phase": "top",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-leg-press-knees-in",
+    "exerciseId": "leg_press",
+    "text": "Keep knees in line with your toes.",
+    "phase": "ascent",
+    "sourceId": "src-powers-2010",
+    "review": {
+      "state": "draft",
+      "notes": "Wording is ours; fix is convention."
+    }
+  },
+  {
+    "id": "cue-dumbbell-lunge-knee-in",
+    "exerciseId": "dumbbell_lunge",
+    "text": "Keep your front knee over your middle toes.",
+    "phase": "descent",
+    "sourceId": "src-powers-2010",
+    "review": {
+      "state": "draft",
+      "notes": "Wording is ours; fix is convention."
+    }
+  },
+  {
+    "id": "cue-dumbbell-lunge-short-step",
+    "exerciseId": "dumbbell_lunge",
+    "text": "Take a long enough step to keep the heel down.",
+    "phase": "setup",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-dumbbell-lunge-lean",
+    "exerciseId": "dumbbell_lunge",
+    "text": "Stay tall, shoulders over hips.",
+    "phase": "descent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-reverse-lunge-knee-in",
+    "exerciseId": "reverse_lunge",
+    "text": "Keep your front knee over your middle toes.",
+    "phase": "descent",
+    "sourceId": "src-powers-2010",
+    "review": {
+      "state": "draft",
+      "notes": "Wording is ours; fix is convention."
+    }
+  },
+  {
+    "id": "cue-reverse-lunge-narrow",
+    "exerciseId": "reverse_lunge",
+    "text": "Step back hip-width, like on train tracks.",
+    "phase": "setup",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-reverse-lunge-back-leg-push",
+    "exerciseId": "reverse_lunge",
+    "text": "Drive up through your front heel.",
+    "phase": "ascent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-walking-lunge-knee-slams",
+    "exerciseId": "walking_lunge",
+    "text": "Lower slowly until the back knee hovers.",
+    "phase": "descent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-walking-lunge-knee-in",
+    "exerciseId": "walking_lunge",
+    "text": "Land with your knee over your middle toes.",
+    "phase": "descent",
+    "sourceId": "src-powers-2010",
+    "review": {
+      "state": "draft",
+      "notes": "Wording is ours; fix is convention."
+    }
+  },
+  {
+    "id": "cue-walking-lunge-rushing",
+    "exerciseId": "walking_lunge",
+    "text": "Pause briefly on each step before moving on.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-split-squat-knee-in",
+    "exerciseId": "split_squat",
+    "text": "Keep your front knee over your middle toes.",
+    "phase": "descent",
+    "sourceId": "src-powers-2010",
+    "review": {
+      "state": "draft",
+      "notes": "Wording is ours; fix is convention."
+    }
+  },
+  {
+    "id": "cue-split-squat-short-stance",
+    "exerciseId": "split_squat",
+    "text": "Lengthen your stance until the front heel stays down.",
+    "phase": "setup",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-split-squat-lunging-forward",
+    "exerciseId": "split_squat",
+    "text": "Drop your back knee straight down.",
+    "phase": "descent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-dumbbell-split-squat-knee-in",
+    "exerciseId": "dumbbell_split_squat",
+    "text": "Keep your front knee over your middle toes.",
+    "phase": "descent",
+    "sourceId": "src-powers-2010",
+    "review": {
+      "state": "draft",
+      "notes": "Wording is ours; fix is convention."
+    }
+  },
+  {
+    "id": "cue-dumbbell-split-squat-lean",
+    "exerciseId": "dumbbell_split_squat",
+    "text": "Stay tall, arms hanging still.",
+    "phase": "descent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-dumbbell-split-squat-heel-lifts",
+    "exerciseId": "dumbbell_split_squat",
+    "text": "Keep your whole front foot pressed down.",
+    "phase": "bottom",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-step-up-push-off",
+    "exerciseId": "step_up",
+    "text": "Lift with the top leg; keep the bottom foot light.",
+    "phase": "ascent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-step-up-knee-in",
+    "exerciseId": "step_up",
+    "text": "Keep the stepping knee over your middle toes.",
+    "phase": "ascent",
+    "sourceId": "src-powers-2010",
+    "review": {
+      "state": "draft",
+      "notes": "Wording is ours; fix is convention."
+    }
+  },
+  {
+    "id": "cue-step-up-drops-down",
+    "exerciseId": "step_up",
+    "text": "Lower yourself slowly back to the floor.",
+    "phase": "descent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-romanian-deadlift-back-rounds",
+    "exerciseId": "romanian_deadlift",
+    "text": "Stop lowering when your back starts to round.",
+    "phase": "descent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-romanian-deadlift-bar-drifts",
+    "exerciseId": "romanian_deadlift",
+    "text": "Slide the bar down your thighs.",
+    "phase": "descent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-romanian-deadlift-squatting",
+    "exerciseId": "romanian_deadlift",
+    "text": "Push your hips back, knees only slightly bent.",
+    "phase": "descent",
+    "sourceId": "src-mcallister-2014",
+    "review": {
+      "state": "draft",
+      "notes": "Wording is ours; fix is convention."
+    }
+  },
+  {
+    "id": "cue-hip-thrust-arch",
+    "exerciseId": "hip_thrust",
+    "text": "Ribs down, finish by squeezing your glutes.",
+    "phase": "top",
+    "sourceId": "src-contreras-2015",
+    "review": {
+      "state": "draft",
+      "notes": "Wording is ours; fix is convention."
+    }
+  },
+  {
+    "id": "cue-hip-thrust-head-back",
+    "exerciseId": "hip_thrust",
+    "text": "Tuck your chin and look forward.",
+    "phase": "top",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-hip-thrust-feet-position",
+    "exerciseId": "hip_thrust",
+    "text": "Set feet so shins are vertical at the top.",
+    "phase": "setup",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-seated-leg-curl-momentum",
+    "exerciseId": "seated_leg_curl",
+    "text": "Curl smoothly without jerking.",
+    "phase": "ascent",
+    "sourceId": "src-mcallister-2014",
+    "review": {
+      "state": "draft",
+      "notes": "Wording is ours; fix is convention."
+    }
+  },
+  {
+    "id": "cue-seated-leg-curl-crash-back",
+    "exerciseId": "seated_leg_curl",
+    "text": "Let the pad return slowly.",
+    "phase": "descent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-seated-leg-curl-hips-lift",
+    "exerciseId": "seated_leg_curl",
+    "text": "Lock the thigh pad down, hips back.",
+    "phase": "setup",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-lying-leg-curl-hips-lift",
+    "exerciseId": "lying_leg_curl",
+    "text": "Keep your hips pressed into the pad.",
+    "phase": "ascent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-lying-leg-curl-momentum",
+    "exerciseId": "lying_leg_curl",
+    "text": "Curl smoothly; no kicking.",
+    "phase": "ascent",
+    "sourceId": "src-mcallister-2014",
+    "review": {
+      "state": "draft",
+      "notes": "Wording is ours; fix is convention."
+    }
+  },
+  {
+    "id": "cue-lying-leg-curl-drops",
+    "exerciseId": "lying_leg_curl",
+    "text": "Lower the weight slowly.",
+    "phase": "descent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-nordic-curl-hips-bend",
+    "exerciseId": "nordic_curl",
+    "text": "Keep a straight line from knees to shoulders.",
+    "phase": "descent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-nordic-curl-crash",
+    "exerciseId": "nordic_curl",
+    "text": "Catch yourself with your hands, then push back up.",
+    "phase": "bottom",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-nordic-curl-too-far",
+    "exerciseId": "nordic_curl",
+    "text": "Lower only as far as you can control.",
+    "phase": "descent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-leg-extension-kick",
+    "exerciseId": "leg_extension",
+    "text": "Lift and lower smoothly.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-leg-extension-setup",
+    "exerciseId": "leg_extension",
+    "text": "Line your knee up with the machine's pivot.",
+    "phase": "setup",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-leg-extension-hips-lift",
+    "exerciseId": "leg_extension",
+    "text": "Hold the handles, hips down on the seat.",
+    "phase": "setup",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-dumbbell-calf-raise-bounce",
+    "exerciseId": "dumbbell_calf_raise",
+    "text": "Lower your heels slowly; no bounce.",
+    "phase": "descent",
+    "sourceId": "src-silbernagel-2007",
+    "review": {
+      "state": "draft",
+      "notes": "Wording is ours; fix is convention."
+    }
+  },
+  {
+    "id": "cue-dumbbell-calf-raise-short-range",
+    "exerciseId": "dumbbell_calf_raise",
+    "text": "Rise as high as you can onto your toes.",
+    "phase": "top",
+    "sourceId": "src-lunsford-1995",
+    "review": {
+      "state": "draft",
+      "notes": "Wording is ours; fix is convention."
+    }
+  },
+  {
+    "id": "cue-dumbbell-calf-raise-knees-bend",
+    "exerciseId": "dumbbell_calf_raise",
+    "text": "Keep your knees straight but not locked.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-banded-calf-raise-short-range",
+    "exerciseId": "banded_calf_raise",
+    "text": "Rise as high as you can onto your toes.",
+    "phase": "top",
+    "sourceId": "src-lunsford-1995",
+    "review": {
+      "state": "draft",
+      "notes": "Wording is ours; fix is convention."
+    }
+  },
+  {
+    "id": "cue-banded-calf-raise-snap-down",
+    "exerciseId": "banded_calf_raise",
+    "text": "Fight the band on the way down.",
+    "phase": "descent",
+    "sourceId": "src-silbernagel-2007",
+    "review": {
+      "state": "draft",
+      "notes": "Wording is ours; fix is convention."
+    }
+  },
+  {
+    "id": "cue-seated-calf-raise-bounce",
+    "exerciseId": "seated_calf_raise",
+    "text": "Pause briefly in the stretch, then rise.",
+    "phase": "bottom",
+    "sourceId": "src-silbernagel-2007",
+    "review": {
+      "state": "draft",
+      "notes": "Wording is ours; fix is convention."
+    }
+  },
+  {
+    "id": "cue-seated-calf-raise-short-range",
+    "exerciseId": "seated_calf_raise",
+    "text": "Go from full stretch to full rise.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-reverse-hyper-swing",
+    "exerciseId": "reverse_hyper",
+    "text": "Lift the legs under control; no swinging.",
+    "phase": "ascent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-reverse-hyper-over-arch",
+    "exerciseId": "reverse_hyper",
+    "text": "Stop when your legs reach body line.",
+    "phase": "top",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-banded-tibialis-raise-snap-back",
+    "exerciseId": "banded_tibialis_raise",
+    "text": "Lower your toes slowly against the band.",
+    "phase": "descent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-banded-tibialis-raise-short-range",
+    "exerciseId": "banded_tibialis_raise",
+    "text": "Pull your toes up as far as they go.",
+    "phase": "top",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-step-down-knee-in",
+    "exerciseId": "step_down",
+    "text": "Keep your knee over your middle toes.",
+    "phase": "descent",
+    "sourceId": "src-powers-2010",
+    "review": {
+      "state": "draft",
+      "notes": "Wording is ours; fix is convention."
+    }
+  },
+  {
+    "id": "cue-step-down-hip-drops",
+    "exerciseId": "step_down",
+    "text": "Keep your hips level as you lower.",
+    "phase": "descent",
+    "sourceId": "src-powers-2010",
+    "review": {
+      "state": "draft",
+      "notes": "Wording is ours; fix is convention."
+    }
+  },
+  {
+    "id": "cue-step-down-drops",
+    "exerciseId": "step_down",
+    "text": "Lower slowly; just touch the heel down.",
+    "phase": "descent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-adductor-squeeze-breath-hold",
+    "exerciseId": "adductor_squeeze",
+    "text": "Breathe out slowly as you squeeze.",
+    "phase": "breathing",
+    "sourceId": "src-macdougall-1985",
+    "review": {
+      "state": "draft",
+      "notes": "Wording is ours; fix is convention."
+    }
+  },
+  {
+    "id": "cue-adductor-squeeze-into-pain",
+    "exerciseId": "adductor_squeeze",
+    "text": "Squeeze only as hard as stays pain-free.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-side-lying-hip-adduction-rolls-back",
+    "exerciseId": "side_lying_hip_adduction",
+    "text": "Stay stacked on your side, hips still.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-side-lying-hip-adduction-knee-bends",
+    "exerciseId": "side_lying_hip_adduction",
+    "text": "Keep the bottom leg straight as it lifts.",
+    "phase": "ascent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-standing-hip-adduction-trunk-lean",
+    "exerciseId": "standing_hip_adduction",
+    "text": "Stand tall; only the working leg moves.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-standing-hip-adduction-snap-back",
+    "exerciseId": "standing_hip_adduction",
+    "text": "Let the leg return slowly.",
+    "phase": "descent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-sumo-squat-knees-in",
+    "exerciseId": "sumo_squat",
+    "text": "Push your knees out over your toes.",
+    "phase": "ascent",
+    "sourceId": "src-powers-2010",
+    "review": {
+      "state": "draft",
+      "notes": "Wording is ours; fix is convention."
+    }
+  },
+  {
+    "id": "cue-sumo-squat-chest-drops",
+    "exerciseId": "sumo_squat",
+    "text": "Keep your chest up and sit straight down.",
+    "phase": "descent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-sumo-squat-too-wide",
+    "exerciseId": "sumo_squat",
+    "text": "Use a stance where knees track your toes.",
+    "phase": "setup",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-copenhagen-plank-hips-sag",
+    "exerciseId": "copenhagen_plank",
+    "text": "Lift your hips into a straight line.",
+    "phase": "whole",
+    "sourceId": "src-serner-2014",
+    "review": {
+      "state": "draft",
+      "notes": "Wording is ours; fix is convention."
+    }
+  },
+  {
+    "id": "cue-copenhagen-plank-long-lever-early",
+    "exerciseId": "copenhagen_plank",
+    "text": "Start with the knee on the bench.",
+    "phase": "setup",
+    "sourceId": "src-serner-2014",
+    "review": {
+      "state": "draft",
+      "notes": "Wording is ours; fix is convention."
+    }
+  },
+  {
+    "id": "cue-copenhagen-plank-breath-hold",
+    "exerciseId": "copenhagen_plank",
+    "text": "Breathe steadily through the hold.",
+    "phase": "breathing",
+    "sourceId": "src-macdougall-1985",
+    "review": {
+      "state": "draft",
+      "notes": "Wording is ours; fix is convention."
+    }
+  },
+  {
+    "id": "cue-heel-walk-toes-drop",
+    "exerciseId": "heel_walk",
+    "text": "Pull your toes up toward your shins.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-heel-walk-bend-forward",
+    "exerciseId": "heel_walk",
+    "text": "Stand tall, eyes ahead.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-seated-dorsiflexion-heel-lifts",
+    "exerciseId": "seated_dorsiflexion",
+    "text": "Keep your heel on the floor.",
+    "phase": "ascent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  },
+  {
+    "id": "cue-seated-dorsiflexion-drops",
+    "exerciseId": "seated_dorsiflexion",
+    "text": "Lower your toes slowly with the weight secure.",
+    "phase": "descent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention (NSCA technique), grade C."
+    }
+  }
+]

@@ -1,0 +1,808 @@
+[
+  {
+    "id": "fault-pushup-hips-sag",
+    "exerciseId": "pushup",
+    "description": "Your hips sag toward the floor and the lower back arches.",
+    "whyItMatters": "The lower back takes load the trunk should hold, and the chest and arms do less. Coaching convention, grade C.",
+    "cueId": "cue-pushup-hips-sag",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-pushup-elbows-flare",
+    "exerciseId": "pushup",
+    "description": "Your elbows flare straight out to the sides, making a T with your body.",
+    "whyItMatters": "This puts more strain on the front of the shoulder and can irritate a sore one. Coaching convention, grade C.",
+    "cueId": "cue-pushup-elbows-flare",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-pushup-half-reps",
+    "exerciseId": "pushup",
+    "description": "You only do the top part; the chest stops well above the floor.",
+    "whyItMatters": "Strength builds mostly in the range you train, so the hard bottom part stays weak. Coaching convention, grade C.",
+    "cueId": "cue-pushup-half-reps",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-feet-elevated-pushup-hips-sag",
+    "exerciseId": "feet_elevated_pushup",
+    "description": "Your hips sag and the lower back arches.",
+    "whyItMatters": "With the feet raised, more weight hangs on the trunk, so sagging loads the lower back. Coaching convention, grade C.",
+    "cueId": "cue-feet-elevated-pushup-hips-sag",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-feet-elevated-pushup-head-drops",
+    "exerciseId": "feet_elevated_pushup",
+    "description": "Your head drops toward the floor before your chest.",
+    "whyItMatters": "It strains the neck and shortens the range for the chest. Coaching convention, grade C.",
+    "cueId": "cue-feet-elevated-pushup-head-drops",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-feet-elevated-pushup-feet-too-high",
+    "exerciseId": "feet_elevated_pushup",
+    "description": "The feet are set so high that the push-up turns into a shoulder press.",
+    "whyItMatters": "Ebben measured more force through the hands as the feet go higher. Too high too soon shifts the work onto the shoulders; that part is Coaching convention, grade C.",
+    "cueId": "cue-feet-elevated-pushup-feet-too-high",
+    "severity": "low",
+    "sourceId": "src-ebben-2011",
+    "review": {
+      "state": "draft",
+      "notes": "Ebben supports rising load; shoulder shift is convention."
+    }
+  },
+  {
+    "id": "fault-dumbbell-bench-press-elbows-flare",
+    "exerciseId": "dumbbell_bench_press",
+    "description": "Your elbows flare straight out at shoulder height as you lower.",
+    "whyItMatters": "This strains the front of the shoulder, mainly if it is already sore. Coaching convention, grade C.",
+    "cueId": "cue-dumbbell-bench-press-elbows-flare",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-dumbbell-bench-press-drop-deep",
+    "exerciseId": "dumbbell_bench_press",
+    "description": "The dumbbells drop fast and sink well below chest level.",
+    "whyItMatters": "A fast, deep drop stretches the front of the shoulder hard and you can lose control of the weights. Coaching convention, grade C.",
+    "cueId": "cue-dumbbell-bench-press-drop-deep",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-dumbbell-bench-press-shoulders-roll",
+    "exerciseId": "dumbbell_bench_press",
+    "description": "Your shoulders lift off the bench and roll forward at the top.",
+    "whyItMatters": "The chest does less and the front of the shoulder takes more. Coaching convention, grade C.",
+    "cueId": "cue-dumbbell-bench-press-shoulders-roll",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-dumbbell-fly-arms-locked",
+    "exerciseId": "dumbbell_fly",
+    "description": "Your arms lock straight as you open them.",
+    "whyItMatters": "Long straight arms put strain on the elbow and the front of the shoulder. Coaching convention, grade C.",
+    "cueId": "cue-dumbbell-fly-arms-locked",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-dumbbell-fly-too-deep",
+    "exerciseId": "dumbbell_fly",
+    "description": "The arms open far below chest height.",
+    "whyItMatters": "A deep stretch under load strains the front of the shoulder and the chest tendon. Coaching convention, grade C.",
+    "cueId": "cue-dumbbell-fly-too-deep",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-dumbbell-fly-turns-into-press",
+    "exerciseId": "dumbbell_fly",
+    "description": "Your elbows bend more and more until the fly becomes a press.",
+    "whyItMatters": "The chest stops working through the arc the fly is for. Coaching convention, grade C.",
+    "cueId": "cue-dumbbell-fly-turns-into-press",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-band-shoulder-press-arch",
+    "exerciseId": "band_shoulder_press",
+    "description": "Your lower back arches and the ribs flare as you press.",
+    "whyItMatters": "The lower back takes the strain and the shoulders do less. Coaching convention, grade C.",
+    "cueId": "cue-band-shoulder-press-arch",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-band-shoulder-press-neck-tense",
+    "exerciseId": "band_shoulder_press",
+    "description": "Your shoulders hike to your ears before the arms move.",
+    "whyItMatters": "The neck muscles take over and the shoulder can feel pinched. Coaching convention, grade C.",
+    "cueId": "cue-band-shoulder-press-neck-tense",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-band-shoulder-press-band-snaps",
+    "exerciseId": "band_shoulder_press",
+    "description": "The band pulls your hands down fast on the way back.",
+    "whyItMatters": "You lose the lowering half of the work and jar the shoulders. Coaching convention, grade C.",
+    "cueId": "cue-band-shoulder-press-band-snaps",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-dumbbell-lateral-raise-swing",
+    "exerciseId": "dumbbell_lateral_raise",
+    "description": "Your body swings to fling the weights up.",
+    "whyItMatters": "Momentum does the work instead of the shoulder and jerks the lower back. Coaching convention, grade C.",
+    "cueId": "cue-dumbbell-lateral-raise-swing",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-dumbbell-lateral-raise-shrug",
+    "exerciseId": "dumbbell_lateral_raise",
+    "description": "Your shoulders shrug up and the neck takes over.",
+    "whyItMatters": "The upper trapezius lifts instead of the side of the shoulder. Coaching convention, grade C.",
+    "cueId": "cue-dumbbell-lateral-raise-shrug",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-dumbbell-lateral-raise-too-high",
+    "exerciseId": "dumbbell_lateral_raise",
+    "description": "The arms lift well above shoulder height, often with thumbs turned down.",
+    "whyItMatters": "Lifting high with the arm turned in can pinch the shoulder, mainly if it is already sore. Coaching convention, grade C.",
+    "cueId": "cue-dumbbell-lateral-raise-too-high",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-band-lateral-raise-shrug",
+    "exerciseId": "band_lateral_raise",
+    "description": "Your shoulders shrug up as the band tightens.",
+    "whyItMatters": "The neck muscles lift instead of the side of the shoulder. Coaching convention, grade C.",
+    "cueId": "cue-band-lateral-raise-shrug",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-band-lateral-raise-too-high",
+    "exerciseId": "band_lateral_raise",
+    "description": "The arms go well above shoulder height, often with thumbs turned down.",
+    "whyItMatters": "Lifting high with the arm turned in can pinch the shoulder, mainly if it is already sore. Coaching convention, grade C.",
+    "cueId": "cue-band-lateral-raise-too-high",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-band-lateral-raise-band-snaps",
+    "exerciseId": "band_lateral_raise",
+    "description": "The band snaps your arms back down.",
+    "whyItMatters": "You lose the lowering half of the work and jar the shoulder. Coaching convention, grade C.",
+    "cueId": "cue-band-lateral-raise-band-snaps",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-dumbbell-reverse-fly-round-back",
+    "exerciseId": "dumbbell_reverse_fly",
+    "description": "Your back rounds while you are bent over.",
+    "whyItMatters": "Holding a weight with a rounded back loads the lower back. Coaching convention, grade C.",
+    "cueId": "cue-dumbbell-reverse-fly-round-back",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-dumbbell-reverse-fly-torso-bobs",
+    "exerciseId": "dumbbell_reverse_fly",
+    "description": "Your torso bobs up to throw the weights out.",
+    "whyItMatters": "Momentum takes over from the back of the shoulders and jerks the lower back. Coaching convention, grade C.",
+    "cueId": "cue-dumbbell-reverse-fly-torso-bobs",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-dumbbell-reverse-fly-shrug",
+    "exerciseId": "dumbbell_reverse_fly",
+    "description": "Your shoulders shrug up instead of squeezing back.",
+    "whyItMatters": "The neck muscles work instead of the muscles between the shoulder blades. Coaching convention, grade C.",
+    "cueId": "cue-dumbbell-reverse-fly-shrug",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-face-pull-elbows-drop",
+    "exerciseId": "face_pull",
+    "description": "Your elbows drop low so it becomes a row.",
+    "whyItMatters": "The back of the shoulder and the outward-turning muscles do less. Coaching convention, grade C.",
+    "cueId": "cue-face-pull-elbows-drop",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-face-pull-lean-back",
+    "exerciseId": "face_pull",
+    "description": "You lean back and use your body weight to pull.",
+    "whyItMatters": "Momentum replaces the shoulder work and the lower back arches. Coaching convention, grade C.",
+    "cueId": "cue-face-pull-lean-back",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-face-pull-head-pokes",
+    "exerciseId": "face_pull",
+    "description": "Your head pokes forward to meet the rope.",
+    "whyItMatters": "It strains the neck and shortens the pull. Coaching convention, grade C.",
+    "cueId": "cue-face-pull-head-pokes",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-bent-over-dumbbell-row-round-back",
+    "exerciseId": "bent_over_dumbbell_row",
+    "description": "Your back rounds while you hold the bent-over position.",
+    "whyItMatters": "Fenwick found the standing bent-over row gave the highest lower-back load of the rows tested. A rounded back adds to that strain; that part is Coaching convention, grade C.",
+    "cueId": "cue-bent-over-dumbbell-row-round-back",
+    "severity": "high",
+    "sourceId": "src-fenwick-2009",
+    "review": {
+      "state": "draft",
+      "notes": "Fenwick supports high lumbar load in the bent-over row; rounded-back risk is convention."
+    }
+  },
+  {
+    "id": "fault-bent-over-dumbbell-row-stand-up-jerk",
+    "exerciseId": "bent_over_dumbbell_row",
+    "description": "You stand up and jerk the weights with your hips.",
+    "whyItMatters": "The back muscles take a sudden load and the upper back does less. Coaching convention, grade C.",
+    "cueId": "cue-bent-over-dumbbell-row-stand-up-jerk",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-bent-over-dumbbell-row-shrug",
+    "exerciseId": "bent_over_dumbbell_row",
+    "description": "Your shoulders shrug toward your ears instead of the elbows driving back.",
+    "whyItMatters": "The neck muscles take over from the lats and mid-back. Coaching convention, grade C.",
+    "cueId": "cue-bent-over-dumbbell-row-shrug",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-barbell-row-round-back",
+    "exerciseId": "barbell_row",
+    "description": "Your back rounds under the bar.",
+    "whyItMatters": "Fenwick found the standing bent-over row gave the highest lower-back load of the rows tested. Rounding under a heavy bar adds to that strain; that part is Coaching convention, grade C.",
+    "cueId": "cue-barbell-row-round-back",
+    "severity": "high",
+    "sourceId": "src-fenwick-2009",
+    "review": {
+      "state": "draft",
+      "notes": "Fenwick supports high lumbar load; rounded-back risk is convention."
+    }
+  },
+  {
+    "id": "fault-barbell-row-heave",
+    "exerciseId": "barbell_row",
+    "description": "Your torso rises and you heave the bar up with your hips.",
+    "whyItMatters": "The lower back takes a jerk and the upper back does less. Coaching convention, grade C.",
+    "cueId": "cue-barbell-row-heave",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-barbell-row-bar-to-chest",
+    "exerciseId": "barbell_row",
+    "description": "You pull the bar high to the chest with elbows flared wide.",
+    "whyItMatters": "The lats do less and the front of the shoulder takes more. Coaching convention, grade C.",
+    "cueId": "cue-barbell-row-bar-to-chest",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-seated-cable-row-rock",
+    "exerciseId": "seated_cable_row",
+    "description": "You rock far back and forward to move the weight.",
+    "whyItMatters": "Momentum replaces back work and the lower back swings under load. Coaching convention, grade C.",
+    "cueId": "cue-seated-cable-row-rock",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-seated-cable-row-round-reach",
+    "exerciseId": "seated_cable_row",
+    "description": "Your lower back rounds as you reach forward on the return.",
+    "whyItMatters": "The lower back flexes under load instead of the shoulders reaching. Coaching convention, grade C.",
+    "cueId": "cue-seated-cable-row-round-reach",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-seated-cable-row-shrug",
+    "exerciseId": "seated_cable_row",
+    "description": "Your shoulders shrug toward your ears as you pull.",
+    "whyItMatters": "The neck muscles take over from the mid-back. Coaching convention, grade C.",
+    "cueId": "cue-seated-cable-row-shrug",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-triceps-pushdown-elbows-drift",
+    "exerciseId": "triceps_pushdown",
+    "description": "Your elbows drift forward and away from your sides.",
+    "whyItMatters": "The shoulders and chest join in and the triceps do less. Coaching convention, grade C.",
+    "cueId": "cue-triceps-pushdown-elbows-drift",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-triceps-pushdown-lean-over",
+    "exerciseId": "triceps_pushdown",
+    "description": "You lean over the bar and push down with your body weight.",
+    "whyItMatters": "Body weight does the work instead of the triceps. Coaching convention, grade C.",
+    "cueId": "cue-triceps-pushdown-lean-over",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-triceps-pushdown-short-range",
+    "exerciseId": "triceps_pushdown",
+    "description": "Your arms never fully straighten at the bottom.",
+    "whyItMatters": "The triceps miss the part of the range where they finish the job. Coaching convention, grade C.",
+    "cueId": "cue-triceps-pushdown-short-range",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-triceps-kickback-upper-arm-drops",
+    "exerciseId": "triceps_kickback",
+    "description": "Your upper arm drops and swings, so the shoulder does the work.",
+    "whyItMatters": "The triceps lose the load and the movement turns into a swing. Coaching convention, grade C.",
+    "cueId": "cue-triceps-kickback-upper-arm-drops",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-triceps-kickback-round-back",
+    "exerciseId": "triceps_kickback",
+    "description": "Your back rounds while you are bent over.",
+    "whyItMatters": "Bent over with a rounded back loads the lower back. Coaching convention, grade C.",
+    "cueId": "cue-triceps-kickback-round-back",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-bench-dip-too-deep",
+    "exerciseId": "bench_dip",
+    "description": "You drop so low that the shoulders roll forward and the upper arms go well past level.",
+    "whyItMatters": "Deep dips put heavy strain on the front of the shoulder joint and can irritate it, mainly if it is already sore. Coaching convention, grade C.",
+    "cueId": "cue-bench-dip-too-deep",
+    "severity": "high",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-bench-dip-hips-drift",
+    "exerciseId": "bench_dip",
+    "description": "Your hips drift forward, away from the bench.",
+    "whyItMatters": "This pulls the shoulders into a stretched, forward position under load. Coaching convention, grade C.",
+    "cueId": "cue-bench-dip-hips-drift",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-bench-dip-shrug",
+    "exerciseId": "bench_dip",
+    "description": "Your shoulders hunch up toward your ears.",
+    "whyItMatters": "The neck tenses and the front of the shoulder takes more of the load. Coaching convention, grade C.",
+    "cueId": "cue-bench-dip-shrug",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-farmer-carry-lean",
+    "exerciseId": "farmer_carry",
+    "description": "You lean to one side or backward under the weight.",
+    "whyItMatters": "The lower back takes a lopsided load and the trunk muscles stop doing their job. Coaching convention, grade C.",
+    "cueId": "cue-farmer-carry-lean",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-farmer-carry-slump",
+    "exerciseId": "farmer_carry",
+    "description": "Your shoulders round forward and the upper back slumps.",
+    "whyItMatters": "The upper back stops holding the weight and the neck and shoulders strain. Coaching convention, grade C.",
+    "cueId": "cue-farmer-carry-slump",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-farmer-carry-round-pickup",
+    "exerciseId": "farmer_carry",
+    "description": "You bend over with a rounded back to pick up or set down the weights.",
+    "whyItMatters": "Lifting from the floor with a rounded back loads the lower back. Coaching convention, grade C.",
+    "cueId": "cue-farmer-carry-round-pickup",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-band-curl-swing",
+    "exerciseId": "band_curl",
+    "description": "You lean back and swing to stretch the band.",
+    "whyItMatters": "Momentum and the lower back do the work instead of the biceps. Coaching convention, grade C.",
+    "cueId": "cue-band-curl-swing",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-band-curl-elbows-forward",
+    "exerciseId": "band_curl",
+    "description": "Your elbows drift forward as the band tightens.",
+    "whyItMatters": "The front of the shoulder joins in and the biceps do less. Coaching convention, grade C.",
+    "cueId": "cue-band-curl-elbows-forward",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-band-curl-band-snaps",
+    "exerciseId": "band_curl",
+    "description": "The band snaps your hands down on the way back.",
+    "whyItMatters": "You lose the lowering half of the work and jar the elbow. Coaching convention, grade C.",
+    "cueId": "cue-band-curl-band-snaps",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-concentration-curl-arm-lifts",
+    "exerciseId": "concentration_curl",
+    "description": "Your upper arm lifts off the thigh and the shoulder helps.",
+    "whyItMatters": "The shoulder takes over and the biceps lose the strict work this curl is for. Coaching convention, grade C.",
+    "cueId": "cue-concentration-curl-arm-lifts",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-concentration-curl-short-range",
+    "exerciseId": "concentration_curl",
+    "description": "Your arm never straightens at the bottom.",
+    "whyItMatters": "The biceps miss the lower part of the range. Coaching convention, grade C.",
+    "cueId": "cue-concentration-curl-short-range",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-chin-up-swing",
+    "exerciseId": "chin_up",
+    "description": "You swing or kick your legs to get up.",
+    "whyItMatters": "Momentum replaces the pulling muscles and jerks the shoulders and elbows. Coaching convention, grade C.",
+    "cueId": "cue-chin-up-swing",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-chin-up-short-bottom",
+    "exerciseId": "chin_up",
+    "description": "You stop short at the bottom and never reach straight arms.",
+    "whyItMatters": "Youdas measured elbow motion across the full chin-up. Cutting it short leaves the bottom range weak; that part is Coaching convention, grade C.",
+    "cueId": "cue-chin-up-short-bottom",
+    "severity": "low",
+    "sourceId": "src-youdas-2010",
+    "review": {
+      "state": "draft",
+      "notes": "Youdas measured full-range elbow motion; the strength point is convention."
+    }
+  },
+  {
+    "id": "fault-chin-up-chin-reaches",
+    "exerciseId": "chin_up",
+    "description": "Your chin juts forward to reach the bar.",
+    "whyItMatters": "It strains the neck and shortens the pull. Coaching convention, grade C.",
+    "cueId": "cue-chin-up-chin-reaches",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-reverse-curl-wrists-drop",
+    "exerciseId": "reverse_curl",
+    "description": "Your wrists bend down and the knuckles drop as you curl.",
+    "whyItMatters": "Strain shifts onto the wrist-extensor tendons at the outer elbow, which can irritate a sore elbow. Coaching convention, grade C.",
+    "cueId": "cue-reverse-curl-wrists-drop",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-reverse-curl-swing",
+    "exerciseId": "reverse_curl",
+    "description": "You swing your body to lift a weight that is too heavy.",
+    "whyItMatters": "Momentum replaces the forearm and elbow muscles and jerks the lower back. Coaching convention, grade C.",
+    "cueId": "cue-reverse-curl-swing",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-wrist-curl-forearm-lifts",
+    "exerciseId": "wrist_curl",
+    "description": "Your forearm lifts off your thigh so the elbow and shoulder join in.",
+    "whyItMatters": "The wrist flexors lose the work. Coaching convention, grade C.",
+    "cueId": "cue-wrist-curl-forearm-lifts",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-wrist-curl-drop-fast",
+    "exerciseId": "wrist_curl",
+    "description": "The weight drops fast and jerks the wrist back.",
+    "whyItMatters": "A sudden stretch under load can strain the wrist and the inner elbow tendons. Coaching convention, grade C.",
+    "cueId": "cue-wrist-curl-drop-fast",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-wrist-extension-forearm-lifts",
+    "exerciseId": "wrist_extension",
+    "description": "Your forearm lifts off your thigh so the elbow and shoulder join in.",
+    "whyItMatters": "The wrist extensors lose the work. Coaching convention, grade C.",
+    "cueId": "cue-wrist-extension-forearm-lifts",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-wrist-extension-too-heavy-jerk",
+    "exerciseId": "wrist_extension",
+    "description": "A weight that is too heavy gets jerked up with the elbow or body.",
+    "whyItMatters": "The tendon at the outer elbow takes a sudden load, which can flare tennis elbow. Coaching convention, grade C.",
+    "cueId": "cue-wrist-extension-too-heavy-jerk",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "fault-wrist-extension-drop-fast",
+    "exerciseId": "wrist_extension",
+    "description": "The hand drops quickly instead of lowering slowly.",
+    "whyItMatters": "The slow lowering is the eccentric part that a systematic review found may help tennis elbow; dropping the weight skips it.",
+    "cueId": "cue-wrist-extension-drop-fast",
+    "severity": "low",
+    "sourceId": "src-cullinane-2014",
+    "review": {
+      "state": "draft",
+      "notes": "Cullinane review supports eccentric wrist-extensor exercise for lateral epicondylitis (limited quality)."
+    }
+  }
+]

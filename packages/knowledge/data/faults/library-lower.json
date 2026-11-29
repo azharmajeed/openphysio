@@ -1,0 +1,912 @@
+[
+  {
+    "id": "fault-goblet-squat-knees-in",
+    "exerciseId": "goblet_squat",
+    "description": "Knees drift inward on the way down or up.",
+    "whyItMatters": "The hip muscles are not holding the thigh in line, which is associated with knee pain. Commentary-level evidence, grade C.",
+    "cueId": "cue-goblet-squat-knees-in",
+    "severity": "medium",
+    "sourceId": "src-powers-2010",
+    "review": {
+      "state": "draft",
+      "notes": "Powers is a commentary; grade C."
+    }
+  },
+  {
+    "id": "fault-goblet-squat-chest-drops",
+    "exerciseId": "goblet_squat",
+    "description": "Chest drops and the weight pulls you forward.",
+    "whyItMatters": "The lower back ends up holding the weight instead of the legs. Coaching convention, grade C.",
+    "cueId": "cue-goblet-squat-chest-drops",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-goblet-squat-heels-lift",
+    "exerciseId": "goblet_squat",
+    "description": "Heels come off the floor at the bottom.",
+    "whyItMatters": "Weight shifts to the toes and the knees are pushed forward, often a sign of stiff ankles. Squat less deep. Coaching convention, grade C.",
+    "cueId": "cue-goblet-squat-heels-lift",
+    "severity": "low",
+    "sourceId": "src-schoenfeld-2010",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-back-squat-back-rounds",
+    "exerciseId": "back_squat",
+    "description": "Lower back rounds at the bottom of the squat.",
+    "whyItMatters": "Under a heavy bar the spine takes load it handles poorly when bent, a common way to strain the back. Stop above the point where it rounds. Coaching convention, grade C.",
+    "cueId": "cue-back-squat-back-rounds",
+    "severity": "high",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Hartmann 2013 supports depth with good technique; back position is the concern. Wording is convention."
+    }
+  },
+  {
+    "id": "fault-back-squat-knees-in",
+    "exerciseId": "back_squat",
+    "description": "Knees cave inward as you stand up.",
+    "whyItMatters": "The hips are not holding the thighs in line, which is linked to knee pain and ligament strain. Commentary-level evidence, grade C.",
+    "cueId": "cue-back-squat-knees-in",
+    "severity": "medium",
+    "sourceId": "src-powers-2010",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-back-squat-hips-first",
+    "exerciseId": "back_squat",
+    "description": "Hips shoot up first and the chest tips forward out of the bottom.",
+    "whyItMatters": "The lift turns into a bend at the waist, moving load to the lower back. Coaching convention, grade C.",
+    "cueId": "cue-back-squat-hips-first",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-leg-press-low-back-lifts",
+    "exerciseId": "leg_press",
+    "description": "Lower back and hips roll off the seat at the bottom.",
+    "whyItMatters": "The lower spine bends under the full weight of the sled, which can strain the back. Stop the descent before it happens. Coaching convention, grade C.",
+    "cueId": "cue-leg-press-low-back-lifts",
+    "severity": "high",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-leg-press-knees-lock",
+    "exerciseId": "leg_press",
+    "description": "Knees snap straight at the top.",
+    "whyItMatters": "Locking out hands the load to the knee joint and takes it off the muscles. Coaching convention, grade C.",
+    "cueId": "cue-leg-press-knees-lock",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-leg-press-knees-in",
+    "exerciseId": "leg_press",
+    "description": "Knees fall inward as you press.",
+    "whyItMatters": "The thighs drift out of line with the feet, a pattern linked to knee pain. Commentary-level evidence, grade C.",
+    "cueId": "cue-leg-press-knees-in",
+    "severity": "medium",
+    "sourceId": "src-powers-2010",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-dumbbell-lunge-knee-in",
+    "exerciseId": "dumbbell_lunge",
+    "description": "Front knee drops inward as you lower.",
+    "whyItMatters": "The hip is not holding the leg in line, a pattern linked to knee pain. Commentary-level evidence, grade C.",
+    "cueId": "cue-dumbbell-lunge-knee-in",
+    "severity": "medium",
+    "sourceId": "src-powers-2010",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-dumbbell-lunge-short-step",
+    "exerciseId": "dumbbell_lunge",
+    "description": "Step is too short, so the front heel lifts.",
+    "whyItMatters": "Weight goes onto the toes and the front knee, and balance gets shaky. Coaching convention, grade C.",
+    "cueId": "cue-dumbbell-lunge-short-step",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-dumbbell-lunge-lean",
+    "exerciseId": "dumbbell_lunge",
+    "description": "Torso leans far forward over the front leg.",
+    "whyItMatters": "The weights pull the lower back into the work and balance suffers. Coaching convention, grade C.",
+    "cueId": "cue-dumbbell-lunge-lean",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-reverse-lunge-knee-in",
+    "exerciseId": "reverse_lunge",
+    "description": "Front knee drops inward as you lower.",
+    "whyItMatters": "The hip is not holding the leg in line, a pattern linked to knee pain. Commentary-level evidence, grade C.",
+    "cueId": "cue-reverse-lunge-knee-in",
+    "severity": "medium",
+    "sourceId": "src-powers-2010",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-reverse-lunge-narrow",
+    "exerciseId": "reverse_lunge",
+    "description": "Back foot lands in line with the front foot, like a tightrope.",
+    "whyItMatters": "A narrow base makes you wobble and twist at the hip. Coaching convention, grade C.",
+    "cueId": "cue-reverse-lunge-narrow",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-reverse-lunge-back-leg-push",
+    "exerciseId": "reverse_lunge",
+    "description": "Pushing up mostly with the back leg.",
+    "whyItMatters": "The front leg, the one you are training, does less of the work. Coaching convention, grade C.",
+    "cueId": "cue-reverse-lunge-back-leg-push",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-walking-lunge-knee-slams",
+    "exerciseId": "walking_lunge",
+    "description": "Back knee drops hard onto the floor.",
+    "whyItMatters": "A hard knee landing can bruise the kneecap and means the descent is not controlled. Coaching convention, grade C.",
+    "cueId": "cue-walking-lunge-knee-slams",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-walking-lunge-knee-in",
+    "exerciseId": "walking_lunge",
+    "description": "Front knee drops inward as you land.",
+    "whyItMatters": "The hip is not holding the leg in line, a pattern linked to knee pain. Commentary-level evidence, grade C.",
+    "cueId": "cue-walking-lunge-knee-in",
+    "severity": "medium",
+    "sourceId": "src-powers-2010",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-walking-lunge-rushing",
+    "exerciseId": "walking_lunge",
+    "description": "Rushing from step to step with momentum.",
+    "whyItMatters": "Momentum does the work and balance slips, so the legs get less training. Coaching convention, grade C.",
+    "cueId": "cue-walking-lunge-rushing",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-split-squat-knee-in",
+    "exerciseId": "split_squat",
+    "description": "Front knee drops inward as you lower.",
+    "whyItMatters": "The hip is not holding the leg in line, a pattern linked to knee pain. Commentary-level evidence, grade C.",
+    "cueId": "cue-split-squat-knee-in",
+    "severity": "medium",
+    "sourceId": "src-powers-2010",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-split-squat-short-stance",
+    "exerciseId": "split_squat",
+    "description": "Stance is too short, so the front heel lifts.",
+    "whyItMatters": "Load goes onto the toes and front of the knee. Coaching convention, grade C.",
+    "cueId": "cue-split-squat-short-stance",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-split-squat-lunging-forward",
+    "exerciseId": "split_squat",
+    "description": "Body moves forward instead of straight down.",
+    "whyItMatters": "The front knee travels far forward and takes more load than needed. Coaching convention, grade C.",
+    "cueId": "cue-split-squat-lunging-forward",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-dumbbell-split-squat-knee-in",
+    "exerciseId": "dumbbell_split_squat",
+    "description": "Front knee drops inward as you lower.",
+    "whyItMatters": "The hip is not holding the leg in line, a pattern linked to knee pain. Commentary-level evidence, grade C.",
+    "cueId": "cue-dumbbell-split-squat-knee-in",
+    "severity": "medium",
+    "sourceId": "src-powers-2010",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-dumbbell-split-squat-lean",
+    "exerciseId": "dumbbell_split_squat",
+    "description": "Torso tips forward and the dumbbells swing.",
+    "whyItMatters": "The lower back starts holding the weights and balance suffers. Coaching convention, grade C.",
+    "cueId": "cue-dumbbell-split-squat-lean",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-dumbbell-split-squat-heel-lifts",
+    "exerciseId": "dumbbell_split_squat",
+    "description": "Front heel lifts as you lower.",
+    "whyItMatters": "Load moves onto the toes and the front of the knee. Coaching convention, grade C.",
+    "cueId": "cue-dumbbell-split-squat-heel-lifts",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-step-up-push-off",
+    "exerciseId": "step_up",
+    "description": "Bouncing off the bottom foot to get up.",
+    "whyItMatters": "The back leg does the lifting, so the leg on the step gets little work. Coaching convention, grade C.",
+    "cueId": "cue-step-up-push-off",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-step-up-knee-in",
+    "exerciseId": "step_up",
+    "description": "Knee on the step falls inward as you rise.",
+    "whyItMatters": "The hip is not holding the leg in line, a pattern linked to knee pain. Commentary-level evidence, grade C.",
+    "cueId": "cue-step-up-knee-in",
+    "severity": "medium",
+    "sourceId": "src-powers-2010",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-step-up-drops-down",
+    "exerciseId": "step_up",
+    "description": "Dropping off the step instead of lowering.",
+    "whyItMatters": "A heavy landing jolts the knee and skips the controlled lowering. Coaching convention, grade C.",
+    "cueId": "cue-step-up-drops-down",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-romanian-deadlift-back-rounds",
+    "exerciseId": "romanian_deadlift",
+    "description": "Lower back rounds as the bar goes down.",
+    "whyItMatters": "The spine takes the load instead of the hips, a common way to strain the back in this lift. Stop lowering earlier. Coaching convention, grade C.",
+    "cueId": "cue-romanian-deadlift-back-rounds",
+    "severity": "high",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Want a spine-loading citation, same as fault-dumbbell-rdl-back-rounds."
+    }
+  },
+  {
+    "id": "fault-romanian-deadlift-bar-drifts",
+    "exerciseId": "romanian_deadlift",
+    "description": "Bar drifts away from the legs.",
+    "whyItMatters": "The further the bar is from your body, the harder your lower back works to hold it. Coaching convention, grade C.",
+    "cueId": "cue-romanian-deadlift-bar-drifts",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-romanian-deadlift-squatting",
+    "exerciseId": "romanian_deadlift",
+    "description": "Knees bend a lot and the hips drop straight down.",
+    "whyItMatters": "It turns into a squat, so the hamstrings and glutes get less work. Coaching convention, grade C.",
+    "cueId": "cue-romanian-deadlift-squatting",
+    "severity": "low",
+    "sourceId": "src-mcallister-2014",
+    "review": {
+      "state": "draft",
+      "notes": "McAllister supports RDL as a hamstring exercise; the fault itself is convention."
+    }
+  },
+  {
+    "id": "fault-hip-thrust-arch",
+    "exerciseId": "hip_thrust",
+    "description": "Lower back arches and ribs flare at the top.",
+    "whyItMatters": "The lower back finishes the lift instead of the glutes, and it can ache. Coaching convention, grade C.",
+    "cueId": "cue-hip-thrust-arch",
+    "severity": "medium",
+    "sourceId": "src-contreras-2015",
+    "review": {
+      "state": "draft",
+      "notes": "Contreras supports hip thrust glute activation; the fault is convention."
+    }
+  },
+  {
+    "id": "fault-hip-thrust-head-back",
+    "exerciseId": "hip_thrust",
+    "description": "Head tips back and you look at the ceiling.",
+    "whyItMatters": "Throwing the head back tends to arch the lower back with it. Coaching convention, grade C.",
+    "cueId": "cue-hip-thrust-head-back",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-hip-thrust-feet-position",
+    "exerciseId": "hip_thrust",
+    "description": "Feet too far out or too close, so shins are not vertical at the top.",
+    "whyItMatters": "Feet too far out shifts work to the hamstrings; too close shifts it to the thighs. Coaching convention, grade C.",
+    "cueId": "cue-hip-thrust-feet-position",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-seated-leg-curl-momentum",
+    "exerciseId": "seated_leg_curl",
+    "description": "Swinging the weight up with a jerk.",
+    "whyItMatters": "Momentum does the work, so the hamstrings get less of it. Coaching convention, grade C.",
+    "cueId": "cue-seated-leg-curl-momentum",
+    "severity": "low",
+    "sourceId": "src-mcallister-2014",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-seated-leg-curl-crash-back",
+    "exerciseId": "seated_leg_curl",
+    "description": "Letting the weight fly back up.",
+    "whyItMatters": "You miss the slow lowering, which is a big part of the hamstring work, and the knee is jolted at the end. Coaching convention, grade C.",
+    "cueId": "cue-seated-leg-curl-crash-back",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-seated-leg-curl-hips-lift",
+    "exerciseId": "seated_leg_curl",
+    "description": "Hips slide or lift off the seat.",
+    "whyItMatters": "The body moves to help, so the hamstrings work less. Coaching convention, grade C.",
+    "cueId": "cue-seated-leg-curl-hips-lift",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-lying-leg-curl-hips-lift",
+    "exerciseId": "lying_leg_curl",
+    "description": "Hips lift off the pad as you curl.",
+    "whyItMatters": "The lower back arches and the hip flexes to help, taking work off the hamstrings. Coaching convention, grade C.",
+    "cueId": "cue-lying-leg-curl-hips-lift",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-lying-leg-curl-momentum",
+    "exerciseId": "lying_leg_curl",
+    "description": "Kicking the weight up with a swing.",
+    "whyItMatters": "Momentum does the work and the hamstrings get less. Coaching convention, grade C.",
+    "cueId": "cue-lying-leg-curl-momentum",
+    "severity": "low",
+    "sourceId": "src-mcallister-2014",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-lying-leg-curl-drops",
+    "exerciseId": "lying_leg_curl",
+    "description": "Letting the weight drop on the way down.",
+    "whyItMatters": "You lose the controlled lowering, which is much of the hamstring work. Coaching convention, grade C.",
+    "cueId": "cue-lying-leg-curl-drops",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-nordic-curl-hips-bend",
+    "exerciseId": "nordic_curl",
+    "description": "Hips bend and the bottom sticks out as you lower.",
+    "whyItMatters": "Bending at the hip shortens the lever and takes work off the hamstrings. Coaching convention, grade C.",
+    "cueId": "cue-nordic-curl-hips-bend",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-nordic-curl-crash",
+    "exerciseId": "nordic_curl",
+    "description": "Falling the last part of the way without catching yourself.",
+    "whyItMatters": "An uncontrolled fall can jolt the hamstrings at full stretch and risks hitting the floor. Coaching convention, grade C.",
+    "cueId": "cue-nordic-curl-crash",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-nordic-curl-too-far",
+    "exerciseId": "nordic_curl",
+    "description": "Lowering further than you can control.",
+    "whyItMatters": "Going past your control point brings heavy soreness and strain risk without extra benefit. Use only the range you control. Coaching convention, grade C.",
+    "cueId": "cue-nordic-curl-too-far",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Whole 'why' is convention."
+    }
+  },
+  {
+    "id": "fault-leg-extension-kick",
+    "exerciseId": "leg_extension",
+    "description": "Kicking the weight up and letting it drop.",
+    "whyItMatters": "Momentum does the work and the knee gets jolted at both ends. Coaching convention, grade C.",
+    "cueId": "cue-leg-extension-kick",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-leg-extension-setup",
+    "exerciseId": "leg_extension",
+    "description": "Knee is not lined up with the machine's pivot.",
+    "whyItMatters": "A mismatched pivot drags the pad along the shin and puts odd strain on the knee. Coaching convention, grade C.",
+    "cueId": "cue-leg-extension-setup",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-leg-extension-hips-lift",
+    "exerciseId": "leg_extension",
+    "description": "Hips lift off the seat as you push.",
+    "whyItMatters": "The body helps out, so the thighs work less. Coaching convention, grade C.",
+    "cueId": "cue-leg-extension-hips-lift",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-dumbbell-calf-raise-bounce",
+    "exerciseId": "dumbbell_calf_raise",
+    "description": "Dropping fast or bouncing at the bottom.",
+    "whyItMatters": "A sudden drop loads the Achilles tendon sharply instead of smoothly, which is unhelpful if it is already sore. Coaching convention, grade C.",
+    "cueId": "cue-dumbbell-calf-raise-bounce",
+    "severity": "medium",
+    "sourceId": "src-silbernagel-2007",
+    "review": {
+      "state": "draft",
+      "notes": "Same wording basis as fault-calf-raise-bounce."
+    }
+  },
+  {
+    "id": "fault-dumbbell-calf-raise-short-range",
+    "exerciseId": "dumbbell_calf_raise",
+    "description": "Heels only rise a little.",
+    "whyItMatters": "A short range works the calf less. Coaching convention, grade C.",
+    "cueId": "cue-dumbbell-calf-raise-short-range",
+    "severity": "low",
+    "sourceId": "src-lunsford-1995",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-dumbbell-calf-raise-knees-bend",
+    "exerciseId": "dumbbell_calf_raise",
+    "description": "Knees bend and straighten to help push up.",
+    "whyItMatters": "The thighs help lift, so the calves do less. Coaching convention, grade C.",
+    "cueId": "cue-dumbbell-calf-raise-knees-bend",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-banded-calf-raise-short-range",
+    "exerciseId": "banded_calf_raise",
+    "description": "Heels only rise a little against the band.",
+    "whyItMatters": "A short range works the calf less. Coaching convention, grade C.",
+    "cueId": "cue-banded-calf-raise-short-range",
+    "severity": "low",
+    "sourceId": "src-lunsford-1995",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-banded-calf-raise-snap-down",
+    "exerciseId": "banded_calf_raise",
+    "description": "Letting the band snap the heels back down.",
+    "whyItMatters": "A fast drop skips the slow lowering and loads the Achilles sharply. Coaching convention, grade C.",
+    "cueId": "cue-banded-calf-raise-snap-down",
+    "severity": "medium",
+    "sourceId": "src-silbernagel-2007",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-seated-calf-raise-bounce",
+    "exerciseId": "seated_calf_raise",
+    "description": "Bouncing out of the bottom stretch.",
+    "whyItMatters": "A sudden stretch loads the Achilles sharply, unhelpful if it is sore. Coaching convention, grade C.",
+    "cueId": "cue-seated-calf-raise-bounce",
+    "severity": "medium",
+    "sourceId": "src-silbernagel-2007",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-seated-calf-raise-short-range",
+    "exerciseId": "seated_calf_raise",
+    "description": "Only moving through the middle of the range.",
+    "whyItMatters": "A short range works the calf less. Coaching convention, grade C.",
+    "cueId": "cue-seated-calf-raise-short-range",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-reverse-hyper-swing",
+    "exerciseId": "reverse_hyper",
+    "description": "Swinging the legs up with momentum.",
+    "whyItMatters": "Momentum carries the legs and jars the lower back at the top. Coaching convention, grade C.",
+    "cueId": "cue-reverse-hyper-swing",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-reverse-hyper-over-arch",
+    "exerciseId": "reverse_hyper",
+    "description": "Legs go above body line and the lower back over-arches.",
+    "whyItMatters": "Extra height comes from bending the lower spine backward, which can irritate a sore back. Coaching convention, grade C.",
+    "cueId": "cue-reverse-hyper-over-arch",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-banded-tibialis-raise-snap-back",
+    "exerciseId": "banded_tibialis_raise",
+    "description": "Letting the band snap the foot back down.",
+    "whyItMatters": "You skip the slow lowering that does much of the shin work. Coaching convention, grade C.",
+    "cueId": "cue-banded-tibialis-raise-snap-back",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-banded-tibialis-raise-short-range",
+    "exerciseId": "banded_tibialis_raise",
+    "description": "Toes only lift a little.",
+    "whyItMatters": "A short range trains the shin muscle less. Coaching convention, grade C.",
+    "cueId": "cue-banded-tibialis-raise-short-range",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-step-down-knee-in",
+    "exerciseId": "step_down",
+    "description": "Standing knee falls inward as you lower.",
+    "whyItMatters": "The hip is not holding the leg in line, which is linked to knee pain, especially around the kneecap. Commentary-level evidence, grade C.",
+    "cueId": "cue-step-down-knee-in",
+    "severity": "medium",
+    "sourceId": "src-powers-2010",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-step-down-hip-drops",
+    "exerciseId": "step_down",
+    "description": "Pelvis drops on the side of the lowering leg.",
+    "whyItMatters": "The side hip muscles are not holding the pelvis level, which lets the knee drift in. Commentary-level evidence, grade C.",
+    "cueId": "cue-step-down-hip-drops",
+    "severity": "medium",
+    "sourceId": "src-powers-2010",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-step-down-drops",
+    "exerciseId": "step_down",
+    "description": "Dropping onto the lowering heel instead of controlling it.",
+    "whyItMatters": "The controlled lowering is the whole point, so dropping skips the work. Coaching convention, grade C.",
+    "cueId": "cue-step-down-drops",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-adductor-squeeze-breath-hold",
+    "exerciseId": "adductor_squeeze",
+    "description": "Holding your breath while you squeeze.",
+    "whyItMatters": "Breath-holding during effort pushes blood pressure up; it matters most with heart or blood pressure concerns. Evidence is from heavy lifting, so grade C here.",
+    "cueId": "cue-adductor-squeeze-breath-hold",
+    "severity": "low",
+    "sourceId": "src-macdougall-1985",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-adductor-squeeze-into-pain",
+    "exerciseId": "adductor_squeeze",
+    "description": "Squeezing hard into groin pain.",
+    "whyItMatters": "Pushing through sharp groin pain can irritate an injured adductor. Squeeze only as hard as stays comfortable. Coaching convention, grade C.",
+    "cueId": "cue-adductor-squeeze-into-pain",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Pain rule is convention; Azhar to confirm wording and whether a pain-monitoring source applies."
+    }
+  },
+  {
+    "id": "fault-side-lying-hip-adduction-rolls-back",
+    "exerciseId": "side_lying_hip_adduction",
+    "description": "Body rolls backward as the leg lifts.",
+    "whyItMatters": "Rolling turns the lift into a hip flex, so the inner thigh does less. Coaching convention, grade C.",
+    "cueId": "cue-side-lying-hip-adduction-rolls-back",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-side-lying-hip-adduction-knee-bends",
+    "exerciseId": "side_lying_hip_adduction",
+    "description": "Bottom knee bends to help lift the leg.",
+    "whyItMatters": "A bent knee shortens the lever and makes the inner thigh work less. Coaching convention, grade C.",
+    "cueId": "cue-side-lying-hip-adduction-knee-bends",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-standing-hip-adduction-trunk-lean",
+    "exerciseId": "standing_hip_adduction",
+    "description": "Trunk leans or twists to pull the leg across.",
+    "whyItMatters": "The body does the work, not the inner thigh. Coaching convention, grade C.",
+    "cueId": "cue-standing-hip-adduction-trunk-lean",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-standing-hip-adduction-snap-back",
+    "exerciseId": "standing_hip_adduction",
+    "description": "Letting the band or cable pull the leg back fast.",
+    "whyItMatters": "You lose the slow return and can overstretch the groin. Coaching convention, grade C.",
+    "cueId": "cue-standing-hip-adduction-snap-back",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-sumo-squat-knees-in",
+    "exerciseId": "sumo_squat",
+    "description": "Knees cave in toward each other.",
+    "whyItMatters": "In a wide stance the knees easily fall in, a pattern linked to knee pain. Commentary-level evidence, grade C.",
+    "cueId": "cue-sumo-squat-knees-in",
+    "severity": "medium",
+    "sourceId": "src-powers-2010",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-sumo-squat-chest-drops",
+    "exerciseId": "sumo_squat",
+    "description": "Chest drops forward and the back rounds.",
+    "whyItMatters": "Leaning forward moves the load to the lower back. Coaching convention, grade C.",
+    "cueId": "cue-sumo-squat-chest-drops",
+    "severity": "medium",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-sumo-squat-too-wide",
+    "exerciseId": "sumo_squat",
+    "description": "Stance wider than your hips allow.",
+    "whyItMatters": "Too wide a stance strains the groin and makes the knees cave. Coaching convention, grade C.",
+    "cueId": "cue-sumo-squat-too-wide",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-copenhagen-plank-hips-sag",
+    "exerciseId": "copenhagen_plank",
+    "description": "Hips sag toward the floor.",
+    "whyItMatters": "The inner thigh and side trunk stop holding you, so the exercise does little. Coaching convention, grade C.",
+    "cueId": "cue-copenhagen-plank-hips-sag",
+    "severity": "medium",
+    "sourceId": "src-serner-2014",
+    "review": {
+      "state": "draft",
+      "notes": "Serner supports the Copenhagen as a high-adductor exercise; the fault is convention."
+    }
+  },
+  {
+    "id": "fault-copenhagen-plank-long-lever-early",
+    "exerciseId": "copenhagen_plank",
+    "description": "Using the foot-on-bench version before you are ready.",
+    "whyItMatters": "The long lever loads the groin much more than the knee version and can strain it. Start with the knee on the bench. Coaching convention, grade C.",
+    "cueId": "cue-copenhagen-plank-long-lever-early",
+    "severity": "high",
+    "sourceId": "src-serner-2014",
+    "review": {
+      "state": "draft",
+      "notes": "Serner tested the long-lever Copenhagen and found very high adductor longus activity; strain risk of progressing early is convention."
+    }
+  },
+  {
+    "id": "fault-copenhagen-plank-breath-hold",
+    "exerciseId": "copenhagen_plank",
+    "description": "Holding your breath during the hold.",
+    "whyItMatters": "Breath-holding during effort pushes blood pressure up; it matters most with heart or blood pressure concerns. Evidence is from heavy lifting, so grade C here.",
+    "cueId": "cue-copenhagen-plank-breath-hold",
+    "severity": "low",
+    "sourceId": "src-macdougall-1985",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-heel-walk-toes-drop",
+    "exerciseId": "heel_walk",
+    "description": "Toes drop and the forefoot touches down.",
+    "whyItMatters": "The shin muscle stops working when the toes come down. Coaching convention, grade C.",
+    "cueId": "cue-heel-walk-toes-drop",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-heel-walk-bend-forward",
+    "exerciseId": "heel_walk",
+    "description": "Bending at the hips to stay balanced.",
+    "whyItMatters": "Folding forward throws your balance and makes the walk awkward. Coaching convention, grade C.",
+    "cueId": "cue-heel-walk-bend-forward",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-seated-dorsiflexion-heel-lifts",
+    "exerciseId": "seated_dorsiflexion",
+    "description": "Heel lifts off the floor as the toes come up.",
+    "whyItMatters": "The leg lifts the weight instead of the shin muscle. Coaching convention, grade C.",
+    "cueId": "cue-seated-dorsiflexion-heel-lifts",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "fault-seated-dorsiflexion-drops",
+    "exerciseId": "seated_dorsiflexion",
+    "description": "Letting the toes drop fast.",
+    "whyItMatters": "You skip the slow lowering, and a loose weight can slide off the foot. Coaching convention, grade C.",
+    "cueId": "cue-seated-dorsiflexion-drops",
+    "severity": "low",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft"
+    }
+  }
+]

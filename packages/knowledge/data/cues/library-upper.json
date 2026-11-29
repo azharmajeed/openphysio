@@ -1,0 +1,679 @@
+[
+  {
+    "id": "cue-pushup-hips-sag",
+    "exerciseId": "pushup",
+    "text": "Squeeze glutes and brace so your body stays straight.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-pushup-elbows-flare",
+    "exerciseId": "pushup",
+    "text": "Angle your elbows back, partway toward your sides.",
+    "phase": "descent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-pushup-half-reps",
+    "exerciseId": "pushup",
+    "text": "Lower until your chest is just above the floor.",
+    "phase": "bottom",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-feet-elevated-pushup-hips-sag",
+    "exerciseId": "feet_elevated_pushup",
+    "text": "Brace belly and glutes; heels, hips and head in line.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-feet-elevated-pushup-head-drops",
+    "exerciseId": "feet_elevated_pushup",
+    "text": "Look just ahead of your hands; lead with your chest.",
+    "phase": "descent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-feet-elevated-pushup-feet-too-high",
+    "exerciseId": "feet_elevated_pushup",
+    "text": "Start with feet on a low step; go higher gradually.",
+    "phase": "setup",
+    "sourceId": "src-ebben-2011",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-dumbbell-bench-press-elbows-flare",
+    "exerciseId": "dumbbell_bench_press",
+    "text": "Tuck elbows slightly toward your ribs as you lower.",
+    "phase": "descent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-dumbbell-bench-press-drop-deep",
+    "exerciseId": "dumbbell_bench_press",
+    "text": "Lower slowly to chest level, then press up.",
+    "phase": "bottom",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-dumbbell-bench-press-shoulders-roll",
+    "exerciseId": "dumbbell_bench_press",
+    "text": "Keep your shoulder blades pinned back on the bench.",
+    "phase": "top",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-dumbbell-fly-arms-locked",
+    "exerciseId": "dumbbell_fly",
+    "text": "Keep a soft bend in the elbows throughout.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-dumbbell-fly-too-deep",
+    "exerciseId": "dumbbell_fly",
+    "text": "Open only until your hands reach chest height.",
+    "phase": "bottom",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-dumbbell-fly-turns-into-press",
+    "exerciseId": "dumbbell_fly",
+    "text": "Keep the elbow angle fixed; move only at the shoulders.",
+    "phase": "ascent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-band-shoulder-press-arch",
+    "exerciseId": "band_shoulder_press",
+    "text": "Ribs down, squeeze your glutes, press straight up.",
+    "phase": "ascent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-band-shoulder-press-neck-tense",
+    "exerciseId": "band_shoulder_press",
+    "text": "Start with shoulders relaxed down, away from your ears.",
+    "phase": "setup",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-band-shoulder-press-band-snaps",
+    "exerciseId": "band_shoulder_press",
+    "text": "Lower slowly; stay in control as the band shortens.",
+    "phase": "descent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-dumbbell-lateral-raise-swing",
+    "exerciseId": "dumbbell_lateral_raise",
+    "text": "Pick a lighter weight; lift without swinging.",
+    "phase": "ascent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-dumbbell-lateral-raise-shrug",
+    "exerciseId": "dumbbell_lateral_raise",
+    "text": "Keep shoulders down; lift with the side of your shoulder.",
+    "phase": "ascent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-dumbbell-lateral-raise-too-high",
+    "exerciseId": "dumbbell_lateral_raise",
+    "text": "Stop at shoulder height, thumbs level or slightly up.",
+    "phase": "top",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-band-lateral-raise-shrug",
+    "exerciseId": "band_lateral_raise",
+    "text": "Keep shoulders low; lift out with the side of shoulder.",
+    "phase": "ascent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-band-lateral-raise-too-high",
+    "exerciseId": "band_lateral_raise",
+    "text": "Stop at shoulder height, thumbs level or slightly up.",
+    "phase": "top",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-band-lateral-raise-band-snaps",
+    "exerciseId": "band_lateral_raise",
+    "text": "Lower your arms slowly against the band.",
+    "phase": "descent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-dumbbell-reverse-fly-round-back",
+    "exerciseId": "dumbbell_reverse_fly",
+    "text": "Hinge at the hips with a flat back.",
+    "phase": "setup",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-dumbbell-reverse-fly-torso-bobs",
+    "exerciseId": "dumbbell_reverse_fly",
+    "text": "Keep your chest still; use lighter dumbbells.",
+    "phase": "ascent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-dumbbell-reverse-fly-shrug",
+    "exerciseId": "dumbbell_reverse_fly",
+    "text": "Draw shoulder blades back and down as arms open.",
+    "phase": "top",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-face-pull-elbows-drop",
+    "exerciseId": "face_pull",
+    "text": "Keep your elbows high, level with your shoulders.",
+    "phase": "ascent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-face-pull-lean-back",
+    "exerciseId": "face_pull",
+    "text": "Stand tall, soft knees; only your arms move.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-face-pull-head-pokes",
+    "exerciseId": "face_pull",
+    "text": "Pull the rope to your face, not your face forward.",
+    "phase": "top",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-bent-over-dumbbell-row-round-back",
+    "exerciseId": "bent_over_dumbbell_row",
+    "text": "Brace and keep a flat back from hips to head.",
+    "phase": "setup",
+    "sourceId": "src-fenwick-2009",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-bent-over-dumbbell-row-stand-up-jerk",
+    "exerciseId": "bent_over_dumbbell_row",
+    "text": "Hold your hinge angle; move only your arms.",
+    "phase": "ascent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-bent-over-dumbbell-row-shrug",
+    "exerciseId": "bent_over_dumbbell_row",
+    "text": "Drive elbows toward your hips, shoulders away from ears.",
+    "phase": "ascent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-barbell-row-round-back",
+    "exerciseId": "barbell_row",
+    "text": "Brace hard and keep your back flat throughout.",
+    "phase": "whole",
+    "sourceId": "src-fenwick-2009",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-barbell-row-heave",
+    "exerciseId": "barbell_row",
+    "text": "Hold your torso angle; pull with the arms and back.",
+    "phase": "ascent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-barbell-row-bar-to-chest",
+    "exerciseId": "barbell_row",
+    "text": "Pull the bar to your lower ribs.",
+    "phase": "top",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-seated-cable-row-rock",
+    "exerciseId": "seated_cable_row",
+    "text": "Keep your torso still and upright; move your arms.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-seated-cable-row-round-reach",
+    "exerciseId": "seated_cable_row",
+    "text": "Reach with arms and shoulders, not your lower back.",
+    "phase": "descent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-seated-cable-row-shrug",
+    "exerciseId": "seated_cable_row",
+    "text": "Pull elbows back with shoulders low.",
+    "phase": "ascent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-triceps-pushdown-elbows-drift",
+    "exerciseId": "triceps_pushdown",
+    "text": "Pin elbows to your sides; only forearms move.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-triceps-pushdown-lean-over",
+    "exerciseId": "triceps_pushdown",
+    "text": "Stand tall with only a slight forward lean.",
+    "phase": "setup",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-triceps-pushdown-short-range",
+    "exerciseId": "triceps_pushdown",
+    "text": "Straighten your elbows fully at the bottom.",
+    "phase": "bottom",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-triceps-kickback-upper-arm-drops",
+    "exerciseId": "triceps_kickback",
+    "text": "Keep your upper arm still, level with the floor.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-triceps-kickback-round-back",
+    "exerciseId": "triceps_kickback",
+    "text": "Rest a hand on a bench; keep your back flat.",
+    "phase": "setup",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-bench-dip-too-deep",
+    "exerciseId": "bench_dip",
+    "text": "Stop when your upper arms are level with the floor.",
+    "phase": "bottom",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-bench-dip-hips-drift",
+    "exerciseId": "bench_dip",
+    "text": "Keep your back close to the bench.",
+    "phase": "descent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-bench-dip-shrug",
+    "exerciseId": "bench_dip",
+    "text": "Keep shoulders down and chest open.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-farmer-carry-lean",
+    "exerciseId": "farmer_carry",
+    "text": "Stand tall, ribs over hips, eyes forward.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-farmer-carry-slump",
+    "exerciseId": "farmer_carry",
+    "text": "Pull shoulders gently back and down; chest proud.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-farmer-carry-round-pickup",
+    "exerciseId": "farmer_carry",
+    "text": "Squat to lift and set weights down, back flat.",
+    "phase": "setup",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-band-curl-swing",
+    "exerciseId": "band_curl",
+    "text": "Stand still; only your forearms move.",
+    "phase": "ascent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-band-curl-elbows-forward",
+    "exerciseId": "band_curl",
+    "text": "Keep your elbows by your sides throughout.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-band-curl-band-snaps",
+    "exerciseId": "band_curl",
+    "text": "Lower slowly against the band's pull.",
+    "phase": "descent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-concentration-curl-arm-lifts",
+    "exerciseId": "concentration_curl",
+    "text": "Keep the back of your arm pressed on your thigh.",
+    "phase": "ascent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-concentration-curl-short-range",
+    "exerciseId": "concentration_curl",
+    "text": "Lower until your elbow is nearly straight.",
+    "phase": "bottom",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-chin-up-swing",
+    "exerciseId": "chin_up",
+    "text": "Keep your legs still; pull with your arms and back.",
+    "phase": "ascent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-chin-up-short-bottom",
+    "exerciseId": "chin_up",
+    "text": "Lower to nearly straight arms each time.",
+    "phase": "bottom",
+    "sourceId": "src-youdas-2010",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "cue-chin-up-chin-reaches",
+    "exerciseId": "chin_up",
+    "text": "Lead with your chest; keep your neck long.",
+    "phase": "top",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-reverse-curl-wrists-drop",
+    "exerciseId": "reverse_curl",
+    "text": "Keep your knuckles in line with your forearms.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-reverse-curl-swing",
+    "exerciseId": "reverse_curl",
+    "text": "Use a light weight; elbows and body stay still.",
+    "phase": "ascent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-wrist-curl-forearm-lifts",
+    "exerciseId": "wrist_curl",
+    "text": "Keep your forearm flat on your thigh.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-wrist-curl-drop-fast",
+    "exerciseId": "wrist_curl",
+    "text": "Lower the weight slowly, with control.",
+    "phase": "descent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-wrist-extension-forearm-lifts",
+    "exerciseId": "wrist_extension",
+    "text": "Keep your forearm flat on your thigh.",
+    "phase": "whole",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-wrist-extension-too-heavy-jerk",
+    "exerciseId": "wrist_extension",
+    "text": "Start very light; lift only with your wrist.",
+    "phase": "ascent",
+    "sourceId": "src-nsca-essentials-4e",
+    "review": {
+      "state": "draft",
+      "notes": "Coaching convention."
+    }
+  },
+  {
+    "id": "cue-wrist-extension-drop-fast",
+    "exerciseId": "wrist_extension",
+    "text": "Lower your hand slowly, controlling the weight down.",
+    "phase": "descent",
+    "sourceId": "src-cullinane-2014",
+    "review": {
+      "state": "draft"
+    }
+  }
+]

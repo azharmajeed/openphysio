@@ -1,0 +1,56 @@
+[
+  {
+    "id": "fibularis-longus",
+    "name": "Fibularis (peroneus) longus",
+    "aliases": [
+      "peroneus longus",
+      "peroneals"
+    ],
+    "region": "lower-limb",
+    "actions": [
+      "foot eversion",
+      "ankle plantar flexion (assists)"
+    ],
+    "dailyLifeRole": "Steadies the ankle on uneven ground and helps push off through the big toe.",
+    "claims": [],
+    "review": {
+      "state": "draft",
+      "notes": "Actions from OpenStax AP2e 11.6."
+    }
+  },
+  {
+    "id": "extensor-digitorum-longus",
+    "name": "Extensor digitorum longus",
+    "aliases": [
+      "toe extensor"
+    ],
+    "region": "lower-limb",
+    "bodyMapArea": "tibialis",
+    "actions": [
+      "toe extension",
+      "ankle dorsiflexion (assists)"
+    ],
+    "dailyLifeRole": "Lifts the toes and helps the foot clear the ground when you walk.",
+    "claims": [],
+    "review": {
+      "state": "draft",
+      "notes": "Actions from OpenStax AP2e 11.6."
+    }
+  },
+  {
+    "id": "anconeus",
+    "name": "Anconeus",
+    "aliases": [],
+    "region": "upper-limb",
+    "bodyMapArea": "triceps",
+    "actions": [
+      "elbow extension (assists)"
+    ],
+    "dailyLifeRole": "Helps straighten and steady the elbow when you push.",
+    "claims": [],
+    "review": {
+      "state": "draft",
+      "notes": "Actions from OpenStax AP2e 11.5."
+    }
+  }
+]

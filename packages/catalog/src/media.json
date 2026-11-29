@@ -1463,6 +1463,72 @@
       "sourcePage": "https://wger.de/en/exercise/320/view/",
       "aiGenerated": true,
       "check": "Drawings: jumping jack, arms and legs in and out. (400 px copy resized by wger)"
+    },
+    {
+      "exerciseId": "band_curl",
+      "match": "exact",
+      "type": "image-pair",
+      "files": ["media/everkinetic/0261-relaxation.png", "media/everkinetic/0261-tension.png"],
+      "source": "everkinetic",
+      "licence": "CC-BY-SA-4.0",
+      "author": "Everkinetic",
+      "attribution": "Illustration: Everkinetic (everkinetic.com), CC BY-SA 4.0",
+      "sourcePage": "https://github.com/everkinetic/data/blob/master/dist/md/quick-alternating-biceps-curls-with-band.md",
+      "aiGenerated": false,
+      "check": "Quick Alternating Biceps Curls with Band: standing on a band, one arm curled (alternating arms)."
+    },
+    {
+      "exerciseId": "concentration_curl",
+      "match": "exact",
+      "type": "image-pair",
+      "files": ["media/everkinetic/0220-relaxation.png", "media/everkinetic/0220-tension.png"],
+      "source": "everkinetic",
+      "licence": "CC-BY-SA-4.0",
+      "author": "Everkinetic",
+      "attribution": "Illustration: Everkinetic (everkinetic.com), CC BY-SA 4.0",
+      "sourcePage": "https://github.com/everkinetic/data/blob/master/dist/md/concentration-curls-with-dumbbell.md",
+      "aiGenerated": false,
+      "check": "Concentration Curls with Dumbbell: seated, elbow braced on the thigh, arm straight and curled."
+    },
+    {
+      "exerciseId": "reverse_curl",
+      "match": "exact",
+      "type": "image-pair",
+      "files": ["media/everkinetic/0257-relaxation.png", "media/everkinetic/0257-tension.png"],
+      "source": "everkinetic",
+      "licence": "CC-BY-SA-4.0",
+      "author": "Everkinetic",
+      "attribution": "Illustration: Everkinetic (everkinetic.com), CC BY-SA 4.0",
+      "sourcePage": "https://github.com/everkinetic/data/blob/master/dist/md/biceps-curl-reverse-with-dumbbells.md",
+      "aiGenerated": false,
+      "check": "Biceps Curl: Dumbbell (Reverse): palms-down dumbbell curl, arms down and curled."
+    },
+    {
+      "exerciseId": "standing_hip_adduction",
+      "match": "exact",
+      "type": "image-pair",
+      "files": ["media/everkinetic/0135-relaxation.png", "media/everkinetic/0135-tension.png"],
+      "source": "everkinetic",
+      "licence": "CC-BY-SA-4.0",
+      "author": "Everkinetic",
+      "attribution": "Illustration: Everkinetic (everkinetic.com), CC BY-SA 4.0",
+      "sourcePage": "https://github.com/everkinetic/data/blob/master/dist/md/hip-adduction.md",
+      "aiGenerated": false,
+      "check": "Hip Adduction: standing side-on to a low cable with the strap at the ankle, leg pulled across."
+    },
+    {
+      "exerciseId": "chin_up",
+      "match": "close",
+      "differs": "narrow parallel (neutral) grip instead of palms facing you",
+      "type": "image-pair",
+      "files": ["media/everkinetic/0090-relaxation.png", "media/everkinetic/0090-tension.png"],
+      "source": "everkinetic",
+      "licence": "CC-BY-SA-4.0",
+      "author": "Everkinetic",
+      "attribution": "Illustration: Everkinetic (everkinetic.com), CC BY-SA 4.0",
+      "sourcePage": "https://github.com/everkinetic/data/blob/master/dist/md/narrow-parallel-grip-chin-ups.md",
+      "aiGenerated": false,
+      "check": "Narrow Parallel Grip Chin-ups: hanging and pulled up to the bar."
     }
   ],
   "watch": [

@@ -2,7 +2,10 @@
 
 Exercise catalogue and evidence sources (C1, A1).
 
-- `src/exercises.json` is the committed, curated catalogue (120 entries). `src/index.ts` types it and exports `exercises`, `getExercise`, `bySessionType`.
+- `src/exercises.json` is the committed, curated catalogue (144 entries: 118 movements, 26 run/swim/conditioning templates). `src/index.ts` types it and exports `libraryExercises` and `getLibraryExercise` (everything, for the exercise library) and `exercises`, `getExercise`, `bySessionType` (entries with a default dose `rx`, for the plan engine and logging).
+- Library additions (v0.3, D-24) have no `rx`: doses come from knowledge dose records (D-23), so the plan engine does not use them until those exist. Each carries `credit` (wger or Everkinetic data source, licence, attribution).
+- Primary-muscle tags: free-exercise-db tags are overridden in `MUSCLE_FIX` (`curated.ts`) where they were wrong. What an exercise trains in detail (primary, secondary, stabiliser muscles) lives in `packages/knowledge` (`exercise-muscles/`); a knowledge test keeps the catalogue tags in line with it.
+- Easier and harder versions: `regressionId` (also the plan engine pain swap) and `progressionId`. The library reads both directions: the easier versions of X are the ones whose `progressionId` is X.
 - Regenerate with `pnpm --filter @openphysio/catalog import:fed` (fetches free-exercise-db, merges `scripts/curated.ts`). `curated.ts` holds our session types, injury flags (`avoidIf`), prescriptions and cues.
 - Runs and swims are session templates (unit minutes / meters), not movements.
 - `demo.status: "film-it"` until a clip exists.

@@ -1,0 +1,597 @@
+[
+  {
+    "id": "claim-purpose-bodyweight_squat",
+    "text": "Strengthens the thighs and glutes that bend and straighten the knee and hip, which you use to sit down, stand up and climb stairs.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "bodyweight_squat",
+      "vastus-lateralis",
+      "vastus-medialis",
+      "vastus-intermedius",
+      "gluteus-maximus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action (quadriceps extend the knee, gluteus maximus extends the hip). Daily-life link is anatomy inference."
+    }
+  },
+  {
+    "id": "claim-purpose-goblet_squat",
+    "text": "Strengthens the thighs and glutes with a weight held at the chest, building the leg strength for standing up, lifting and carrying.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "goblet_squat",
+      "vastus-lateralis",
+      "vastus-medialis",
+      "vastus-intermedius",
+      "gluteus-maximus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action; daily-life link is anatomy inference."
+    }
+  },
+  {
+    "id": "claim-purpose-back_squat",
+    "text": "Builds strength in the thighs and glutes under a heavy bar, which carries over to jumping, sprinting and lifting heavy things.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "back_squat",
+      "vastus-lateralis",
+      "vastus-medialis",
+      "vastus-intermedius",
+      "gluteus-maximus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action; carry-over to sport is convention, not a cited finding."
+    }
+  },
+  {
+    "id": "claim-purpose-leg_press",
+    "text": "Strengthens the thighs and glutes with your back supported, so you can load the legs without balancing a weight on your spine.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "leg_press",
+      "vastus-lateralis",
+      "vastus-medialis",
+      "vastus-intermedius",
+      "gluteus-maximus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action; 'back supported' describes the machine set-up."
+    }
+  },
+  {
+    "id": "claim-purpose-dumbbell_lunge",
+    "text": "Trains one leg at a time through the thigh and glute, building the strength and balance for stairs, stepping and running.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "dumbbell_lunge",
+      "vastus-lateralis",
+      "vastus-medialis",
+      "gluteus-maximus",
+      "gluteus-medius"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action; single-leg balance link is convention."
+    }
+  },
+  {
+    "id": "claim-purpose-reverse_lunge",
+    "text": "Strengthens the thigh and glute of the front leg as you step back and rise.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "reverse_lunge",
+      "vastus-lateralis",
+      "vastus-medialis",
+      "gluteus-maximus",
+      "gluteus-medius"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action. 'Often easier on the knee' is coaching convention; no source cited. Azhar: keep or drop that clause? Removed unsourced \"easier on the knee than a forward lunge\"; add back only with a source."
+    }
+  },
+  {
+    "id": "claim-purpose-walking_lunge",
+    "text": "Trains the thighs and glutes one leg at a time while moving forward, building balance and leg strength for walking, hiking and running.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "walking_lunge",
+      "vastus-lateralis",
+      "vastus-medialis",
+      "gluteus-maximus",
+      "gluteus-medius"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action; daily-life link is anatomy inference."
+    }
+  },
+  {
+    "id": "claim-purpose-split_squat",
+    "text": "Strengthens the front thigh and glute in a fixed stance, a steady way to build single-leg strength before moving lunges.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "split_squat",
+      "vastus-lateralis",
+      "vastus-medialis",
+      "gluteus-maximus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action; progression order is convention."
+    }
+  },
+  {
+    "id": "claim-purpose-dumbbell_split_squat",
+    "text": "Loads the front thigh and glute in a fixed stance with dumbbells, building single-leg strength for stairs, hills and sport.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "dumbbell_split_squat",
+      "vastus-lateralis",
+      "vastus-medialis",
+      "gluteus-maximus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action; daily-life link is anatomy inference."
+    }
+  },
+  {
+    "id": "claim-purpose-step_up",
+    "text": "Strengthens the glutes and thighs that lift you onto a step, the same work as climbing stairs or a steep slope.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "step_up",
+      "gluteus-maximus",
+      "vastus-lateralis",
+      "vastus-medialis"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action. Catalogue name is 'Step-up with Knee Raise'; the knee raise adds hip flexor and balance work."
+    }
+  },
+  {
+    "id": "claim-purpose-romanian_deadlift",
+    "text": "Strengthens the hamstrings and glutes that extend the hip, which you use to bend and lift safely and to drive forward when running.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "romanian_deadlift",
+      "biceps-femoris",
+      "semitendinosus",
+      "semimembranosus",
+      "gluteus-maximus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action (hamstrings and gluteus maximus extend the hip). Running link is anatomy inference."
+    }
+  },
+  {
+    "id": "claim-purpose-dumbbell_rdl",
+    "text": "Strengthens the hamstrings and glutes through a hip hinge with dumbbells, building the bend-and-lift pattern you use to pick things up.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "dumbbell_rdl",
+      "biceps-femoris",
+      "semitendinosus",
+      "semimembranosus",
+      "gluteus-maximus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action; daily-life link is anatomy inference."
+    }
+  },
+  {
+    "id": "claim-purpose-glute_bridge",
+    "text": "Strengthens the glutes that extend the hip while lying down, a gentle start for hip strength used in standing, walking and climbing.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "glute_bridge",
+      "gluteus-maximus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action; 'gentle start' is convention."
+    }
+  },
+  {
+    "id": "claim-purpose-single_leg_glute_bridge",
+    "text": "Strengthens one glute at a time and trains it to hold the pelvis level, which matters when you stand on one leg to walk or run.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "single_leg_glute_bridge",
+      "gluteus-maximus",
+      "gluteus-medius"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action; pelvic control link is convention."
+    }
+  },
+  {
+    "id": "claim-purpose-hip_thrust",
+    "text": "Loads the glutes heavily through hip extension, building the hip drive used in sprinting, jumping and lifting.",
+    "sourceId": "src-contreras-2015",
+    "grade": "C",
+    "subjects": [
+      "hip_thrust",
+      "gluteus-maximus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Contreras measured high gluteus maximus EMG in the barbell hip thrust (versus back squat). Sport carry-over is convention, so grade C."
+    }
+  },
+  {
+    "id": "claim-purpose-banded_hip_lift",
+    "text": "Works the glutes as you lift the hips and push the knees out against a band, training hip strength and knee control together.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "banded_hip_lift",
+      "gluteus-maximus",
+      "gluteus-medius"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action (gluteus medius abducts the hip); knee control link is convention."
+    }
+  },
+  {
+    "id": "claim-purpose-seated_leg_curl",
+    "text": "Strengthens the hamstrings that bend the knee, which help slow the leg at the end of each running stride.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "seated_leg_curl",
+      "biceps-femoris",
+      "semitendinosus",
+      "semimembranosus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action (hamstrings flex the knee). 'Protect the back of the knee' is convention; consider dropping. Removed unsourced \"protect the back of the knee\"."
+    }
+  },
+  {
+    "id": "claim-purpose-lying_leg_curl",
+    "text": "Strengthens the hamstrings that bend the knee, the muscles that slow the swinging leg when you walk fast or run.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "lying_leg_curl",
+      "biceps-femoris",
+      "semitendinosus",
+      "semimembranosus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action; running role is anatomy inference."
+    }
+  },
+  {
+    "id": "claim-purpose-nordic_curl",
+    "text": "Strengthens the hamstrings as they lengthen under load. In athletes, programmes including this exercise roughly halved hamstring injuries.",
+    "sourceId": "src-vandyk-2019",
+    "grade": "B",
+    "subjects": [
+      "nordic_curl",
+      "biceps-femoris",
+      "semitendinosus",
+      "semimembranosus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Van Dyk 2019 meta-analysis: athletes, mostly team sports; effect is for programmes that include the Nordic exercise. Population-limited for a solo recreational runner."
+    }
+  },
+  {
+    "id": "claim-purpose-leg_extension",
+    "text": "Isolates the thigh muscles that straighten the knee, useful when the quads are weak after injury or need work without loading the hips.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "leg_extension",
+      "vastus-lateralis",
+      "vastus-medialis",
+      "vastus-intermedius",
+      "rectus-femoris"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action; rehab use is convention."
+    }
+  },
+  {
+    "id": "claim-purpose-calf_raise",
+    "text": "Strengthens the calf muscles that push you onto your toes, which drive every step, push-off and jump.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "calf_raise",
+      "gastrocnemius",
+      "soleus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action (plantar flexion)."
+    }
+  },
+  {
+    "id": "claim-purpose-dumbbell_calf_raise",
+    "text": "Adds load to the calf muscles that lift the heel, building the push-off strength used in walking, running and jumping.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "dumbbell_calf_raise",
+      "gastrocnemius",
+      "soleus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action."
+    }
+  },
+  {
+    "id": "claim-purpose-banded_calf_raise",
+    "text": "Strengthens the calves against a band's resistance, a home option for building the push-off used in every step.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "banded_calf_raise",
+      "gastrocnemius",
+      "soleus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action."
+    }
+  },
+  {
+    "id": "claim-purpose-seated_calf_raise",
+    "text": "With the knee bent, works mainly the soleus, the deep calf muscle that takes much of the load when you walk and run.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "seated_calf_raise",
+      "soleus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Anatomy inference: gastrocnemius crosses the knee and is slack when the knee is bent, leaving the soleus to do most of the work. 'Much of the load in running' is convention here; no running study cited."
+    }
+  },
+  {
+    "id": "claim-purpose-clam",
+    "text": "Works the side and back of the hip that turn the thigh outward and keep the knee from falling in when you stand on one leg.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "clam",
+      "gluteus-medius",
+      "gluteus-maximus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action; knee-control link is convention (see Powers 2010 commentary)."
+    }
+  },
+  {
+    "id": "claim-purpose-lateral_band_walk",
+    "text": "Strengthens the side hip muscles that move the leg outward and hold the pelvis level when you walk, run or change direction.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "lateral_band_walk",
+      "gluteus-medius",
+      "gluteus-minimus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action (gluteus medius and minimus abduct the hip)."
+    }
+  },
+  {
+    "id": "claim-purpose-wall_sit",
+    "text": "Builds holding strength in the thighs with no movement, a way to load the knee muscles when moving squats hurt.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "wall_sit",
+      "vastus-lateralis",
+      "vastus-medialis",
+      "vastus-intermedius"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action; 'when moving squats hurt' is convention."
+    }
+  },
+  {
+    "id": "claim-purpose-reverse_hyper",
+    "text": "Strengthens the glutes, hamstrings and lower back muscles that extend the hip and spine, working them with the upper body supported.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "reverse_hyper",
+      "gluteus-maximus",
+      "biceps-femoris",
+      "erector-spinae"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action (hip extension from 11.6, spinal extension from 11.3). Single source cited; 11.3 would also fit."
+    }
+  },
+  {
+    "id": "claim-purpose-tibialis_raise",
+    "text": "Strengthens the shin muscle that lifts the front of the foot, which clears your toes when walking and controls landing when running.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "tibialis_raise",
+      "tibialis-anterior"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action (dorsiflexion); gait role is anatomy inference."
+    }
+  },
+  {
+    "id": "claim-purpose-banded_tibialis_raise",
+    "text": "Strengthens the shin muscle that pulls the foot up, using a band so you can load it while seated.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "banded_tibialis_raise",
+      "tibialis-anterior"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action."
+    }
+  },
+  {
+    "id": "claim-purpose-step_down",
+    "text": "Trains the thigh to control your weight as you lower off a step, the work you need for going downstairs and downhill.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "step_down",
+      "vastus-lateralis",
+      "vastus-medialis",
+      "gluteus-medius"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action (lengthening quadriceps work); daily-life link is anatomy inference."
+    }
+  },
+  {
+    "id": "claim-purpose-adductor_squeeze",
+    "text": "Switches on the inner thigh muscles that pull the legs together, a gentle starting point for groin strength.",
+    "sourceId": "src-serner-2014",
+    "grade": "C",
+    "subjects": [
+      "adductor_squeeze",
+      "adductor-longus",
+      "gracilis"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Serner measured adductor EMG across hip adduction exercises; 'gentle starting point' is convention. Check the squeeze variant matches one Serner tested."
+    }
+  },
+  {
+    "id": "claim-purpose-side_lying_hip_adduction",
+    "text": "Strengthens the inner thigh muscles that bring the leg toward the midline, which steady the hip when you change direction or kick.",
+    "sourceId": "src-serner-2014",
+    "grade": "C",
+    "subjects": [
+      "side_lying_hip_adduction",
+      "adductor-longus",
+      "adductor-magnus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Serner tested side-lying hip adduction (EMG). Sport role is convention."
+    }
+  },
+  {
+    "id": "claim-purpose-standing_hip_adduction",
+    "text": "Strengthens the inner thigh muscles that pull the leg across the body, standing up, with a band or cable for resistance.",
+    "sourceId": "src-serner-2014",
+    "grade": "C",
+    "subjects": [
+      "standing_hip_adduction",
+      "adductor-longus",
+      "adductor-magnus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Serner tested elastic band adduction (EMG)."
+    }
+  },
+  {
+    "id": "claim-purpose-sumo_squat",
+    "text": "A wide-stance squat that works the thighs and glutes and adds more inner thigh, building leg strength for lifting and changing direction.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "sumo_squat",
+      "vastus-lateralis",
+      "vastus-medialis",
+      "gluteus-maximus",
+      "adductor-magnus"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action. 'More inner thigh' than a normal squat is convention; not a cited EMG finding."
+    }
+  },
+  {
+    "id": "claim-purpose-copenhagen_plank",
+    "text": "Strengthens the inner thigh muscles hard. In male footballers, a programme built on this exercise reduced groin problems.",
+    "sourceId": "src-haroy-2019",
+    "grade": "B",
+    "subjects": [
+      "copenhagen_plank",
+      "adductor-longus",
+      "adductor-magnus",
+      "gracilis"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Harøy 2019 cluster RCT: male football players only. Serner 2014 also found high adductor longus EMG in the Copenhagen adduction. Population-limited."
+    }
+  },
+  {
+    "id": "claim-purpose-heel_walk",
+    "text": "Strengthens the shin muscles that lift the front of the foot, building control for walking and a common early step for sore shins.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "heel_walk",
+      "tibialis-anterior"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action. 'Early step for sore shins' is convention; Azhar to confirm."
+    }
+  },
+  {
+    "id": "claim-purpose-seated_dorsiflexion",
+    "text": "Loads the shin muscle that lifts the front of the foot, so you can build it up gradually with a weight.",
+    "sourceId": "src-openstax-ap2e-11-6",
+    "grade": "C",
+    "subjects": [
+      "seated_dorsiflexion",
+      "tibialis-anterior"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action."
+    }
+  }
+]

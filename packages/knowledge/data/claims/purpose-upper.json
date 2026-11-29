@@ -1,0 +1,388 @@
+[
+  {
+    "id": "claim-purpose-pushup",
+    "text": "Strengthens the chest, the backs of the arms and the front of the shoulders while your trunk holds steady. Helps you push up off the floor or shove a heavy door.",
+    "sourceId": "src-cogley-2005",
+    "grade": "C",
+    "subjects": ["pushup", "pectoralis-major", "triceps-brachii", "deltoid-anterior"],
+    "review": {
+      "state": "draft",
+      "notes": "Cogley measured chest and triceps activity in push-ups; daily-life use is anatomy inference."
+    }
+  },
+  {
+    "id": "claim-purpose-incline_pushup",
+    "text": "An easier push-up with the hands raised that trains the chest, backs of the arms and front shoulders. A good first step toward a floor push-up.",
+    "sourceId": "src-ebben-2011",
+    "grade": "C",
+    "subjects": ["incline_pushup", "pectoralis-major", "triceps-brachii", "deltoid-anterior"],
+    "review": {
+      "state": "draft",
+      "notes": "Ebben measured less force through the hands with the hands raised; muscles from Cogley and OpenStax."
+    }
+  },
+  {
+    "id": "claim-purpose-feet_elevated_pushup",
+    "text": "A harder push-up: raising the feet puts more of your body weight through the arms. Builds chest, triceps and front-shoulder strength once floor push-ups feel easy.",
+    "sourceId": "src-ebben-2011",
+    "grade": "C",
+    "subjects": ["feet_elevated_pushup", "pectoralis-major", "triceps-brachii", "deltoid-anterior"],
+    "review": {
+      "state": "draft",
+      "notes": "Ebben measured more force through the hands with the feet raised."
+    }
+  },
+  {
+    "id": "claim-purpose-close_grip_pushup",
+    "text": "A push-up with the hands close together that works the backs of the arms (triceps) hard along with the chest. Builds strength for pushing up out of a chair.",
+    "sourceId": "src-cogley-2005",
+    "grade": "C",
+    "subjects": ["close_grip_pushup", "triceps-brachii", "pectoralis-major"],
+    "review": {
+      "state": "draft",
+      "notes": "Cogley found a narrow hand position gave higher triceps and chest activity than a wide one."
+    }
+  },
+  {
+    "id": "claim-purpose-dumbbell_bench_press",
+    "text": "Strengthens the chest, front shoulders and backs of the arms, each arm working on its own. Builds pushing strength and shows up a weaker side.",
+    "sourceId": "src-openstax-ap2e-ch11-5",
+    "grade": "C",
+    "subjects": ["dumbbell_bench_press", "pectoralis-major", "deltoid-anterior", "triceps-brachii"],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action from OpenStax; the weaker-side point is convention."
+    }
+  },
+  {
+    "id": "claim-purpose-dumbbell_fly",
+    "text": "Works the chest muscle that brings the arms in across the body, as in a hug. Trains the chest through a long range with a lighter load than pressing.",
+    "sourceId": "src-openstax-ap2e-ch11-5",
+    "grade": "C",
+    "subjects": ["dumbbell_fly", "pectoralis-major", "deltoid-anterior"],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action from OpenStax; lighter load than pressing is convention."
+    }
+  },
+  {
+    "id": "claim-purpose-dumbbell_shoulder_press",
+    "text": "Strengthens the shoulders and backs of the arms that push weight overhead, like lifting a bag onto a high shelf. Standing makes the trunk work too.",
+    "sourceId": "src-saeterbakken-2013",
+    "grade": "C",
+    "subjects": [
+      "dumbbell_shoulder_press",
+      "deltoid-anterior",
+      "deltoid-lateral",
+      "triceps-brachii"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Saeterbakken measured deltoid and triceps activity in standing and seated presses; the trunk point is convention."
+    }
+  },
+  {
+    "id": "claim-purpose-band_shoulder_press",
+    "text": "Strengthens the shoulders and backs of the arms that push overhead, using only a band. Builds strength for reaching and lifting things above your head.",
+    "sourceId": "src-openstax-ap2e-ch11-5",
+    "grade": "C",
+    "subjects": ["band_shoulder_press", "deltoid-anterior", "deltoid-lateral", "triceps-brachii"],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action from OpenStax."
+    }
+  },
+  {
+    "id": "claim-purpose-dumbbell_lateral_raise",
+    "text": "Strengthens the side of the shoulder that lifts the arm out sideways. Helps with reaching to the side and holding things away from your body.",
+    "sourceId": "src-openstax-ap2e-ch11-5",
+    "grade": "C",
+    "subjects": ["dumbbell_lateral_raise", "deltoid-lateral", "supraspinatus"],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action from OpenStax."
+    }
+  },
+  {
+    "id": "claim-purpose-band_lateral_raise",
+    "text": "Strengthens the side of the shoulder that lifts the arm out sideways, using a band at home. Helps with reaching to the side and lifting.",
+    "sourceId": "src-openstax-ap2e-ch11-5",
+    "grade": "C",
+    "subjects": ["band_lateral_raise", "deltoid-lateral", "supraspinatus"],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action from OpenStax."
+    }
+  },
+  {
+    "id": "claim-purpose-dumbbell_reverse_fly",
+    "text": "Strengthens the back of the shoulders and the muscles between the shoulder blades. Balances pushing work and helps you hold the shoulders back.",
+    "sourceId": "src-openstax-ap2e-ch11-5",
+    "grade": "C",
+    "subjects": ["dumbbell_reverse_fly", "deltoid-posterior", "rhomboids", "trapezius-middle"],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action from OpenStax; balancing pushing work is convention."
+    }
+  },
+  {
+    "id": "claim-purpose-band_pull_apart",
+    "text": "Works the back of the shoulders and the muscles between the shoulder blades with just a band. A light way to balance pushing work, for example in a warm-up.",
+    "sourceId": "src-fukunaga-2022",
+    "grade": "C",
+    "subjects": ["band_pull_apart", "deltoid-posterior", "trapezius-middle", "rhomboids"],
+    "review": {
+      "state": "draft",
+      "notes": "Fukunaga measured posterior deltoid and trapezius activity in the pull-apart; warm-up use is convention."
+    }
+  },
+  {
+    "id": "claim-purpose-face_pull",
+    "text": "Works the back of the shoulders, the mid-back and the muscles that turn the arm outward. Useful to balance pressing work with pulling.",
+    "sourceId": "src-openstax-ap2e-ch11-5",
+    "grade": "C",
+    "subjects": ["face_pull", "deltoid-posterior", "trapezius-middle", "infraspinatus"],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action from OpenStax; balancing pressing is convention."
+    }
+  },
+  {
+    "id": "claim-purpose-pullup",
+    "text": "Strengthens the lats, the big back muscles that pull the arms down, along with the biceps and grip. Builds the strength to pull your body up, as in climbing.",
+    "sourceId": "src-youdas-2010",
+    "grade": "C",
+    "subjects": ["pullup", "latissimus-dorsi", "biceps-brachii", "forearm-flexors"],
+    "review": {
+      "state": "draft",
+      "notes": "Youdas measured lat and biceps activity in the pull-up; climbing use is inference."
+    }
+  },
+  {
+    "id": "claim-purpose-lat_pulldown",
+    "text": "Trains the same pulling muscles as a pull-up, mainly the lats, with a load you can set. A way to build strength toward pull-ups.",
+    "sourceId": "src-andersen-2014",
+    "grade": "C",
+    "subjects": ["lat_pulldown", "latissimus-dorsi", "biceps-brachii"],
+    "review": {
+      "state": "draft",
+      "notes": "Andersen measured lat activity in the pulldown; pull-up progression is convention."
+    }
+  },
+  {
+    "id": "claim-purpose-dumbbell_row",
+    "text": "Strengthens the lats and the muscles between the shoulder blades that pull the arm back, with a bench supporting you. Useful for lifting and pulling things toward you.",
+    "sourceId": "src-openstax-ap2e-ch11-5",
+    "grade": "C",
+    "subjects": ["dumbbell_row", "latissimus-dorsi", "rhomboids", "trapezius-middle"],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action from OpenStax."
+    }
+  },
+  {
+    "id": "claim-purpose-bent_over_dumbbell_row",
+    "text": "Works the lats and upper back with both arms while the back and hips hold a bent-over position. Builds pulling strength and the endurance to stay bent over.",
+    "sourceId": "src-openstax-ap2e-ch11-5",
+    "grade": "C",
+    "subjects": [
+      "bent_over_dumbbell_row",
+      "latissimus-dorsi",
+      "rhomboids",
+      "trapezius-middle",
+      "erector-spinae"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action from OpenStax; Fenwick 2009 shows the back muscles work hard in a standing bent-over row."
+    }
+  },
+  {
+    "id": "claim-purpose-barbell_row",
+    "text": "Trains the lats and upper back with a heavier load while the back muscles hold the spine still in a hinge. Builds strength for lifting and pulling.",
+    "sourceId": "src-fenwick-2009",
+    "grade": "C",
+    "subjects": [
+      "barbell_row",
+      "latissimus-dorsi",
+      "rhomboids",
+      "trapezius-middle",
+      "erector-spinae"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Fenwick found high back-extensor activity and lumbar load in the standing bent-over row; lat and upper-back action from OpenStax."
+    }
+  },
+  {
+    "id": "claim-purpose-seated_cable_row",
+    "text": "Works the lats and the muscles between the shoulder blades while you sit upright. The steady cable makes it a good row for learning the movement.",
+    "sourceId": "src-openstax-ap2e-ch11-5",
+    "grade": "C",
+    "subjects": ["seated_cable_row", "latissimus-dorsi", "rhomboids", "trapezius-middle"],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action from OpenStax; learning point is convention."
+    }
+  },
+  {
+    "id": "claim-purpose-band_row",
+    "text": "A home row with a band that works the lats and the muscles between the shoulder blades. Builds pulling strength and balances pushing work.",
+    "sourceId": "src-openstax-ap2e-ch11-5",
+    "grade": "C",
+    "subjects": ["band_row", "latissimus-dorsi", "rhomboids", "trapezius-middle"],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action from OpenStax."
+    }
+  },
+  {
+    "id": "claim-purpose-inverted_row",
+    "text": "A bodyweight row that works the mid-back, lats and the trunk muscles holding a straight body. Standing more upright makes it easier, so it suits most levels.",
+    "sourceId": "src-youdas-2020",
+    "grade": "C",
+    "subjects": [
+      "inverted_row",
+      "trapezius-middle",
+      "latissimus-dorsi",
+      "rhomboids",
+      "erector-spinae"
+    ],
+    "review": {
+      "state": "draft",
+      "notes": "Youdas 2020 measured scapular and spinal stabiliser activity in the inverted row; the easier-upright point is convention."
+    }
+  },
+  {
+    "id": "claim-purpose-dumbbell_curl",
+    "text": "Strengthens the biceps that bend the elbow and turn the palm up. Used whenever you lift or carry things in front of you, like shopping bags.",
+    "sourceId": "src-oliveira-2009",
+    "grade": "C",
+    "subjects": ["dumbbell_curl", "biceps-brachii", "brachialis"],
+    "review": {
+      "state": "draft",
+      "notes": "Oliveira measured biceps activity in dumbbell curls; elbow flexion and supination from OpenStax."
+    }
+  },
+  {
+    "id": "claim-purpose-hammer_curl",
+    "text": "A curl with palms facing in that works the brachioradialis and brachialis alongside the biceps. Helps grip-heavy tasks like carrying a bag or lifting a kettle.",
+    "sourceId": "src-marcolin-2018",
+    "grade": "C",
+    "subjects": ["hammer_curl", "brachioradialis", "brachialis", "biceps-brachii"],
+    "review": {
+      "state": "draft",
+      "notes": "Marcolin compared biceps and brachioradialis activity across curl grips; reviewer to confirm the neutral-grip finding."
+    }
+  },
+  {
+    "id": "claim-purpose-triceps_pushdown",
+    "text": "Strengthens the triceps, the back of the arm that straightens the elbow. Helps you push up from a chair and press things away.",
+    "sourceId": "src-openstax-ap2e-ch11-5",
+    "grade": "C",
+    "subjects": ["triceps_pushdown", "triceps-brachii"],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action from OpenStax."
+    }
+  },
+  {
+    "id": "claim-purpose-triceps_kickback",
+    "text": "Works the triceps, the back of the arm that straightens the elbow, with a light dumbbell. A simple way to train elbow straightening at home.",
+    "sourceId": "src-openstax-ap2e-ch11-5",
+    "grade": "C",
+    "subjects": ["triceps_kickback", "triceps-brachii"],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action from OpenStax."
+    }
+  },
+  {
+    "id": "claim-purpose-bench_dip",
+    "text": "Works the triceps, helped by the chest and front shoulders, using your body weight. The same action pushes you up out of a chair with your arms.",
+    "sourceId": "src-openstax-ap2e-ch11-5",
+    "grade": "C",
+    "subjects": ["bench_dip", "triceps-brachii", "pectoralis-major", "deltoid-anterior"],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action from OpenStax. Deep dips load the front of the shoulder; see faults."
+    }
+  },
+  {
+    "id": "claim-purpose-farmer_carry",
+    "text": "Trains grip, the upper back and the trunk muscles that keep you upright under load. It directly practises carrying heavy bags or a suitcase.",
+    "sourceId": "src-openstax-ap2e-ch11-5",
+    "grade": "C",
+    "subjects": ["farmer_carry", "forearm-flexors", "trapezius-upper", "quadratus-lumborum"],
+    "review": {
+      "state": "draft",
+      "notes": "Grip and trapezius action from OpenStax 11.5; trunk muscles from 11.4. Carrying use is inference."
+    }
+  },
+  {
+    "id": "claim-purpose-band_curl",
+    "text": "Strengthens the biceps that bend the elbow, with a band you can use anywhere. Useful for lifting and carrying things in front of you.",
+    "sourceId": "src-openstax-ap2e-ch11-5",
+    "grade": "C",
+    "subjects": ["band_curl", "biceps-brachii", "brachialis"],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action from OpenStax."
+    }
+  },
+  {
+    "id": "claim-purpose-concentration_curl",
+    "text": "A seated curl with the elbow braced on the thigh, so the biceps and brachialis work without help from the body. Builds strict elbow-bending strength.",
+    "sourceId": "src-openstax-ap2e-ch11-5",
+    "grade": "C",
+    "subjects": ["concentration_curl", "biceps-brachii", "brachialis"],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action from OpenStax."
+    }
+  },
+  {
+    "id": "claim-purpose-chin_up",
+    "text": "A pull-up with palms facing you that brings in more biceps along with the lats. Many people find it a little easier than a pull-up.",
+    "sourceId": "src-youdas-2010",
+    "grade": "C",
+    "subjects": ["chin_up", "latissimus-dorsi", "biceps-brachii"],
+    "review": {
+      "state": "draft",
+      "notes": "Youdas found higher biceps activity in the chin-up than the pull-up. 'A little easier' is convention."
+    }
+  },
+  {
+    "id": "claim-purpose-reverse_curl",
+    "text": "A palms-down curl that works the brachioradialis and wrist extensors along with the elbow flexors. Builds forearm and grip strength for lifting with palms down.",
+    "sourceId": "src-openstax-ap2e-ch11-5",
+    "grade": "C",
+    "subjects": ["reverse_curl", "brachioradialis", "brachialis", "forearm-extensors"],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action from OpenStax."
+    }
+  },
+  {
+    "id": "claim-purpose-wrist_curl",
+    "text": "Strengthens the forearm muscles that bend the wrist and close the hand. Helps grip for carrying, opening jars and holding tools.",
+    "sourceId": "src-openstax-ap2e-ch11-5",
+    "grade": "C",
+    "subjects": ["wrist_curl", "forearm-flexors"],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action from OpenStax."
+    }
+  },
+  {
+    "id": "claim-purpose-wrist_extension",
+    "text": "Strengthens the forearm muscles that lift the back of the hand. Often used in tennis elbow rehab, where a review found slow wrist-lowering work may ease pain.",
+    "sourceId": "src-cullinane-2014",
+    "grade": "B",
+    "subjects": ["wrist_extension", "forearm-extensors"],
+    "review": {
+      "state": "draft",
+      "notes": "Muscle action from OpenStax. Cullinane review: eccentric wrist-extensor exercise may help pain and function in lateral epicondylitis; studies small, mixed quality. Grade B for the rehab part."
+    }
+  }
+]

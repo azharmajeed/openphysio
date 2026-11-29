@@ -22,6 +22,7 @@ export type Row = {
     fc?: number;
     lv?: 1 | 2 | 3; // staging level, default 1
     role?: string; // run / swim / conditioning template role
+    credit?: string; // data source of a library addition: "wger:<id>" or "everkinetic:<name>"
     int?: string; // how hard it should feel
   };
 };
@@ -1129,7 +1130,7 @@ const base: Row[] = [
     "2",
     "20-30",
     "Quick light steps|Lift the knees to hip height|Tall posture",
-    { n: "High Knees", eq: "bodyweight", m: "quads" },
+    { n: "High Knees", eq: "bodyweight", m: "hip_flexors" },
   ),
   e(
     "butt_kicks",
@@ -1638,9 +1639,287 @@ const base: Row[] = [
     "Steady easy effort|Upright, tall posture|Sip water at the wall",
     { n: "Long Pool Running", eq: "pool", m: "cardio" },
   ),
+  // ---- library additions (v0.3, D-24): thin muscle groups. No sets or reps: doses come from
+  // knowledge dose records (D-23), so these stay out of `exercises` (the plan engine) until then.
+  // Names from wger or Everkinetic data (CC BY-SA 4.0 / CC0, credited); cues are our own.
+  e(
+    "band_curl",
+    null,
+    "u",
+    "elbow",
+    "elbow",
+    "reps",
+    "",
+    "",
+    "Stand on the band, palms forward|Elbows stay by your sides|Lower slowly against the band",
+    {
+      n: "Band Biceps Curl",
+      eq: "band",
+      m: "biceps",
+      prog: "dumbbell_curl",
+      credit: "everkinetic:quick-alternating-biceps-curls-with-band",
+    },
+  ),
+  e(
+    "concentration_curl",
+    null,
+    "u",
+    "elbow",
+    "elbow",
+    "reps",
+    "",
+    "",
+    "Seated, elbow braced on the inner thigh|Curl without moving the upper arm|Lower all the way, slowly",
+    {
+      n: "Dumbbell Concentration Curl",
+      eq: "dumbbell gym",
+      m: "biceps",
+      reg: "dumbbell_curl",
+      credit: "everkinetic:concentration-curls-with-dumbbell",
+    },
+  ),
+  e(
+    "chin_up",
+    null,
+    "u",
+    "shoulder elbow",
+    "shoulder elbow",
+    "reps",
+    "",
+    "",
+    "Palms facing you, shoulder width|Pull your chest toward the bar|Lower to straight arms with control",
+    { n: "Chin-Up", eq: "gym", m: "lats biceps", lv: 2, reg: "lat_pulldown", credit: "wger:152" },
+  ),
+  e(
+    "reverse_curl",
+    null,
+    "u",
+    "elbow wrist",
+    "elbow wrist",
+    "reps",
+    "",
+    "",
+    "Palms face down, light weight|Wrists stay straight|Elbows still, lower slowly",
+    {
+      n: "Dumbbell Reverse Curl",
+      eq: "dumbbell gym",
+      m: "forearms biceps",
+      reg: "hammer_curl",
+      credit: "wger:495",
+    },
+  ),
+  e(
+    "wrist_curl",
+    null,
+    "u",
+    "wrist elbow",
+    "wrist",
+    "reps",
+    "",
+    "",
+    "Forearm on your thigh, palm up|Only the wrist moves|Lower the weight slowly",
+    { n: "Dumbbell Wrist Curl", eq: "dumbbell gym", m: "forearms", credit: "wger:1205" },
+  ),
+  e(
+    "wrist_extension",
+    null,
+    "u",
+    "wrist elbow",
+    "wrist",
+    "reps",
+    "",
+    "",
+    "Forearm on your thigh, palm down|Lift the back of the hand|Lower slowly, under control",
+    { n: "Dumbbell Wrist Extension", eq: "dumbbell band gym", m: "forearms", credit: "wger:1881" },
+  ),
+  e(
+    "adductor_squeeze",
+    null,
+    "lm",
+    "groin",
+    "",
+    "seconds",
+    "",
+    "",
+    "Lie on your back, knees bent|Ball or pillow between the knees|Squeeze steadily, keep breathing",
+    { n: "Adductor Squeeze", eq: "bodyweight", m: "adductors", prog: "side_lying_hip_adduction" },
+  ),
+  e(
+    "side_lying_hip_adduction",
+    null,
+    "l",
+    "groin hip",
+    "groin",
+    "reps",
+    "",
+    "",
+    "Lie on your side, top foot planted in front|Lift the bottom leg, knee straight|Lower slowly, no rolling back",
+    {
+      n: "Side-Lying Hip Adduction",
+      eq: "bodyweight",
+      m: "adductors",
+      reg: "adductor_squeeze",
+      prog: "copenhagen_plank",
+    },
+  ),
+  e(
+    "standing_hip_adduction",
+    null,
+    "l",
+    "groin hip",
+    "groin",
+    "reps",
+    "",
+    "",
+    "Band or cable at the ankle, side on|Pull the leg across in front|Stand tall, return slowly",
+    {
+      n: "Standing Hip Adduction",
+      eq: "band gym",
+      m: "adductors",
+      reg: "side_lying_hip_adduction",
+      credit: "wger:1724",
+    },
+  ),
+  e(
+    "sumo_squat",
+    null,
+    "l",
+    "knee hip groin",
+    "knee groin",
+    "reps",
+    "",
+    "",
+    "Wide stance, toes turned out|Knees follow the toes|Sit straight down, chest up",
+    {
+      n: "Sumo Squat",
+      eq: "bodyweight dumbbell gym",
+      m: "adductors quads",
+      reg: "bodyweight_squat",
+      credit: "wger:632",
+    },
+  ),
+  e(
+    "copenhagen_plank",
+    null,
+    "lb",
+    "groin hip knee shoulder",
+    "groin knee",
+    "seconds",
+    "",
+    "",
+    "Side plank, top leg on a bench|Start with the knee on the bench|Hips high, body in a straight line",
+    {
+      n: "Copenhagen Plank",
+      eq: "bodyweight",
+      m: "adductors",
+      lv: 2,
+      reg: "side_lying_hip_adduction",
+      credit: "wger:1605",
+    },
+  ),
+  e(
+    "heel_walk",
+    null,
+    "mw",
+    "ankle",
+    "",
+    "meters",
+    "",
+    "",
+    "Walk on your heels, toes lifted|Small steps, tall posture|Keep the knees soft",
+    { n: "Heel Walk", eq: "bodyweight", m: "tibialis", reg: "tibialis_raise" },
+  ),
+  e(
+    "seated_dorsiflexion",
+    null,
+    "m",
+    "ankle",
+    "",
+    "reps",
+    "",
+    "",
+    "Seated, light weight across the toes|Pull the toes up, heel stays down|Lower slowly",
+    {
+      n: "Seated Weighted Dorsiflexion",
+      eq: "dumbbell gym",
+      m: "tibialis",
+      reg: "banded_tibialis_raise",
+    },
+  ),
 ];
 
 // Staging level, template role and effort text per exercise; everything else defaults to level 1.
+// Data credit for library additions taken from wger (names; wger licence per exercise) or Everkinetic.
+export type Credit = {
+  source: "wger" | "everkinetic";
+  licence: string;
+  author: string;
+  attribution: string;
+  sourcePage: string;
+};
+const wger = (id: number, author: string, licence: "CC-BY-SA-4.0" | "CC0-1.0"): Credit => ({
+  source: "wger",
+  licence,
+  author,
+  attribution: `Exercise data: ${author} via wger (wger.de), ${licence === "CC0-1.0" ? "CC0" : "CC BY-SA 4.0"}`,
+  sourcePage: `https://wger.de/en/exercise/${id}/view-base`,
+});
+const everkinetic = (name: string): Credit => ({
+  source: "everkinetic",
+  licence: "CC-BY-SA-4.0",
+  author: "Everkinetic",
+  attribution: "Exercise data: Everkinetic (everkinetic.com), CC BY-SA 4.0",
+  sourcePage: `https://github.com/everkinetic/data/blob/master/dist/md/${name}.md`,
+});
+export const CREDITS: Record<string, Credit> = {
+  "wger:152": wger(152, "BFad07", "CC0-1.0"),
+  "wger:495": wger(495, "BFad07", "CC0-1.0"),
+  "wger:1205": wger(1205, "wakanda90", "CC-BY-SA-4.0"),
+  "wger:1881": wger(1881, "Deflation", "CC-BY-SA-4.0"),
+  "wger:1724": wger(1724, "barry", "CC-BY-SA-4.0"),
+  "wger:632": wger(632, "sophialj", "CC-BY-SA-4.0"),
+  "wger:1605": wger(1605, "RiccaBaro", "CC-BY-SA-4.0"),
+  "everkinetic:quick-alternating-biceps-curls-with-band": everkinetic(
+    "quick-alternating-biceps-curls-with-band",
+  ),
+  "everkinetic:concentration-curls-with-dumbbell": everkinetic("concentration-curls-with-dumbbell"),
+};
+
+// Primary-muscle fixes where free-exercise-db tags the wrong group (v0.3 audit; reasons in the PR).
+// They override the imported tag and agree with the knowledge base primary links.
+const MUSCLE_FIX: Record<string, string> = {
+  split_squat: "quads", // tagged hamstrings; a split squat is knee- and hip-extension work (quads, glutes)
+  mountain_climber: "abdominals", // tagged quads; the trunk holds a plank while the hip flexors drive the knees
+  lateral_bound: "glutes", // tagged adductors; the push-off and landing are hip abductor and glute work
+  kneeling_hip_flexor_stretch: "hip_flexors", // tagged quads; it stretches iliopsoas and rectus femoris
+};
+
+// Harder version for exercises that had no easier/harder link (v0.3 library, AC-19). Only
+// `prog` is added: the plan engine uses `reg` for pain swaps, so planning is unchanged. The
+// library reads both directions (the easier versions of X are those whose prog is X).
+// Left unlinked on purpose: arm_circles, butt_kicks, leg_swing, glute_activation_walk (warm-up drills).
+const LIBRARY_PROG: Record<string, string> = {
+  seated_leg_curl: "nordic_curl",
+  straight_leg_raise: "leg_extension",
+  backward_walk: "step_down",
+  single_leg_balance: "step_down",
+  clam: "lateral_band_walk",
+  triceps_pushdown: "bench_dip",
+  triceps_kickback: "close_grip_pushup",
+  crunch: "cable_crunch",
+  cat_cow: "bird_dog",
+  wrist_curl: "farmer_carry",
+  wrist_extension: "reverse_curl",
+  ankle_circles: "knee_to_wall",
+  calf_stretch: "knee_to_wall",
+  quad_stretch: "kneeling_hip_flexor_stretch",
+  kneeling_hip_flexor_stretch: "worlds_greatest_stretch",
+  hip_circles: "worlds_greatest_stretch",
+  hamstring_stretch: "inchworm",
+  high_knees: "a_skip",
+  jumping_jack: "jump_rope",
+};
+
 const META: Record<string, Row["o"]> = {
   // level 2: harder progressions, available from week 2 with no history
   ...Object.fromEntries(
@@ -1693,4 +1972,12 @@ const META: Record<string, Row["o"]> = {
   aqua_jog_long: { role: "long" },
 };
 
-export const rows: Row[] = base.map((r) => ({ ...r, o: { ...r.o, ...META[r.id] } }));
+export const rows: Row[] = base.map((r) => ({
+  ...r,
+  o: {
+    ...r.o,
+    ...META[r.id],
+    ...(MUSCLE_FIX[r.id] ? { m: MUSCLE_FIX[r.id] } : {}),
+    ...(LIBRARY_PROG[r.id] ? { prog: LIBRARY_PROG[r.id] } : {}),
+  },
+}));

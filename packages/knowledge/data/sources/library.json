@@ -1,0 +1,37 @@
+[
+  {
+    "id": "src-serner-2014",
+    "type": "review",
+    "citation": "Serner A, Jakobsen MD, Andersen LL, Hölmich P, Sundstrup E, Thorborg K. EMG evaluation of hip adduction exercises for soccer players: implications for exercise selection in prevention and treatment of groin injuries. Br J Sports Med. 2014;48(14):1108-1114.",
+    "doi": "10.1136/bjsports-2012-091746",
+    "year": 2014,
+    "licence": "Copyrighted; cited and paraphrased",
+    "review": {
+      "state": "draft",
+      "notes": "EMG study (laboratory), listed as review type like the other EMG sources."
+    }
+  },
+  {
+    "id": "src-haroy-2019",
+    "type": "RCT",
+    "citation": "Harøy J, Clarsen B, Wiger EG, Øyen MG, Serner A, Thorborg K, Hölmich P, Andersen TE, Bahr R. The Adductor Strengthening Programme prevents groin problems among male football players: a cluster-randomised controlled trial. Br J Sports Med. 2019;53(3):150-157.",
+    "doi": "10.1136/bjsports-2017-098937",
+    "year": 2019,
+    "licence": "Copyrighted; cited and paraphrased",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "src-nsca-essentials-4e",
+    "type": "textbook",
+    "citation": "Haff GG, Triplett NT (eds). Essentials of Strength Training and Conditioning, 4th edition. National Strength and Conditioning Association. Human Kinetics, 2016.",
+    "url": "https://us.humankinetics.com/products/essentials-of-strength-training-and-conditioning-4th-edition",
+    "year": 2016,
+    "licence": "Copyrighted; cited and paraphrased",
+    "review": {
+      "state": "draft",
+      "notes": "Used for exercise technique conventions (grade C)."
+    }
+  }
+]

@@ -1,6 +1,6 @@
 import { BODY_AREAS } from "@openphysio/core";
 import { expect, test } from "vitest";
-import { SESSION_TYPES, bySessionType, exercises, getExercise } from "./index.ts";
+import { SESSION_TYPES, bySessionType, exercises, getExercise, libraryExercises } from "./index.ts";
 
 const home = (e: (typeof exercises)[number]) =>
   e.equipment.some((q) => q === "bodyweight" || q === "band" || q === "dumbbell");
@@ -44,7 +44,9 @@ const LOWER_LIMB = ["hip", "knee", "ankle", "foot", "achilles", "hamstring", "ca
 const impact = (e: (typeof exercises)[number]) =>
   (e.footContactsPerRep ?? 0) > 0 ||
   e.sessionTypes.some((t) => t === "plyo" || t === "run") ||
-  (e.sessionTypes.includes("warmup") && !e.sessionTypes.includes("mobility") && e.loads.includes("foot"));
+  (e.sessionTypes.includes("warmup") &&
+    !e.sessionTypes.includes("mobility") &&
+    e.loads.includes("foot"));
 
 test("impact entries declare loads and avoid every lower-limb area they load", () => {
   for (const e of exercises.filter(impact)) {
@@ -55,6 +57,28 @@ test("impact entries declare loads and avoid every lower-limb area they load", (
 });
 
 test("any exercise that loads the knee under load is flagged for the knee", () => {
-  for (const e of exercises.filter((x) => x.sessionTypes.includes("lower_strength") && x.loads.includes("knee") && !x.sessionTypes.includes("mobility")))
+  for (const e of exercises.filter(
+    (x) =>
+      x.sessionTypes.includes("lower_strength") &&
+      x.loads.includes("knee") &&
+      !x.sessionTypes.includes("mobility"),
+  ))
     expect(e.avoidIf, e.id).toContain("knee");
+});
+
+test("library additions have no default dose, stay out of the plan engine, and carry a credit when imported", () => {
+  const noDose = libraryExercises.filter((e) => !e.rx);
+  expect(noDose.length).toBeGreaterThan(0);
+  for (const e of noDose) expect(exercises.find((x) => x.id === e.id)).toBeUndefined();
+  expect(exercises).toHaveLength(libraryExercises.length - noDose.length);
+  for (const e of libraryExercises.filter((x) => x.credit)) {
+    expect(e.credit!.attribution).toBeTruthy();
+    expect(e.credit!.sourcePage).toMatch(/^https:\/\//);
+    expect(["CC-BY-SA-4.0", "CC0-1.0"]).toContain(e.credit!.licence);
+  }
+});
+
+test("a pain swap (regressionId) of a planned exercise is itself plannable", () => {
+  for (const e of exercises.filter((x) => x.regressionId))
+    expect(getExercise(e.regressionId!), `${e.id} -> ${e.regressionId}`).toBeDefined();
 });

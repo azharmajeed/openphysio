@@ -18,14 +18,18 @@ data/top-exercises.json    the 30 most-planned exercises (pnpm --filter @openphy
 
 `src/data.ts` imports every file statically (Metro has no globbing).
 
+### Exercise library content (v0.3, D-24)
+
+The exercise page (PRD-003 AC-19) reads: what it trains from `exercise-muscles/` (primary, secondary, stabiliser), what it is for from the claim `claim-purpose-<exerciseId>` (`claims/purpose-*.json`), and common mistakes from `faults/`, each with its fix as a cue (`cues/`). Library files: `*/library*.json` and `claims/purpose-*.json`. `src/library.test.ts` checks that every muscle group has at least 5 exercises, that catalogue muscle tags agree with the primary links, and that every movement has secondary muscles, one purpose claim and 2 to 4 mistakes. Dose ("what usually works") comes from dose records (task K4), not from the catalogue.
+
 ## Review states (D-21)
 
-| State | Meaning | Ships |
-| --- | --- | --- |
-| `draft` | written, not checked | no |
-| `source-checked` | Azhar confirmed the source supports the entry | yes |
-| `clinician-reviewed` | a clinician checked it (later) | yes |
-| `rejected` | refused, reason in `notes` | no |
+| State                | Meaning                                       | Ships |
+| -------------------- | --------------------------------------------- | ----- |
+| `draft`              | written, not checked                          | no    |
+| `source-checked`     | Azhar confirmed the source supports the entry | yes   |
+| `clinician-reviewed` | a clinician checked it (later)                | yes   |
+| `rejected`           | refused, reason in `notes`                    | no    |
 
 `published()` returns only shipping records whose references (source, muscle, claim, cue) also ship. The app reads `published()`, never `allRecords`.
 
