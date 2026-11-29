@@ -40,6 +40,7 @@ import sourcesSafety from "../data/sources/safety.json" with { type: "json" };
 import sourcesRules from "../data/sources/rules.json" with { type: "json" };
 import sourcesDosesUpperTrunk from "../data/sources/doses-upper-trunk.json" with { type: "json" };
 import sourcesDosesLower from "../data/sources/doses-lower.json" with { type: "json" };
+import sourcesRehabTrunkUpper from "../data/sources/rehab-trunk-upper.json" with { type: "json" };
 import sourcesDosesModalities from "../data/sources/doses-modalities.json" with { type: "json" };
 import sourcesRehabLower from "../data/sources/rehab-lower.json" with { type: "json" };
 // K29a assessment sources.
@@ -106,7 +107,7 @@ import notesAll from "../data/notes/all.json" with { type: "json" };
 import redFlagsData from "../data/safety/red-flags.json" with { type: "json" };
 
 export const all = {
-  sources: [...sourcesGeneral, ...sourcesAnatomyLower, ...sourcesAnatomyUpper, ...sourcesTechniqueLower, ...sourcesTechniqueUpper, ...sourcesTechniqueTrunk, ...sourcesVideos, ...sourcesLibrary, ...sourcesLibraryLower, ...sourcesLibraryUpper, ...sourcesLibraryTrunk, ...sourcesEvidence, ...sourcesRules, ...sourcesSafety, ...sourcesDosesLower, ...sourcesDosesUpperTrunk, ...sourcesDosesModalities, ...sourcesRehabLower, ...sourcesAssessmentRom],
+  sources: [...sourcesGeneral, ...sourcesAnatomyLower, ...sourcesAnatomyUpper, ...sourcesTechniqueLower, ...sourcesTechniqueUpper, ...sourcesTechniqueTrunk, ...sourcesVideos, ...sourcesLibrary, ...sourcesLibraryLower, ...sourcesLibraryUpper, ...sourcesLibraryTrunk, ...sourcesEvidence, ...sourcesRules, ...sourcesSafety, ...sourcesDosesLower, ...sourcesDosesUpperTrunk, ...sourcesDosesModalities, ...sourcesRehabLower, ...sourcesAssessmentRom, ...sourcesRehabTrunkUpper],
   muscles: [...musclesHipTrunk, ...musclesLowerLimb, ...musclesUpperLimb, ...musclesNeckShoulder, ...musclesLibrary],
   muscleGroups: [...muscleGroupsAll, ...muscleGroupsLower, ...muscleGroupsUpper],
   exerciseMuscles: [...exerciseMusclesLowerBody, ...exerciseMusclesLibrary],
