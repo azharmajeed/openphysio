@@ -1,1 +1,248 @@
-[]
+[
+  {
+    "id": "rehab-calf-1",
+    "scope": {
+      "bodyArea": "calf"
+    },
+    "order": 1,
+    "name": "Settle and keep moving",
+    "aim": "Protect a sore calf for a short time while keeping walking and gentle movement going.",
+    "include": [
+      {
+        "quality": "muscular-endurance",
+        "pattern": "isolation",
+        "muscleGroupId": "tibialis",
+        "doseGuidelineIds": [
+          "dose-tibialis-muscular-endurance"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "tissue-capacity",
+        "loadType": "isometric",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-tissue-capacity"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric",
+        "stretch"
+      ],
+      "impacts": [
+        "moderate",
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 3
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-ardern-2016-rts",
+      "src-dixon-2009-calf"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline, and general stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-calf-2",
+    "scope": {
+      "bodyArea": "calf"
+    },
+    "order": 2,
+    "name": "Restore movement and basic strength",
+    "aim": "Start gentle calf loading and balance work within the pain limits, with stretching, running and jumping still left out.",
+    "include": [
+      {
+        "quality": "tissue-capacity",
+        "loadType": "dynamic",
+        "pattern": "isolation",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-tissue-capacity"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "tissue-capacity",
+        "loadType": "isometric",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-tissue-capacity"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric",
+        "stretch"
+      ],
+      "impacts": [
+        "moderate",
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 7
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-ardern-2016-rts",
+      "src-dixon-2009-calf"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline, and general stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-calf-3",
+    "scope": {
+      "bodyArea": "calf"
+    },
+    "order": 3,
+    "name": "Build capacity",
+    "aim": "Build calf strength with progressively heavier loading, with jumping still left out.",
+    "include": [
+      {
+        "quality": "strength",
+        "loadType": "dynamic",
+        "pattern": "isolation",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "tissue-capacity",
+        "loadType": "isometric",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-tissue-capacity"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-ardern-2016-rts",
+      "src-dixon-2009-calf"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline, and general stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-calf-4",
+    "scope": {
+      "bodyArea": "calf"
+    },
+    "order": 4,
+    "name": "Return to normal activity",
+    "aim": "Return to running and normal training with calf strength work kept in the week.",
+    "include": [
+      {
+        "quality": "strength",
+        "loadType": "dynamic",
+        "pattern": "isolation",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-strength"
+        ],
+        "protected": true
+      }
+    ],
+    "exclude": {
+      "loadTypes": [],
+      "impacts": [],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 2,
+      "afterMax": 2
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 1
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-ardern-2016-rts",
+      "src-dixon-2009-calf"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline, and general stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  }
+]

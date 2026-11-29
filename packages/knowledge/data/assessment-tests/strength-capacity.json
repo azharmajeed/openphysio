@@ -529,6 +529,17 @@
         "irritability": [
           "moderate",
           "high"
+        ],
+        "stageIds": [
+          "rehab-knee-1",
+          "rehab-knee-2",
+          "rehab-knee-3",
+          "rehab-patellar-tendinopathy-1",
+          "rehab-patellar-tendinopathy-2",
+          "rehab-patellar-tendinopathy-3",
+          "rehab-patellofemoral-pain-1",
+          "rehab-patellofemoral-pain-2",
+          "rehab-patellofemoral-pain-3"
         ]
       },
       {
@@ -536,6 +547,14 @@
         "irritability": [
           "moderate",
           "high"
+        ],
+        "stageIds": [
+          "rehab-ankle-1",
+          "rehab-ankle-2",
+          "rehab-ankle-3",
+          "rehab-ankle-sprain-1",
+          "rehab-ankle-sprain-2",
+          "rehab-ankle-sprain-3"
         ]
       },
       {
@@ -543,6 +562,14 @@
         "irritability": [
           "moderate",
           "high"
+        ],
+        "stageIds": [
+          "rehab-achilles-1",
+          "rehab-achilles-2",
+          "rehab-achilles-3",
+          "rehab-achilles-tendinopathy-1",
+          "rehab-achilles-tendinopathy-2",
+          "rehab-achilles-tendinopathy-3"
         ]
       },
       {
@@ -550,6 +577,11 @@
         "irritability": [
           "moderate",
           "high"
+        ],
+        "stageIds": [
+          "rehab-calf-1",
+          "rehab-calf-2",
+          "rehab-calf-3"
         ]
       },
       {
@@ -557,6 +589,11 @@
         "irritability": [
           "moderate",
           "high"
+        ],
+        "stageIds": [
+          "rehab-foot-1",
+          "rehab-foot-2",
+          "rehab-foot-3"
         ]
       },
       {
@@ -564,6 +601,14 @@
         "irritability": [
           "moderate",
           "high"
+        ],
+        "stageIds": [
+          "rehab-hamstring-1",
+          "rehab-hamstring-2",
+          "rehab-hamstring-3",
+          "rehab-hamstring-strain-1",
+          "rehab-hamstring-strain-2",
+          "rehab-hamstring-strain-3"
         ]
       },
       {
@@ -571,6 +616,11 @@
         "irritability": [
           "moderate",
           "high"
+        ],
+        "stageIds": [
+          "rehab-hip-1",
+          "rehab-hip-2",
+          "rehab-hip-3"
         ]
       },
       {
@@ -578,6 +628,11 @@
         "irritability": [
           "moderate",
           "high"
+        ],
+        "stageIds": [
+          "rehab-groin-1",
+          "rehab-groin-2",
+          "rehab-groin-3"
         ]
       },
       {
@@ -602,7 +657,7 @@
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "K29b: The sources support the method and the ten percent side gap (and the ninety percent return-to-sport score); none gives a healthy hop distance, so only the side gap is used. Stage gating comes from the injury stage record (K25/K26), not from this record: contraindications here use irritability only because stage records are not yet merged. Review."
+      "notes": "K29b: The sources support the method and the ten percent side gap (and the ninety percent return-to-sport score); none gives a healthy hop distance, so only the side gap is used. Contraindications name the earlier stages (1 to 3) of each lower-limb area, so hopping is held back until the return-to-running-and-jumping stage; irritability is listed too (the schema does not say whether the two combine as and or or, so the app should treat either as a skip). Review."
     }
   },
   {
@@ -641,6 +696,17 @@
         "irritability": [
           "moderate",
           "high"
+        ],
+        "stageIds": [
+          "rehab-knee-1",
+          "rehab-knee-2",
+          "rehab-knee-3",
+          "rehab-patellar-tendinopathy-1",
+          "rehab-patellar-tendinopathy-2",
+          "rehab-patellar-tendinopathy-3",
+          "rehab-patellofemoral-pain-1",
+          "rehab-patellofemoral-pain-2",
+          "rehab-patellofemoral-pain-3"
         ]
       },
       {
@@ -648,6 +714,14 @@
         "irritability": [
           "moderate",
           "high"
+        ],
+        "stageIds": [
+          "rehab-ankle-1",
+          "rehab-ankle-2",
+          "rehab-ankle-3",
+          "rehab-ankle-sprain-1",
+          "rehab-ankle-sprain-2",
+          "rehab-ankle-sprain-3"
         ]
       },
       {
@@ -655,6 +729,14 @@
         "irritability": [
           "moderate",
           "high"
+        ],
+        "stageIds": [
+          "rehab-achilles-1",
+          "rehab-achilles-2",
+          "rehab-achilles-3",
+          "rehab-achilles-tendinopathy-1",
+          "rehab-achilles-tendinopathy-2",
+          "rehab-achilles-tendinopathy-3"
         ]
       },
       {
@@ -662,6 +744,11 @@
         "irritability": [
           "moderate",
           "high"
+        ],
+        "stageIds": [
+          "rehab-calf-1",
+          "rehab-calf-2",
+          "rehab-calf-3"
         ]
       },
       {
@@ -669,6 +756,11 @@
         "irritability": [
           "moderate",
           "high"
+        ],
+        "stageIds": [
+          "rehab-foot-1",
+          "rehab-foot-2",
+          "rehab-foot-3"
         ]
       },
       {
@@ -676,6 +768,14 @@
         "irritability": [
           "moderate",
           "high"
+        ],
+        "stageIds": [
+          "rehab-hamstring-1",
+          "rehab-hamstring-2",
+          "rehab-hamstring-3",
+          "rehab-hamstring-strain-1",
+          "rehab-hamstring-strain-2",
+          "rehab-hamstring-strain-3"
         ]
       },
       {
@@ -683,6 +783,11 @@
         "irritability": [
           "moderate",
           "high"
+        ],
+        "stageIds": [
+          "rehab-hip-1",
+          "rehab-hip-2",
+          "rehab-hip-3"
         ]
       },
       {
@@ -690,6 +795,11 @@
         "irritability": [
           "moderate",
           "high"
+        ],
+        "stageIds": [
+          "rehab-groin-1",
+          "rehab-groin-2",
+          "rehab-groin-3"
         ]
       },
       {

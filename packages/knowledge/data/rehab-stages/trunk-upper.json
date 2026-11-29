@@ -1,1 +1,2611 @@
-[]
+[
+  {
+    "id": "rehab-lower-back-1",
+    "scope": {
+      "bodyArea": "lower_back"
+    },
+    "order": 1,
+    "name": "Settle and keep moving",
+    "aim": "Let a sore lower back settle by cutting back heavy lifting, loaded squatting and carrying, while keeping everyday walking and gentle trunk work going.",
+    "include": [
+      {
+        "quality": "muscular-endurance",
+        "loadType": "isometric",
+        "pattern": "core",
+        "muscleGroupId": "abdominals",
+        "doseGuidelineIds": [
+          "dose-abdominals-endurance-isometric"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "muscular-endurance",
+        "pattern": "core",
+        "muscleGroupId": "lower_back",
+        "doseGuidelineIds": [
+          "dose-lower-back-endurance-isometric"
+        ],
+        "protected": false
+      },
+      {
+        "loadType": "cardio",
+        "doseGuidelineIds": [
+          "dose-cardio-easy"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "high"
+      ],
+      "patterns": [
+        "squat",
+        "hinge",
+        "carry"
+      ]
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 3
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-george-2021-lbp-cpg",
+      "src-qaseem-2017-lbp"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline. Evidence for this area is thin, so the stages borrow from neighbouring-region guidance. General stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-lower-back-2",
+    "scope": {
+      "bodyArea": "lower_back"
+    },
+    "order": 2,
+    "name": "Restore movement and basic endurance",
+    "aim": "Add gentle trunk endurance and light hip work, still leaving out heavy loaded squatting and carrying.",
+    "include": [
+      {
+        "quality": "muscular-endurance",
+        "loadType": "isometric",
+        "pattern": "core",
+        "muscleGroupId": "abdominals",
+        "doseGuidelineIds": [
+          "dose-abdominals-endurance-isometric"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "muscular-endurance",
+        "pattern": "hinge",
+        "muscleGroupId": "glutes",
+        "doseGuidelineIds": [
+          "dose-glutes-muscular-endurance"
+        ],
+        "protected": false
+      },
+      {
+        "quality": "muscular-endurance",
+        "pattern": "core",
+        "muscleGroupId": "lower_back",
+        "doseGuidelineIds": [
+          "dose-lower-back-muscular-endurance"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "high"
+      ],
+      "patterns": [
+        "squat",
+        "carry"
+      ]
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-george-2021-lbp-cpg",
+      "src-qaseem-2017-lbp"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline. Evidence for this area is thin, so the stages borrow from neighbouring-region guidance. General stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-lower-back-3",
+    "scope": {
+      "bodyArea": "lower_back"
+    },
+    "order": 3,
+    "name": "Build strength",
+    "aim": "Build trunk and hip strength with progressive loading, adding heavier hinging and carrying back in as pain allows.",
+    "include": [
+      {
+        "quality": "strength",
+        "pattern": "hinge",
+        "muscleGroupId": "glutes",
+        "doseGuidelineIds": [
+          "dose-glutes-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "rotation",
+        "muscleGroupId": "abdominals",
+        "doseGuidelineIds": [
+          "dose-abdominals-strength"
+        ],
+        "protected": false
+      },
+      {
+        "quality": "strength",
+        "pattern": "core",
+        "muscleGroupId": "lower_back",
+        "doseGuidelineIds": [
+          "dose-lower-back-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [],
+      "impacts": [
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 28
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-george-2021-lbp-cpg",
+      "src-qaseem-2017-lbp"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline. Evidence for this area is thin, so the stages borrow from neighbouring-region guidance. General stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-lower-back-4",
+    "scope": {
+      "bodyArea": "lower_back"
+    },
+    "order": 4,
+    "name": "Return to normal training",
+    "aim": "Return to full training with trunk and hip strength kept in the weekly plan.",
+    "include": [
+      {
+        "quality": "strength",
+        "pattern": "hinge",
+        "muscleGroupId": "glutes",
+        "doseGuidelineIds": [
+          "dose-glutes-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "core",
+        "muscleGroupId": "abdominals",
+        "doseGuidelineIds": [
+          "dose-abdominals-strength"
+        ],
+        "protected": false
+      },
+      {
+        "quality": "strength",
+        "pattern": "core",
+        "muscleGroupId": "lower_back",
+        "doseGuidelineIds": [
+          "dose-lower-back-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [],
+      "impacts": [],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 2,
+      "afterMax": 2
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 1
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-george-2021-lbp-cpg",
+      "src-qaseem-2017-lbp"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline. Evidence for this area is thin, so the stages borrow from neighbouring-region guidance. General stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-low-back-pain-1",
+    "scope": {
+      "bodyArea": "lower_back",
+      "injuryType": "low-back-pain"
+    },
+    "order": 1,
+    "name": "Settle and keep moving",
+    "aim": "Keep moving through a flare of non-specific back pain: short walks and gentle trunk work, with heavy lifting, loaded squatting and carrying cut back for now.",
+    "include": [
+      {
+        "quality": "muscular-endurance",
+        "loadType": "isometric",
+        "pattern": "core",
+        "muscleGroupId": "abdominals",
+        "doseGuidelineIds": [
+          "dose-abdominals-endurance-isometric"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "muscular-endurance",
+        "pattern": "core",
+        "muscleGroupId": "lower_back",
+        "doseGuidelineIds": [
+          "dose-lower-back-endurance-isometric"
+        ],
+        "protected": false
+      },
+      {
+        "loadType": "cardio",
+        "doseGuidelineIds": [
+          "dose-cardio-easy"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "high"
+      ],
+      "patterns": [
+        "squat",
+        "hinge",
+        "carry"
+      ]
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 3
+      }
+    ],
+    "sourceIds": [
+      "src-george-2021-lbp-cpg",
+      "src-qaseem-2017-lbp",
+      "src-foster-2018-lbp",
+      "src-hayden-2021",
+      "src-dahm-2010-bed-rest",
+      "src-smith-2017-painful-exercise"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Mixed grade: the exercise approach is supported by the cited guideline and reviews; the pain ceilings, minimum days and which movements to leave out in each stage are our own cautious choices (grade C parts). Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-low-back-pain-2",
+    "scope": {
+      "bodyArea": "lower_back",
+      "injuryType": "low-back-pain"
+    },
+    "order": 2,
+    "name": "Restore movement and basic endurance",
+    "aim": "Add gentle trunk endurance and light hip work as pain settles, staying active rather than resting.",
+    "include": [
+      {
+        "quality": "muscular-endurance",
+        "loadType": "isometric",
+        "pattern": "core",
+        "muscleGroupId": "abdominals",
+        "doseGuidelineIds": [
+          "dose-abdominals-endurance-isometric"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "muscular-endurance",
+        "pattern": "hinge",
+        "muscleGroupId": "glutes",
+        "doseGuidelineIds": [
+          "dose-glutes-muscular-endurance"
+        ],
+        "protected": false
+      },
+      {
+        "quality": "muscular-endurance",
+        "pattern": "core",
+        "muscleGroupId": "lower_back",
+        "doseGuidelineIds": [
+          "dose-lower-back-muscular-endurance"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "high"
+      ],
+      "patterns": [
+        "squat",
+        "carry"
+      ]
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-george-2021-lbp-cpg",
+      "src-qaseem-2017-lbp",
+      "src-foster-2018-lbp",
+      "src-hayden-2021",
+      "src-dahm-2010-bed-rest",
+      "src-smith-2017-painful-exercise"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "Mixed grade: the exercise approach is supported by the cited guideline and reviews; the pain ceilings, minimum days and which movements to leave out in each stage are our own cautious choices (grade C parts). Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-low-back-pain-3",
+    "scope": {
+      "bodyArea": "lower_back",
+      "injuryType": "low-back-pain"
+    },
+    "order": 3,
+    "name": "Build strength",
+    "aim": "Build trunk, hip and upper back strength with progressive loading within the pain limits.",
+    "include": [
+      {
+        "quality": "strength",
+        "pattern": "hinge",
+        "muscleGroupId": "glutes",
+        "doseGuidelineIds": [
+          "dose-glutes-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "rotation",
+        "muscleGroupId": "abdominals",
+        "doseGuidelineIds": [
+          "dose-abdominals-strength"
+        ],
+        "protected": false
+      },
+      {
+        "quality": "strength",
+        "pattern": "core",
+        "muscleGroupId": "lower_back",
+        "doseGuidelineIds": [
+          "dose-lower-back-strength"
+        ],
+        "protected": false
+      },
+      {
+        "quality": "strength",
+        "pattern": "pull",
+        "muscleGroupId": "upper_back",
+        "doseGuidelineIds": [
+          "dose-upper-back-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [],
+      "impacts": [
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 28
+      }
+    ],
+    "sourceIds": [
+      "src-george-2021-lbp-cpg",
+      "src-qaseem-2017-lbp",
+      "src-foster-2018-lbp",
+      "src-hayden-2021",
+      "src-dahm-2010-bed-rest",
+      "src-smith-2017-painful-exercise"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "Mixed grade: the exercise approach is supported by the cited guideline and reviews; the pain ceilings, minimum days and which movements to leave out in each stage are our own cautious choices (grade C parts). Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-low-back-pain-4",
+    "scope": {
+      "bodyArea": "lower_back",
+      "injuryType": "low-back-pain"
+    },
+    "order": 4,
+    "name": "Return to normal training",
+    "aim": "Return to full training with trunk, hip and back strength kept in the week.",
+    "include": [
+      {
+        "quality": "strength",
+        "pattern": "hinge",
+        "muscleGroupId": "glutes",
+        "doseGuidelineIds": [
+          "dose-glutes-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "core",
+        "muscleGroupId": "abdominals",
+        "doseGuidelineIds": [
+          "dose-abdominals-strength"
+        ],
+        "protected": false
+      },
+      {
+        "quality": "strength",
+        "pattern": "core",
+        "muscleGroupId": "lower_back",
+        "doseGuidelineIds": [
+          "dose-lower-back-strength"
+        ],
+        "protected": false
+      },
+      {
+        "quality": "strength",
+        "pattern": "pull",
+        "muscleGroupId": "upper_back",
+        "doseGuidelineIds": [
+          "dose-upper-back-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [],
+      "impacts": [],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 2,
+      "afterMax": 2
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 1
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-george-2021-lbp-cpg",
+      "src-qaseem-2017-lbp",
+      "src-foster-2018-lbp",
+      "src-hayden-2021",
+      "src-dahm-2010-bed-rest",
+      "src-smith-2017-painful-exercise"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Mixed grade: the exercise approach is supported by the cited guideline and reviews; the pain ceilings, minimum days and which movements to leave out in each stage are our own cautious choices (grade C parts). Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-upper-back-1",
+    "scope": {
+      "bodyArea": "upper_back"
+    },
+    "order": 1,
+    "name": "Settle and keep moving",
+    "aim": "Let a sore upper back settle by cutting back heavy pulling and jumping, while keeping everyday movement and gentle posture changes going.",
+    "include": [
+      {
+        "quality": "muscular-endurance",
+        "pattern": "pull",
+        "muscleGroupId": "upper_back",
+        "doseGuidelineIds": [
+          "dose-upper-back-muscular-endurance"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "muscular-endurance",
+        "pattern": "core",
+        "muscleGroupId": "lower_back",
+        "doseGuidelineIds": [
+          "dose-lower-back-muscular-endurance"
+        ],
+        "protected": false
+      },
+      {
+        "loadType": "cardio",
+        "doseGuidelineIds": [
+          "dose-cardio-easy"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 3
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-blanpied-2017-neck",
+      "src-george-2021-lbp-cpg"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): there is little treatment evidence for upper back (thoracic) pain on its own, so these stages borrow from neck and low-back guidance and are deliberately cautious. Pain ceilings and minimum days are our own choices. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-upper-back-2",
+    "scope": {
+      "bodyArea": "upper_back"
+    },
+    "order": 2,
+    "name": "Restore movement and basic endurance",
+    "aim": "Add light pulling endurance and trunk work, with jumping and high-impact work still left out.",
+    "include": [
+      {
+        "quality": "muscular-endurance",
+        "pattern": "pull",
+        "muscleGroupId": "upper_back",
+        "doseGuidelineIds": [
+          "dose-upper-back-muscular-endurance"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "muscular-endurance",
+        "loadType": "isometric",
+        "pattern": "core",
+        "muscleGroupId": "abdominals",
+        "doseGuidelineIds": [
+          "dose-abdominals-endurance-isometric"
+        ],
+        "protected": false
+      },
+      {
+        "quality": "muscular-endurance",
+        "pattern": "pull",
+        "muscleGroupId": "shoulders",
+        "doseGuidelineIds": [
+          "dose-shoulders-muscular-endurance"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-blanpied-2017-neck",
+      "src-george-2021-lbp-cpg"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): there is little treatment evidence for upper back (thoracic) pain on its own, so these stages borrow from neck and low-back guidance and are deliberately cautious. Pain ceilings and minimum days are our own choices. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-upper-back-3",
+    "scope": {
+      "bodyArea": "upper_back"
+    },
+    "order": 3,
+    "name": "Build strength",
+    "aim": "Build upper back and lat strength with progressive pulling within the pain limits.",
+    "include": [
+      {
+        "quality": "strength",
+        "pattern": "pull",
+        "muscleGroupId": "upper_back",
+        "doseGuidelineIds": [
+          "dose-upper-back-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "pull",
+        "muscleGroupId": "lats",
+        "doseGuidelineIds": [
+          "dose-lats-strength"
+        ],
+        "protected": false
+      },
+      {
+        "quality": "strength",
+        "pattern": "core",
+        "muscleGroupId": "abdominals",
+        "doseGuidelineIds": [
+          "dose-abdominals-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [],
+      "impacts": [
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 28
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-blanpied-2017-neck",
+      "src-george-2021-lbp-cpg"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): there is little treatment evidence for upper back (thoracic) pain on its own, so these stages borrow from neck and low-back guidance and are deliberately cautious. Pain ceilings and minimum days are our own choices. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-upper-back-4",
+    "scope": {
+      "bodyArea": "upper_back"
+    },
+    "order": 4,
+    "name": "Return to normal training",
+    "aim": "Return to full training with pulling and pushing strength kept in the week.",
+    "include": [
+      {
+        "quality": "strength",
+        "pattern": "pull",
+        "muscleGroupId": "upper_back",
+        "doseGuidelineIds": [
+          "dose-upper-back-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "pull",
+        "muscleGroupId": "lats",
+        "doseGuidelineIds": [
+          "dose-lats-strength"
+        ],
+        "protected": false
+      },
+      {
+        "quality": "strength",
+        "pattern": "push",
+        "muscleGroupId": "chest",
+        "doseGuidelineIds": [
+          "dose-chest-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [],
+      "impacts": [],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 2,
+      "afterMax": 2
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 1
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-blanpied-2017-neck",
+      "src-george-2021-lbp-cpg"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): there is little treatment evidence for upper back (thoracic) pain on its own, so these stages borrow from neck and low-back guidance and are deliberately cautious. Pain ceilings and minimum days are our own choices. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-neck-1",
+    "scope": {
+      "bodyArea": "neck"
+    },
+    "order": 1,
+    "name": "Settle and keep moving",
+    "aim": "Let a sore neck settle by cutting back overhead pressing, crunches and impact, keeping neck movement and shoulder blade work gentle and regular.",
+    "include": [
+      {
+        "quality": "muscular-endurance",
+        "pattern": "pull",
+        "muscleGroupId": "upper_back",
+        "doseGuidelineIds": [
+          "dose-upper-back-muscular-endurance"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "muscular-endurance",
+        "pattern": "pull",
+        "muscleGroupId": "shoulders",
+        "doseGuidelineIds": [
+          "dose-shoulders-muscular-endurance"
+        ],
+        "protected": false
+      },
+      {
+        "loadType": "cardio",
+        "doseGuidelineIds": [
+          "dose-cardio-easy"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "moderate",
+        "high"
+      ],
+      "patterns": [
+        "core",
+        "push"
+      ]
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 3
+      }
+    ],
+    "sourceIds": [
+      "src-blanpied-2017-neck",
+      "src-bier-2018-neck",
+      "src-gross-2015-neck-exercise",
+      "src-smith-2017-painful-exercise"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Mixed grade, recorded as C: guidelines support strengthening and endurance exercise for neck and shoulder girdle, but the catalogue has no direct neck exercise, so stages use shoulder blade and upper back work around the neck. Pain ceilings, days and exclusions are our own cautious choices. Dizziness, arm weakness or numbness are handled by screening, not here. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-neck-2",
+    "scope": {
+      "bodyArea": "neck"
+    },
+    "order": 2,
+    "name": "Restore movement and basic endurance",
+    "aim": "Add light shoulder blade and upper back endurance work, still leaving out crunches.",
+    "include": [
+      {
+        "quality": "muscular-endurance",
+        "pattern": "pull",
+        "muscleGroupId": "upper_back",
+        "doseGuidelineIds": [
+          "dose-upper-back-muscular-endurance"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "muscular-endurance",
+        "pattern": "pull",
+        "muscleGroupId": "shoulders",
+        "doseGuidelineIds": [
+          "dose-shoulders-muscular-endurance"
+        ],
+        "protected": false
+      },
+      {
+        "quality": "muscular-endurance",
+        "loadType": "isometric",
+        "pattern": "core",
+        "muscleGroupId": "abdominals",
+        "doseGuidelineIds": [
+          "dose-abdominals-endurance-isometric"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "high"
+      ],
+      "patterns": [
+        "core"
+      ]
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-blanpied-2017-neck",
+      "src-bier-2018-neck",
+      "src-gross-2015-neck-exercise",
+      "src-smith-2017-painful-exercise"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Mixed grade, recorded as C: guidelines support strengthening and endurance exercise for neck and shoulder girdle, but the catalogue has no direct neck exercise, so stages use shoulder blade and upper back work around the neck. Pain ceilings, days and exclusions are our own cautious choices. Dizziness, arm weakness or numbness are handled by screening, not here. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-neck-3",
+    "scope": {
+      "bodyArea": "neck"
+    },
+    "order": 3,
+    "name": "Build strength",
+    "aim": "Build shoulder blade and upper back strength with progressive loading within the pain limits.",
+    "include": [
+      {
+        "quality": "strength",
+        "pattern": "pull",
+        "muscleGroupId": "upper_back",
+        "doseGuidelineIds": [
+          "dose-upper-back-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "pull",
+        "muscleGroupId": "shoulders",
+        "doseGuidelineIds": [
+          "dose-shoulders-strength"
+        ],
+        "protected": false
+      },
+      {
+        "quality": "strength",
+        "pattern": "pull",
+        "muscleGroupId": "lats",
+        "doseGuidelineIds": [
+          "dose-lats-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [],
+      "impacts": [
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 28
+      }
+    ],
+    "sourceIds": [
+      "src-blanpied-2017-neck",
+      "src-bier-2018-neck",
+      "src-gross-2015-neck-exercise",
+      "src-smith-2017-painful-exercise"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Mixed grade, recorded as C: guidelines support strengthening and endurance exercise for neck and shoulder girdle, but the catalogue has no direct neck exercise, so stages use shoulder blade and upper back work around the neck. Pain ceilings, days and exclusions are our own cautious choices. Dizziness, arm weakness or numbness are handled by screening, not here. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-neck-4",
+    "scope": {
+      "bodyArea": "neck"
+    },
+    "order": 4,
+    "name": "Return to normal training",
+    "aim": "Return to full training, including overhead work, with shoulder blade strength kept in the week.",
+    "include": [
+      {
+        "quality": "strength",
+        "pattern": "pull",
+        "muscleGroupId": "upper_back",
+        "doseGuidelineIds": [
+          "dose-upper-back-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "push",
+        "muscleGroupId": "shoulders",
+        "doseGuidelineIds": [
+          "dose-shoulders-strength"
+        ],
+        "protected": false
+      },
+      {
+        "quality": "strength",
+        "pattern": "pull",
+        "muscleGroupId": "lats",
+        "doseGuidelineIds": [
+          "dose-lats-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [],
+      "impacts": [],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 2,
+      "afterMax": 2
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 1
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-blanpied-2017-neck",
+      "src-bier-2018-neck",
+      "src-gross-2015-neck-exercise",
+      "src-smith-2017-painful-exercise"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Mixed grade, recorded as C: guidelines support strengthening and endurance exercise for neck and shoulder girdle, but the catalogue has no direct neck exercise, so stages use shoulder blade and upper back work around the neck. Pain ceilings, days and exclusions are our own cautious choices. Dizziness, arm weakness or numbness are handled by screening, not here. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-shoulder-1",
+    "scope": {
+      "bodyArea": "shoulder"
+    },
+    "order": 1,
+    "name": "Settle and keep moving",
+    "aim": "Let a sore shoulder settle by cutting back pressing, overhead work and impact, keeping shoulder blade and everyday arm use going.",
+    "include": [
+      {
+        "quality": "muscular-endurance",
+        "pattern": "pull",
+        "muscleGroupId": "upper_back",
+        "doseGuidelineIds": [
+          "dose-upper-back-muscular-endurance"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "tissue-capacity",
+        "loadType": "isometric",
+        "muscleGroupId": "shoulders",
+        "doseGuidelineIds": [
+          "dose-isometric-general"
+        ],
+        "protected": false
+      },
+      {
+        "loadType": "cardio",
+        "doseGuidelineIds": [
+          "dose-cardio-easy"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "moderate",
+        "high"
+      ],
+      "patterns": [
+        "push"
+      ]
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 3
+      }
+    ],
+    "sourceIds": [
+      "src-lewis-2016-rcrsp",
+      "src-diercks-2014-sap",
+      "src-smith-2017-painful-exercise",
+      "src-peace-love-2020"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline. General stages are not specific to one injury. The catalogue has no isometric shoulder exercise yet, so the isometric include is not protected. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-shoulder-2",
+    "scope": {
+      "bodyArea": "shoulder"
+    },
+    "order": 2,
+    "name": "Restore movement and basic endurance",
+    "aim": "Add light shoulder and shoulder blade endurance work, with pressing allowed back in gently and impact still left out.",
+    "include": [
+      {
+        "quality": "muscular-endurance",
+        "pattern": "pull",
+        "muscleGroupId": "upper_back",
+        "doseGuidelineIds": [
+          "dose-upper-back-muscular-endurance"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "muscular-endurance",
+        "pattern": "isolation",
+        "muscleGroupId": "shoulders",
+        "doseGuidelineIds": [
+          "dose-shoulders-muscular-endurance"
+        ],
+        "protected": false
+      },
+      {
+        "quality": "tissue-capacity",
+        "loadType": "isometric",
+        "muscleGroupId": "shoulders",
+        "doseGuidelineIds": [
+          "dose-isometric-general"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-lewis-2016-rcrsp",
+      "src-diercks-2014-sap",
+      "src-smith-2017-painful-exercise",
+      "src-peace-love-2020"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline. General stages are not specific to one injury. The catalogue has no isometric shoulder exercise yet, so the isometric include is not protected. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-shoulder-3",
+    "scope": {
+      "bodyArea": "shoulder"
+    },
+    "order": 3,
+    "name": "Build strength",
+    "aim": "Build shoulder and upper back strength with progressive loading, adding pressing back in as pain allows.",
+    "include": [
+      {
+        "quality": "strength",
+        "pattern": "isolation",
+        "muscleGroupId": "shoulders",
+        "doseGuidelineIds": [
+          "dose-shoulders-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "pull",
+        "muscleGroupId": "upper_back",
+        "doseGuidelineIds": [
+          "dose-upper-back-strength"
+        ],
+        "protected": false
+      },
+      {
+        "quality": "muscular-endurance",
+        "pattern": "push",
+        "muscleGroupId": "chest",
+        "doseGuidelineIds": [
+          "dose-chest-muscular-endurance"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 28
+      }
+    ],
+    "sourceIds": [
+      "src-lewis-2016-rcrsp",
+      "src-diercks-2014-sap",
+      "src-smith-2017-painful-exercise",
+      "src-peace-love-2020"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline. General stages are not specific to one injury. The catalogue has no isometric shoulder exercise yet, so the isometric include is not protected. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-shoulder-4",
+    "scope": {
+      "bodyArea": "shoulder"
+    },
+    "order": 4,
+    "name": "Return to normal training",
+    "aim": "Return to full training with shoulder, upper back and pressing strength kept in the week.",
+    "include": [
+      {
+        "quality": "strength",
+        "pattern": "isolation",
+        "muscleGroupId": "shoulders",
+        "doseGuidelineIds": [
+          "dose-shoulders-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "pull",
+        "muscleGroupId": "upper_back",
+        "doseGuidelineIds": [
+          "dose-upper-back-strength"
+        ],
+        "protected": false
+      },
+      {
+        "quality": "strength",
+        "pattern": "push",
+        "muscleGroupId": "chest",
+        "doseGuidelineIds": [
+          "dose-chest-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [],
+      "impacts": [],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 2,
+      "afterMax": 2
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 1
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-lewis-2016-rcrsp",
+      "src-diercks-2014-sap",
+      "src-smith-2017-painful-exercise",
+      "src-peace-love-2020"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline. General stages are not specific to one injury. The catalogue has no isometric shoulder exercise yet, so the isometric include is not protected. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-rotator-cuff-shoulder-pain-1",
+    "scope": {
+      "bodyArea": "shoulder",
+      "injuryType": "rotator-cuff-shoulder-pain"
+    },
+    "order": 1,
+    "name": "Settle and keep moving",
+    "aim": "Calm a sore rotator cuff by cutting back pressing, overhead work and impact, with gentle shoulder and shoulder blade work kept going.",
+    "include": [
+      {
+        "quality": "muscular-endurance",
+        "pattern": "pull",
+        "muscleGroupId": "upper_back",
+        "doseGuidelineIds": [
+          "dose-upper-back-muscular-endurance"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "tissue-capacity",
+        "loadType": "isometric",
+        "muscleGroupId": "shoulders",
+        "doseGuidelineIds": [
+          "dose-isometric-general"
+        ],
+        "protected": false
+      },
+      {
+        "loadType": "cardio",
+        "doseGuidelineIds": [
+          "dose-cardio-easy"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "moderate",
+        "high"
+      ],
+      "patterns": [
+        "push"
+      ]
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 3
+      }
+    ],
+    "sourceIds": [
+      "src-lewis-2016-rcrsp",
+      "src-diercks-2014-sap",
+      "src-pieters-2020-shoulder",
+      "src-littlewood-2012-rc-exercise",
+      "src-doiron-cadrin-2020-rc-cpg",
+      "src-smith-2017-painful-exercise"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Mixed grade: the exercise approach is supported by the cited guideline and reviews; the pain ceilings, minimum days and which movements to leave out in each stage are our own cautious choices (grade C parts). The catalogue has no isometric shoulder exercise yet, so the isometric include is not protected. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-rotator-cuff-shoulder-pain-2",
+    "scope": {
+      "bodyArea": "shoulder",
+      "injuryType": "rotator-cuff-shoulder-pain"
+    },
+    "order": 2,
+    "name": "Restore movement and basic endurance",
+    "aim": "Start slow, controlled shoulder and shoulder blade loading within the pain limits, with pressing allowed back in gently.",
+    "include": [
+      {
+        "quality": "muscular-endurance",
+        "pattern": "pull",
+        "muscleGroupId": "upper_back",
+        "doseGuidelineIds": [
+          "dose-upper-back-muscular-endurance"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "muscular-endurance",
+        "pattern": "isolation",
+        "muscleGroupId": "shoulders",
+        "doseGuidelineIds": [
+          "dose-shoulders-muscular-endurance"
+        ],
+        "protected": false
+      },
+      {
+        "quality": "tissue-capacity",
+        "loadType": "isometric",
+        "muscleGroupId": "shoulders",
+        "doseGuidelineIds": [
+          "dose-isometric-general"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-lewis-2016-rcrsp",
+      "src-diercks-2014-sap",
+      "src-pieters-2020-shoulder",
+      "src-littlewood-2012-rc-exercise",
+      "src-doiron-cadrin-2020-rc-cpg",
+      "src-smith-2017-painful-exercise"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "Mixed grade: the exercise approach is supported by the cited guideline and reviews; the pain ceilings, minimum days and which movements to leave out in each stage are our own cautious choices (grade C parts). The catalogue has no isometric shoulder exercise yet, so the isometric include is not protected. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-rotator-cuff-shoulder-pain-3",
+    "scope": {
+      "bodyArea": "shoulder",
+      "injuryType": "rotator-cuff-shoulder-pain"
+    },
+    "order": 3,
+    "name": "Build strength",
+    "aim": "Build rotator cuff and upper back strength with progressively heavier loading, adding pressing back in as pain allows.",
+    "include": [
+      {
+        "quality": "strength",
+        "pattern": "isolation",
+        "muscleGroupId": "shoulders",
+        "doseGuidelineIds": [
+          "dose-shoulders-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "pull",
+        "muscleGroupId": "upper_back",
+        "doseGuidelineIds": [
+          "dose-upper-back-strength"
+        ],
+        "protected": false
+      },
+      {
+        "quality": "muscular-endurance",
+        "pattern": "push",
+        "muscleGroupId": "chest",
+        "doseGuidelineIds": [
+          "dose-chest-muscular-endurance"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 28
+      }
+    ],
+    "sourceIds": [
+      "src-lewis-2016-rcrsp",
+      "src-diercks-2014-sap",
+      "src-pieters-2020-shoulder",
+      "src-littlewood-2012-rc-exercise",
+      "src-doiron-cadrin-2020-rc-cpg",
+      "src-smith-2017-painful-exercise"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "Mixed grade: the exercise approach is supported by the cited guideline and reviews; the pain ceilings, minimum days and which movements to leave out in each stage are our own cautious choices (grade C parts). The catalogue has no isometric shoulder exercise yet, so the isometric include is not protected. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-rotator-cuff-shoulder-pain-4",
+    "scope": {
+      "bodyArea": "shoulder",
+      "injuryType": "rotator-cuff-shoulder-pain"
+    },
+    "order": 4,
+    "name": "Return to normal training",
+    "aim": "Return to full training, including overhead work, with shoulder strength kept in the week.",
+    "include": [
+      {
+        "quality": "strength",
+        "pattern": "isolation",
+        "muscleGroupId": "shoulders",
+        "doseGuidelineIds": [
+          "dose-shoulders-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "pull",
+        "muscleGroupId": "upper_back",
+        "doseGuidelineIds": [
+          "dose-upper-back-strength"
+        ],
+        "protected": false
+      },
+      {
+        "quality": "strength",
+        "pattern": "push",
+        "muscleGroupId": "chest",
+        "doseGuidelineIds": [
+          "dose-chest-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [],
+      "impacts": [],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 2,
+      "afterMax": 2
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 1
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-lewis-2016-rcrsp",
+      "src-diercks-2014-sap",
+      "src-pieters-2020-shoulder",
+      "src-littlewood-2012-rc-exercise",
+      "src-doiron-cadrin-2020-rc-cpg",
+      "src-smith-2017-painful-exercise"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Mixed grade: the exercise approach is supported by the cited guideline and reviews; the pain ceilings, minimum days and which movements to leave out in each stage are our own cautious choices (grade C parts). The catalogue has no isometric shoulder exercise yet, so the isometric include is not protected. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-elbow-1",
+    "scope": {
+      "bodyArea": "elbow"
+    },
+    "order": 1,
+    "name": "Settle and keep moving",
+    "aim": "Let a sore elbow settle by cutting back pressing, curling and gripping-heavy work, keeping shoulder blade work and everyday arm use going.",
+    "include": [
+      {
+        "quality": "muscular-endurance",
+        "pattern": "pull",
+        "muscleGroupId": "upper_back",
+        "doseGuidelineIds": [
+          "dose-upper-back-muscular-endurance"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "tissue-capacity",
+        "loadType": "isometric",
+        "muscleGroupId": "forearms",
+        "doseGuidelineIds": [
+          "dose-isometric-general"
+        ],
+        "protected": false
+      },
+      {
+        "loadType": "cardio",
+        "doseGuidelineIds": [
+          "dose-cardio-easy"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "high"
+      ],
+      "patterns": [
+        "push",
+        "isolation"
+      ]
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 3
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-coombes-2015-let"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): there is no single source for non-specific elbow pain, so the stages borrow from tendon-loading guidance and stay cautious. Pain ceilings and minimum days are our own choices. The catalogue has no isometric wrist or forearm exercise yet, so those includes are not protected. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-elbow-2",
+    "scope": {
+      "bodyArea": "elbow"
+    },
+    "order": 2,
+    "name": "Restore movement and basic endurance",
+    "aim": "Add light shoulder blade work, with pressing still left out.",
+    "include": [
+      {
+        "quality": "muscular-endurance",
+        "pattern": "pull",
+        "muscleGroupId": "upper_back",
+        "doseGuidelineIds": [
+          "dose-upper-back-muscular-endurance"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "tissue-capacity",
+        "loadType": "isometric",
+        "muscleGroupId": "forearms",
+        "doseGuidelineIds": [
+          "dose-isometric-general"
+        ],
+        "protected": false
+      },
+      {
+        "quality": "muscular-endurance",
+        "pattern": "pull",
+        "muscleGroupId": "shoulders",
+        "doseGuidelineIds": [
+          "dose-shoulders-muscular-endurance"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "high"
+      ],
+      "patterns": [
+        "push"
+      ]
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-coombes-2015-let"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): there is no single source for non-specific elbow pain, so the stages borrow from tendon-loading guidance and stay cautious. Pain ceilings and minimum days are our own choices. The catalogue has no isometric wrist or forearm exercise yet, so those includes are not protected. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-elbow-3",
+    "scope": {
+      "bodyArea": "elbow"
+    },
+    "order": 3,
+    "name": "Build strength",
+    "aim": "Build arm and upper back strength with progressive loading, adding curls and triceps work as pain allows.",
+    "include": [
+      {
+        "quality": "strength",
+        "pattern": "isolation",
+        "muscleGroupId": "biceps",
+        "doseGuidelineIds": [
+          "dose-biceps-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "pull",
+        "muscleGroupId": "upper_back",
+        "doseGuidelineIds": [
+          "dose-upper-back-strength"
+        ],
+        "protected": false
+      },
+      {
+        "quality": "strength",
+        "pattern": "isolation",
+        "muscleGroupId": "triceps",
+        "doseGuidelineIds": [
+          "dose-triceps-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 28
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-coombes-2015-let"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): there is no single source for non-specific elbow pain, so the stages borrow from tendon-loading guidance and stay cautious. Pain ceilings and minimum days are our own choices. The catalogue has no isometric wrist or forearm exercise yet, so those includes are not protected. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-elbow-4",
+    "scope": {
+      "bodyArea": "elbow"
+    },
+    "order": 4,
+    "name": "Return to normal training",
+    "aim": "Return to full training with arm and pulling strength kept in the week.",
+    "include": [
+      {
+        "quality": "strength",
+        "pattern": "isolation",
+        "muscleGroupId": "biceps",
+        "doseGuidelineIds": [
+          "dose-biceps-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "pull",
+        "muscleGroupId": "lats",
+        "doseGuidelineIds": [
+          "dose-lats-strength"
+        ],
+        "protected": false
+      },
+      {
+        "quality": "strength",
+        "pattern": "push",
+        "muscleGroupId": "triceps",
+        "doseGuidelineIds": [
+          "dose-triceps-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [],
+      "impacts": [],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 2,
+      "afterMax": 2
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 1
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-coombes-2015-let"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): there is no single source for non-specific elbow pain, so the stages borrow from tendon-loading guidance and stay cautious. Pain ceilings and minimum days are our own choices. The catalogue has no isometric wrist or forearm exercise yet, so those includes are not protected. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-lateral-elbow-tendinopathy-1",
+    "scope": {
+      "bodyArea": "elbow",
+      "injuryType": "lateral-elbow-tendinopathy"
+    },
+    "order": 1,
+    "name": "Settle and keep moving",
+    "aim": "Calm a sore outer elbow by cutting back gripping-heavy pressing and curling, with gentle shoulder blade work kept going.",
+    "include": [
+      {
+        "quality": "muscular-endurance",
+        "pattern": "pull",
+        "muscleGroupId": "upper_back",
+        "doseGuidelineIds": [
+          "dose-upper-back-muscular-endurance"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "tissue-capacity",
+        "loadType": "isometric",
+        "muscleGroupId": "forearms",
+        "doseGuidelineIds": [
+          "dose-isometric-general"
+        ],
+        "protected": false
+      },
+      {
+        "loadType": "cardio",
+        "doseGuidelineIds": [
+          "dose-cardio-easy"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "high"
+      ],
+      "patterns": [
+        "push",
+        "isolation"
+      ]
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 3
+      }
+    ],
+    "sourceIds": [
+      "src-coombes-2015-let",
+      "src-cullinane-2014-let-eccentric",
+      "src-tyler-2010-let",
+      "src-bisset-2006-tennis-elbow",
+      "src-smith-2017-painful-exercise"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Mixed grade: forearm loading is supported by the cited review and trials, though no single programme is clearly best; pain ceilings, minimum days and exclusions are our own cautious choices (grade C parts). The catalogue has no isometric wrist exercise yet, so the isometric include is not protected. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-lateral-elbow-tendinopathy-2",
+    "scope": {
+      "bodyArea": "elbow",
+      "injuryType": "lateral-elbow-tendinopathy"
+    },
+    "order": 2,
+    "name": "Restore movement and basic endurance",
+    "aim": "Start slow, controlled forearm loading within the pain limits, with pressing still left out.",
+    "include": [
+      {
+        "quality": "muscular-endurance",
+        "pattern": "isolation",
+        "muscleGroupId": "forearms",
+        "doseGuidelineIds": [
+          "dose-forearms-muscular-endurance"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "tissue-capacity",
+        "loadType": "isometric",
+        "muscleGroupId": "forearms",
+        "doseGuidelineIds": [
+          "dose-isometric-general"
+        ],
+        "protected": false
+      },
+      {
+        "quality": "muscular-endurance",
+        "pattern": "pull",
+        "muscleGroupId": "shoulders",
+        "doseGuidelineIds": [
+          "dose-shoulders-muscular-endurance"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "high"
+      ],
+      "patterns": [
+        "push"
+      ]
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-coombes-2015-let",
+      "src-cullinane-2014-let-eccentric",
+      "src-tyler-2010-let",
+      "src-bisset-2006-tennis-elbow",
+      "src-smith-2017-painful-exercise"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "Mixed grade: forearm loading is supported by the cited review and trials, though no single programme is clearly best; pain ceilings, minimum days and exclusions are our own cautious choices (grade C parts). The catalogue has no isometric wrist exercise yet, so the isometric include is not protected. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-lateral-elbow-tendinopathy-3",
+    "scope": {
+      "bodyArea": "elbow",
+      "injuryType": "lateral-elbow-tendinopathy"
+    },
+    "order": 3,
+    "name": "Build strength",
+    "aim": "Build forearm and arm strength with progressively heavier slow loading, adding pressing back in as pain allows.",
+    "include": [
+      {
+        "quality": "strength",
+        "pattern": "isolation",
+        "muscleGroupId": "forearms",
+        "doseGuidelineIds": [
+          "dose-forearms-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "pull",
+        "muscleGroupId": "upper_back",
+        "doseGuidelineIds": [
+          "dose-upper-back-strength"
+        ],
+        "protected": false
+      },
+      {
+        "quality": "strength",
+        "pattern": "isolation",
+        "muscleGroupId": "triceps",
+        "doseGuidelineIds": [
+          "dose-triceps-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 28
+      }
+    ],
+    "sourceIds": [
+      "src-coombes-2015-let",
+      "src-cullinane-2014-let-eccentric",
+      "src-tyler-2010-let",
+      "src-bisset-2006-tennis-elbow",
+      "src-smith-2017-painful-exercise"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "Mixed grade: forearm loading is supported by the cited review and trials, though no single programme is clearly best; pain ceilings, minimum days and exclusions are our own cautious choices (grade C parts). The catalogue has no isometric wrist exercise yet, so the isometric include is not protected. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-lateral-elbow-tendinopathy-4",
+    "scope": {
+      "bodyArea": "elbow",
+      "injuryType": "lateral-elbow-tendinopathy"
+    },
+    "order": 4,
+    "name": "Return to normal training",
+    "aim": "Return to full training, including gripping work, with forearm strength kept in the week.",
+    "include": [
+      {
+        "quality": "strength",
+        "pattern": "isolation",
+        "muscleGroupId": "forearms",
+        "doseGuidelineIds": [
+          "dose-forearms-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "pull",
+        "muscleGroupId": "lats",
+        "doseGuidelineIds": [
+          "dose-lats-strength"
+        ],
+        "protected": false
+      },
+      {
+        "quality": "strength",
+        "pattern": "push",
+        "muscleGroupId": "triceps",
+        "doseGuidelineIds": [
+          "dose-triceps-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [],
+      "impacts": [],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 2,
+      "afterMax": 2
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 1
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-coombes-2015-let",
+      "src-cullinane-2014-let-eccentric",
+      "src-tyler-2010-let",
+      "src-bisset-2006-tennis-elbow",
+      "src-smith-2017-painful-exercise"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Mixed grade: forearm loading is supported by the cited review and trials, though no single programme is clearly best; pain ceilings, minimum days and exclusions are our own cautious choices (grade C parts). The catalogue has no isometric wrist exercise yet, so the isometric include is not protected. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-wrist-1",
+    "scope": {
+      "bodyArea": "wrist"
+    },
+    "order": 1,
+    "name": "Settle and keep moving",
+    "aim": "Let a sore wrist settle by cutting back pressing, weight-bearing on the hands and wrist curls, keeping trunk work going.",
+    "include": [
+      {
+        "quality": "muscular-endurance",
+        "loadType": "isometric",
+        "pattern": "core",
+        "muscleGroupId": "abdominals",
+        "doseGuidelineIds": [
+          "dose-abdominals-endurance-isometric"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "muscular-endurance",
+        "pattern": "pull",
+        "muscleGroupId": "upper_back",
+        "doseGuidelineIds": [
+          "dose-upper-back-muscular-endurance"
+        ],
+        "protected": false
+      },
+      {
+        "loadType": "cardio",
+        "doseGuidelineIds": [
+          "dose-cardio-easy"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "high"
+      ],
+      "patterns": [
+        "push",
+        "core",
+        "isolation",
+        "mobility"
+      ]
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 3
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): there is little treatment evidence for non-specific wrist pain, so these stages are deliberately cautious and follow general load-management guidance. Pain ceilings and minimum days are our own choices. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-wrist-2",
+    "scope": {
+      "bodyArea": "wrist"
+    },
+    "order": 2,
+    "name": "Restore movement and basic endurance",
+    "aim": "Add light forearm holds, with pressing and weight-bearing on the hands still left out.",
+    "include": [
+      {
+        "quality": "muscular-endurance",
+        "loadType": "isometric",
+        "pattern": "core",
+        "muscleGroupId": "abdominals",
+        "doseGuidelineIds": [
+          "dose-abdominals-endurance-isometric"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "tissue-capacity",
+        "loadType": "isometric",
+        "muscleGroupId": "forearms",
+        "doseGuidelineIds": [
+          "dose-isometric-general"
+        ],
+        "protected": false
+      },
+      {
+        "quality": "muscular-endurance",
+        "pattern": "pull",
+        "muscleGroupId": "upper_back",
+        "doseGuidelineIds": [
+          "dose-upper-back-muscular-endurance"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "high"
+      ],
+      "patterns": [
+        "push"
+      ]
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): there is little treatment evidence for non-specific wrist pain, so these stages are deliberately cautious and follow general load-management guidance. Pain ceilings and minimum days are our own choices. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-wrist-3",
+    "scope": {
+      "bodyArea": "wrist"
+    },
+    "order": 3,
+    "name": "Build strength",
+    "aim": "Build forearm and upper body strength with progressive loading, adding pressing back in as pain allows.",
+    "include": [
+      {
+        "quality": "strength",
+        "pattern": "isolation",
+        "muscleGroupId": "forearms",
+        "doseGuidelineIds": [
+          "dose-forearms-strength-beginner"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "pull",
+        "muscleGroupId": "upper_back",
+        "doseGuidelineIds": [
+          "dose-upper-back-strength"
+        ],
+        "protected": false
+      },
+      {
+        "quality": "strength",
+        "pattern": "core",
+        "muscleGroupId": "abdominals",
+        "doseGuidelineIds": [
+          "dose-abdominals-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 28
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): there is little treatment evidence for non-specific wrist pain, so these stages are deliberately cautious and follow general load-management guidance. Pain ceilings and minimum days are our own choices. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-wrist-4",
+    "scope": {
+      "bodyArea": "wrist"
+    },
+    "order": 4,
+    "name": "Return to normal training",
+    "aim": "Return to full training with forearm and pressing strength kept in the week.",
+    "include": [
+      {
+        "quality": "strength",
+        "pattern": "isolation",
+        "muscleGroupId": "forearms",
+        "doseGuidelineIds": [
+          "dose-forearms-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "push",
+        "muscleGroupId": "chest",
+        "doseGuidelineIds": [
+          "dose-chest-strength"
+        ],
+        "protected": false
+      },
+      {
+        "quality": "strength",
+        "pattern": "core",
+        "muscleGroupId": "abdominals",
+        "doseGuidelineIds": [
+          "dose-abdominals-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [],
+      "impacts": [],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 2,
+      "afterMax": 2
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 1
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): there is little treatment evidence for non-specific wrist pain, so these stages are deliberately cautious and follow general load-management guidance. Pain ceilings and minimum days are our own choices. Not yet source-checked by Azhar."
+    }
+  }
+]
