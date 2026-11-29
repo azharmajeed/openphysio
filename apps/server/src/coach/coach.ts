@@ -1,5 +1,4 @@
-import { getSource } from "@openphysio/catalog";
-import { loadNotes, searchNotes } from "@openphysio/catalog/knowledge";
+import { getSource, loadNotes, searchNotes } from "@openphysio/knowledge";
 import {
   coachNote,
   healthDaily,
@@ -135,7 +134,7 @@ export function coachTools(db: BetterSQLite3Database, notes = loadNotes()) {
         topic: h.topic,
         snippet: h.snippet,
         grade: h.grade,
-        sources: h.sources.map((s) => ({ id: s.id, title: s.title, grade: s.grade })),
+        sources: h.sources.map((s) => ({ id: s.id, title: s.citation, grade: s.grade ?? "C" })),
       })),
   };
   return {
@@ -148,7 +147,7 @@ export function resolveCitations(text: string): Citation[] {
   const ids = [...new Set([...text.matchAll(/\[([\w.-]+)\]/g)].map((m) => m[1]!))];
   return ids.flatMap((id) => {
     const s = getSource(id);
-    return s ? [{ id: s.id, title: s.title, url: s.url, grade: s.grade }] : [];
+    return s ? [{ id: s.id, title: s.citation, url: s.url ?? "", grade: s.grade ?? "C" }] : [];
   });
 }
 
