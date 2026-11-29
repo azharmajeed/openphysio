@@ -16,6 +16,21 @@ const CHECK: Record<string, string> = {
   faults: "Is this a real fault for this exercise, and is the linked cue the right fix?",
   claims: "Does the source support this statement in our own words? Is the grade right?",
   videoSegments: "Does this part of the video show what the summary says?",
+  notes: "Does the source support this note? Is it general guidance, never a diagnosis?",
+  goals: "Do the needs, weights and progress measures describe this goal as a physio would, and do the sources support them?",
+  doseGuidelines: "Do the sets, reps or time, intensity and weekly frequency match the source for this scope? Are units right?",
+  progressionRules: "Are the progress, hold and regress bands safe and supported by the source?",
+  sessionRules: "Do the order, rest and daily limits match the source or an accepted convention (grade C says so)?",
+  loadLimits: "Is the cap, starter value or deload supported, and safe for the people in this scope?",
+  rehabStages: "Is the stage safe for the injury and area? Are the includes, excludes, pain limits and progress criteria supported by the source?",
+  painModels: "Are the advice bands, next-morning thresholds and flare response safe and supported?",
+  screeningItems: "Does this question stop planning for the right answer, and is the advice safe and plain?",
+  assessmentTests: "Are the steps, safety notes, methods, contraindications and order safe and supported?",
+  measurementMethods: "Is the unit and error band supported by the source?",
+  referenceValues: "Do the bands and asymmetry threshold match the source for this population?",
+  findingRules: "Does this finding mean what it says, and do the implied priorities follow from it?",
+  retestRules: "Is the cadence and the short re-test supported?",
+  suggestionRules: "Is the suggestion sensible, sourced or labelled grade C?",
 };
 
 /** Plain-words fields per record type: [label, value]. Empty values are skipped. */
@@ -39,8 +54,15 @@ function fields(kind: string, r: Any): [string, unknown][] {
       return [["Fault", r.description], ["Why it matters", r.whyItMatters], ["Exercise", r.exerciseId], ["Severity", r.severity]];
     case "claims":
       return [["Claim", r.text], ["Grade", `${r.grade} (A guideline, B review or trial, C convention)`], ["About", list(r.subjects)]];
-    default:
+    case "videoSegments":
       return [["Title", r.title], ["Summary", r.summary], ["Video", r.videoId], ["From", r.endSec === undefined ? `${r.startSec}s to the end` : `${r.startSec}s to ${r.endSec}s`]];
+    default:
+      // v2 records: top-level words and numbers in plain rows; nested structure (ranges, units) is in the raw JSON
+      return Object.entries(r).flatMap(([k, v]): [string, unknown][] => {
+        if (k === "id" || k === "review" || k === "sourceIds" || k === "grade") return [];
+        if (typeof v === "string" || typeof v === "number" || typeof v === "boolean") return [[k, v]];
+        return [[k, JSON.stringify(v)]];
+      });
   }
 }
 
@@ -73,7 +95,9 @@ export function buildReviewPage(files: DataFile[]): string {
       .map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`)
       .join("");
     const refs: string[] = [];
-    const src = f.kind === "sources" ? undefined : byId.get(r.sourceId as string);
+    const srcIds = f.kind === "sources" ? [] : ((r.sourceIds as string[] | undefined) ?? (r.sourceId ? [r.sourceId as string] : []));
+    const srcs = srcIds.map((s) => ({ id: s, rec: byId.get(s) }));
+    const grade = r.grade && f.kind !== "claims" ? `<div class="ref"><b>Grade ${esc(r.grade)}</b> (A guideline, B review or trial, C convention)</div>` : "";
     if (r.cueId) {
       const c = byId.get(r.cueId as string);
       refs.push(`<div class="ref"><b>Fixed by cue ${esc(r.cueId)}</b>: ${c ? esc(`"${c.text}"`) : "missing"}</div>`);
@@ -89,7 +113,8 @@ export function buildReviewPage(files: DataFile[]): string {
     return `<article class="card" data-file="${esc(f.file)}" data-id="${esc(id)}" data-state="${esc(state)}">
 <header><h3>${esc(id)}</h3><span class="pill ${esc(state)}">${esc(state)}</span>${reviewer ? `<span class="sub">by ${esc(reviewer)}, ${esc(date ?? "")}</span>` : ""}</header>
 <dl>${rows}</dl>
-${src ? sourceHtml(src) : r.sourceId ? `<div class="src bad">Source ${esc(r.sourceId)} not found</div>` : ""}
+${srcs.map((s) => (s.rec ? sourceHtml(s.rec) : `<div class="src bad">Source ${esc(s.id)} not found</div>`)).join("")}
+${grade}
 ${refs.join("")}
 ${probs.length ? `<ul class="probs">${probs.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
 <p class="check"><b>What to check:</b> ${esc(CHECK[f.kind])}</p>
@@ -104,7 +129,7 @@ ${probs.length ? `<ul class="probs">${probs.map((p) => `<li>${esc(p)}</li>`).joi
   };
 
   const sections = files
-    .map((f) => `<section><h2>${esc(f.file)} <small>${f.records.length}</small></h2>${f.records.map((r) => card(f, r as Any)).join("\n")}</section>`)
+    .map((f) => `<section><h2>${esc(f.kind)} / ${esc(f.file)} <small>${f.records.length}</small></h2>${f.records.map((r) => card(f, r as Any)).join("\n")}</section>`)
     .join("\n");
   const opts = (xs: string[]) => xs.map((x) => `<option>${esc(x)}</option>`).join("");
 

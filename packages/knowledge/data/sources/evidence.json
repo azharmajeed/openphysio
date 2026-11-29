@@ -1,0 +1,128 @@
+[
+  {
+    "id": "src-frandsen-2025-bjsm",
+    "type": "web",
+    "citation": "Running load spikes and injury (Frandsen 2025, BJSM blog)",
+    "url": "https://blogs.bmj.com/bjsm/?p=11751",
+    "year": 2025,
+    "licence": "Link only; not reproduced",
+    "grade": "B",
+    "summary": "Sudden jumps in running load are linked to more injuries than steady build-up.",
+    "review": {
+      "state": "draft",
+      "notes": "Moved from the catalogue evidence registry (K20); not yet source-checked."
+    }
+  },
+  {
+    "id": "src-ioc-load-2016",
+    "type": "guideline",
+    "citation": "IOC consensus on load in sport and injury risk",
+    "url": "https://nih.brage.unit.no/nih-xmlui/handle/11250/2408720",
+    "year": 2016,
+    "licence": "Link only; not reproduced",
+    "grade": "A",
+    "summary": "Training load is a key injury lever. Rapid rises hurt, steady well-tolerated loading protects.",
+    "review": {
+      "state": "draft",
+      "notes": "Moved from the catalogue evidence registry (K20); not yet source-checked."
+    }
+  },
+  {
+    "id": "src-issn-protein-2017",
+    "type": "guideline",
+    "citation": "ISSN position stand: protein and exercise",
+    "url": "https://cdr.lib.unc.edu/concern/articles/gh93h184p",
+    "year": 2017,
+    "licence": "Link only; not reproduced",
+    "grade": "A",
+    "summary": "Most active people do well on roughly 1.4 to 2.0 g of protein per kg bodyweight daily.",
+    "review": {
+      "state": "draft",
+      "notes": "Moved from the catalogue evidence registry (K20); not yet source-checked."
+    }
+  },
+  {
+    "id": "src-energy-surplus",
+    "type": "web",
+    "citation": "Size of the energy surplus for muscle gain (Examine FAQ)",
+    "url": "https://examine.com/faq/should-the-magnitude-of-the-energy-surplus-depend-on-the-training-status-of-the-individual",
+    "year": 2024,
+    "licence": "Link only; not reproduced",
+    "grade": "C",
+    "summary": "A modest surplus of about 10 to 20 percent gains muscle with less fat than a big one.",
+    "review": {
+      "state": "draft",
+      "notes": "Moved from the catalogue evidence registry (K20); not yet source-checked."
+    }
+  },
+  {
+    "id": "src-mifflin-1990",
+    "type": "study",
+    "citation": "Mifflin-St Jeor resting energy equation (AJCN)",
+    "url": "https://doi.org/10.1093/ajcn/51.2.241",
+    "year": 1990,
+    "licence": "Link only; not reproduced",
+    "grade": "A",
+    "summary": "Predicts resting energy use from weight, height, age and sex, good enough as a start.",
+    "review": {
+      "state": "draft",
+      "notes": "Moved from the catalogue evidence registry (K20); not yet source-checked."
+    }
+  },
+  {
+    "id": "src-who-2020",
+    "type": "guideline",
+    "citation": "WHO 2020 physical activity guidelines",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7719906/",
+    "year": 2020,
+    "licence": "Link only; not reproduced",
+    "grade": "A",
+    "summary": "Adults: 150 to 300 minutes of moderate activity a week plus strength work on two or more days.",
+    "review": {
+      "state": "draft",
+      "notes": "Moved from the catalogue evidence registry (K20); not yet source-checked."
+    }
+  },
+  {
+    "id": "src-acsm-2026",
+    "type": "web",
+    "citation": "ACSM 2026 resistance training position stand (news summary)",
+    "url": "https://www.medicalnewstoday.com/amp/articles/new-resistance-training-guidelines-debunk-myths-stronger-muscles-strength-size",
+    "year": 2026,
+    "licence": "Link only; not reproduced",
+    "grade": "B",
+    "summary": "Many loads and rep ranges build strength and size if sets are taken close to hard effort.",
+    "review": {
+      "state": "draft",
+      "notes": "Moved from the catalogue evidence registry (K20); not yet source-checked."
+    }
+  },
+  {
+    "id": "src-jospt-ankle-2021",
+    "type": "guideline",
+    "citation": "JOSPT ankle sprain clinical practice guideline",
+    "url": "https://www.orthopt.org/uploads/content_files/files/jospt.2021.0302.pdf",
+    "year": 2021,
+    "licence": "Link only; not reproduced",
+    "grade": "A",
+    "summary": "Early guided loading, balance and strength work beat prolonged rest after an ankle sprain.",
+    "review": {
+      "state": "draft",
+      "notes": "Moved from the catalogue evidence registry (K20); not yet source-checked."
+    }
+  },
+  {
+    "id": "src-pedro-2024",
+    "type": "web",
+    "citation": "PEDro physiotherapy evidence database statistics",
+    "url": "https://pedro.org.au/english/pedro-statistics-2024/",
+    "year": 2024,
+    "licence": "Link only; not reproduced",
+    "grade": "B",
+    "summary": "A large index of rated physio trials, useful to check how strong a claim has evidence.",
+    "review": {
+      "state": "draft",
+      "notes": "Moved from the catalogue evidence registry (K20); not yet source-checked."
+    }
+  }
+]

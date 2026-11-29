@@ -213,6 +213,9 @@ importers:
       '@openphysio/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@openphysio/knowledge':
+        specifier: workspace:*
+        version: link:../../packages/knowledge
       better-sqlite3:
         specifier: ^12.4.1
         version: 12.11.1

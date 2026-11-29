@@ -3,6 +3,7 @@
 import type { KnowledgeData } from "./types.ts";
 
 const draft = { state: "draft" as const };
+const cited = (id: string) => ({ id, sourceIds: ["src-test"], grade: "C" as const, review: draft });
 
 export const fixture = (): KnowledgeData =>
   structuredClone({
@@ -30,7 +31,7 @@ export const fixture = (): KnowledgeData =>
         review: draft,
       },
     ],
-    muscleGroups: [],
+    muscleGroups: [{ id: "glutes", name: "Glutes", muscleIds: ["gluteus-maximus"], bodyMapAreas: ["gluteal"], review: draft }],
     exerciseMuscles: [{ exerciseId: "glute_bridge", muscleId: "gluteus-maximus", role: "primary", sourceId: "src-test", review: draft }],
     cues: [
       {
@@ -65,4 +66,26 @@ export const fixture = (): KnowledgeData =>
       },
     ],
     videoSegments: [],
+    // Schema v2 fixtures: one clearly labelled record per type (ids start with fx-). Not real content.
+    notes: [{ id: "fx-note", topic: "Fixture note", sourceIds: ["src-test"], grade: "C", body: "A note used only by tests.", review: draft }],
+    goals: [{ ...cited("fx-goal"), label: "Fixture goal", description: "A goal used only by tests.", needs: [{ quality: "strength", weight: 0.7, muscleGroupId: "glutes" }], progressMeasures: [{ kind: "test", testId: "fx-test" }], modalities: ["strength"], nutrition: { energyBalance: { min: 5, max: 10 } } }],
+    doseGuidelines: [
+      { ...cited("fx-dose"), scope: { goalId: "fx-goal", quality: "strength", muscleGroupId: "glutes" }, sets: { min: 2, max: 4 }, work: { reps: { min: 5, max: 8 } }, intensity: { kind: "rpe", range: { min: 7, max: 9 } }, sessionsPerWeek: { min: 2, max: 3 }, restBetweenSets: { min: 120, max: 180, unit: "seconds" }, tempo: { downSeconds: 3, upSeconds: 1 }, progressionRuleId: "fx-prog" },
+      { ...cited("fx-dose-general"), scope: {}, sets: { min: 2, max: 3 }, work: { reps: { min: 8, max: 12 } }, intensity: { kind: "rpe", range: { min: 6, max: 8 } }, sessionsPerWeek: { min: 2, max: 3 } },
+    ],
+    progressionRules: [{ ...cited("fx-prog"), scope: {}, progress: { rpeMax: 7, completionMin: 0.9, minSessions: 2 }, regress: { rpeMin: 9, completionMax: 0.6, painMin: 6 }, steps: { addSets: 1 }, readiness: [{ metric: "sleep-hours", direction: "below", threshold: 6, action: "hold" }] }],
+    sessionRules: [{ ...cited("fx-session"), scope: { sessionType: "lower_strength" }, warmup: { minutes: { min: 5, max: 10 }, exerciseIds: ["glute_bridge"] }, order: ["rehab", "strength", "accessory"], restBetweenHardSessions: { min: 48, max: 48, unit: "hours" }, maxSessionsPerDay: 2, maxHardSessionsPerDay: 1 }],
+    loadLimits: [{ ...cited("fx-load"), scope: { injured: true }, metric: "hard-sets", weeklyMax: { min: 10, max: 10, unit: "sets" }, starter: { min: 6, max: 6, unit: "sets" }, spike: { maxRatio: 1.1, windowDays: 28 }, deload: { blockWeeks: 4, week: 3, factor: 0.65 } }],
+    rehabStages: [{ ...cited("fx-stage"), scope: { bodyArea: "hip" }, order: 1, name: "Settle", aim: "Calm the area and restore easy movement.", include: [{ muscleGroupId: "glutes", loadType: "isometric", doseGuidelineIds: ["fx-dose"], protected: true }], exclude: { loadTypes: ["plyometric"], impacts: ["high"], patterns: [] }, pain: { duringMax: 3, afterMax: 3 }, progressCriteria: [{ kind: "pain", maxPain: 2 }, { kind: "time", minDays: 7 }] }],
+    painModels: [{ ...cited("fx-pain"), scope: {}, bands: [{ pain: { min: 0, max: 5 }, advice: "continue" }, { pain: { min: 6, max: 10 }, advice: "stop" }], acceptable: { duringMax: 3, afterMax: 3 }, nextMorning: { askAfterHours: { min: 10, max: 14 }, settledMaxPain: 2, worseRise: 2, flareRise: 3 }, flare: { loadFactor: 0.5, protectedOnly: true, retest: true }, seePhysio: [{ pattern: "pain-not-settling", afterDays: 14 }] }],
+    screeningItems: [{ ...cited("fx-screen"), kind: "red-flag", question: "Have you had chest pain with exercise?", answerType: "yes-no", stopWhen: { answer: "yes" }, advice: "Stop and see a doctor before training.", phrases: [{ pattern: "chest pain" }] }],
+    assessmentTests: [{ ...cited("fx-test"), name: "Hip bridge hold", category: "strength-endurance", bodyArea: "hip", sides: "both-sides-compare", steps: ["Lie on your back with your knees bent.", "Lift your hips and hold."], safetyNotes: ["Stop if you feel sharp pain."], kit: [], methods: [{ methodId: "fx-method-camera", camera: { view: "side-on", angle: ["shoulder", "hip", "knee"], plane: "sagittal", phase: "top", minConfidence: 0.6, minHoldSeconds: 2 } }, { methodId: "fx-method-timer", holdSeconds: 30 }], contraindications: [{ bodyArea: "hip", stageIds: ["fx-stage"], irritability: ["high"] }], order: { stage: "non-loaded", uninjuredSideFirst: true }, stopAtPain: 4, inRetest: true }],
+    measurementMethods: [
+      { ...cited("fx-method-camera"), kind: "camera-pose-angle", unit: "degrees", errorBand: 15, weakAt: ["hip"] },
+      { ...cited("fx-method-timer"), kind: "timer", unit: "seconds", weakAt: [] },
+    ],
+    referenceValues: [{ ...cited("fx-ref"), scope: { testId: "fx-test", ageBand: "18-39" }, unit: "degrees", limitedBelow: 150, typical: { min: 160, max: 180 }, asymmetryPercent: 10 }],
+    findingRules: [{ ...cited("fx-finding"), scope: { testId: "fx-test" }, when: "below-band", label: "Low hip extension range", meaning: "Your hips extend less than most people your age.", implies: [{ quality: "mobility", weight: 0.5, bodyArea: "hip" }], park: ["open-flare"] }],
+    retestRules: [{ ...cited("fx-retest"), scope: {}, cadenceWeeks: { min: 4, max: 6 }, onFlare: true, testIds: ["fx-test"] }],
+    suggestionRules: [{ ...cited("fx-suggest"), scope: {}, weight: 0.5, reason: "Pushing outweighs pulling in your week.", rule: { kind: "balance", axis: "push-pull", maxRatio: 1.5 } }],
   } as KnowledgeData);
