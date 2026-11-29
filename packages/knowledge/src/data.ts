@@ -103,7 +103,8 @@ import notesAll from "../data/notes/all.json" with { type: "json" };
 import redFlagsData from "../data/safety/red-flags.json" with { type: "json" };
 
 export const all = {
->>>>>>> origin/v0.1
+  sources: [...sourcesGeneral, ...sourcesAnatomyLower, ...sourcesAnatomyUpper, ...sourcesTechniqueLower, ...sourcesTechniqueUpper, ...sourcesTechniqueTrunk, ...sourcesVideos, ...sourcesLibrary, ...sourcesLibraryLower, ...sourcesLibraryUpper, ...sourcesLibraryTrunk, ...sourcesEvidence, ...sourcesRules, ...sourcesSafety, ...sourcesDosesLower, ...sourcesDosesUpperTrunk, ...sourcesDosesModalities],
+  muscles: [...musclesHipTrunk, ...musclesLowerLimb, ...musclesUpperLimb, ...musclesNeckShoulder, ...musclesLibrary],
   muscleGroups: [...muscleGroupsAll, ...muscleGroupsLower, ...muscleGroupsUpper],
   exerciseMuscles: [...exerciseMusclesLowerBody, ...exerciseMusclesLibrary],
   cues: [...cuesLowerBody, ...cuesUpperBody, ...cuesTrunk, ...cuesLibraryLower, ...cuesLibraryUpper, ...cuesLibraryTrunk],
