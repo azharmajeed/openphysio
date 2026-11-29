@@ -39,6 +39,7 @@ import sourcesSafety from "../data/sources/safety.json" with { type: "json" };
 // K24 planning-rule sources.
 import sourcesRules from "../data/sources/rules.json" with { type: "json" };
 import sourcesDosesUpperTrunk from "../data/sources/doses-upper-trunk.json" with { type: "json" };
+import sourcesDosesLower from "../data/sources/doses-lower.json" with { type: "json" };
 import musclesLibrary from "../data/muscles/library.json" with { type: "json" };
 import exerciseMusclesLibrary from "../data/exercise-muscles/library.json" with { type: "json" };
 import cuesLibraryLower from "../data/cues/library-lower.json" with { type: "json" };
@@ -101,7 +102,7 @@ import notesAll from "../data/notes/all.json" with { type: "json" };
 import redFlagsData from "../data/safety/red-flags.json" with { type: "json" };
 
 export const all = {
-  sources: [...sourcesGeneral, ...sourcesAnatomyLower, ...sourcesAnatomyUpper, ...sourcesTechniqueLower, ...sourcesTechniqueUpper, ...sourcesTechniqueTrunk, ...sourcesVideos, ...sourcesLibrary, ...sourcesLibraryLower, ...sourcesLibraryUpper, ...sourcesLibraryTrunk, ...sourcesEvidence, ...sourcesRules, ...sourcesSafety, ...sourcesDosesUpperTrunk],
+  sources: [...sourcesGeneral, ...sourcesAnatomyLower, ...sourcesAnatomyUpper, ...sourcesTechniqueLower, ...sourcesTechniqueUpper, ...sourcesTechniqueTrunk, ...sourcesVideos, ...sourcesLibrary, ...sourcesLibraryLower, ...sourcesLibraryUpper, ...sourcesLibraryTrunk, ...sourcesEvidence, ...sourcesRules, ...sourcesSafety, ...sourcesDosesLower, ...sourcesDosesUpperTrunk],
   muscles: [...musclesHipTrunk, ...musclesLowerLimb, ...musclesUpperLimb, ...musclesNeckShoulder, ...musclesLibrary],
   muscleGroups: [...muscleGroupsAll, ...muscleGroupsLower, ...muscleGroupsUpper],
   exerciseMuscles: [...exerciseMusclesLowerBody, ...exerciseMusclesLibrary],
