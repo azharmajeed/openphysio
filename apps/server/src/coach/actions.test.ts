@@ -254,6 +254,15 @@ describe("chat proposals cite their records (R9, AC-2)", () => {
     }
   });
 
+  test("swap: the new exercise is dosed from the record the composer would pick (quality and experience in scope)", async () => {
+    const sessionId = seed(day(3), [item("goblet_squat", 3, 10)]);
+    const a = proposalOf(only(await ask({ name: "propose_plan_change", input: { kind: "swap", sessionId, exerciseId: "goblet_squat", toExerciseId: "bodyweight_squat", reason: "easier" } }).go()));
+    const nu = a.proposal.changes[0]!.after!.items.find((i) => i.exerciseId === "bodyweight_squat")!;
+    // the record's range is 4-8 reps: 10 reps is clamped into it (an unscoped query finds no record and leaves 10)
+    expect(nu.amount).toBe(8);
+    expect(nu.reason.recordIds.some((id) => doseIds.has(id))).toBe(true);
+  });
+
   test("injury-related change also cites the rehab stage record", async () => {
     const stage = allRecords.rehabStages.find((r) => r.scope.bodyArea === "knee")!;
     db.insert(injury).values({ ...newRow(), bodyArea: "knee", avoidAreas: [], status: "active", stageId: stage.id }).run();
