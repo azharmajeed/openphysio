@@ -3,7 +3,7 @@ import realPain from "../../../knowledge/data/pain-models/all.json" with { type:
 import realProgression from "../../../knowledge/data/progression-rules/all.json" with { type: "json" };
 import realRetest from "../../../knowledge/data/retest-rules/strength-capacity.json" with { type: "json" };
 import { adaptNextWeek } from "../plan/adapt.ts";
-import { applyMorningCheck, dueMorningChecks, injuriesInFlare, retestDue, scheduleMorningChecks, type MorningCheckLike } from "./index.ts";
+import { applyMorningCheck, dueMorningChecks, morningContextFromOutcome, injuriesInFlare, retestDue, scheduleMorningChecks, type MorningCheckLike } from "./index.ts";
 import { painModel, progression, retestRule } from "./fixtures.ts";
 
 const H = 3_600_000;
@@ -50,6 +50,18 @@ describe("dueMorningChecks", () => {
   test("only unanswered, past due, inside the window", () => {
     const cs = [check({ sessionId: "a" }), check({ sessionId: "b", dueAt: NOW + H }), check({ sessionId: "c", dueAt: NOW - 5 * H }), check({ sessionId: "d", answer: "settled", at: NOW })];
     expect(dueMorningChecks(cs, [knee], NOW, painModel).map((c) => c.sessionId)).toEqual(["a"]);
+  });
+});
+
+describe("morningContextFromOutcome", () => {
+  test("agrees with applyMorningCheck for every outcome", () => {
+    const reading = { settled: [1, 0], same: [10, 10], worse: [1, 3], flare: [0, 9] } as const;
+    for (const [outcome, [painBefore, painNow]] of Object.entries(reading))
+      expect(morningContextFromOutcome(outcome as never, knee, painModel)).toEqual(applyMorningCheck({ check: check(), painBefore: painBefore!, painNow: painNow!, now: NOW }, painModel).context);
+  });
+  test("takes factors from the record, not the outcome alone", () => {
+    expect(morningContextFromOutcome("flare", knee, { ...painModel, flare: { ...painModel.flare, loadFactor: 0.25 } })).toMatchObject({ injuryId: "i1", outcome: "flare", loadFactor: 0.25, protectedOnly: true, holdProgress: true });
+    expect(morningContextFromOutcome("same", knee, painModel)).toMatchObject({ loadFactor: 1, holdProgress: false, protectedOnly: false, retestAfterSettling: false });
   });
 });
 

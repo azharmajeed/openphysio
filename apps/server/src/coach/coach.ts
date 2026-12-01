@@ -13,6 +13,7 @@ import {
 import { and, between, inArray, isNull } from "drizzle-orm";
 import type { BetterSQLite3Database } from "drizzle-orm/better-sqlite3";
 import type { AiProvider, Block, Message, ToolDef } from "../ai/index.ts";
+import { ACTION_TOOLS, actionOfChange, type ChatAction } from "./actions.ts";
 import { PROPOSE_TOOL, validateProposal, type Proposal } from "./propose.ts";
 import { RED_FLAG_LABELS, RED_FLAG_REPLY, detectRedFlag } from "./redflags.ts";
 
@@ -24,6 +25,8 @@ export type CoachReply = {
   citations: Citation[];
   redFlag: boolean;
   proposals: Proposal[];
+  /** Validated proposals to review, and confirm-before-save actions: the phone applies them, never the server. */
+  actions: ChatAction[];
   refusals: string[];
 };
 
@@ -55,6 +58,7 @@ export const TOOLS: ToolDef[] = [
     input_schema: { type: "object", properties: { q: { type: "string" } }, required: ["q"] },
   },
   PROPOSE_TOOL,
+  ...ACTION_TOOLS.map(({ name, description, input_schema }) => ({ name, description, input_schema })),
 ];
 
 const day = (d: Date) => d.toISOString().slice(0, 10);
@@ -66,7 +70,7 @@ Rules:
 - Injuries come first. The injury list below is always in force: never suggest loading or exercises that stress an injured area; prefer easier variants.
 - Use the tools to read the user's data before answering; do not guess at their plan, logs or recovery.
 - Back health claims with the knowledge base: call search_knowledge, then cite the source id in square brackets, like [src-id]. Cite only ids returned by tools. If there is no source, say it is general coaching advice.
-- To change the plan call propose_plan_change (one change per call). It only proposes: the user must tap Apply, and the server refuses unsafe changes with a reason. Explain a refusal plainly and offer a safer option.
+- To change the plan or the user's records use the tools: propose_plan_change (move, swap, change dose; one change per call), shorten_session, redraft_plan and edit_outline (bigger changes), set_injury_stage, start_retest, log_set. They only propose: the user must review and confirm, and the server refuses unsafe changes with a reason. Explain a refusal plainly and offer a safer option. Never claim a change is made.
 - If the user describes anything alarming (${RED_FLAG_LABELS.join(", ")}), tell them to stop and see a professional.
 - Never use Strava data. Be brief and practical.`;
 
@@ -161,9 +165,10 @@ export async function coachChat(
   let reply: CoachReply;
   const proposals: Proposal[] = [];
   const refusals: string[] = [];
+  const actions: ChatAction[] = [];
 
   if (detectRedFlag(question)) {
-    reply = { text: RED_FLAG_REPLY, citations: [], redFlag: true, proposals: [], refusals: [] };
+    reply = { text: RED_FLAG_REPLY, citations: [], redFlag: true, proposals: [], actions: [], refusals: [] };
   } else {
     const tools = coachTools(db);
     const convo = [...messages];
@@ -198,7 +203,10 @@ export async function coachChat(
             if (c.name === PROPOSE_TOOL.name) {
               const o = await validateProposal(db, c.input);
               if (!o.ok) refusals.push(o.reason);
-              else proposals.push(o.proposal);
+              else {
+                proposals.push(o.proposal);
+                actions.push(await actionOfChange(db, o.proposal, Date.now()));
+              }
               return o.ok
                 ? {
                     type: "tool_result",
@@ -206,6 +214,18 @@ export async function coachChat(
                     content: "proposed; waiting for the user to tap Apply",
                   }
                 : { type: "tool_result", tool_use_id: c.id, content: o.reason, is_error: true };
+            }
+            const act = ACTION_TOOLS.find((t) => t.name === c.name);
+            if (act) {
+              const o = await act.run(db, ai, c.input, Date.now());
+              if (o.ok) actions.push(o.action);
+              else refusals.push(o.reason);
+              return {
+                type: "tool_result",
+                tool_use_id: c.id,
+                content: o.ok ? "ready; waiting for the user to review and confirm" : o.reason,
+                ...(o.ok ? {} : { is_error: true }),
+              };
             }
             const out = tools.run(c.name, c.input);
             return out === undefined
@@ -221,7 +241,7 @@ export async function coachChat(
       }
       convo.push({ role: "user", content: results });
     }
-    reply = { text, citations: resolveCitations(text), redFlag: false, proposals, refusals };
+    reply = { text, citations: resolveCitations(text), redFlag: false, proposals, actions, refusals };
   }
 
   // ponytail: deterministic one-line memory, no model summary; upgrade when notes need to be richer.

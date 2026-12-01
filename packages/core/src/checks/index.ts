@@ -100,23 +100,31 @@ export interface MorningContext {
   retestAfterSettling: boolean;
 }
 
+/**
+ * What planning should know for an outcome that is already stored (a morning_check row keeps the outcome, not the two
+ * pain readings). The one place the outcome becomes factors from the pain model record.
+ */
+export function morningContextFromOutcome(outcome: MorningOutcome, injury: Pick<InjuryLike, "id">, model: PainModelRecord): MorningContext {
+  const flare = outcome === "flare";
+  return {
+    injuryId: injury.id,
+    outcome,
+    loadFactor: flare ? model.flare.loadFactor : 1,
+    protectedOnly: flare && model.flare.protectedOnly,
+    holdProgress: flare || outcome === "worse",
+    retestAfterSettling: flare && model.flare.retest,
+  };
+}
+
 /** The row update for an answer (pain now against pain before the session) and what it means for planning. */
 export function applyMorningCheck(
   input: { check: Pick<MorningCheckLike, "injuryId">; painBefore: number; painNow: number; now: number },
   model: PainModelRecord,
 ): { patch: { answer: MorningOutcome; at: number }; context: MorningContext } {
   const outcome = morningOutcome({ before: input.painBefore, now: input.painNow }, model);
-  const flare = outcome === "flare";
   return {
     patch: { answer: outcome, at: input.now },
-    context: {
-      injuryId: input.check.injuryId,
-      outcome,
-      loadFactor: flare ? model.flare.loadFactor : 1,
-      protectedOnly: flare && model.flare.protectedOnly,
-      holdProgress: flare || outcome === "worse",
-      retestAfterSettling: flare && model.flare.retest,
-    },
+    context: morningContextFromOutcome(outcome, { id: input.check.injuryId }, model),
   };
 }
 
