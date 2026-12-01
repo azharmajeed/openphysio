@@ -1,1 +1,924 @@
-[]
+[
+  {
+    "id": "test-single-leg-calf-raise",
+    "name": "Single-leg calf raises to fatigue",
+    "category": "strength-endurance",
+    "bodyArea": "calf",
+    "sides": "both-sides-compare",
+    "steps": [
+      "Stand barefoot on a flat, hard floor next to a wall or a counter, on one leg, with the other foot lifted off the floor and the knee straight.",
+      "Rest one or two fingertips on the wall for balance only; do not pull on it.",
+      "Rise as high as you can onto the ball of the foot, then lower until the heel is just above the floor. Keep a steady, even tempo (the app sets a beat) with no bouncing.",
+      "Prop the phone side-on, about two metres away, so the app can see the whole leg. The app counts by your tap, voice or number pad, not by camera.",
+      "Keep going until you cannot rise to the same height, the knee bends, or you need to lean on the wall. The count of clean repetitions is the score. Rest, then test the other leg."
+    ],
+    "safetyNotes": [
+      "Test the uninjured leg first.",
+      "Use a flat floor and non-slip footing; skip the test on a wet or slippery surface.",
+      "Stop for pain or pulling in the Achilles, calf or foot above your stop level, or a sudden pop or sharp pain at the back of the ankle.",
+      "The same set-up must be used every time (flat floor, same tempo, same support), or results will not compare."
+    ],
+    "kit": [],
+    "demoMediaId": "illus-test-single-leg-calf-raise",
+    "methods": [
+      {
+        "methodId": "method-count",
+        "targetReps": 60
+      },
+      {
+        "methodId": "method-self-rating"
+      }
+    ],
+    "contraindications": [
+      {
+        "bodyArea": "achilles",
+        "irritability": [
+          "moderate",
+          "high"
+        ]
+      },
+      {
+        "bodyArea": "calf",
+        "irritability": [
+          "moderate",
+          "high"
+        ]
+      },
+      {
+        "bodyArea": "ankle",
+        "irritability": [
+          "high"
+        ]
+      },
+      {
+        "bodyArea": "foot",
+        "irritability": [
+          "high"
+        ]
+      }
+    ],
+    "order": {
+      "stage": "loaded",
+      "uninjuredSideFirst": true
+    },
+    "stopAtPain": 4,
+    "inRetest": true,
+    "sourceIds": [
+      "src-lunsford-1995-heel-rise",
+      "src-hebert-losier-2017-heel-rise",
+      "src-hebert-losier-2009-calf-raise"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: Method follows the flat-floor heel-rise study; one protocol cannot test every calf structure (narrative review), so grade C. Contraindications, stop level and order are conventions. Camera counting is not used. Target cap of 60 sits above the highest healthy count (70) seen only once. Review."
+    }
+  },
+  {
+    "id": "test-single-leg-bridge",
+    "name": "Single-leg bridge to fatigue",
+    "category": "strength-endurance",
+    "bodyArea": "hamstring",
+    "sides": "both-sides-compare",
+    "steps": [
+      "Lie on your back on the floor with one heel resting on a low, stable step or stool about knee height, knee slightly bent, and the other leg held straight in the air in line with the thigh.",
+      "Cross your arms over your chest. Lift your hips until your body makes a straight line from shoulder to knee, then lower until your bottom just touches the floor.",
+      "Keep a steady even tempo (the app sets a beat). Do not let the hips twist or sag.",
+      "The count of clean repetitions is the score. Stop when you cannot lift to the straight line or the hips twist. Rest, then test the other leg.",
+      "The app counts by tap, voice or number pad; camera counting is not used."
+    ],
+    "safetyNotes": [
+      "Test the uninjured leg first.",
+      "Stop at once for a pulling, tearing or sharp feeling in the back of the thigh; cramp is common near the end, so stop early if it builds.",
+      "Do not use this test on a hamstring that is still sore to stretch or to walk fast on; it is for a settled leg.",
+      "Stop the test the moment pain reaches your stop level; that stop is the result, not a failure."
+    ],
+    "kit": [],
+    "demoMediaId": "illus-test-single-leg-bridge",
+    "methods": [
+      {
+        "methodId": "method-count",
+        "targetReps": 60
+      },
+      {
+        "methodId": "method-self-rating"
+      }
+    ],
+    "contraindications": [
+      {
+        "bodyArea": "hamstring",
+        "irritability": [
+          "moderate",
+          "high"
+        ]
+      },
+      {
+        "bodyArea": "hip",
+        "irritability": [
+          "high"
+        ]
+      },
+      {
+        "bodyArea": "lower_back",
+        "irritability": [
+          "high"
+        ]
+      },
+      {
+        "bodyArea": "groin",
+        "irritability": [
+          "high"
+        ]
+      }
+    ],
+    "order": {
+      "stage": "loaded",
+      "uninjuredSideFirst": true
+    },
+    "stopAtPain": 4,
+    "inRetest": true,
+    "sourceIds": [
+      "src-freckleton-2014-slhb"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: The source shows a lower single-leg bridge count goes with later hamstring injury; it gives no healthy count, so there is no band and only the side gap is used. Step height and tempo are convention. Review."
+    }
+  },
+  {
+    "id": "test-side-plank",
+    "name": "Side plank hold",
+    "category": "strength-endurance",
+    "bodyArea": "lower_back",
+    "sides": "both-sides-compare",
+    "steps": [
+      "Lie on your side with your legs straight and your top foot in front of the bottom foot (or stacked). Prop yourself on the bottom forearm, elbow directly under the shoulder.",
+      "Lift your hips so your body is one straight line from head to feet. Rest the top hand on the hip.",
+      "Start the timer when your hips are up. Hold until your hips drop below the line or you cannot hold the shape.",
+      "The time held is the score. Rest, then test the other side.",
+      "Prop the phone front-on at floor height so the hips can be seen; timing is by the app timer, not by the camera."
+    ],
+    "safetyNotes": [
+      "Test the uninjured side first.",
+      "Skip or stop if the bottom shoulder, elbow or wrist hurts above your stop level; the forearm takes your weight.",
+      "Stop for back pain, not just effort: shaking and burning in the side of the trunk is normal at the end, a sharp or pinching back pain is not.",
+      "Stop the test the moment pain reaches your stop level; that stop is the result, not a failure."
+    ],
+    "kit": [],
+    "demoMediaId": "illus-test-side-plank",
+    "methods": [
+      {
+        "methodId": "method-timer",
+        "holdSeconds": 180
+      },
+      {
+        "methodId": "method-self-rating"
+      }
+    ],
+    "contraindications": [
+      {
+        "bodyArea": "lower_back",
+        "irritability": [
+          "high"
+        ]
+      },
+      {
+        "bodyArea": "shoulder",
+        "irritability": [
+          "moderate",
+          "high"
+        ]
+      },
+      {
+        "bodyArea": "elbow",
+        "irritability": [
+          "high"
+        ]
+      },
+      {
+        "bodyArea": "hip",
+        "irritability": [
+          "high"
+        ]
+      }
+    ],
+    "order": {
+      "stage": "loaded",
+      "uninjuredSideFirst": true
+    },
+    "stopAtPain": 4,
+    "inRetest": true,
+    "sourceIds": [
+      "src-mcgill-1999-endurance",
+      "src-evans-2007-trunk-endurance"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: Source shows the side bridge is repeatable but with large error, and gives no healthy time we rely on, so there is no band. The 15 percent side gap is a convention wider than the hop tests because of that error. Hold cap is a safety limit. Review."
+    }
+  },
+  {
+    "id": "test-prone-bridge-hold",
+    "name": "Front plank hold",
+    "category": "strength-endurance",
+    "bodyArea": "lower_back",
+    "sides": "not-sided",
+    "steps": [
+      "Lie face down and prop yourself on your forearms with elbows under your shoulders, feet hip-width apart on your toes.",
+      "Lift your hips and knees so your body is one straight line from head to heels. Keep your neck long.",
+      "Start the timer when you are in the line. Hold until your hips sag, rise, or you cannot keep the shape.",
+      "The time held is the score. Prop the phone side-on at floor height; timing is by the app timer."
+    ],
+    "safetyNotes": [
+      "Stop if the low back, shoulder or wrist hurts above your stop level. Feeling the stomach muscles burn is expected.",
+      "Do not hold your breath; breathe steadily.",
+      "Do the same version each time (forearms, not hands) or results will not compare.",
+      "Stop the test the moment pain reaches your stop level; that stop is the result, not a failure."
+    ],
+    "kit": [],
+    "demoMediaId": "illus-test-prone-bridge-hold",
+    "methods": [
+      {
+        "methodId": "method-timer",
+        "holdSeconds": 240
+      },
+      {
+        "methodId": "method-self-rating"
+      }
+    ],
+    "contraindications": [
+      {
+        "bodyArea": "lower_back",
+        "irritability": [
+          "high"
+        ]
+      },
+      {
+        "bodyArea": "shoulder",
+        "irritability": [
+          "moderate",
+          "high"
+        ]
+      },
+      {
+        "bodyArea": "wrist",
+        "irritability": [
+          "high"
+        ]
+      },
+      {
+        "bodyArea": "elbow",
+        "irritability": [
+          "high"
+        ]
+      }
+    ],
+    "order": {
+      "stage": "loaded",
+      "uninjuredSideFirst": false
+    },
+    "stopAtPain": 4,
+    "inRetest": false,
+    "sourceIds": [
+      "src-schellenberg-2007-bridge",
+      "src-strand-2014-plank"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: Protocol follows the prone bridge and forearm plank studies. Bands come from two normative studies of different groups, so the grade of the reference is below the source grade. Review."
+    }
+  },
+  {
+    "id": "test-supine-bridge-hold",
+    "name": "Back bridge hold (both feet)",
+    "category": "strength-endurance",
+    "bodyArea": "lower_back",
+    "sides": "not-sided",
+    "steps": [
+      "Lie on your back with knees bent and both feet flat on the floor, arms crossed over your chest.",
+      "Lift your hips until your body makes a straight line from shoulder to knee.",
+      "Start the timer when you are in the line. Hold until your hips drop below it or you cannot keep the shape.",
+      "The time held is the score. Prop the phone side-on at floor height; timing is by the app timer."
+    ],
+    "safetyNotes": [
+      "Stop if you feel back pain above your stop level, or a pulling at the back of the thigh. Cramp in the thigh is common near the end.",
+      "Keep your neck relaxed and look at the ceiling.",
+      "The study version was done a little differently, so use the same version every time and treat the band as a rough guide.",
+      "Stop the test the moment pain reaches your stop level; that stop is the result, not a failure."
+    ],
+    "kit": [],
+    "demoMediaId": "illus-test-supine-bridge-hold",
+    "methods": [
+      {
+        "methodId": "method-timer",
+        "holdSeconds": 300
+      },
+      {
+        "methodId": "method-self-rating"
+      }
+    ],
+    "contraindications": [
+      {
+        "bodyArea": "lower_back",
+        "irritability": [
+          "high"
+        ]
+      },
+      {
+        "bodyArea": "hamstring",
+        "irritability": [
+          "high"
+        ]
+      },
+      {
+        "bodyArea": "hip",
+        "irritability": [
+          "high"
+        ]
+      }
+    ],
+    "order": {
+      "stage": "loaded",
+      "uninjuredSideFirst": false
+    },
+    "stopAtPain": 4,
+    "inRetest": false,
+    "sourceIds": [
+      "src-schellenberg-2007-bridge",
+      "src-mcgill-1999-endurance"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: The source's supine bridge was set up differently from this floor version, so the band is a rough guide. Review."
+    }
+  },
+  {
+    "id": "test-pushup-max-reps",
+    "name": "Push-ups to fatigue",
+    "category": "strength-endurance",
+    "bodyArea": "shoulder",
+    "sides": "not-sided",
+    "steps": [
+      "Start in a high plank on your hands (or on your knees if you cannot do a full push-up), hands just wider than shoulders, body in a straight line.",
+      "Lower until your chest is about a fist from the floor, then press back up until your arms are straight. Keep the line from head to hips.",
+      "Count only clean repetitions at an even pace. The app counts by tap, voice or number pad; camera counting is not used.",
+      "Stop when your body line breaks, you cannot reach the same depth, or you need to rest. The count is the score. Note whether you used your knees."
+    ],
+    "safetyNotes": [
+      "Skip or stop for pain at the shoulder, elbow or wrist above your stop level, or a pinching in the front of the shoulder.",
+      "Keep your elbows at a slight angle to your body, not flared out sideways.",
+      "Test the same version (full or knees) every time; a change of version is not a change of strength.",
+      "A higher count shows capacity and is not a reason to push through pain."
+    ],
+    "kit": [],
+    "demoMediaId": "illus-test-pushup-max-reps",
+    "methods": [
+      {
+        "methodId": "method-count",
+        "targetReps": 100
+      },
+      {
+        "methodId": "method-self-rating"
+      }
+    ],
+    "contraindications": [
+      {
+        "bodyArea": "shoulder",
+        "irritability": [
+          "moderate",
+          "high"
+        ]
+      },
+      {
+        "bodyArea": "elbow",
+        "irritability": [
+          "moderate",
+          "high"
+        ]
+      },
+      {
+        "bodyArea": "wrist",
+        "irritability": [
+          "moderate",
+          "high"
+        ]
+      },
+      {
+        "bodyArea": "lower_back",
+        "irritability": [
+          "high"
+        ]
+      }
+    ],
+    "order": {
+      "stage": "loaded",
+      "uninjuredSideFirst": false
+    },
+    "stopAtPain": 3,
+    "inRetest": true,
+    "sourceIds": [
+      "src-yang-2019-pushup"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: The only usable numbers come from male firefighters grouped by heart risk, not from injury norms; no band for women, so the app reports Knowledge missing there. Review."
+    }
+  },
+  {
+    "id": "test-wall-sit",
+    "name": "Wall sit hold",
+    "category": "strength-endurance",
+    "bodyArea": "knee",
+    "sides": "not-sided",
+    "steps": [
+      "Stand with your back flat against a wall and your feet about two foot-lengths out, hip-width apart.",
+      "Slide down until your knees are bent to a right angle, thighs level with the floor, knees over the ankles, hands off your thighs.",
+      "Start the timer at that position. Hold until you rise above it, slide, or must put your hands on your legs.",
+      "The time held is the score. Prop the phone side-on, two or three metres away, to check the depth."
+    ],
+    "safetyNotes": [
+      "Skip or stop for pain at the front of the knee or kneecap above your stop level, which is lower here because the knee is held under load.",
+      "Do not use this test with a knee that is swollen or locking.",
+      "Keep the knees pointing in line with the toes.",
+      "Stop the test the moment pain reaches your stop level; that stop is the result, not a failure."
+    ],
+    "kit": [],
+    "demoMediaId": "illus-test-wall-sit",
+    "methods": [
+      {
+        "methodId": "method-timer",
+        "holdSeconds": 180
+      },
+      {
+        "methodId": "method-self-rating"
+      }
+    ],
+    "contraindications": [
+      {
+        "bodyArea": "knee",
+        "irritability": [
+          "moderate",
+          "high"
+        ]
+      },
+      {
+        "bodyArea": "hip",
+        "irritability": [
+          "high"
+        ]
+      },
+      {
+        "bodyArea": "ankle",
+        "irritability": [
+          "high"
+        ]
+      }
+    ],
+    "order": {
+      "stage": "loaded",
+      "uninjuredSideFirst": false
+    },
+    "stopAtPain": 3,
+    "inRetest": false,
+    "sourceIds": [
+      "src-coussens-2024-wall-sit"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: Convention: the source only shows the wall sit is used as a leg endurance measure; no healthy band, so findings are for change over time and pain only. Hold cap is a safety limit. Review."
+    }
+  },
+  {
+    "id": "test-single-leg-hop-distance",
+    "name": "Single-leg hop for distance",
+    "category": "capacity",
+    "bodyArea": "knee",
+    "sides": "both-sides-compare",
+    "steps": [
+      "Only do this test if the app says your injury stage allows jumping and landing. Warm up with light jogging on the spot and a few small hops first.",
+      "Stand on one leg on a flat, non-slip floor with your toes on a start line and a tape measure laid out in front.",
+      "Hop forward as far as you can and land on the same leg. Hold the landing still until the app says you can put the other foot down.",
+      "Measure from the start line to the back of your heel. Do the hop twice per leg and keep the better one, with a short rest between each. Uninjured leg first.",
+      "Enter the distance in centimetres. Prop the phone side-on if you want to check the landing."
+    ],
+    "safetyNotes": [
+      "Uninjured leg first, then the injured leg. Stop the whole test if the injured leg hurts above your stop level, gives way, or you cannot land cleanly.",
+      "This test loads the tendons and joints hard. It is skipped for any injured lower-limb area that is still irritable, and until your stage unlocks jumping.",
+      "Do not do it when tired, in the first hours after hard training, or in unsuitable footwear; use grip shoes on a non-slip floor.",
+      "Do not attempt this test to prove you are ready; a gap between the legs is useful information, not a failure."
+    ],
+    "kit": [],
+    "demoMediaId": "illus-test-single-leg-hop-distance",
+    "methods": [
+      {
+        "methodId": "method-tape"
+      },
+      {
+        "methodId": "method-self-rating"
+      }
+    ],
+    "contraindications": [
+      {
+        "bodyArea": "knee",
+        "irritability": [
+          "moderate",
+          "high"
+        ],
+        "stageIds": [
+          "rehab-knee-1",
+          "rehab-knee-2",
+          "rehab-knee-3",
+          "rehab-patellar-tendinopathy-1",
+          "rehab-patellar-tendinopathy-2",
+          "rehab-patellar-tendinopathy-3",
+          "rehab-patellofemoral-pain-1",
+          "rehab-patellofemoral-pain-2",
+          "rehab-patellofemoral-pain-3"
+        ]
+      },
+      {
+        "bodyArea": "ankle",
+        "irritability": [
+          "moderate",
+          "high"
+        ],
+        "stageIds": [
+          "rehab-ankle-1",
+          "rehab-ankle-2",
+          "rehab-ankle-3",
+          "rehab-ankle-sprain-1",
+          "rehab-ankle-sprain-2",
+          "rehab-ankle-sprain-3"
+        ]
+      },
+      {
+        "bodyArea": "achilles",
+        "irritability": [
+          "moderate",
+          "high"
+        ],
+        "stageIds": [
+          "rehab-achilles-1",
+          "rehab-achilles-2",
+          "rehab-achilles-3",
+          "rehab-achilles-tendinopathy-1",
+          "rehab-achilles-tendinopathy-2",
+          "rehab-achilles-tendinopathy-3"
+        ]
+      },
+      {
+        "bodyArea": "calf",
+        "irritability": [
+          "moderate",
+          "high"
+        ],
+        "stageIds": [
+          "rehab-calf-1",
+          "rehab-calf-2",
+          "rehab-calf-3"
+        ]
+      },
+      {
+        "bodyArea": "foot",
+        "irritability": [
+          "moderate",
+          "high"
+        ],
+        "stageIds": [
+          "rehab-foot-1",
+          "rehab-foot-2",
+          "rehab-foot-3"
+        ]
+      },
+      {
+        "bodyArea": "hamstring",
+        "irritability": [
+          "moderate",
+          "high"
+        ],
+        "stageIds": [
+          "rehab-hamstring-1",
+          "rehab-hamstring-2",
+          "rehab-hamstring-3",
+          "rehab-hamstring-strain-1",
+          "rehab-hamstring-strain-2",
+          "rehab-hamstring-strain-3"
+        ]
+      },
+      {
+        "bodyArea": "hip",
+        "irritability": [
+          "moderate",
+          "high"
+        ],
+        "stageIds": [
+          "rehab-hip-1",
+          "rehab-hip-2",
+          "rehab-hip-3"
+        ]
+      },
+      {
+        "bodyArea": "groin",
+        "irritability": [
+          "moderate",
+          "high"
+        ],
+        "stageIds": [
+          "rehab-groin-1",
+          "rehab-groin-2",
+          "rehab-groin-3"
+        ]
+      },
+      {
+        "bodyArea": "lower_back",
+        "irritability": [
+          "high"
+        ]
+      }
+    ],
+    "order": {
+      "stage": "provoking",
+      "uninjuredSideFirst": true
+    },
+    "stopAtPain": 3,
+    "inRetest": true,
+    "sourceIds": [
+      "src-gustavsson-2006-hop",
+      "src-grindem-2016-rts",
+      "src-noyes-1991-hop",
+      "src-reid-2007-hop"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: The sources support the method and the ten percent side gap (and the ninety percent return-to-sport score); none gives a healthy hop distance, so only the side gap is used. Contraindications name the earlier stages (1 to 3) of each lower-limb area, so hopping is held back until the return-to-running-and-jumping stage; irritability is listed too (the schema does not say whether the two combine as and or or, so the app should treat either as a skip). Review."
+    }
+  },
+  {
+    "id": "test-six-meter-timed-hop",
+    "name": "Six-metre timed hop",
+    "category": "capacity",
+    "bodyArea": "knee",
+    "sides": "both-sides-compare",
+    "steps": [
+      "Only do this test if the app says your injury stage allows jumping and landing. Warm up first.",
+      "Mark a start line and a finish line six metres apart on a flat, non-slip floor. Stand on one leg behind the start line.",
+      "Hop as fast as you can on one leg to cross the finish line. Someone else, or the phone on a stand, starts and stops the timer: the time runs from your first hop to the moment your foot crosses the line.",
+      "Do the hop twice per leg and keep the faster time, with a short rest between each. Uninjured leg first.",
+      "Enter the time in seconds."
+    ],
+    "safetyNotes": [
+      "Uninjured leg first. Stop the whole test for pain above your stop level, giving way, or a bad landing.",
+      "Skipped for any injured lower-limb area that is still irritable, and until your stage unlocks jumping.",
+      "Use grip shoes on a non-slip floor with free space past the finish line to slow down.",
+      "A shorter time is better, so the side gap is the injured leg being slower."
+    ],
+    "kit": [],
+    "demoMediaId": "illus-test-six-meter-timed-hop",
+    "methods": [
+      {
+        "methodId": "method-timer",
+        "holdSeconds": 30
+      },
+      {
+        "methodId": "method-self-rating"
+      }
+    ],
+    "contraindications": [
+      {
+        "bodyArea": "knee",
+        "irritability": [
+          "moderate",
+          "high"
+        ],
+        "stageIds": [
+          "rehab-knee-1",
+          "rehab-knee-2",
+          "rehab-knee-3",
+          "rehab-patellar-tendinopathy-1",
+          "rehab-patellar-tendinopathy-2",
+          "rehab-patellar-tendinopathy-3",
+          "rehab-patellofemoral-pain-1",
+          "rehab-patellofemoral-pain-2",
+          "rehab-patellofemoral-pain-3"
+        ]
+      },
+      {
+        "bodyArea": "ankle",
+        "irritability": [
+          "moderate",
+          "high"
+        ],
+        "stageIds": [
+          "rehab-ankle-1",
+          "rehab-ankle-2",
+          "rehab-ankle-3",
+          "rehab-ankle-sprain-1",
+          "rehab-ankle-sprain-2",
+          "rehab-ankle-sprain-3"
+        ]
+      },
+      {
+        "bodyArea": "achilles",
+        "irritability": [
+          "moderate",
+          "high"
+        ],
+        "stageIds": [
+          "rehab-achilles-1",
+          "rehab-achilles-2",
+          "rehab-achilles-3",
+          "rehab-achilles-tendinopathy-1",
+          "rehab-achilles-tendinopathy-2",
+          "rehab-achilles-tendinopathy-3"
+        ]
+      },
+      {
+        "bodyArea": "calf",
+        "irritability": [
+          "moderate",
+          "high"
+        ],
+        "stageIds": [
+          "rehab-calf-1",
+          "rehab-calf-2",
+          "rehab-calf-3"
+        ]
+      },
+      {
+        "bodyArea": "foot",
+        "irritability": [
+          "moderate",
+          "high"
+        ],
+        "stageIds": [
+          "rehab-foot-1",
+          "rehab-foot-2",
+          "rehab-foot-3"
+        ]
+      },
+      {
+        "bodyArea": "hamstring",
+        "irritability": [
+          "moderate",
+          "high"
+        ],
+        "stageIds": [
+          "rehab-hamstring-1",
+          "rehab-hamstring-2",
+          "rehab-hamstring-3",
+          "rehab-hamstring-strain-1",
+          "rehab-hamstring-strain-2",
+          "rehab-hamstring-strain-3"
+        ]
+      },
+      {
+        "bodyArea": "hip",
+        "irritability": [
+          "moderate",
+          "high"
+        ],
+        "stageIds": [
+          "rehab-hip-1",
+          "rehab-hip-2",
+          "rehab-hip-3"
+        ]
+      },
+      {
+        "bodyArea": "groin",
+        "irritability": [
+          "moderate",
+          "high"
+        ],
+        "stageIds": [
+          "rehab-groin-1",
+          "rehab-groin-2",
+          "rehab-groin-3"
+        ]
+      },
+      {
+        "bodyArea": "lower_back",
+        "irritability": [
+          "high"
+        ]
+      }
+    ],
+    "order": {
+      "stage": "provoking",
+      "uninjuredSideFirst": true
+    },
+    "stopAtPain": 3,
+    "inRetest": false,
+    "sourceIds": [
+      "src-reid-2007-hop",
+      "src-grindem-2016-rts",
+      "src-gustavsson-2006-hop"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: The sources support the method and the ten percent side gap; there is no healthy time reference, so only the side gap is used. A shorter time is better, which the schema cannot say (no direction on reference values). Review."
+    }
+  },
+  {
+    "id": "test-walk-six-minute",
+    "name": "Six-minute walk",
+    "category": "capacity",
+    "sides": "not-sided",
+    "steps": [
+      "Choose a flat, straight path where you can walk back and forth without obstacles; indoors on a long corridor or a quiet footpath is fine.",
+      "Warm up with a minute of easy walking. Then start the timer and walk at a brisk, steady pace that you could keep up while talking in short sentences.",
+      "You may slow down or stop to rest if you need to; the timer keeps running. Stop the test if you hit a stop reason.",
+      "At the end rate how hard it felt on a zero to ten scale, and mention any pain and where.",
+      "The app records the time you walked before stopping (the full six minutes if you finish) and your rating."
+    ],
+    "safetyNotes": [
+      "Stop at once for chest pain, severe breathlessness, leg cramps, feeling faint or unsteady, a cold sweat, or looking very pale. These are standard reasons to end a walk test.",
+      "If you have any heart, lung or chest warning sign from the screening questions, do not do this test; the app should have stopped you earlier.",
+      "For a lower-limb injury, stop when pain reaches your stop level.",
+      "Use it as a check before returning to running: finishing the full time without pain or heavy effort is the sign you are ready to try easy running intervals."
+    ],
+    "kit": [],
+    "demoMediaId": "illus-test-walk-six-minute",
+    "methods": [
+      {
+        "methodId": "method-timer",
+        "holdSeconds": 360
+      },
+      {
+        "methodId": "method-self-rating"
+      }
+    ],
+    "contraindications": [
+      {
+        "bodyArea": "knee",
+        "irritability": [
+          "high"
+        ]
+      },
+      {
+        "bodyArea": "ankle",
+        "irritability": [
+          "high"
+        ]
+      },
+      {
+        "bodyArea": "achilles",
+        "irritability": [
+          "high"
+        ]
+      },
+      {
+        "bodyArea": "calf",
+        "irritability": [
+          "high"
+        ]
+      },
+      {
+        "bodyArea": "foot",
+        "irritability": [
+          "high"
+        ]
+      },
+      {
+        "bodyArea": "hip",
+        "irritability": [
+          "high"
+        ]
+      },
+      {
+        "bodyArea": "hamstring",
+        "irritability": [
+          "high"
+        ]
+      },
+      {
+        "bodyArea": "groin",
+        "irritability": [
+          "high"
+        ]
+      }
+    ],
+    "order": {
+      "stage": "loaded",
+      "uninjuredSideFirst": false
+    },
+    "stopAtPain": 4,
+    "inRetest": false,
+    "sourceIds": [
+      "src-ats-2002-6mwt",
+      "src-casanova-2011-6mwd"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: Walk distance cannot be stored (no metres unit among measurements), so the measure is the time walked, up to the full six minutes, with a self rating. Gate for return to running is a convention. Stop reasons are paraphrased from the guideline; reviewer to confirm. Review."
+    }
+  }
+]

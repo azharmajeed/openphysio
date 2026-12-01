@@ -52,6 +52,7 @@ export const magicNumberFolders = [
   "packages/core/src/compose/**/*.ts",
   "packages/core/src/plan/**/*.ts",
   "packages/core/src/safety/**/*.ts",
+  "packages/core/src/pose/**/*.ts",
 ];
 export const magicNumberIgnores = ["**/*.test.ts", "**/fixtures.ts"];
 const NAMED_NUMBER = "VariableDeclarator > Literal[raw=/^(?![01]$)[0-9]/]";

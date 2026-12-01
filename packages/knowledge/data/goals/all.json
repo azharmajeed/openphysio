@@ -259,6 +259,10 @@
       "proteinGramsPerKg": {
         "min": 1.4,
         "max": 2
+      },
+      "weightChangePercentPerWeek": {
+        "min": 0.25,
+        "max": 0.5
       }
     },
     "sourceIds": [
@@ -269,7 +273,7 @@
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "Need weights are a coaching choice (grade C). The surplus size is a grade C source; protein is grade A. The old weekly weight-change band has no field in Goal.nutrition (see PR)."
+      "notes": "Need weights are a coaching choice (grade C). The surplus size is a grade C source; protein is grade A. Weekly weight-change band 0.25 to 0.5 % is the old catalogue value, grade C."
     }
   },
   {
@@ -465,6 +469,10 @@
       "proteinGramsPerKg": {
         "min": 1.4,
         "max": 2
+      },
+      "weightChangePercentPerWeek": {
+        "min": -1,
+        "max": -0.5
       }
     },
     "sourceIds": [
@@ -475,7 +483,7 @@
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "Product choice: the deficit is set gentler than the ACSM position stand so strength work stays productive (grade C). Energy band is negative; nutrition code must read it as a loss."
+      "notes": "Product choice: the deficit is set gentler than the ACSM position stand so strength work stays productive (grade C). Energy band is negative; nutrition code must read it as a loss. Weekly weight-change band is 0.5 to 1 % loss, grade C: new in K20b, picked to fit the 10 to 20 % deficit (K24 had no field for it). For Azhar to review."
     }
   }
 ]

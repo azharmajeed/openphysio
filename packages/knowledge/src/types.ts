@@ -184,6 +184,7 @@ export const INJURY_TYPES = [
   "low-back-pain",
   "hamstring-strain",
   "rotator-cuff-shoulder-pain",
+  "lateral-elbow-tendinopathy",
 ] as const;
 export type InjuryType = (typeof INJURY_TYPES)[number];
 export const IRRITABILITY = ["low", "moderate", "high"] as const;
@@ -243,6 +244,8 @@ export type Goal = Cited & {
     /** Energy balance against maintenance, in percent (positive is a surplus). */
     energyBalance?: Range;
     proteinGramsPerKg?: Range;
+    /** Target body-weight change per week, in percent of body weight (positive is gain, negative is loss). */
+    weightChangePercentPerWeek?: Range;
   };
 };
 
@@ -275,15 +278,51 @@ export type ProgressionRule = Cited & {
 };
 
 export const SESSION_ORDER_STAGES = ["rehab", "power", "strength", "accessory", "conditioning", "mobility"] as const;
-export type SessionRule = Cited & {
-  scope: Scope;
-  warmup?: { minutes: Range; exerciseIds: string[] };
-  /** Earlier first. */
-  order: (typeof SESSION_ORDER_STAGES)[number][];
-  restBetweenHardSessions: Amount;
-  maxSessionsPerDay: number;
-  maxHardSessionsPerDay: number;
+export const SESSION_RULE_KINDS = ["session", "priority", "periodisation", "light-session"] as const;
+export const PHASE_FOCUSES = ["build", "deload"] as const;
+/** One week of a training block. */
+export type BlockPhase = {
+  name: string;
+  /** Position in the block, 1-based. */
+  week: number;
+  focus: (typeof PHASE_FOCUSES)[number];
+  /** Share of the full weekly dose planned in this week, 0 to 1 (the ramp). */
+  doseFraction: number;
 };
+/** Chosen by `kind`; `select` them with `{ kind }`. */
+export type SessionRule = Cited & { scope: Scope } & (
+    | {
+        /** Building one session and the days around it. */
+        kind: "session";
+        warmup?: { minutes: Range; exerciseIds: string[] };
+        /** Earlier first. */
+        order: (typeof SESSION_ORDER_STAGES)[number][];
+        restBetweenHardSessions: Amount;
+        maxSessionsPerDay: number;
+        maxHardSessionsPerDay: number;
+      }
+    | {
+        /** How a goal's rank position (first = 1) becomes a weight (TP-005 5.3). */
+        kind: "priority";
+        /** Weight for rank 1, 2, ... in order, 0 to 1, not rising. */
+        rankWeights: number[];
+        /** Weight for every rank past the list. */
+        beyondWeight: number;
+      }
+    | {
+        /** The shape of a training block, with the dose ramp. One phase per week. */
+        kind: "periodisation";
+        blockWeeks: number;
+        phases: BlockPhase[];
+        /** Week of the block that carries the short re-test (aligns with RetestRule cadence). */
+        retestWeek: number;
+      }
+    | {
+        /** A light session's dose as a share of a full session's, 0 to 1. */
+        kind: "light-session";
+        doseFraction: number;
+      }
+  );
 
 export const LOAD_METRICS = ["run-distance", "foot-contacts", "hard-sets", "hard-sessions", "rest-days"] as const;
 export type LoadMetric = (typeof LOAD_METRICS)[number];
@@ -300,12 +339,27 @@ export type LoadLimit = Cited & {
   metric: LoadMetric;
   /** Hard weekly ceiling, if any. */
   weeklyMax?: Amount;
+  /** Weekly floor (for example rest days that must be kept). */
+  weeklyMin?: Amount;
   /** Starting value with no history. */
   starter?: Amount;
   /** Spike guard: this week may not exceed maxRatio times the recent maximum over windowDays. */
   spike?: { maxRatio: number; windowDays: number };
   /** Deload: in week `week` of each block of `blockWeeks`, load is multiplied by `factor`. */
   deload?: { blockWeeks: number; week: number; factor: number };
+  /** Run distance only: the pace assumed to turn planned run minutes into distance for these checks. */
+  assumedPace?: { minutesPerKilometer: number };
+};
+
+/** Nutrition arithmetic shared by every goal. Per-goal bands live on `Goal.nutrition`. */
+export type NutritionRule = Cited & {
+  scope: Scope;
+  /** Energy change when the 2-week weight trend is outside the goal's band, in kcal per day. */
+  trendAdjustKcal: number;
+  /** Protein per meal, g per kg of body weight. */
+  proteinPerMealGramsPerKg: number;
+  /** Maintain goal: weekly weight change inside plus or minus this counts as steady, in percent of body weight. */
+  maintainTolerancePercentPerWeek: number;
 };
 
 export type RehabInclude = {
@@ -487,6 +541,12 @@ export type SuggestionRule = Cited & {
     | { kind: "starter"; exerciseIds: string[] };
 };
 
+/**
+ * Words that negate a red-flag symptom ("no chest pain"), shared by every red-flag phrase. A language list, not a
+ * health claim, so it carries no source. Several lists may exist; all apply.
+ */
+export type NegationList = { id: string; words: string[]; review: Review };
+
 /** A coaching note: prose with source ids (moved from packages/catalog/knowledge). Prose may carry numbers. */
 export type Note = { id: string; topic: string; sourceIds: string[]; grade: Grade; body: string; review: Review };
 
@@ -505,9 +565,11 @@ export type KnowledgeData = {
   progressionRules: ProgressionRule[];
   sessionRules: SessionRule[];
   loadLimits: LoadLimit[];
+  nutritionRules: NutritionRule[];
   rehabStages: RehabStage[];
   painModels: PainModel[];
   screeningItems: ScreeningItem[];
+  negationLists: NegationList[];
   assessmentTests: AssessmentTest[];
   measurementMethods: MeasurementMethod[];
   referenceValues: ReferenceValue[];

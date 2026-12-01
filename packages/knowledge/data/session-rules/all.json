@@ -1,6 +1,7 @@
 [
   {
     "id": "session-rule-general",
+    "kind": "session",
     "scope": {},
     "order": [
       "power",
@@ -28,6 +29,7 @@
   },
   {
     "id": "session-rule-injured",
+    "kind": "session",
     "scope": {
       "injured": true
     },
@@ -54,6 +56,80 @@
     "review": {
       "state": "draft",
       "notes": "Grade C. Rehab work goes first while an injury is active (TP-005 5.3); other limits match the general rule."
+    }
+  },
+  {
+    "id": "session-rule-priority",
+    "kind": "priority",
+    "scope": {},
+    "rankWeights": [
+      1,
+      0.6,
+      0.35
+    ],
+    "beyondWeight": 0.2,
+    "sourceIds": [
+      "src-ioc-load-2016"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Grade C convention, new in K20b: the old code had no rank-to-weight rule (goal templates carried fixed priority numbers 0 to 2). Rank 1 counts fully, then 0.6, 0.35, and 0.2 for any further goal, so the first goal wins a crowded week but later ones still get a place. Product choice for Azhar to review."
+    }
+  },
+  {
+    "id": "session-rule-periodisation",
+    "kind": "periodisation",
+    "scope": {},
+    "blockWeeks": 4,
+    "phases": [
+      {
+        "name": "Build 1",
+        "week": 1,
+        "focus": "build",
+        "doseFraction": 0.2
+      },
+      {
+        "name": "Build 2",
+        "week": 2,
+        "focus": "build",
+        "doseFraction": 0.5
+      },
+      {
+        "name": "Build 3",
+        "week": 3,
+        "focus": "build",
+        "doseFraction": 0.8
+      },
+      {
+        "name": "Deload and re-test",
+        "week": 4,
+        "focus": "deload",
+        "doseFraction": 0.8
+      }
+    ],
+    "retestWeek": 4,
+    "sourceIds": [
+      "src-bell-deload-2022"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Grade C. Dose ramp 0.2, 0.5, 0.8 and a 0.8 deload week are the old generate.ts values (weeks 1 to 4 of a 28-day block). The 0.8 here is the share of the full weekly dose; the 0.65 factor in load-deload applies to load limits (run distance, hard sets). Re-test in week 4 is new: the lighter week keeps testing from adding fatigue, and a 4-week block fits the 4 to 6 week cadence of the re-test rule. Block length matches load-deload."
+    }
+  },
+  {
+    "id": "session-rule-light-session",
+    "kind": "light-session",
+    "scope": {},
+    "doseFraction": 0.3,
+    "sourceIds": [
+      "src-ioc-load-2016"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Grade C convention: old LIGHT_DOSE 0.3. A light session carries 30% of the dose of a full session."
     }
   }
 ]

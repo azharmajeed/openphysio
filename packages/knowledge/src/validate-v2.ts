@@ -25,7 +25,9 @@ import {
   REFERENCE_SEXES,
   SCREENING_KINDS,
   SEE_PHYSIO_PATTERNS,
+  PHASE_FOCUSES,
   SESSION_ORDER_STAGES,
+  SESSION_RULE_KINDS,
   SIDE_HANDLING,
   SUGGESTION_AXES,
   TALK_LEVELS,
@@ -123,6 +125,7 @@ export function validateV2(d: KnowledgeData, ctx: Ctx): string[] {
     progressionRules: d.progressionRules,
     sessionRules: d.sessionRules,
     loadLimits: d.loadLimits,
+    nutritionRules: d.nutritionRules,
     rehabStages: d.rehabStages,
     painModels: d.painModels,
     screeningItems: d.screeningItems,
@@ -145,7 +148,7 @@ export function validateV2(d: KnowledgeData, ctx: Ctx): string[] {
     for (const s of n.sourceIds) bad(src.has(s), `${n.id}: source ${s} unknown`);
     bad(has(GRADES, n.grade), `${n.id}: grade must be A, B or C`);
   }
-  for (const r of [...d.doseGuidelines, ...d.progressionRules, ...d.sessionRules, ...d.loadLimits, ...d.rehabStages, ...d.painModels, ...d.referenceValues, ...d.findingRules, ...d.retestRules, ...d.suggestionRules])
+  for (const r of [...d.doseGuidelines, ...d.progressionRules, ...d.sessionRules, ...d.loadLimits, ...d.nutritionRules, ...d.rehabStages, ...d.painModels, ...d.referenceValues, ...d.findingRules, ...d.retestRules, ...d.suggestionRules])
     checkScope(r.id, r.scope);
 
   for (const g of d.goals) {
@@ -160,6 +163,7 @@ export function validateV2(d: KnowledgeData, ctx: Ctx): string[] {
     all(g.id, "modalities", g.modalities, MODALITIES);
     if (g.nutrition?.energyBalance) range(g.id, "energy balance (percent)", g.nutrition.energyBalance, -50, 50);
     if (g.nutrition?.proteinGramsPerKg) range(g.id, "protein (g per kg)", g.nutrition.proteinGramsPerKg, 0, 5);
+    if (g.nutrition?.weightChangePercentPerWeek) range(g.id, "weight change (percent per week)", g.nutrition.weightChangePercentPerWeek, -5, 5);
   }
 
   const intensity = (id: string, i: KnowledgeData["doseGuidelines"][number]["intensity"]) => {
@@ -202,14 +206,34 @@ export function validateV2(d: KnowledgeData, ctx: Ctx): string[] {
   }
 
   for (const r of d.sessionRules) {
-    bad(r.order.length > 0 && new Set(r.order).size === r.order.length, `${r.id}: order must be non-empty without repeats`);
-    all(r.id, "order", r.order, SESSION_ORDER_STAGES);
-    amount(r.id, "rest between hard sessions", r.restBetweenHardSessions, TIME_UNITS);
-    bad(Number.isInteger(r.maxSessionsPerDay) && r.maxSessionsPerDay >= 1, `${r.id}: maxSessionsPerDay must be a whole number of at least 1`);
-    bad(Number.isInteger(r.maxHardSessionsPerDay) && r.maxHardSessionsPerDay >= 0 && r.maxHardSessionsPerDay <= r.maxSessionsPerDay, `${r.id}: maxHardSessionsPerDay must be from 0 to maxSessionsPerDay`);
-    if (r.warmup) {
-      range(r.id, "warm-up minutes", r.warmup.minutes, 0, 120);
-      for (const e of r.warmup.exerciseIds) bad(ctx.exerciseIds.has(e), `${r.id}: exercise ${e} not in catalogue`);
+    bad(has(SESSION_RULE_KINDS, r.kind), `${r.id}: unknown session rule kind ${r.kind}`);
+    if (r.kind === "session") {
+      bad(r.order.length > 0 && new Set(r.order).size === r.order.length, `${r.id}: order must be non-empty without repeats`);
+      all(r.id, "order", r.order, SESSION_ORDER_STAGES);
+      amount(r.id, "rest between hard sessions", r.restBetweenHardSessions, TIME_UNITS);
+      bad(Number.isInteger(r.maxSessionsPerDay) && r.maxSessionsPerDay >= 1, `${r.id}: maxSessionsPerDay must be a whole number of at least 1`);
+      bad(Number.isInteger(r.maxHardSessionsPerDay) && r.maxHardSessionsPerDay >= 0 && r.maxHardSessionsPerDay <= r.maxSessionsPerDay, `${r.id}: maxHardSessionsPerDay must be from 0 to maxSessionsPerDay`);
+      if (r.warmup) {
+        range(r.id, "warm-up minutes", r.warmup.minutes, 0, 120);
+        for (const e of r.warmup.exerciseIds) bad(ctx.exerciseIds.has(e), `${r.id}: exercise ${e} not in catalogue`);
+      }
+    } else if (r.kind === "priority") {
+      bad(r.rankWeights.length > 0, `${r.id}: needs at least one rank weight`);
+      for (const w of [...r.rankWeights, r.beyondWeight]) within(r.id, "rank weight", w, 0, 1);
+      const ws = [...r.rankWeights, r.beyondWeight];
+      bad(ws.every((w, i) => i === 0 || w <= ws[i - 1]!), `${r.id}: rank weights must not rise with rank`);
+    } else if (r.kind === "periodisation") {
+      bad(Number.isInteger(r.blockWeeks) && r.blockWeeks >= 2, `${r.id}: blockWeeks must be a whole number of at least 2`);
+      bad(r.phases.length === r.blockWeeks && r.phases.every((p, i) => p.week === i + 1), `${r.id}: needs one phase per week, numbered 1 to blockWeeks`);
+      for (const p of r.phases) {
+        nonEmpty(r.id, "phase name", p.name);
+        bad(has(PHASE_FOCUSES, p.focus), `${r.id}: phase ${p.week} focus unknown`);
+        within(r.id, `phase ${p.week} doseFraction`, p.doseFraction, 0, 1);
+      }
+      bad(r.phases.some((p) => p.focus === "deload"), `${r.id}: needs a deload week`);
+      bad(Number.isInteger(r.retestWeek) && r.retestWeek >= 1 && r.retestWeek <= r.blockWeeks, `${r.id}: retestWeek must fall inside the block`);
+    } else if (r.kind === "light-session") {
+      bad(num(r.doseFraction) && r.doseFraction > 0 && r.doseFraction < 1, `${r.id}: doseFraction must be between 0 and 1`);
     }
   }
 
@@ -217,8 +241,14 @@ export function validateV2(d: KnowledgeData, ctx: Ctx): string[] {
     bad(has(LOAD_METRICS, r.metric), `${r.id}: unknown metric ${r.metric}`);
     const units = METRIC_UNITS[r.metric] ?? UNITS;
     if (r.weeklyMax) amount(r.id, "weekly maximum", r.weeklyMax, units);
+    if (r.weeklyMin) amount(r.id, "weekly minimum", r.weeklyMin, units);
     if (r.starter) amount(r.id, "starter", r.starter, units);
-    bad(!!(r.weeklyMax || r.starter || r.spike || r.deload), `${r.id}: needs a weekly maximum, starter, spike guard or deload`);
+    if (r.weeklyMin && r.weeklyMax && r.weeklyMin.unit === r.weeklyMax.unit) bad(r.weeklyMin.max <= r.weeklyMax.min, `${r.id}: weekly minimum must not exceed the weekly maximum`);
+    bad(!!(r.weeklyMax || r.weeklyMin || r.starter || r.spike || r.deload || r.assumedPace), `${r.id}: needs a weekly maximum or minimum, starter, spike guard, deload or pace`);
+    if (r.assumedPace) {
+      bad(r.metric === "run-distance", `${r.id}: assumedPace only applies to run-distance`);
+      bad(num(r.assumedPace.minutesPerKilometer) && r.assumedPace.minutesPerKilometer >= 2 && r.assumedPace.minutesPerKilometer <= 20, `${r.id}: assumedPace must be 2 to 20 minutes per kilometer`);
+    }
     if (r.spike) {
       bad(num(r.spike.maxRatio) && r.spike.maxRatio > 1, `${r.id}: spike maxRatio must be above 1`);
       bad(Number.isInteger(r.spike.windowDays) && r.spike.windowDays >= 1, `${r.id}: spike windowDays must be a whole number of at least 1`);
@@ -229,6 +259,12 @@ export function validateV2(d: KnowledgeData, ctx: Ctx): string[] {
       bad(Number.isInteger(week) && week >= 1 && week <= blockWeeks, `${r.id}: deload week must fall inside the block`);
       bad(num(factor) && factor > 0 && factor < 1, `${r.id}: deload factor must be between 0 and 1`);
     }
+  }
+
+  for (const r of d.nutritionRules) {
+    within(r.id, "trendAdjustKcal", r.trendAdjustKcal, 1, 1000);
+    within(r.id, "proteinPerMealGramsPerKg", r.proteinPerMealGramsPerKg, 0.05, 1);
+    within(r.id, "maintainTolerancePercentPerWeek", r.maintainTolerancePercentPerWeek, 0, 2);
   }
 
   const seenStage = new Set<string>();
@@ -244,6 +280,7 @@ export function validateV2(d: KnowledgeData, ctx: Ctx): string[] {
     prose(r.id, "aim", r.aim);
     bad(r.include.length > 0, `${r.id}: needs at least one include`);
     for (const i of r.include) {
+      bad(!!(i.muscleGroupId || i.pattern || i.loadType), `${r.id}: an include must name a muscle group, pattern or load type, not only a quality`);
       bad(!!(i.quality || i.pattern || i.loadType || i.muscleGroupId), `${r.id}: an include needs a quality, pattern, load type or muscle group`);
       if (i.quality) bad(has(QUALITIES, i.quality), `${r.id}: unknown include quality`);
       if (i.pattern) bad(has(MOVEMENT_PATTERNS, i.pattern), `${r.id}: unknown include pattern`);
@@ -308,6 +345,12 @@ export function validateV2(d: KnowledgeData, ctx: Ctx): string[] {
           bad(false, `${r.id}: phrase pattern ${re} is not a valid regular expression`);
         }
       }
+  }
+
+  dup("negationLists", d.negationLists);
+  for (const r of d.negationLists) {
+    bad(r.words.length > 0 && r.words.every((w) => typeof w === "string" && w.trim() === w && w !== ""), `${r.id}: needs words, none empty or padded`);
+    bad(new Set(r.words).size === r.words.length, `${r.id}: words repeat`);
   }
 
   const camera = (id: string, c: NonNullable<KnowledgeData["assessmentTests"][number]["methods"][number]["camera"]>) => {

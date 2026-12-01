@@ -13,7 +13,7 @@ const URL = "https://openrouter.ai/api/v1/chat/completions";
 type Oa = Record<string, unknown>;
 
 /** Our Anthropic-shaped messages to OpenAI chat format. */
-function toOpenAi(system: string | undefined, messages: Message[]): Oa[] {
+export function toOpenAi(system: string | undefined, messages: Message[]): Oa[] {
   const out: Oa[] = system ? [{ role: "system", content: system }] : [];
   for (const m of messages) {
     if (typeof m.content === "string") {

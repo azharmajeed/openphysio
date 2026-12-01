@@ -72,7 +72,7 @@ test("both checked states publish", () => {
 test("a published record needs its references published", () => {
   const d = withState("source-checked");
   d.sources[0]!.review.state = "rejected";
-  expect(count(publish(d))).toBe(0); // everything cites the one source
+  expect(count({ ...publish(d), negationLists: [] })).toBe(0); // everything cites the one source (negation lists cite none)
 
   const e = withState("source-checked");
   e.claims[0]!.review.state = "draft"; // muscle lists the claim, so it falls too

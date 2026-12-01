@@ -38,6 +38,16 @@ import sourcesEvidence from "../data/sources/evidence.json" with { type: "json" 
 import sourcesSafety from "../data/sources/safety.json" with { type: "json" };
 // K24 planning-rule sources.
 import sourcesRules from "../data/sources/rules.json" with { type: "json" };
+import sourcesDosesUpperTrunk from "../data/sources/doses-upper-trunk.json" with { type: "json" };
+import sourcesDosesLower from "../data/sources/doses-lower.json" with { type: "json" };
+import sourcesRehabTrunkUpper from "../data/sources/rehab-trunk-upper.json" with { type: "json" };
+import sourcesDosesModalities from "../data/sources/doses-modalities.json" with { type: "json" };
+import sourcesRehabLower from "../data/sources/rehab-lower.json" with { type: "json" };
+import sourcesSuggestions from "../data/sources/suggestions.json" with { type: "json" };
+// K29a assessment sources.
+import sourcesAssessmentRom from "../data/sources/assessment-rom.json" with { type: "json" };
+// K29b assessment sources.
+import sourcesAssessmentStrength from "../data/sources/assessment-strength.json" with { type: "json" };
 import musclesLibrary from "../data/muscles/library.json" with { type: "json" };
 import exerciseMusclesLibrary from "../data/exercise-muscles/library.json" with { type: "json" };
 import cuesLibraryLower from "../data/cues/library-lower.json" with { type: "json" };
@@ -63,6 +73,9 @@ import progressionRulesAll from "../data/progression-rules/all.json" with { type
 import sessionRulesAll from "../data/session-rules/all.json" with { type: "json" };
 // load-limits: K24
 import loadLimitsAll from "../data/load-limits/all.json" with { type: "json" };
+// nutrition-rules: K20b
+import negationAll from "../data/negation/all.json" with { type: "json" };
+import nutritionRulesAll from "../data/nutrition-rules/all.json" with { type: "json" };
 // rehab-stages: K25 lower-*, K26 trunk-upper
 import rehabStagesLowerHip from "../data/rehab-stages/lower-hip.json" with { type: "json" };
 import rehabStagesLowerKnee from "../data/rehab-stages/lower-knee.json" with { type: "json" };
@@ -97,7 +110,7 @@ import notesAll from "../data/notes/all.json" with { type: "json" };
 import redFlagsData from "../data/safety/red-flags.json" with { type: "json" };
 
 export const all = {
-  sources: [...sourcesGeneral, ...sourcesAnatomyLower, ...sourcesAnatomyUpper, ...sourcesTechniqueLower, ...sourcesTechniqueUpper, ...sourcesTechniqueTrunk, ...sourcesVideos, ...sourcesLibrary, ...sourcesLibraryLower, ...sourcesLibraryUpper, ...sourcesLibraryTrunk, ...sourcesEvidence, ...sourcesRules, ...sourcesSafety],
+  sources: [...sourcesGeneral, ...sourcesAnatomyLower, ...sourcesAnatomyUpper, ...sourcesTechniqueLower, ...sourcesTechniqueUpper, ...sourcesTechniqueTrunk, ...sourcesVideos, ...sourcesLibrary, ...sourcesLibraryLower, ...sourcesLibraryUpper, ...sourcesLibraryTrunk, ...sourcesEvidence, ...sourcesRules, ...sourcesSafety, ...sourcesDosesLower, ...sourcesDosesUpperTrunk, ...sourcesDosesModalities, ...sourcesRehabLower, ...sourcesAssessmentRom, ...sourcesRehabTrunkUpper, ...sourcesSuggestions, ...sourcesAssessmentStrength],
   muscles: [...musclesHipTrunk, ...musclesLowerLimb, ...musclesUpperLimb, ...musclesNeckShoulder, ...musclesLibrary],
   muscleGroups: [...muscleGroupsAll, ...muscleGroupsLower, ...muscleGroupsUpper],
   exerciseMuscles: [...exerciseMusclesLowerBody, ...exerciseMusclesLibrary],
@@ -110,6 +123,8 @@ export const all = {
   progressionRules: [...progressionRulesAll],
   sessionRules: [...sessionRulesAll],
   loadLimits: [...loadLimitsAll],
+  nutritionRules: [...nutritionRulesAll],
+  negationLists: [...negationAll],
   rehabStages: [...rehabStagesLowerHip, ...rehabStagesLowerKnee, ...rehabStagesLowerAnkle, ...rehabStagesLowerFoot, ...rehabStagesLowerAchilles, ...rehabStagesLowerCalf, ...rehabStagesLowerHamstring, ...rehabStagesLowerGroin, ...rehabStagesTrunkUpper],
   painModels: [...painModelsAll],
   screeningItems: [...safetyScreening],

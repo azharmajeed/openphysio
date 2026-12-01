@@ -1,0 +1,242 @@
+[
+  {
+    "id": "src-lunsford-1995-heel-rise",
+    "type": "study",
+    "citation": "Lunsford BR, Perry J. The standing heel-rise test for ankle plantar flexion: criterion for normal. Phys Ther, 1995.",
+    "doi": "10.1093/ptj/75.8.694",
+    "pmid": "7644573",
+    "year": 1995,
+    "grade": "B",
+    "summary": "In 203 adults aged 20 to 59 without known weakness, single-leg heel rises on a flat floor averaged about 28 with a standard deviation of about 11, with no difference between men and women.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: DOI and PMID checked on PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-hebert-losier-2017-heel-rise",
+    "type": "study",
+    "citation": "Hebert-Losier K, Wessman C, Alricsson M, Svantesson U. Updated reliability and normative values for the standing heel-rise test in healthy adults. Physiotherapy, 2017.",
+    "doi": "10.1016/j.physio.2017.03.002",
+    "pmid": "28886865",
+    "year": 2017,
+    "grade": "B",
+    "summary": "In 566 adults, single-leg heel rises to fatigue on a slight incline were very repeatable between days (limits of agreement about 6 reps); medians were about 24 for men and 21 for women.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: DOI and PMID checked on PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-hebert-losier-2009-calf-raise",
+    "type": "review",
+    "citation": "Hebert-Losier K, Schneiders AG, Newsham-West RJ, Sullivan SJ. Scientific bases and clinical utilisation of the calf-raise test. Phys Ther Sport, 2009.",
+    "doi": "10.1016/j.ptsp.2009.07.001",
+    "pmid": "19897168",
+    "year": 2009,
+    "grade": "C",
+    "summary": "A narrative review: the calf-raise test can look at the calf muscles and the Achilles tendon, but one protocol cannot assess all of them, so the set-up must be fixed and repeated the same way.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: DOI and PMID checked on PubMed; not yet source-checked by Azhar. Narrative review, so records citing it for method are grade C."
+    }
+  },
+  {
+    "id": "src-mcgill-1999-endurance",
+    "type": "study",
+    "citation": "McGill SM, Childs A, Liebenson C. Endurance times for low back stabilization exercises: clinical targets for testing and training from a normal database. Arch Phys Med Rehabil, 1999.",
+    "doi": "10.1016/s0003-9993(99)90087-4",
+    "pmid": "10453772",
+    "year": 1999,
+    "grade": "B",
+    "summary": "In 75 healthy young adults, trunk hold times were very repeatable; balance between the front, back and side trunk muscles matters as much as any single time.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: DOI and PMID checked on PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-evans-2007-trunk-endurance",
+    "type": "study",
+    "citation": "Evans K, Refshauge KM, Adams R. Trunk muscle endurance tests: reliability, and gender differences in athletes. J Sci Med Sport, 2007.",
+    "doi": "10.1016/j.jsams.2006.09.003",
+    "pmid": "17141568",
+    "year": 2007,
+    "grade": "B",
+    "summary": "The side bridge and trunk flexor hold tests were repeatable between and within testers, but the measurement error is large, so only big changes mean something.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: DOI and PMID checked on PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-schellenberg-2007-bridge",
+    "type": "study",
+    "citation": "Schellenberg KL, Lang JM, Chan KM, Burnham RS. A clinical tool for office assessment of lumbar spine stabilization endurance: prone and supine bridge maneuvers. Am J Phys Med Rehabil, 2007.",
+    "doi": "10.1097/PHM.0b013e318032156a",
+    "pmid": "17303961",
+    "year": 2007,
+    "grade": "B",
+    "summary": "In 43 people without back pain the prone bridge held about 73 seconds and the supine bridge about 170; people with chronic back pain held much less. Muscle recording showed each bridge works the intended trunk muscles.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: DOI and PMID checked on PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-strand-2014-plank",
+    "type": "study",
+    "citation": "Strand SL, Hjelm J, Shoepe TC, Fajardo MA. Norms for an isometric muscle endurance test. J Hum Kinet, 2014.",
+    "doi": "10.2478/hukin-2014-0011",
+    "pmid": "25031677",
+    "year": 2014,
+    "grade": "B",
+    "summary": "In 471 college-aged adults, the forearm plank held to failure averaged about 124 seconds for men and about 83 for women, with wide spread.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: DOI and PMID checked on PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-freckleton-2014-slhb",
+    "type": "study",
+    "citation": "Freckleton G, Cook J, Pizzari T. The predictive validity of a single leg bridge test for hamstring injuries in Australian Rules Football Players. Br J Sports Med, 2014.",
+    "doi": "10.1136/bjsports-2013-092356",
+    "pmid": "23918443",
+    "year": 2014,
+    "grade": "B",
+    "summary": "In 482 footballers, a lower single-leg bridge repetition count before the season went with a later hamstring injury on that side, so the test is a fair screen of hamstring endurance.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: DOI and PMID checked on PubMed; not yet source-checked by Azhar. Abstract gives no reference counts, so no band is taken from it."
+    }
+  },
+  {
+    "id": "src-yang-2019-pushup",
+    "type": "study",
+    "citation": "Yang J, Christophi CA, Farioli A, et al. Association between push-up exercise capacity and future cardiovascular events among active adult men. JAMA Netw Open, 2019.",
+    "doi": "10.1001/jamanetworkopen.2018.8341",
+    "pmid": "30768197",
+    "year": 2019,
+    "grade": "B",
+    "summary": "In 1104 male firefighters followed for ten years, those able to do more than forty push-ups had far fewer heart events than those who managed fewer than ten.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: DOI and PMID checked on PubMed; not yet source-checked by Azhar. Heart-risk groups in men, not an injury norm: records using it say so."
+    }
+  },
+  {
+    "id": "src-coussens-2024-wall-sit",
+    "type": "study",
+    "citation": "Coussens M, Lapauw B, De Wandele I, et al. Impaired muscle parameters in adults with mild to severe types of osteogenesis imperfecta: a cross-sectional study. J Bone Miner Res, 2024.",
+    "doi": "10.1093/jbmr/zjae003",
+    "pmid": "38477793",
+    "year": 2024,
+    "grade": "C",
+    "summary": "A study of adults with a bone condition and healthy controls that used a timed wall sit as one of its leg muscle endurance measures.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: DOI and PMID checked on PubMed; not yet source-checked by Azhar. Cited only to show the timed wall sit is used as a leg endurance measure; it gives no healthy reference band we rely on. Grade C."
+    }
+  },
+  {
+    "id": "src-gustavsson-2006-hop",
+    "type": "study",
+    "citation": "Gustavsson A, Neeter C, Thomee P, et al. A test battery for evaluating hop performance in patients with an ACL injury and patients who have undergone ACL reconstruction. Knee Surg Sports Traumatol Arthrosc, 2006.",
+    "doi": "10.1007/s00167-006-0045-6",
+    "pmid": "16525796",
+    "year": 2006,
+    "grade": "B",
+    "summary": "Most healthy people differ by less than ten percent between legs on single hop tests, while many people with an ACL injury do not; hop tests were repeatable.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: DOI and PMID checked on PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-reid-2007-hop",
+    "type": "study",
+    "citation": "Reid A, Birmingham TB, Stratford PW, Alcock GK, Giffin JR. Hop testing provides a reliable and valid outcome measure during rehabilitation after anterior cruciate ligament reconstruction. Phys Ther, 2007.",
+    "doi": "10.2522/ptj.20060143",
+    "pmid": "17311886",
+    "year": 2007,
+    "grade": "B",
+    "summary": "Single, timed, triple and crossover hop tests were repeatable during rehab; real change in the side-to-side comparison needed roughly seven to thirteen percent. People were re-tested six weeks after the earlier tests.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: DOI and PMID checked on PubMed; not yet source-checked by Azhar. Used for the re-test spacing as well as the hop error."
+    }
+  },
+  {
+    "id": "src-grindem-2016-rts",
+    "type": "study",
+    "citation": "Grindem H, Snyder-Mackler L, Moksnes H, Engebretsen L, Risberg MA. Simple decision rules can reduce reinjury risk by 84% after ACL reconstruction: the Delaware-Oslo ACL cohort study. Br J Sports Med, 2016.",
+    "doi": "10.1136/bjsports-2016-096031",
+    "pmid": "27162233",
+    "year": 2016,
+    "grade": "B",
+    "summary": "People who passed return-to-sport tests (strength and hop scores above ninety percent of the other leg) reinjured far less than those who did not.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: DOI and PMID checked on PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-noyes-1991-hop",
+    "type": "study",
+    "citation": "Noyes FR, Barber SD, Mangine RE. Abnormal lower limb symmetry determined by function hop tests after anterior cruciate ligament rupture. Am J Sports Med, 1991.",
+    "doi": "10.1177/036354659101900518",
+    "pmid": "1962720",
+    "year": 1991,
+    "grade": "B",
+    "summary": "Hop tests rarely flag a healthy leg as abnormal, so a clear gap between legs is meaningful, but a normal score does not rule out a problem.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: DOI and PMID checked on PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-ats-2002-6mwt",
+    "type": "guideline",
+    "citation": "ATS Committee on Proficiency Standards for Clinical Pulmonary Function Laboratories. ATS statement: guidelines for the six-minute walk test. Am J Respir Crit Care Med, 2002.",
+    "doi": "10.1164/ajrccm.166.1.at1102",
+    "pmid": "12091180",
+    "year": 2002,
+    "grade": "A",
+    "summary": "The standard way to run a six-minute walk, including the reasons to stop the test early.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: DOI and PMID checked on PubMed; not yet source-checked by Azhar. No abstract in PubMed; the stop reasons are paraphrased from the statement, reviewer to confirm in full text."
+    }
+  },
+  {
+    "id": "src-casanova-2011-6mwd",
+    "type": "study",
+    "citation": "Casanova C, Celli BR, Barria P, et al. The 6-min walk distance in healthy subjects: reference standards from seven countries. Eur Respir J, 2011.",
+    "doi": "10.1183/09031936.00194909",
+    "pmid": "20525717",
+    "year": 2011,
+    "grade": "B",
+    "summary": "In 444 healthy adults aged 40 to 80, the six-minute walk averaged about 571 metres with a spread of about 90, falling with age.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: DOI and PMID checked on PubMed; not yet source-checked by Azhar. Distance cannot be stored (no metres unit in measurements), so only the full six minutes is used as a band."
+    }
+  }
+]

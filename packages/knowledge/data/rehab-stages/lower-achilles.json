@@ -1,1 +1,524 @@
-[]
+[
+  {
+    "id": "rehab-achilles-1",
+    "scope": {
+      "bodyArea": "achilles"
+    },
+    "order": 1,
+    "name": "Settle and keep moving",
+    "aim": "Let a sore Achilles settle by cutting back running, jumping and stretching, keeping everyday walking going.",
+    "include": [
+      {
+        "quality": "tissue-capacity",
+        "loadType": "isometric",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-tissue-capacity"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "muscular-endurance",
+        "pattern": "isolation",
+        "muscleGroupId": "tibialis",
+        "doseGuidelineIds": [
+          "dose-tibialis-muscular-endurance"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric",
+        "stretch"
+      ],
+      "impacts": [
+        "moderate",
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 3
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-ardern-2016-rts",
+      "src-martin-2018-achilles-cpg",
+      "src-silbernagel-2007-pain-monitoring"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline, and general stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-achilles-2",
+    "scope": {
+      "bodyArea": "achilles"
+    },
+    "order": 2,
+    "name": "Restore movement and basic strength",
+    "aim": "Start slow, controlled calf loading within the pain limits, with running and jumping still left out.",
+    "include": [
+      {
+        "quality": "tissue-capacity",
+        "loadType": "dynamic",
+        "pattern": "isolation",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-tissue-capacity"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "tissue-capacity",
+        "loadType": "isometric",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-tissue-capacity"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric",
+        "stretch"
+      ],
+      "impacts": [
+        "moderate",
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-ardern-2016-rts",
+      "src-martin-2018-achilles-cpg",
+      "src-silbernagel-2007-pain-monitoring"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline, and general stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-achilles-3",
+    "scope": {
+      "bodyArea": "achilles"
+    },
+    "order": 3,
+    "name": "Build capacity",
+    "aim": "Build calf strength with heavier, slow loading, adding running only when the stage criteria are met.",
+    "include": [
+      {
+        "quality": "strength",
+        "loadType": "dynamic",
+        "pattern": "isolation",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "squat",
+        "muscleGroupId": "quads",
+        "doseGuidelineIds": [
+          "dose-quads-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "moderate",
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 28
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-ardern-2016-rts",
+      "src-martin-2018-achilles-cpg",
+      "src-silbernagel-2007-pain-monitoring"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline, and general stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-achilles-4",
+    "scope": {
+      "bodyArea": "achilles"
+    },
+    "order": 4,
+    "name": "Return to normal activity",
+    "aim": "Return to running and normal training with calf loading kept in the week.",
+    "include": [
+      {
+        "quality": "strength",
+        "loadType": "dynamic",
+        "pattern": "isolation",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "squat",
+        "muscleGroupId": "quads",
+        "doseGuidelineIds": [
+          "dose-quads-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 2,
+      "afterMax": 2
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 1
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-ardern-2016-rts",
+      "src-martin-2018-achilles-cpg",
+      "src-silbernagel-2007-pain-monitoring"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline, and general stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-achilles-tendinopathy-1",
+    "scope": {
+      "bodyArea": "achilles",
+      "injuryType": "achilles-tendinopathy"
+    },
+    "order": 1,
+    "name": "Calm the tendon",
+    "aim": "Reduce the load that irritates the tendon, especially running, jumping and stretching, keeping everyday walking going.",
+    "include": [
+      {
+        "quality": "tissue-capacity",
+        "loadType": "isometric",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-tissue-capacity"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "muscular-endurance",
+        "pattern": "isolation",
+        "muscleGroupId": "tibialis",
+        "doseGuidelineIds": [
+          "dose-tibialis-muscular-endurance"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric",
+        "stretch"
+      ],
+      "impacts": [
+        "moderate",
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 7
+      }
+    ],
+    "sourceIds": [
+      "src-martin-2018-achilles-cpg",
+      "src-silbernagel-2007-pain-monitoring",
+      "src-beyer-2015-hsr"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the sources do not fix this stage's content or numbers; ceilings and days are our own cautious choices. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-achilles-tendinopathy-2",
+    "scope": {
+      "bodyArea": "achilles",
+      "injuryType": "achilles-tendinopathy"
+    },
+    "order": 2,
+    "name": "Slow, controlled calf loading",
+    "aim": "Build tendon capacity with slow calf loading, kept within the pain limits and settled by the next morning.",
+    "include": [
+      {
+        "quality": "tissue-capacity",
+        "loadType": "dynamic",
+        "pattern": "isolation",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-tissue-capacity"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "tissue-capacity",
+        "loadType": "isometric",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-tissue-capacity"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric",
+        "stretch"
+      ],
+      "impacts": [
+        "moderate",
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 4,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 21
+      }
+    ],
+    "sourceIds": [
+      "src-martin-2018-achilles-cpg",
+      "src-silbernagel-2007-pain-monitoring",
+      "src-beyer-2015-hsr"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "What this stage includes and excludes follows the cited sources (grade B). The pain ceilings and minimum days are our convention (grade C), set more cautiously than the sources. Not yet source-checked by Azhar. Stretching stays excluded because it is not part of the supported loading and can irritate some presentations."
+    }
+  },
+  {
+    "id": "rehab-achilles-tendinopathy-3",
+    "scope": {
+      "bodyArea": "achilles",
+      "injuryType": "achilles-tendinopathy"
+    },
+    "order": 3,
+    "name": "Heavier calf strength",
+    "aim": "Raise calf loading to heavy, slow work and add thigh strength, with running and jumping still left out.",
+    "include": [
+      {
+        "quality": "strength",
+        "loadType": "dynamic",
+        "pattern": "isolation",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "squat",
+        "muscleGroupId": "quads",
+        "doseGuidelineIds": [
+          "dose-quads-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "moderate",
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 4,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 42
+      }
+    ],
+    "sourceIds": [
+      "src-martin-2018-achilles-cpg",
+      "src-silbernagel-2007-pain-monitoring",
+      "src-beyer-2015-hsr"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "What this stage includes and excludes follows the cited sources (grade B). The pain ceilings and minimum days are our convention (grade C), set more cautiously than the sources. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-achilles-tendinopathy-4",
+    "scope": {
+      "bodyArea": "achilles",
+      "injuryType": "achilles-tendinopathy"
+    },
+    "order": 4,
+    "name": "Return to running and hopping",
+    "aim": "Bring back running and low-level hopping in stages; high-impact jumping stays out until the stage is cleared.",
+    "include": [
+      {
+        "quality": "strength",
+        "loadType": "dynamic",
+        "pattern": "isolation",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "squat",
+        "muscleGroupId": "quads",
+        "doseGuidelineIds": [
+          "dose-quads-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [],
+      "impacts": [
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 2,
+      "afterMax": 2
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 1
+      },
+      {
+        "kind": "time",
+        "minDays": 28
+      }
+    ],
+    "sourceIds": [
+      "src-martin-2018-achilles-cpg",
+      "src-silbernagel-2007-pain-monitoring",
+      "src-beyer-2015-hsr"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the sources do not fix this stage's content or numbers; ceilings and days are our own cautious choices. Not yet source-checked by Azhar."
+    }
+  }
+]
