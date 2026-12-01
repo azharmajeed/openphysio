@@ -98,6 +98,15 @@ export async function chatValidate(db: BetterSQLite3Database, now: number, chang
   );
 }
 
+/** Dose records are scoped by quality, muscle group and experience (the composer's scope); most specific query first. */
+function doseQueries(db: BetterSQLite3Database, ex: { qualities?: readonly string[]; muscleGroupIds: readonly string[] }, injured: boolean) {
+  const exp = normaliseExperience(db.select().from(profile).all()[0]?.experience);
+  const base = { injured, ...(exp ? { experience: exp } : {}) };
+  return [undefined, ...(ex.qualities ?? [])]
+    .flatMap((q) => [undefined, ...ex.muscleGroupIds].map((g) => ({ ...base, ...(q ? { quality: q } : {}), ...(g ? { muscleGroupId: g } : {}) })))
+    .sort((a, b) => Object.keys(b).length - Object.keys(a).length);
+}
+
 /**
  * Sources for one exercise (R9, AC-2): the dose records its dose came from, and the rehab stage when an active injury
  * touches it. Stage doses come first, as the validator clamps to them.
@@ -121,12 +130,7 @@ function sourcesOf(db: BetterSQLite3Database, exerciseId: string): string[] {
   });
   const byId = new Map(records.validator.doseGuidelines.map((r) => [r.id, r]));
   const preferred = stages.flatMap((s) => s.preferred).map((id) => byId.get(id));
-  // dose records are scoped by quality, muscle group and experience; most specific query first
-  const exp = normaliseExperience(db.select().from(profile).all()[0]?.experience);
-  const base = { injured: injuries.length > 0, ...(exp ? { experience: exp } : {}) };
-  const queries = [undefined, ...(ex.qualities ?? [])]
-    .flatMap((q) => [undefined, ...ex.muscleGroupIds].map((g) => ({ ...base, ...(q ? { quality: q } : {}), ...(g ? { muscleGroupId: g } : {}) })))
-    .sort((a, b) => Object.keys(b).length - Object.keys(a).length);
+  const queries = doseQueries(db, ex, injuries.length > 0);
   const dose = resolveDose(ex, records.validator, queries, preferred);
   return [...new Set([...(dose?.ids ?? []), ...stages.map((s) => s.id)])];
 }
@@ -245,7 +249,7 @@ export async function validateProposal(db: BetterSQLite3Database, input: Record<
     // the new exercise starts inside the dose records' ranges (same unit: the planned amount, clamped)
     const t = facts.find((f) => f.id === target.id)!;
     const injured = db.select().from(injury).where(isNull(injury.deletedAt)).all().some((i) => i.status !== "resolved");
-    const d = resolveDose(t, records.validator, [undefined, ...t.muscleGroupIds].map((g) => ({ injured, ...(g ? { muscleGroupId: g } : {}) })));
+    const d = resolveDose(t, records.validator, doseQueries(db, t, injured));
     if (d) {
       sets = Math.min(d.sets.max, Math.max(d.sets.min, sets));
       amount = old.unit === target.unit ? Math.min(d.amount.max, Math.max(d.amount.min, amount)) : d.amount.min;

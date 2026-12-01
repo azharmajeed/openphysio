@@ -9,6 +9,8 @@
   "scripts": {
     "start": "tsx src/main.ts",
     "dev": "tsx watch src/main.ts",
+    "eval": "tsx eval/recorded.ts",
+    "eval:live": "tsx eval/live.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
