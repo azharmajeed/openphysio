@@ -13,13 +13,12 @@ const week = (status: PlannedSessionRow["status"]) => [row("a", "2026-11-09", st
 const nextWeek = [row("n1", "2026-11-16", "planned", [item("goblet_squat"), item("glute_bridge", 3, ["glutes"])]), row("n2", "2026-11-19", "planned", [item("dumbbell_lunge", 2)])];
 const sets = (id: string, rpe: number | null, n = 3) => Array.from({ length: n }, () => ({ exerciseId: id, rpe, at: NOW - DAY }));
 const hist = (muscle: string, v: number) => ({ runs: [], plyoContacts: [], hardSetsByMuscle: { [muscle]: [{ at: NOW - 3 * DAY, sets: v }] } });
-const settings = { minSets: 2, sleepDays: 3, hrDays: 3, hrBaselineMinDays: 5, recoveryWindowDays: 28, checkinDays: 2 };
 const loadLimits = [
   { id: "l1", scope: {}, metric: "run-distance", spike: { maxRatio: 1.1, windowDays: 30 } },
   { id: "l2", scope: {}, metric: "foot-contacts", spike: { maxRatio: 1.1, windowDays: 30 } },
   { id: "l3", scope: {}, metric: "hard-sets", spike: { maxRatio: 1.1, windowDays: 30 } },
 ] as const;
-const rules = { progression, painModel, loadLimits, settings };
+const rules = { progression, painModel, loadLimits };
 const base: AdaptInput = { block: [...week("done"), ...nextWeek], logs: [], pain: [], recovery: [], exercises: exercises as never, history: { runs: [], plyoContacts: [], hardSetsByMuscle: {} }, now: NOW, rules };
 const run = (o: Partial<AdaptInput> = {}) => adaptNextWeek({ ...base, ...o });
 

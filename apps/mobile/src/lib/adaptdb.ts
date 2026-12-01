@@ -1,5 +1,5 @@
 import { exercises, historyLookup, playRules } from "@openphysio/catalog";
-import { adaptNextWeek, daysLeftInWeek, type AdaptSettings, buildHistory, getSetting, healthDaily, painEntry, plannedSession, setLog, workout, type AdaptResult, type PlannedSessionRow } from "@openphysio/core";
+import { adaptNextWeek, daysLeftInWeek, hardSetMinRpeOf, buildHistory, healthDaily, painEntry, plannedSession, setLog, workout, type AdaptResult, type PlannedSessionRow } from "@openphysio/core";
 import { and, eq, gte, inArray, isNull } from "drizzle-orm";
 import Storage from "expo-sqlite/kv-store";
 import { db } from "../db";
@@ -12,24 +12,9 @@ const CHECKINS_KEY = "play.checkins";
 const HISTORY_DAYS = 60;
 const DAY_MS = 86_400_000;
 
-/** The adaptation tuning settings (D-25), not clinical limits. */
-export async function adaptSettings(): Promise<AdaptSettings> {
-  const get = (k: "minSets" | "sleepDays" | "hrDays" | "hrBaselineMinDays" | "recoveryWindowDays" | "checkinDays") => getSetting(db, `plan.adapt.${k}`);
-  return {
-    minSets: await get("minSets"),
-    sleepDays: await get("sleepDays"),
-    hrDays: await get("hrDays"),
-    hrBaselineMinDays: await get("hrBaselineMinDays"),
-    recoveryWindowDays: await get("recoveryWindowDays"),
-    checkinDays: await get("checkinDays"),
-  };
-}
-
 /** Whether Today should offer the weekly check-in: few days left in the plan week and something to review. */
-export async function reviewDue(r: AdaptResult, today: string): Promise<boolean> {
-  const { checkinDays } = await adaptSettings();
-  return !!r.week && daysLeftInWeek(r.week, today) <= checkinDays && r.changes.length > 0 && reviewedWeek() !== r.week.next.start;
-}
+export const reviewDue = (r: AdaptResult, today: string): boolean =>
+  !!r.week && daysLeftInWeek(r.week, today) <= progression.weeklyReview.offerDaysLeft && r.changes.length > 0 && reviewedWeek() !== r.week.next.start;
 
 /** What next week should change, from this week's logs, pain and recovery. */
 export async function proposeNextWeek(now = Date.now()): Promise<AdaptResult> {
@@ -47,9 +32,9 @@ export async function proposeNextWeek(now = Date.now()): Promise<AdaptResult> {
     pain,
     recovery,
     exercises,
-    history: buildHistory(ws, sets, historyLookup, await getSetting(db, "plan.hardSetMinRpe")),
+    history: buildHistory(ws, sets, historyLookup, hardSetMinRpeOf(loadLimits)),
     now,
-    rules: { progression, painModel, loadLimits, settings: await adaptSettings() },
+    rules: { progression, painModel, loadLimits },
   });
 }
 

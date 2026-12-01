@@ -1,6 +1,7 @@
 import { historyLookup } from "@openphysio/catalog";
+import { loadLimits } from "../lib/adaptrecords";
 import { goals, muscleGroupIds } from "../lib/goals";
-import { buildHistory, getSetting, healthDaily, profile, setLog, weightEntry, workout, type PlanHistory } from "@openphysio/core";
+import { buildHistory, hardSetMinRpeOf, healthDaily, profile, setLog, weightEntry, workout, type PlanHistory } from "@openphysio/core";
 import { localDate } from "@openphysio/integrations";
 import { and, desc, eq, gte, inArray, isNull } from "drizzle-orm";
 import { useFocusEffect } from "expo-router";
@@ -27,7 +28,7 @@ async function load(): Promise<Data | null> {
   const [band] = await db.select().from(healthDaily).where(and(eq(healthDaily.date, localDate(now)), eq(healthDaily.source, "band"), isNull(healthDaily.deletedAt))).limit(1);
   return {
     metrics: metricsFor(goals, p.goals, muscleGroupIds),
-    hist: buildHistory(ws, sets, historyLookup, await getSetting(db, "plan.hardSetMinRpe")),
+    hist: buildHistory(ws, sets, historyLookup, hardSetMinRpeOf(loadLimits)),
     ws,
     nutrition: {
       profile: p,

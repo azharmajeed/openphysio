@@ -1,8 +1,8 @@
 // TP-005 13.2 scenario and property tests for the rule composer, on the real records and the real catalogue.
-import { composeOutline, validate, type ComposeWeekResult } from "@openphysio/core";
+import { applyMorningCheck, composeOutline, composeWeek, validate, type ComposeWeekResult } from "@openphysio/core";
 import { describe, expect, test } from "vitest";
 import { allRecords } from "./index.ts";
-import { ankle, back, compose, composeRecords, context, factsOf, itemsOf, knee, sessionsOf, type Person } from "./compose.fixtures.ts";
+import { MONDAY, ankle, back, compose, composeRecords, context, factsOf, itemsOf, knee, sessionsOf, type Person } from "./compose.fixtures.ts";
 
 const RUN_STRENGTH = ["run_faster_longer", "general_strength"];
 const have = (r: ComposeWeekResult, f: (e: ReturnType<typeof factsOf>) => boolean) => itemsOf(r).some(({ e }) => f(e));
@@ -211,3 +211,27 @@ test("property: 60 random profiles always pass the validator", () => {
     respects(res, p.injuries!);
   }
 }, 120_000);
+
+describe("next-morning answers (AC-22)", () => {
+  const model = allRecords.painModels[0]!;
+  const morning = (painBefore: number, painNow: number) => [applyMorningCheck({ check: { injuryId: ankle.id }, painBefore, painNow, now: 1 }, model).context];
+  const build = (m: ReturnType<typeof morning>) => {
+    const ctx = { ...context({ injuries: [ankle] }), morning: m };
+    return { ctx, r: composeWeek({ weekStart: MONDAY, ctx, goalIds: ["run_faster_longer", "general_strength"], records: composeRecords(), recordVersion: "test" }) };
+  };
+
+  test("after a flare the composed week keeps only protected work on the ankle, and already passes the validator", () => {
+    const { ctx, r } = build(morning(1, 5));
+    expect(r.verdict).not.toBe("blocked");
+    const stage = allRecords.rehabStages.find((x) => x.id === ankle.stageId)!;
+    const protectedIn = stage.include.filter((x) => x.protected);
+    const onAnkle = itemsOf(r).filter(({ e }) => e.loads.includes("ankle"));
+    for (const { e } of onAnkle) expect(protectedIn.some((x) => (!x.pattern || x.pattern === e.pattern) && (!x.loadType || x.loadType === e.loadType) && (!x.muscleGroupId || e.muscleGroupIds.includes(x.muscleGroupId)))).toBe(true);
+    const again = validate(r.proposal, ctx, { ...composeRecords().validator, otherRecordIds: allRecords.goals.map((g) => g.id) }, "auto");
+    expect(again.proposal.changes).toEqual(r.proposal.changes);
+  });
+
+  test("a settled answer plans the same week as no answer", () => {
+    expect(build(morning(2, 1)).r.proposal.changes).toEqual(build([]).r.proposal.changes);
+  });
+});

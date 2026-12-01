@@ -6,12 +6,5 @@
   "theme": "system",
   "ai.drafter": "rules",
   "ai.model.planner": "anthropic/claude-sonnet-5.5",
-  "ai.model.fast": "anthropic/claude-haiku-5.5",
-  "plan.hardSetMinRpe": 7,
-  "plan.adapt.minSets": 2,
-  "plan.adapt.sleepDays": 3,
-  "plan.adapt.hrDays": 3,
-  "plan.adapt.hrBaselineMinDays": 5,
-  "plan.adapt.recoveryWindowDays": 28,
-  "plan.adapt.checkinDays": 2
+  "ai.model.fast": "anthropic/claude-haiku-5.5"
 }

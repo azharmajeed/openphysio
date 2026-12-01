@@ -288,6 +288,53 @@ function once(
       }
     }
 
+  // ---- 3b. Next-morning answers (AC-22): worse holds progress, flare also cuts load and keeps protected work only ----
+  for (const m of (ctx.morning ?? []).filter((x) => x.holdProgress)) {
+    const inj = injured.find((i) => i.id === m.injuryId);
+    if (!inj) continue;
+    const stage = stageOfInjury(inj);
+    const protectedWork = (e: ExerciseFacts) => !!stage?.include.some((inc) => inc.protected && matches(inc, e));
+    const rid = stage?.id ?? `morning:${m.injuryId}`;
+    /** The most of this exercise the current plan already asks for, per set count and amount. */
+    const before = (id: string) => {
+      const items = ctx.plan.flatMap((s) => s.items.filter((x) => x.exerciseId === id));
+      return items.length ? { sets: Math.max(...items.map((x) => x.sets)), amount: Math.max(...items.map((x) => x.amount)) } : undefined;
+    };
+    for (const s of own())
+      for (const i of [...s.items]) {
+        const ex = exOf(i);
+        if (!ex || !ex.loads.includes(inj.bodyArea)) continue;
+        if (m.protectedOnly && !protectedWork(ex)) {
+          raise({
+            recordId: rid,
+            text: `${ex.id} loads ${inj.bodyArea} after a flare; only protected stage work stays.`,
+            kind: "injury",
+            fix: () => {
+              removeItem(s, i);
+              if (s.items.length === 0) dropSession(s);
+              return `Removed ${ex.id}: ${inj.bodyArea} flare, protected work only.`;
+            },
+          });
+          continue;
+        }
+        const prev = before(i.exerciseId);
+        const planned = prev ?? { sets: guidelineFor(ex, i)?.sets.max ?? i.sets, amount: i.amount };
+        const maxSets = Math.max(1, Math.floor(planned.sets * m.loadFactor + FLOAT_EPSILON));
+        const cap = m.loadFactor < 1 ? { sets: maxSets, amount: prev?.amount ?? i.amount } : prev;
+        if (cap && (i.sets > cap.sets || i.amount > cap.amount + FLOAT_EPSILON))
+          raise({
+            recordId: rid,
+            text: `${ex.id} loads ${inj.bodyArea} and the next-morning answer was ${m.outcome}; no more than ${cap.sets} sets of ${cap.amount}.`,
+            kind: "injury",
+            fix: () => {
+              i.sets = Math.min(i.sets, cap.sets);
+              i.amount = Math.min(i.amount, cap.amount);
+              return `Held ${ex.id} at ${i.sets} sets of ${i.amount} (${inj.bodyArea}, ${m.outcome}).`;
+            },
+          });
+      }
+  }
+
   // ---- 7a. Fit: available days ----
   const free = (date: string, extra: (d: string) => boolean = () => true) => {
     const taken = new Set(effective().map((s) => s.date));
@@ -362,6 +409,9 @@ function once(
         });
   }
   // ---- 5. Dose ranges ----
+  // After a flare the pain model's reduced load wins over the dose's lower bound on sets (3b).
+  const reducedByFlare = (ex: ExerciseFacts) =>
+    (ctx.morning ?? []).some((m) => m.holdProgress && m.loadFactor < 1 && injured.some((i) => i.id === m.injuryId && ex.loads.includes(i.bodyArea)));
   const clamp = (v: number, r: RangeLike) => Math.min(r.max, Math.max(r.min, v));
   for (const s of own())
     for (const i of s.items) {
@@ -369,7 +419,7 @@ function once(
       const g = ex && guidelineFor(ex, i);
       if (!ex || !g) continue;
       const fields: [string, number, RangeLike | undefined, (n: number) => void][] = [
-        ["sets", i.sets, g.sets, (n) => (i.sets = n)],
+        ["sets", i.sets, reducedByFlare(ex) ? { ...g.sets, min: Math.min(g.sets.min, 1) } : g.sets, (n) => (i.sets = n)],
         [i.unit, i.amount, amountRange(g.work, i.unit), (n) => (i.amount = n)],
         ["rest seconds", i.restSec, g.restBetweenSets && secondsRange(g.restBetweenSets), (n) => (i.restSec = n)],
       ];
