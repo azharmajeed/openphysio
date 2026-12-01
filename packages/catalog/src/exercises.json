@@ -20,7 +20,8 @@
     "progressionId": "goblet_squat",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "goblet_squat",
@@ -48,7 +49,8 @@
     "progressionId": "back_squat",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "back_squat",
@@ -71,7 +73,8 @@
     "regressionId": "goblet_squat",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "leg_press",
@@ -94,7 +97,8 @@
     "regressionId": "goblet_squat",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "dumbbell_lunge",
@@ -121,7 +125,8 @@
     "regressionId": "split_squat",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "reverse_lunge",
@@ -144,7 +149,8 @@
     "regressionId": "split_squat",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "walking_lunge",
@@ -167,7 +173,8 @@
     "regressionId": "split_squat",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "split_squat",
@@ -194,7 +201,8 @@
     "progressionId": "dumbbell_split_squat",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "dumbbell_split_squat",
@@ -217,7 +225,8 @@
     "regressionId": "split_squat",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "step_up",
@@ -244,7 +253,8 @@
     "regressionId": "glute_bridge",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "romanian_deadlift",
@@ -267,7 +277,8 @@
     "regressionId": "dumbbell_rdl",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "dumbbell_rdl",
@@ -295,7 +306,8 @@
     "progressionId": "romanian_deadlift",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "deadlift",
@@ -318,7 +330,8 @@
     "regressionId": "romanian_deadlift",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "glute_bridge",
@@ -341,7 +354,8 @@
     "progressionId": "single_leg_glute_bridge",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "single_leg_glute_bridge",
@@ -364,7 +378,8 @@
     "regressionId": "glute_bridge",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "hip_thrust",
@@ -387,7 +402,8 @@
     "regressionId": "glute_bridge",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "banded_hip_lift",
@@ -410,7 +426,8 @@
     "regressionId": "glute_bridge",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "seated_leg_curl",
@@ -433,7 +450,8 @@
     "progressionId": "nordic_curl",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "lying_leg_curl",
@@ -455,7 +473,8 @@
     },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "nordic_curl",
@@ -478,7 +497,8 @@
     "regressionId": "lying_leg_curl",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "leg_extension",
@@ -500,7 +520,8 @@
     },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "calf_raise",
@@ -523,7 +544,8 @@
     "progressionId": "dumbbell_calf_raise",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "dumbbell_calf_raise",
@@ -546,7 +568,8 @@
     "regressionId": "calf_raise",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "banded_calf_raise",
@@ -569,7 +592,8 @@
     "regressionId": "calf_raise",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "seated_calf_raise",
@@ -592,7 +616,8 @@
     "regressionId": "calf_raise",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "clam",
@@ -615,7 +640,8 @@
     "progressionId": "lateral_band_walk",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "lateral_band_walk",
@@ -637,7 +663,8 @@
     },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "wall_sit",
@@ -659,7 +686,8 @@
     },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "tissue-capacity", "muscular-endurance"]
   },
   {
     "id": "pushup",
@@ -683,7 +711,8 @@
     "progressionId": "feet_elevated_pushup",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "incline_pushup",
@@ -706,7 +735,8 @@
     "progressionId": "pushup",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "feet_elevated_pushup",
@@ -729,7 +759,8 @@
     "regressionId": "pushup",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "close_grip_pushup",
@@ -752,7 +783,8 @@
     "regressionId": "incline_pushup",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "dumbbell_bench_press",
@@ -775,7 +807,8 @@
     "regressionId": "pushup",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "dumbbell_fly",
@@ -798,7 +831,8 @@
     "regressionId": "dumbbell_bench_press",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "dumbbell_shoulder_press",
@@ -821,7 +855,8 @@
     "regressionId": "band_shoulder_press",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "band_shoulder_press",
@@ -844,7 +879,8 @@
     "progressionId": "dumbbell_shoulder_press",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "dumbbell_lateral_raise",
@@ -867,7 +903,8 @@
     "regressionId": "band_lateral_raise",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "band_lateral_raise",
@@ -890,7 +927,8 @@
     "progressionId": "dumbbell_lateral_raise",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "dumbbell_reverse_fly",
@@ -913,7 +951,8 @@
     "regressionId": "band_pull_apart",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "band_pull_apart",
@@ -940,7 +979,8 @@
     "progressionId": "dumbbell_reverse_fly",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "face_pull",
@@ -963,7 +1003,8 @@
     "regressionId": "band_pull_apart",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "pullup",
@@ -986,7 +1027,8 @@
     "regressionId": "lat_pulldown",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "lat_pulldown",
@@ -1013,7 +1055,8 @@
     "progressionId": "pullup",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "dumbbell_row",
@@ -1035,7 +1078,8 @@
     },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "bent_over_dumbbell_row",
@@ -1058,7 +1102,8 @@
     "regressionId": "dumbbell_row",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "barbell_row",
@@ -1081,7 +1126,8 @@
     "regressionId": "bent_over_dumbbell_row",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "seated_cable_row",
@@ -1108,7 +1154,8 @@
     "regressionId": "band_row",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "band_row",
@@ -1135,7 +1182,8 @@
     "progressionId": "seated_cable_row",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "inverted_row",
@@ -1158,7 +1206,8 @@
     "regressionId": "band_row",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "dumbbell_curl",
@@ -1180,7 +1229,8 @@
     },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "hammer_curl",
@@ -1202,7 +1252,8 @@
     },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "triceps_pushdown",
@@ -1225,7 +1276,8 @@
     "progressionId": "bench_dip",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "triceps_kickback",
@@ -1248,7 +1300,8 @@
     "progressionId": "close_grip_pushup",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "bench_dip",
@@ -1275,7 +1328,8 @@
     "regressionId": "close_grip_pushup",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "dead_bug",
@@ -1297,7 +1351,8 @@
     },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "bird_dog",
@@ -1319,7 +1374,8 @@
     },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "plank",
@@ -1342,7 +1398,8 @@
     "progressionId": "side_plank",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "tissue-capacity", "muscular-endurance"]
   },
   {
     "id": "side_plank",
@@ -1365,7 +1422,8 @@
     "regressionId": "plank",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "tissue-capacity", "muscular-endurance"]
   },
   {
     "id": "hollow_hold",
@@ -1392,7 +1450,8 @@
     "regressionId": "dead_bug",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "tissue-capacity", "muscular-endurance"]
   },
   {
     "id": "superman",
@@ -1414,7 +1473,8 @@
     },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "back_extension",
@@ -1437,7 +1497,8 @@
     "regressionId": "bird_dog",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "reverse_hyper",
@@ -1460,7 +1521,8 @@
     "regressionId": "superman",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "cable_pallof_press",
@@ -1483,7 +1545,8 @@
     "regressionId": "band_pallof_press",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "band_pallof_press",
@@ -1510,7 +1573,8 @@
     "progressionId": "cable_pallof_press",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "mountain_climber",
@@ -1533,7 +1597,8 @@
     "regressionId": "plank",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "hanging_leg_raise",
@@ -1556,7 +1621,8 @@
     "regressionId": "dead_bug",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "cable_crunch",
@@ -1578,7 +1644,8 @@
     },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "crunch",
@@ -1606,7 +1673,8 @@
     "progressionId": "cable_crunch",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "cat_cow",
@@ -1629,7 +1697,8 @@
     "progressionId": "bird_dog",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "farmer_carry",
@@ -1651,7 +1720,8 @@
     },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "tibialis_raise",
@@ -1674,7 +1744,8 @@
     "progressionId": "banded_tibialis_raise",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "banded_tibialis_raise",
@@ -1697,7 +1768,8 @@
     "regressionId": "tibialis_raise",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "backward_walk",
@@ -1720,7 +1792,8 @@
     "progressionId": "step_down",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["mobility"]
   },
   {
     "id": "terminal_knee_extension",
@@ -1743,7 +1816,8 @@
     "progressionId": "spanish_squat",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "spanish_squat",
@@ -1770,7 +1844,8 @@
     "regressionId": "terminal_knee_extension",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "tissue-capacity", "muscular-endurance"]
   },
   {
     "id": "step_down",
@@ -1797,7 +1872,8 @@
     "regressionId": "wall_sit",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "single_leg_balance",
@@ -1820,7 +1896,8 @@
     "progressionId": "step_down",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["mobility"]
   },
   {
     "id": "straight_leg_raise",
@@ -1843,7 +1920,8 @@
     "progressionId": "leg_extension",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "hamstring_stretch",
@@ -1866,7 +1944,8 @@
     "progressionId": "inchworm",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["mobility"]
   },
   {
     "id": "calf_stretch",
@@ -1889,7 +1968,8 @@
     "progressionId": "knee_to_wall",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["mobility"]
   },
   {
     "id": "kneeling_hip_flexor_stretch",
@@ -1912,7 +1992,8 @@
     "progressionId": "worlds_greatest_stretch",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["mobility"]
   },
   {
     "id": "quad_stretch",
@@ -1935,7 +2016,8 @@
     "progressionId": "kneeling_hip_flexor_stretch",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["mobility"]
   },
   {
     "id": "knee_to_wall",
@@ -1957,7 +2039,8 @@
     },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["mobility"]
   },
   {
     "id": "ankle_circles",
@@ -1980,7 +2063,8 @@
     "progressionId": "knee_to_wall",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["mobility"]
   },
   {
     "id": "arm_circles",
@@ -2002,7 +2086,8 @@
     },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["mobility"]
   },
   {
     "id": "leg_swing",
@@ -2024,7 +2109,8 @@
     },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["mobility"]
   },
   {
     "id": "inchworm",
@@ -2046,7 +2132,8 @@
     },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["mobility"]
   },
   {
     "id": "hip_circles",
@@ -2069,7 +2156,8 @@
     "progressionId": "worlds_greatest_stretch",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["mobility"]
   },
   {
     "id": "worlds_greatest_stretch",
@@ -2091,7 +2179,8 @@
     },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["mobility"]
   },
   {
     "id": "high_knees",
@@ -2114,7 +2203,8 @@
     "progressionId": "a_skip",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["mobility"]
   },
   {
     "id": "butt_kicks",
@@ -2136,7 +2226,8 @@
     },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["mobility"]
   },
   {
     "id": "jumping_jack",
@@ -2159,7 +2250,8 @@
     "progressionId": "jump_rope",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["aerobic"]
   },
   {
     "id": "glute_activation_walk",
@@ -2181,7 +2273,8 @@
     },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["mobility"]
   },
   {
     "id": "pogo_hop",
@@ -2205,7 +2298,8 @@
     "progressionId": "single_leg_pogo",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "single_leg_pogo",
@@ -2229,7 +2323,8 @@
     "regressionId": "pogo_hop",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "jump_rope",
@@ -2253,7 +2348,8 @@
     "regressionId": "pogo_hop",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "a_skip",
@@ -2276,7 +2372,8 @@
     "footContactsPerRep": 1,
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "squat_jump",
@@ -2305,7 +2402,8 @@
     "progressionId": "box_jump",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "box_jump",
@@ -2333,7 +2431,8 @@
     "regressionId": "squat_jump",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "broad_jump",
@@ -2361,7 +2460,8 @@
     "regressionId": "squat_jump",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "lateral_bound",
@@ -2385,7 +2485,8 @@
     "regressionId": "squat_jump",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "split_jump",
@@ -2409,7 +2510,8 @@
     "regressionId": "split_squat",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "single_leg_hop",
@@ -2437,7 +2539,8 @@
     "regressionId": "squat_jump",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "depth_drop_landing",
@@ -2465,7 +2568,8 @@
     "regressionId": "step_down",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "skater_hop",
@@ -2489,7 +2593,8 @@
     "regressionId": "lateral_band_walk",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "run_easy",
@@ -2514,7 +2619,8 @@
     "progressionId": "run_long",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["aerobic"]
   },
   {
     "id": "run_recovery",
@@ -2539,7 +2645,8 @@
     "progressionId": "run_easy",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["aerobic"]
   },
   {
     "id": "run_long",
@@ -2568,7 +2675,8 @@
     "regressionId": "run_easy",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["muscular-endurance"]
   },
   {
     "id": "run_strides",
@@ -2597,7 +2705,8 @@
     "regressionId": "run_easy",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["aerobic"]
   },
   {
     "id": "run_fartlek",
@@ -2626,7 +2735,8 @@
     "regressionId": "run_easy",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "run_tempo",
@@ -2655,7 +2765,8 @@
     "regressionId": "run_fartlek",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "run_intervals",
@@ -2684,7 +2795,8 @@
     "regressionId": "run_fartlek",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "run_hills",
@@ -2713,7 +2825,8 @@
     "regressionId": "run_strides",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "swim_easy",
@@ -2741,7 +2854,8 @@
     "progressionId": "swim_endurance",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["aerobic"]
   },
   {
     "id": "swim_drills",
@@ -2768,7 +2882,8 @@
     },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["aerobic"]
   },
   {
     "id": "swim_intervals",
@@ -2792,7 +2907,8 @@
     "regressionId": "swim_easy",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "swim_kick",
@@ -2819,7 +2935,8 @@
     },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["aerobic"]
   },
   {
     "id": "swim_pull",
@@ -2847,7 +2964,8 @@
     "regressionId": "swim_drills",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["aerobic"]
   },
   {
     "id": "swim_endurance",
@@ -2875,7 +2993,8 @@
     "regressionId": "swim_easy",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["aerobic"]
   },
   {
     "id": "swim_mixed",
@@ -2903,7 +3022,8 @@
     "regressionId": "swim_easy",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["aerobic"]
   },
   {
     "id": "stationary_bike_easy",
@@ -2926,7 +3046,8 @@
     },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["aerobic"]
   },
   {
     "id": "stationary_bike_intervals",
@@ -2953,7 +3074,8 @@
     },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "stationary_bike_long",
@@ -2976,7 +3098,8 @@
     },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["muscular-endurance"]
   },
   {
     "id": "elliptical_easy",
@@ -2999,7 +3122,8 @@
     },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["aerobic"]
   },
   {
     "id": "elliptical_intervals",
@@ -3022,7 +3146,8 @@
     },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "elliptical_long",
@@ -3049,7 +3174,8 @@
     },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["muscular-endurance"]
   },
   {
     "id": "rower_easy",
@@ -3072,7 +3198,8 @@
     },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["aerobic"]
   },
   {
     "id": "rower_intervals",
@@ -3099,7 +3226,8 @@
     },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "aqua_jog_easy",
@@ -3126,7 +3254,8 @@
     },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["aerobic"]
   },
   {
     "id": "aqua_jog_intervals",
@@ -3153,7 +3282,8 @@
     },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "aqua_jog_long",
@@ -3176,7 +3306,8 @@
     },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["muscular-endurance"]
   },
   {
     "id": "band_curl",
@@ -3206,7 +3337,8 @@
       "author": "Everkinetic",
       "attribution": "Exercise data: Everkinetic (everkinetic.com), CC BY-SA 4.0",
       "sourcePage": "https://github.com/everkinetic/data/blob/master/dist/md/quick-alternating-biceps-curls-with-band.md"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "concentration_curl",
@@ -3236,7 +3368,8 @@
       "author": "Everkinetic",
       "attribution": "Exercise data: Everkinetic (everkinetic.com), CC BY-SA 4.0",
       "sourcePage": "https://github.com/everkinetic/data/blob/master/dist/md/concentration-curls-with-dumbbell.md"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "chin_up",
@@ -3266,7 +3399,8 @@
       "author": "BFad07",
       "attribution": "Exercise data: BFad07 via wger (wger.de), CC0",
       "sourcePage": "https://wger.de/en/exercise/152/view-base"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "reverse_curl",
@@ -3292,7 +3426,8 @@
       "author": "BFad07",
       "attribution": "Exercise data: BFad07 via wger (wger.de), CC0",
       "sourcePage": "https://wger.de/en/exercise/495/view-base"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "wrist_curl",
@@ -3318,7 +3453,8 @@
       "author": "wakanda90",
       "attribution": "Exercise data: wakanda90 via wger (wger.de), CC BY-SA 4.0",
       "sourcePage": "https://wger.de/en/exercise/1205/view-base"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "wrist_extension",
@@ -3348,7 +3484,8 @@
       "author": "Deflation",
       "attribution": "Exercise data: Deflation via wger (wger.de), CC BY-SA 4.0",
       "sourcePage": "https://wger.de/en/exercise/1881/view-base"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "adductor_squeeze",
@@ -3371,7 +3508,8 @@
     "progressionId": "side_lying_hip_adduction",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "tissue-capacity", "muscular-endurance"]
   },
   {
     "id": "side_lying_hip_adduction",
@@ -3395,7 +3533,8 @@
     "progressionId": "copenhagen_plank",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "standing_hip_adduction",
@@ -3425,7 +3564,8 @@
       "author": "barry",
       "attribution": "Exercise data: barry via wger (wger.de), CC BY-SA 4.0",
       "sourcePage": "https://wger.de/en/exercise/1724/view-base"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "sumo_squat",
@@ -3455,7 +3595,8 @@
       "author": "sophialj",
       "attribution": "Exercise data: sophialj via wger (wger.de), CC BY-SA 4.0",
       "sourcePage": "https://wger.de/en/exercise/632/view-base"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "copenhagen_plank",
@@ -3485,7 +3626,8 @@
       "author": "RiccaBaro",
       "attribution": "Exercise data: RiccaBaro via wger (wger.de), CC BY-SA 4.0",
       "sourcePage": "https://wger.de/en/exercise/1605/view-base"
-    }
+    },
+    "qualities": ["strength", "tissue-capacity", "muscular-endurance"]
   },
   {
     "id": "heel_walk",
@@ -3504,7 +3646,8 @@
     "regressionId": "tibialis_raise",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["mobility"]
   },
   {
     "id": "seated_dorsiflexion",
@@ -3527,6 +3670,7 @@
     "regressionId": "banded_tibialis_raise",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   }
 ]

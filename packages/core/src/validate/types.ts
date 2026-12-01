@@ -13,12 +13,17 @@ export interface DoseRecord {
   sets: RangeLike;
   work: { reps?: RangeLike; time?: AmountLike; contacts?: RangeLike; distance?: AmountLike };
   restBetweenSets?: AmountLike;
+  /** Sessions a week, per muscle group where the scope names one. */
+  sessionsPerWeek?: RangeLike;
+  intensity?: { kind: string; range?: RangeLike; level?: string };
 }
 export interface LoadLimitRecord {
   id: string;
   scope: ScopeLike;
   metric: "run-distance" | "foot-contacts" | "hard-sets" | "hard-sessions" | "rest-days";
   weeklyMax?: AmountLike;
+  /** A weekly floor, for example the rest days a week must keep. */
+  weeklyMin?: AmountLike;
   starter?: AmountLike;
   spike?: { maxRatio: number; windowDays: number };
   deload?: { blockWeeks: number; week: number; factor: number };
@@ -26,7 +31,7 @@ export interface LoadLimitRecord {
 export interface SessionRuleRecord {
   id: string;
   scope: ScopeLike;
-  warmup?: { exerciseIds: string[] };
+  warmup?: { minutes?: RangeLike; exerciseIds: string[] };
   /** Earlier first. */
   order: string[];
   restBetweenHardSessions: AmountLike;
@@ -37,6 +42,7 @@ export interface RehabStageRecord {
   id: string;
   scope: ScopeLike;
   include: {
+    quality?: string;
     pattern?: string;
     loadType?: string;
     muscleGroupId?: string;
@@ -66,8 +72,11 @@ export interface ExerciseFacts {
   loadType: string;
   impact: string;
   muscleGroupIds: readonly string[];
+  /** Training qualities the exercise serves (strength, aerobic...), read by the composer. */
+  qualities?: readonly string[];
+  /** Difficulty 1 to 3, read by the composer to choose among equals. */
+  level?: number;
   unit: "reps" | "seconds" | "meters" | "minutes";
-  rx: { sets: readonly [number, number]; amount: readonly [number, number] };
   footContactsPerRep?: number;
   regressionId?: string;
   /** False for warm-up and mobility-only work. */

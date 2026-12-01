@@ -10,3 +10,5 @@ export const FLOAT_EPSILON = 1e-9;
 export const MS_PER_SECOND = 1000;
 export const PERCENT = 100;
 export const RAD_TO_DEG = 180 / Math.PI;
+/** Targets (muscle groups, areas) a session title names. A display length, not a plan number. */
+export const TITLE_TARGETS = 2;
