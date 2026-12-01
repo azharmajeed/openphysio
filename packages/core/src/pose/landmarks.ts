@@ -1,5 +1,5 @@
 // Pose input types. Typed structurally: @openphysio/knowledge depends on core, so core must not import it. A
-// knowledge `MethodUse["camera"]` is assignable to CameraSpec. Landmark format: MediaPipe PoseLandmarker, 33 landmarks
+// knowledge camera measure merged with its camera ({ ...camera, ...measure }) is assignable to CameraSpec. Landmark format: MediaPipe PoseLandmarker, 33 landmarks
 // per frame (normalised image x, y, z; world x, y, z in metres, origin at the hips; visibility 0 to 1), as the camera
 // plugin (A10) returns them.
 
@@ -28,9 +28,16 @@ export type CameraLandmark =
   | "vertical-up"
   | "horizontal-forward";
 
+/** Body directions a signed angle can be positive toward (the knowledge SIGN_DIRECTIONS). */
+export type SignDirection = "up" | "down" | "forward" | "back" | "outward" | "inward";
+
 export interface CameraSpec {
   view: "side-on" | "front-on";
-  /** Angle at the middle landmark. Reference directions (vertical, horizontal) may stand in for the outer two. */
+  /**
+   * Angle at the middle landmark. Reference directions (vertical, horizontal) may stand in for the outer two.
+   * "vertical-up" is world up. "horizontal-forward" is horizontal, at right angles to the shoulder line, the way the
+   * person faces when upright: lying on the back it points toward the feet, face down toward the head.
+   */
   angle: [CameraLandmark, CameraLandmark, CameraLandmark];
   plane: "sagittal" | "frontal" | "transverse";
   /** Which part of the movement to read. */
@@ -38,6 +45,13 @@ export interface CameraSpec {
   /** 0 to 1. */
   minConfidence: number;
   minHoldSeconds: number;
+  /**
+   * Signed angle: negative when the last landmark's limb points away from this body direction (after projecting onto
+   * the plane), so 0 to 180 becomes -180 to 180. Absent: unsigned. "outward" is away from the midline on the tested side.
+   */
+  signed?: { positiveToward: SignDirection };
+  /** How far inside the image edge landmarks must sit, as a fraction of the image. Used when framingCheck gets no margin. */
+  framingMargin?: number;
 }
 
 export type Reference = "vertical-up" | "horizontal-forward";

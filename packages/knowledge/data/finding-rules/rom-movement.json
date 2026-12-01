@@ -1021,5 +1021,359 @@
       "state": "draft",
       "notes": "K29a: shared wording for a painful test; the pain level that stops each test is on the test record."
     }
+  },
+  {
+    "id": "finding-squat-valgus",
+    "scope": {
+      "testId": "test-bodyweight-squat"
+    },
+    "when": "form-flag",
+    "measureId": "knee-valgus",
+    "label": "Knee drifts inward in the squat",
+    "meaning": "Your knee moves inward as you go down. This often goes with weaker hip muscles on the outside and is a common focus for knee care. The camera is rough, so only a clear drift is flagged.",
+    "implies": [
+      {
+        "quality": "strength",
+        "weight": 0.4,
+        "muscleGroupId": "abductors"
+      },
+      {
+        "quality": "strength",
+        "weight": 0.3,
+        "muscleGroupId": "glutes"
+      }
+    ],
+    "park": [
+      "open-flare",
+      "pain-on-test"
+    ],
+    "sourceIds": [
+      "src-crossley-2011-single-leg-squat",
+      "src-ugalde-2015-single-leg-squat"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K20c: meaning in our own words; plan priorities and weights are a convention, not from a source. The threshold that raises it is on the camera measure."
+    }
+  },
+  {
+    "id": "finding-squat-trunk-lean",
+    "scope": {
+      "testId": "test-bodyweight-squat"
+    },
+    "when": "form-flag",
+    "measureId": "trunk-lean",
+    "label": "Chest tips far forward in the squat",
+    "meaning": "Your chest tips well forward as you go down. Tight ankles or hips, or leg strength that is still catching up, often show up this way.",
+    "implies": [
+      {
+        "quality": "mobility",
+        "weight": 0.3,
+        "bodyArea": "ankle"
+      },
+      {
+        "quality": "strength",
+        "weight": 0.3,
+        "muscleGroupId": "quads"
+      },
+      {
+        "quality": "strength",
+        "weight": 0.2,
+        "muscleGroupId": "lower_back"
+      }
+    ],
+    "park": [
+      "open-flare",
+      "pain-on-test"
+    ],
+    "sourceIds": [
+      "src-macrum-2012-squat-dorsiflexion",
+      "src-yue-2026-blazepose-knee",
+      "src-sabo-2024-vision-goniometry"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K20c: meaning in our own words; plan priorities and weights are a convention, not from a source. The threshold that raises it is on the camera measure."
+    }
+  },
+  {
+    "id": "finding-single-leg-squat-trunk-lean",
+    "scope": {
+      "testId": "test-single-leg-squat"
+    },
+    "when": "form-flag",
+    "measureId": "trunk-lean",
+    "label": "Sways to one side on one leg",
+    "meaning": "Your upper body sways to one side during the movement. Weaker hip and trunk muscles on the stance side often go with this.",
+    "implies": [
+      {
+        "quality": "strength",
+        "weight": 0.3,
+        "muscleGroupId": "abdominals"
+      },
+      {
+        "quality": "strength",
+        "weight": 0.3,
+        "muscleGroupId": "glutes"
+      }
+    ],
+    "park": [
+      "open-flare",
+      "pain-on-test"
+    ],
+    "sourceIds": [
+      "src-yue-2026-blazepose-knee",
+      "src-sabo-2024-vision-goniometry"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K20c: meaning in our own words; plan priorities and weights are a convention, not from a source. The threshold that raises it is on the camera measure."
+    }
+  },
+  {
+    "id": "finding-split-squat-valgus",
+    "scope": {
+      "testId": "test-split-squat"
+    },
+    "when": "form-flag",
+    "measureId": "knee-valgus",
+    "label": "Front knee drifts inward",
+    "meaning": "Your knee moves inward as you go down. This often goes with weaker hip muscles on the outside and is a common focus for knee care. The camera is rough, so only a clear drift is flagged.",
+    "implies": [
+      {
+        "quality": "strength",
+        "weight": 0.4,
+        "muscleGroupId": "abductors"
+      },
+      {
+        "quality": "strength",
+        "weight": 0.3,
+        "muscleGroupId": "glutes"
+      }
+    ],
+    "park": [
+      "open-flare",
+      "pain-on-test"
+    ],
+    "sourceIds": [
+      "src-crossley-2011-single-leg-squat",
+      "src-ugalde-2015-single-leg-squat"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K20c: meaning in our own words; plan priorities and weights are a convention, not from a source. The threshold that raises it is on the camera measure."
+    }
+  },
+  {
+    "id": "finding-split-squat-trunk-lean",
+    "scope": {
+      "testId": "test-split-squat"
+    },
+    "when": "form-flag",
+    "measureId": "trunk-lean",
+    "label": "Chest tips far forward in the split squat",
+    "meaning": "Your chest tips well forward as you go down. Tight ankles or hips, or leg strength that is still catching up, often show up this way.",
+    "implies": [
+      {
+        "quality": "mobility",
+        "weight": 0.3,
+        "bodyArea": "ankle"
+      },
+      {
+        "quality": "strength",
+        "weight": 0.3,
+        "muscleGroupId": "quads"
+      },
+      {
+        "quality": "strength",
+        "weight": 0.2,
+        "muscleGroupId": "lower_back"
+      }
+    ],
+    "park": [
+      "open-flare",
+      "pain-on-test"
+    ],
+    "sourceIds": [
+      "src-yue-2026-blazepose-knee",
+      "src-sabo-2024-vision-goniometry"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K20c: meaning in our own words; plan priorities and weights are a convention, not from a source. The threshold that raises it is on the camera measure."
+    }
+  },
+  {
+    "id": "finding-hip-hinge-knee-bend",
+    "scope": {
+      "testId": "test-hip-hinge"
+    },
+    "when": "form-flag",
+    "measureId": "knee-bend",
+    "label": "Hinge turned into a squat",
+    "meaning": "Your knees bend a lot as you push the hips back, so the movement is more a squat than a hinge. Short back-of-thigh muscles or not yet feeling the hip movement often explain this.",
+    "implies": [
+      {
+        "quality": "mobility",
+        "weight": 0.3,
+        "muscleGroupId": "hamstrings"
+      },
+      {
+        "quality": "strength",
+        "weight": 0.3,
+        "muscleGroupId": "glutes"
+      }
+    ],
+    "park": [
+      "open-flare",
+      "pain-on-test"
+    ],
+    "sourceIds": [
+      "src-yue-2026-blazepose-knee",
+      "src-sabo-2024-vision-goniometry"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K20c: meaning in our own words; plan priorities and weights are a convention, not from a source. The threshold that raises it is on the camera measure."
+    }
+  },
+  {
+    "id": "finding-step-down-valgus",
+    "scope": {
+      "testId": "test-step-down"
+    },
+    "when": "form-flag",
+    "measureId": "knee-valgus",
+    "label": "Knee drifts inward on the step-down",
+    "meaning": "Your knee moves inward as you go down. This often goes with weaker hip muscles on the outside and is a common focus for knee care. The camera is rough, so only a clear drift is flagged.",
+    "implies": [
+      {
+        "quality": "strength",
+        "weight": 0.4,
+        "muscleGroupId": "abductors"
+      },
+      {
+        "quality": "strength",
+        "weight": 0.3,
+        "muscleGroupId": "glutes"
+      }
+    ],
+    "park": [
+      "open-flare",
+      "pain-on-test"
+    ],
+    "sourceIds": [
+      "src-crossley-2011-single-leg-squat",
+      "src-ugalde-2015-single-leg-squat"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K20c: meaning in our own words; plan priorities and weights are a convention, not from a source. The threshold that raises it is on the camera measure."
+    }
+  },
+  {
+    "id": "finding-step-down-trunk-lean",
+    "scope": {
+      "testId": "test-step-down"
+    },
+    "when": "form-flag",
+    "measureId": "trunk-lean",
+    "label": "Sways to one side on the step-down",
+    "meaning": "Your upper body sways to one side during the movement. Weaker hip and trunk muscles on the stance side often go with this.",
+    "implies": [
+      {
+        "quality": "strength",
+        "weight": 0.3,
+        "muscleGroupId": "abdominals"
+      },
+      {
+        "quality": "strength",
+        "weight": 0.3,
+        "muscleGroupId": "glutes"
+      }
+    ],
+    "park": [
+      "open-flare",
+      "pain-on-test"
+    ],
+    "sourceIds": [
+      "src-yue-2026-blazepose-knee",
+      "src-sabo-2024-vision-goniometry"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K20c: meaning in our own words; plan priorities and weights are a convention, not from a source. The threshold that raises it is on the camera measure."
+    }
+  },
+  {
+    "id": "finding-step-down-asymmetric",
+    "scope": {
+      "testId": "test-step-down"
+    },
+    "when": "asymmetric",
+    "label": "One leg controls the step-down less well",
+    "meaning": "One leg lets the knee drift in more than the other. The weaker side gets extra work first.",
+    "implies": [
+      {
+        "quality": "strength",
+        "weight": 0.4,
+        "muscleGroupId": "abductors"
+      },
+      {
+        "quality": "strength",
+        "weight": 0.3,
+        "muscleGroupId": "glutes"
+      }
+    ],
+    "park": [
+      "open-flare",
+      "pain-on-test"
+    ],
+    "sourceIds": [
+      "src-crossley-2011-single-leg-squat",
+      "src-ugalde-2015-single-leg-squat"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K20c: meaning in our own words; plan priorities and weights are a convention, not from a source. The threshold that raises it is on the camera measure."
+    }
+  },
+  {
+    "id": "finding-step-down-painful",
+    "scope": {
+      "testId": "test-step-down"
+    },
+    "when": "painful",
+    "label": "Pain during the step-down",
+    "meaning": "The test brought on pain, so the app stops measuring this and treats the area with care. If it keeps happening or is getting worse, it is worth having a physio look at it.",
+    "implies": [
+      {
+        "quality": "tissue-capacity",
+        "weight": 0.4,
+        "bodyArea": "knee"
+      }
+    ],
+    "park": [
+      "open-flare",
+      "pain-on-test"
+    ],
+    "sourceIds": [
+      "src-crossley-2011-single-leg-squat",
+      "src-ugalde-2015-single-leg-squat"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K20c: meaning in our own words; plan priorities and weights are a convention, not from a source. The threshold that raises it is on the camera measure."
+    }
   }
 ]

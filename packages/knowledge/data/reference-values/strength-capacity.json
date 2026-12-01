@@ -5,6 +5,7 @@
       "testId": "test-single-leg-calf-raise"
     },
     "unit": "reps",
+    "direction": "higher-is-better",
     "limitedBelow": 17,
     "typical": {
       "min": 17,
@@ -27,11 +28,7 @@
       "testId": "test-single-leg-bridge"
     },
     "unit": "reps",
-    "limitedBelow": 0,
-    "typical": {
-      "min": 0,
-      "max": 1000
-    },
+    "direction": "higher-is-better",
     "asymmetryPercent": 15,
     "sourceIds": [
       "src-freckleton-2014-slhb"
@@ -39,8 +36,9 @@
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "K29b: left and right comparison only. No defensible reference range was found: the source supports the method, not healthy values. The open band never flags; only the side gap is used. Review. Side gap of 15 percent is a convention for a noisy count."
-    }
+      "notes": "K29b: left and right comparison only. No defensible reference range was found: the source supports the method, not healthy values. The open band never flags; only the side gap is used. Review. Side gap of 15 percent is a convention for a noisy count. K20c: marked symmetry-only; the open band is removed."
+    },
+    "symmetryOnly": true
   },
   {
     "id": "ref-side-plank",
@@ -48,11 +46,7 @@
       "testId": "test-side-plank"
     },
     "unit": "seconds",
-    "limitedBelow": 0,
-    "typical": {
-      "min": 0,
-      "max": 3600
-    },
+    "direction": "higher-is-better",
     "asymmetryPercent": 15,
     "sourceIds": [
       "src-mcgill-1999-endurance",
@@ -61,8 +55,9 @@
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "K29b: left and right comparison only. No defensible reference range was found: the source supports the method, not healthy values. The open band never flags; only the side gap is used. Review. Side gap of 15 percent is a convention given the large error the source reports."
-    }
+      "notes": "K29b: left and right comparison only. No defensible reference range was found: the source supports the method, not healthy values. The open band never flags; only the side gap is used. Review. Side gap of 15 percent is a convention given the large error the source reports. K20c: marked symmetry-only; the open band is removed."
+    },
+    "symmetryOnly": true
   },
   {
     "id": "ref-prone-bridge-adult",
@@ -70,6 +65,7 @@
       "testId": "test-prone-bridge-hold"
     },
     "unit": "seconds",
+    "direction": "higher-is-better",
     "limitedBelow": 40,
     "typical": {
       "min": 40,
@@ -92,6 +88,7 @@
       "ageBand": "18-39"
     },
     "unit": "seconds",
+    "direction": "higher-is-better",
     "limitedBelow": 52,
     "typical": {
       "min": 52,
@@ -114,6 +111,7 @@
       "ageBand": "18-39"
     },
     "unit": "seconds",
+    "direction": "higher-is-better",
     "limitedBelow": 20,
     "typical": {
       "min": 20,
@@ -134,6 +132,7 @@
       "testId": "test-supine-bridge-hold"
     },
     "unit": "seconds",
+    "direction": "higher-is-better",
     "limitedBelow": 128,
     "typical": {
       "min": 128,
@@ -155,6 +154,7 @@
       "sex": "male"
     },
     "unit": "reps",
+    "direction": "higher-is-better",
     "limitedBelow": 10,
     "typical": {
       "min": 10,
@@ -175,11 +175,7 @@
       "testId": "test-single-leg-hop-distance"
     },
     "unit": "centimeters",
-    "limitedBelow": 0,
-    "typical": {
-      "min": 0,
-      "max": 1000
-    },
+    "direction": "higher-is-better",
     "asymmetryPercent": 10,
     "sourceIds": [
       "src-gustavsson-2006-hop",
@@ -190,8 +186,9 @@
     "grade": "B",
     "review": {
       "state": "draft",
-      "notes": "K29b: left and right comparison only. No defensible reference range was found: the source supports the method, not healthy values. The open band never flags; only the side gap is used. Review. The ten percent gap (ninety percent of the other leg) is the cut-off the sources use; real change in the side comparison needs about seven to thirteen percent."
-    }
+      "notes": "K29b: left and right comparison only. No defensible reference range was found: the source supports the method, not healthy values. The open band never flags; only the side gap is used. Review. The ten percent gap (ninety percent of the other leg) is the cut-off the sources use; real change in the side comparison needs about seven to thirteen percent. K20c: marked symmetry-only; the open band is removed."
+    },
+    "symmetryOnly": true
   },
   {
     "id": "ref-six-meter-timed-hop",
@@ -199,11 +196,7 @@
       "testId": "test-six-meter-timed-hop"
     },
     "unit": "seconds",
-    "limitedBelow": 0,
-    "typical": {
-      "min": 0,
-      "max": 600
-    },
+    "direction": "lower-is-better",
     "asymmetryPercent": 10,
     "sourceIds": [
       "src-reid-2007-hop",
@@ -213,8 +206,9 @@
     "grade": "B",
     "review": {
       "state": "draft",
-      "notes": "K29b: left and right comparison only. No defensible reference range was found: the source supports the method, not healthy values. The open band never flags; only the side gap is used. Review. The ten percent gap is the cut-off the sources use for hop symmetry."
-    }
+      "notes": "K29b: left and right comparison only. No defensible reference range was found: the source supports the method, not healthy values. The open band never flags; only the side gap is used. Review. The ten percent gap is the cut-off the sources use for hop symmetry. K20c: marked symmetry-only; the open band is removed."
+    },
+    "symmetryOnly": true
   },
   {
     "id": "ref-walk-six-minute",
@@ -222,6 +216,7 @@
       "testId": "test-walk-six-minute"
     },
     "unit": "seconds",
+    "direction": "higher-is-better",
     "limitedBelow": 360,
     "typical": {
       "min": 360,

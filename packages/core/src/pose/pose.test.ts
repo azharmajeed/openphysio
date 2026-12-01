@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import recorded from "./recorded/side-on-knee-hold.json" with { type: "json" };
 import { kneeSpec, makeFrame, sequence } from "./fixtures.ts";
+import { landmarkIndex } from "./landmarks.ts";
 import { bodyOrientation, compareReadings, confidenceGate, framingCheck, jointAngle, readAngle, symmetry, type CameraSpec, type PoseFrame } from "./index.ts";
 
 const frame = (flex: number) => makeFrame({ t: 0, flex });
@@ -26,6 +27,44 @@ describe("jointAngle", () => {
   });
 });
 
+describe("signed angles", () => {
+  const shank = (signed: CameraSpec["signed"], plane: CameraSpec["plane"] = "sagittal") => withSpec({ angle: ["vertical-up", "knee", "ankle"], plane, signed });
+  it("stays unsigned without a convention", () => {
+    expect(jointAngle(frame(30), shank(undefined), "right")).toBeCloseTo(150, 3);
+  });
+  it("is negative when the last limb points away from the named direction (forward is +x in the side-on fixture)", () => {
+    expect(jointAngle(frame(30), shank({ positiveToward: "forward" }), "right")).toBeCloseTo(-150, 3);
+    expect(jointAngle(frame(30), shank({ positiveToward: "back" }), "right")).toBeCloseTo(150, 3);
+    expect(jointAngle(frame(30), shank({ positiveToward: "down" }), "right")).toBeCloseTo(150, 3);
+    expect(jointAngle(frame(30), shank({ positiveToward: "up" }), "right")).toBeCloseTo(-150, 3);
+  });
+  it("treats outward and inward as away from or toward the midline of the tested side", () => {
+    const front = makeFrame({ t: 0, flex: 30, facing: "front" });
+    const out = shank({ positiveToward: "outward" }, "frontal");
+    expect(jointAngle(front, out, "right")).toBeCloseTo(-150, 3);
+    expect(jointAngle(front, out, "left")).toBeCloseTo(150, 3);
+    expect(jointAngle(front, shank({ positiveToward: "inward" }, "frontal"), "right")).toBeCloseTo(150, 3);
+  });
+  it("horizontal-forward lying on the back points toward the feet: a thigh above flat reads positive, below flat negative", () => {
+    const world = Array.from({ length: 33 }, () => ({ x: 0, y: 0, z: 0 }));
+    const set = (side: "left" | "right", name: "shoulder" | "hip" | "knee", x: number, y: number) => {
+      world[landmarkIndex(side, name)] = { x, y, z: side === "right" ? -0.1 : 0.1 };
+    };
+    for (const side of ["left", "right"] as const) {
+      set(side, "shoulder", -0.5, 0);
+      set(side, "hip", 0, 0);
+    }
+    const rad20 = (20 * Math.PI) / 180;
+    set("right", "knee", 0.4 * Math.cos(rad20), -0.4 * Math.sin(rad20));
+    set("left", "knee", 0.4 * Math.cos(rad20), 0.4 * Math.sin(rad20));
+    const lying: PoseFrame = { t: 0, landmarks: [], world };
+    const thomas = withSpec({ view: "side-on", angle: ["horizontal-forward", "hip", "knee"], signed: { positiveToward: "up" } });
+    expect(jointAngle(lying, thomas, "right")).toBeCloseTo(20, 3);
+    expect(jointAngle(lying, thomas, "left")).toBeCloseTo(-20, 3);
+    expect(jointAngle(lying, { ...thomas, signed: undefined }, "left")).toBeCloseTo(20, 3);
+  });
+});
+
 describe("framingCheck", () => {
   const side = makeFrame({ t: 0, flex: 90 });
   it("is green when everything passes", () => {
@@ -41,6 +80,11 @@ describe("framingCheck", () => {
     const out = framingCheck(makeFrame({ t: 0, flex: 90, outOfFrame: ["right-ankle"] }), kneeSpec, "right", 0.05);
     expect(out.issues).toEqual([{ code: "out-of-frame", landmark: "ankle" }]);
     expect(framingCheck(side, kneeSpec, "right", 0.4).issues.map((i) => i.code)).toContain("out-of-frame");
+  });
+  it("uses the record's framingMargin when no margin is passed", () => {
+    expect(framingCheck(side, kneeSpec, "right").ok).toBe(true);
+    expect(framingCheck(side, { ...kneeSpec, framingMargin: 0.4 }, "right").issues.map((i) => i.code)).toContain("out-of-frame");
+    expect(framingCheck(side, { ...kneeSpec, framingMargin: 0.4 }, "right", 0.05).ok).toBe(true);
   });
   it("flags wrong orientation either way round", () => {
     const front = makeFrame({ t: 0, facing: "front" });

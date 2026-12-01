@@ -428,7 +428,24 @@ export type ScreeningItem = Cited & {
 export const TEST_CATEGORIES = ["range-of-motion", "movement-quality", "strength-endurance", "capacity"] as const;
 export const CAMERA_VIEWS = ["side-on", "front-on"] as const;
 export const PLANES = ["sagittal", "frontal", "transverse"] as const;
-/** The tested side's landmark, or a reference direction for angles against vertical or horizontal. */
+/**
+ * Planes a phone camera reads. Transverse (rotation about the long axis) is not here on purpose: one phone view cannot
+ * see a twist reliably, so rotation tests are camera-unsupported (`AssessmentTest.cameraUnsupported`) and use the
+ * inclinometer or tape. Core can still project onto the transverse plane.
+ */
+export const CAMERA_PLANES = ["sagittal", "frontal"] as const;
+/** Which way a signed angle is positive: the way the last landmark's limb points, in the body's own directions. */
+export const SIGN_DIRECTIONS = ["up", "down", "forward", "back", "outward", "inward"] as const;
+export const FLAG_DIRECTIONS = ["above", "below"] as const;
+/** Things a test needs that are not catalogue equipment. */
+export const ASSESSMENT_KIT = ["wall", "step", "chair", "tape-measure", "phone-prop"] as const;
+export type AssessmentKit = (typeof ASSESSMENT_KIT)[number];
+/**
+ * The tested side's landmark, or a reference direction for angles against vertical or horizontal.
+ * `vertical-up` is straight up. `horizontal-forward` is the horizontal direction at right angles to the shoulder line
+ * on the way the person faces when upright. Lying on the back it therefore points toward the feet, lying face down
+ * toward the head, so supine tests (Thomas, straight-leg raise, hip flexion) measure against the flat of the bed.
+ */
 export const LANDMARKS = [
   "ear",
   "shoulder",
@@ -443,25 +460,50 @@ export const LANDMARKS = [
   "horizontal-forward",
 ] as const;
 export type Landmark = (typeof LANDMARKS)[number];
-export const MEASURE_KINDS = ["camera-pose-angle", "phone-inclinometer", "tape", "count", "timer", "self-rating"] as const;
+export const MEASURE_KINDS = ["camera-pose-angle", "phone-inclinometer", "tape", "distance", "count", "timer", "self-rating"] as const;
 export type MeasureKind = (typeof MEASURE_KINDS)[number];
 /** What a measurement is expressed in (a subset of UNITS). */
-export const MEASURE_UNITS = ["degrees", "centimeters", "reps", "seconds", "points"] as const;
+export const MEASURE_UNITS = ["degrees", "centimeters", "meters", "reps", "seconds", "points"] as const;
 export type MeasureUnit = (typeof MEASURE_UNITS)[number];
 export const TEST_STAGES = ["non-loaded", "loaded", "provoking"] as const;
+
+/**
+ * One angle read from the camera. A measure merged with its camera's shared fields ({ ...camera, ...measure }) is a
+ * core `CameraSpec`. Measures needing different views are recorded in separate takes.
+ */
+export type CameraMeasure = {
+  /** Unique inside the test; finding rules name it. */
+  id: string;
+  /** What it is called on screen, in plain words. */
+  label: string;
+  view: (typeof CAMERA_VIEWS)[number];
+  /** Angle at the middle landmark. */
+  angle: [Landmark, Landmark, Landmark];
+  plane: (typeof CAMERA_PLANES)[number];
+  /** Phase of the movement to read. */
+  phase: (typeof PHASES)[number];
+  /**
+   * Without this the angle is unsigned, 0 to 180. With it the angle is negative when the last landmark's limb points
+   * away from the named direction (Thomas test: positive when the thigh is above flat).
+   */
+  signed?: { positiveToward: (typeof SIGN_DIRECTIONS)[number] };
+  /**
+   * The reading is flagged beyond this, in degrees (as signed). Required on every measure after the first; the first
+   * is judged by the test's ReferenceValue. The number carries its own grade and sources.
+   */
+  threshold?: { flagWhen: (typeof FLAG_DIRECTIONS)[number]; degrees: number; grade: Grade; sourceIds: string[] };
+};
 
 export type MethodUse = {
   methodId: string;
   camera?: {
-    view: (typeof CAMERA_VIEWS)[number];
-    /** Angle at the middle landmark. */
-    angle: [Landmark, Landmark, Landmark];
-    plane: (typeof PLANES)[number];
-    /** Phase of the movement to read. */
-    phase: (typeof PHASES)[number];
+    /** The first measure is the headline reading (compared with the reference); the rest are form checks. */
+    measures: CameraMeasure[];
     /** 0 to 1. */
     minConfidence: number;
     minHoldSeconds: number;
+    /** Landmarks must sit this far inside the image edge, as a fraction of the image (0 to 0.5). */
+    framingMargin: number;
   };
   inclinometer?: { segment: string; axis: "x" | "y" | "z" };
   /** For timer methods. */
@@ -477,16 +519,22 @@ export type AssessmentTest = Cited & {
   sides: (typeof SIDE_HANDLING)[number];
   steps: string[];
   safetyNotes: string[];
-  /** Catalogue equipment needed, empty for none. */
-  kit: Equipment[];
+  /** Catalogue equipment and assessment kit (wall, step, chair, tape measure, phone prop) needed, empty for none. */
+  kit: (Equipment | AssessmentKit)[];
   demoMediaId?: string;
   /** In preference order, camera first. */
   methods: MethodUse[];
+  /**
+   * Skip the test when the person has an injury in `bodyArea` and EITHER their stage for it is in `stageIds` OR
+   * its irritability is in `irritability` (OR, the conservative choice). With neither list, any injury in the area
+   * skips it. Stage ids must belong to the same body area.
+   */
   contraindications: { bodyArea: BodyArea; stageIds?: string[]; irritability?: (typeof IRRITABILITY)[number][] }[];
   order: { stage: (typeof TEST_STAGES)[number]; uninjuredSideFirst: boolean };
   /** Stop the test at this pain (0 to 10) or above. */
   stopAtPain: number;
-  inRetest: boolean;
+  /** Set when a camera cannot read what the test measures (rotation): no camera method, so the app does not offer one. */
+  cameraUnsupported?: "rotation";
 };
 
 export type MeasurementMethod = Cited & {
@@ -497,23 +545,34 @@ export type MeasurementMethod = Cited & {
   weakAt: BodyArea[];
 };
 
+export const REFERENCE_DIRECTIONS = ["higher-is-better", "lower-is-better"] as const;
+/**
+ * With `symmetryOnly` the record has no bands and `asymmetryPercent` is the only live field (left/right tests with no
+ * norm). Otherwise `typical` is required, with `limitedBelow` when higher is better or `limitedAbove` when lower is better.
+ */
 export type ReferenceValue = Cited & {
   /** scope.testId is required; ageBand and sex are optional. */
   scope: Scope;
   unit: MeasureUnit;
-  /** Below this is limited. */
-  limitedBelow: number;
-  typical: Range;
+  direction: (typeof REFERENCE_DIRECTIONS)[number];
+  /** Higher-is-better only: below this is limited. */
+  limitedBelow?: number;
+  /** Lower-is-better only: above this is limited. */
+  limitedAbove?: number;
+  typical?: Range;
   /** Left and right differing by more than this many percent is asymmetric. */
   asymmetryPercent?: number;
+  symmetryOnly?: true;
 };
 
-export const FINDING_CONDITIONS = ["below-band", "above-band", "asymmetric", "painful"] as const;
+export const FINDING_CONDITIONS = ["below-band", "above-band", "asymmetric", "painful", "form-flag"] as const;
 export const PARK_CONDITIONS = ["open-flare", "pain-on-test", "stage-not-cleared"] as const;
 export type FindingRule = Cited & {
   /** scope.testId is required. */
   scope: Scope;
   when: (typeof FINDING_CONDITIONS)[number];
+  /** For `form-flag`: the camera measure (on the test) whose threshold was crossed. */
+  measureId?: string;
   label: string;
   meaning: string;
   implies: (Need & { rehabBodyArea?: BodyArea })[];
@@ -524,21 +583,26 @@ export type RetestRule = Cited & {
   scope: Scope;
   cadenceWeeks: Range;
   onFlare: boolean;
-  /** The short re-test. */
+  /** The short re-test: the one place that says which tests are in it (all rules together; a test may be in several). */
   testIds: string[];
 };
 
-export const SUGGESTION_AXES = ["push-pull", "front-back", "left-right"] as const;
+export const SUGGESTION_AXES = ["push-pull", "upper-lower", "front-back", "left-right"] as const;
+/** What a balance ratio counts. */
+export const BALANCE_UNITS = ["sets"] as const;
+export const STARTER_PLACES = ["home", "gym", "anywhere"] as const;
 export type SuggestionRule = Cited & {
   scope: Scope;
-  /** At most three suggestions are shown; higher weight first. */
+  /** Higher weight first; the `limit` rule says how many show. */
   weight: number;
   reason: string;
   rule:
-    | { kind: "balance"; axis: (typeof SUGGESTION_AXES)[number]; maxRatio: number }
+    | { kind: "balance"; axis: (typeof SUGGESTION_AXES)[number]; maxRatio: number; unit: (typeof BALANCE_UNITS)[number] }
     | { kind: "gap"; muscleGroupId: string; afterDays: number }
     | { kind: "pairs-with"; muscleGroupId: string; withMuscleGroupId: string }
-    | { kind: "starter"; exerciseIds: string[] };
+    | { kind: "starter"; exerciseIds: string[]; label: string; place: (typeof STARTER_PLACES)[number]; equipment: Equipment[]; durationMinutes: number }
+    /** How many suggestions show at once (P14: at most three). One record at most; its weight and reason are not used. */
+    | { kind: "limit"; maxShown: number };
 };
 
 /**

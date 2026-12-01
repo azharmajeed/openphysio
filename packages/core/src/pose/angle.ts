@@ -1,5 +1,5 @@
 import { RAD_TO_DEG } from "../units.ts";
-import { isReference, poseLandmark, type BodyLandmark, type CameraLandmark, type CameraSpec, type PoseFrame, type PoseLandmark, type PoseSide } from "./landmarks.ts";
+import { isReference, poseLandmark, type BodyLandmark, type CameraLandmark, type CameraSpec, type PoseFrame, type PoseLandmark, type PoseSide, type SignDirection } from "./landmarks.ts";
 
 type V = { x: number; y: number; z: number };
 const sub = (a: V, b: V): V => ({ x: a.x - b.x, y: a.y - b.y, z: a.z - b.z });
@@ -34,7 +34,8 @@ const PLANE_NORMAL = { sagittal: "right", frontal: "forward", transverse: "up" }
 /**
  * The angle in degrees (0 to 180) at the middle landmark of spec.angle, measured in world coordinates after projecting
  * both limbs onto spec.plane (sagittal, frontal or transverse of the body, not of the camera). Null when a landmark
- * or the world coordinates are missing, or a limb has no length in that plane.
+ * or the world coordinates are missing, or a limb has no length in that plane. With spec.signed the angle is negative
+ * (-180 to 180) when the last limb points away from the named body direction; a limb exactly across it counts as positive.
  */
 export function jointAngle(frame: PoseFrame, spec: CameraSpec, side: PoseSide): number | null {
   const axes = bodyAxes(frame.world);
@@ -52,5 +53,13 @@ export function jointAngle(frame: PoseFrame, spec: CameraSpec, side: PoseSide): 
   const a = flat(limb(first));
   const c = flat(limb(last));
   if (!a || !c) return null;
-  return Math.atan2(len(cross(a, c)), dot(a, c)) * RAD_TO_DEG;
+  const angle = Math.atan2(len(cross(a, c)), dot(a, c)) * RAD_TO_DEG;
+  return spec.signed && dot(c, signDirection(axes, spec.signed.positiveToward, side)) < 0 ? -angle : angle;
+}
+
+/** The body direction as a world vector. "outward" is away from the midline: toward the tested side's own right or left. */
+function signDirection(axes: { right: V; up: V; forward: V }, to: SignDirection, side: PoseSide): V {
+  const away = side === "right" ? axes.right : scale(axes.right, -1);
+  const dirs = { up: axes.up, down: scale(axes.up, -1), forward: axes.forward, back: scale(axes.forward, -1), outward: away, inward: scale(away, -1) };
+  return dirs[to];
 }
