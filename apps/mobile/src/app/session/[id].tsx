@@ -1,6 +1,7 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/components/ui/text";
 import { getPlanned, workoutFor, type Planned } from "../../lib/plandb";
 import { Session } from "../../log/Session";
 import { QuickLog } from "../../plan/QuickLog";
@@ -26,12 +27,12 @@ export default function Player() {
 
   const done = () => router.back();
   if (state === undefined) return null;
-  if (state === null) return <Text style={{ padding: 16 }}>This session no longer exists. It may have been replaced by a new plan.</Text>;
+  if (state === null) return <Text variant="body" className="p-4">This session no longer exists. It may have been replaced by a new plan.</Text>;
   const { planned, workout } = state;
   if (planned.status === "done")
     return (
-      <View style={{ padding: 16 }}>
-        <Text style={{ fontSize: 16, fontWeight: "700" }}>{planned.title}: completed.</Text>
+      <View className="p-4">
+        <Text variant="large">{planned.title}: completed.</Text>
       </View>
     );
   if (!workout)
