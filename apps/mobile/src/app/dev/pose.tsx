@@ -1,19 +1,26 @@
 // A10 spike: dev-only pose screen (not in the tab bar). Open with openphysio://dev/pose,
 // or the "Pose test" button in builds bundled with EXPO_PUBLIC_POSE_SPIKE=1.
-// Frames stay in memory; nothing is recorded or saved.
+// Frames stay in memory. "Record" (Android 10+) saves a screen recording with the skeleton to
+// Movies/OpenPhysio and a per-result pose log (JSON) to Download/OpenPhysio, both named alike.
 import {
   BONES,
   LM,
+  MAX_LOG_ENTRIES,
   STRIDE,
   createPoseLandmarker,
+  createScreenRecorder,
   leftKneeAngle,
+  logEntry,
   lowerBodyVisibility,
+  recordingName,
+  type PoseLogEntry,
   type PoseModel,
   type PoseResult,
 } from "@openphysio/pose";
+import Constants from "expo-constants";
 import { Redirect, Stack } from "expo-router";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { type LayoutChangeEvent, StyleSheet, View } from "react-native";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Dimensions, type LayoutChangeEvent, Platform, StyleSheet, View } from "react-native";
 import Svg, { Circle, Line } from "react-native-svg";
 import { Camera, CommonResolutions, useCameraPermission, useFrameOutput, type Frame } from "react-native-vision-camera";
 import { scheduleOnRN } from "react-native-worklets";
@@ -22,6 +29,23 @@ import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
 
 type Facing = "front" | "back";
+
+/** A recording in progress: the log is built here and written on Stop. */
+interface Recording {
+  name: string;
+  startMs: number;
+  header: Record<string, unknown>;
+  entries: PoseLogEntry[];
+  imageWidth: number;
+  imageHeight: number;
+}
+
+interface Saved {
+  name: string;
+  videoUri: string;
+  jsonUri: string;
+  error: string;
+}
 
 export default function PoseDevScreen() {
   // Debug builds, or spike builds bundled with EXPO_PUBLIC_POSE_SPIKE=1.
@@ -36,6 +60,18 @@ function PoseDev() {
   const [facing, setFacing] = useState<Facing>("back");
   const [result, setResult] = useState<PoseResult>();
   const [size, setSize] = useState({ width: 0, height: 0 });
+  const recRef = useRef<Recording | undefined>(undefined);
+  const [recStart, setRecStart] = useState<number>();
+  const [elapsed, setElapsed] = useState(0);
+  const [saved, setSaved] = useState<Saved>();
+  const [recError, setRecError] = useState("");
+  const recorder = useMemo(() => {
+    try {
+      return createScreenRecorder();
+    } catch {
+      return undefined;
+    }
+  }, []);
 
   useEffect(() => {
     if (!hasPermission && canRequestPermission) void requestPermission();
@@ -50,14 +86,121 @@ function PoseDev() {
   }, [model, preferGpu]);
   useEffect(() => () => landmarker?.dispose(), [landmarker]);
 
+  const onResult = useCallback((r: PoseResult) => {
+    setResult(r);
+    const rec = recRef.current;
+    if (!rec || rec.entries.length >= MAX_LOG_ENTRIES) return;
+    const aspect = r.imageHeight > 0 ? r.imageWidth / r.imageHeight : 1;
+    rec.imageWidth = r.imageWidth;
+    rec.imageHeight = r.imageHeight;
+    rec.entries.push(logEntry(Date.now() - rec.startMs, r, leftKneeAngle(r.landmarks, aspect)));
+  }, []);
+
   const onFrame = useCallback(
     (frame: Frame) => {
       "worklet";
       const r = landmarker?.detect(frame);
       frame.dispose();
-      if (r !== undefined) scheduleOnRN(setResult, r);
+      if (r !== undefined) scheduleOnRN(onResult, r);
     },
-    [landmarker],
+    [landmarker, onResult],
+  );
+
+  const startRecording = async () => {
+    if (!recorder) return;
+    setSaved(undefined);
+    setRecError("");
+    const name = recordingName(new Date(), model, facing);
+    try {
+      if (!(await recorder.start(name))) {
+        setRecError("Screen capture was declined.");
+        return;
+      }
+    } catch (e) {
+      setRecError(String(e));
+      return;
+    }
+    const startMs = Date.now();
+    const pc = Platform.constants as { Manufacturer?: string; Model?: string; Release?: string };
+    const screen = Dimensions.get("screen");
+    recRef.current = {
+      name,
+      startMs,
+      entries: [],
+      imageWidth: 0,
+      imageHeight: 0,
+      header: {
+        name,
+        startedAt: new Date(startMs).toISOString(),
+        model,
+        camera: facing,
+        preferGpu,
+        delegate: landmarker?.delegate ?? null,
+        device: `${pc.Manufacturer ?? ""} ${pc.Model ?? ""}`.trim(),
+        android: pc.Release ?? null,
+        apiLevel: Platform.Version,
+        app: {
+          version: Constants.expoConfig?.version ?? null,
+          versionCode: Constants.expoConfig?.android?.versionCode ?? null,
+          dev: __DEV__,
+        },
+        screen: { width: screen.width, height: screen.height, scale: screen.scale },
+        landmarkFormat: "lm: 33 x [x, y, z, visibility]; x, y normalised to the upright image; t_ms from video start",
+      },
+    };
+    setElapsed(0);
+    setRecStart(startMs);
+  };
+
+  const stopRecording = useCallback(async () => {
+    const rec = recRef.current;
+    if (!rec || !recorder) return;
+    recRef.current = undefined;
+    setRecStart(undefined);
+    const errors: string[] = [];
+    let videoUri = "";
+    let jsonUri = "";
+    try {
+      videoUri = await recorder.stop();
+      if (!videoUri) errors.push("Video was empty and was dropped.");
+    } catch (e) {
+      errors.push(String(e));
+    }
+    const log = {
+      header: {
+        ...rec.header,
+        imageWidth: rec.imageWidth,
+        imageHeight: rec.imageHeight,
+        durationMs: Date.now() - rec.startMs,
+        entries: rec.entries.length,
+        truncated: rec.entries.length >= MAX_LOG_ENTRIES,
+      },
+      entries: rec.entries,
+    };
+    try {
+      jsonUri = await recorder.saveText(`${rec.name}.json`, "application/json", JSON.stringify(log));
+    } catch (e) {
+      errors.push(String(e));
+    }
+    setSaved({ name: rec.name, videoUri, jsonUri, error: errors.join(" ") });
+  }, [recorder]);
+
+  // REC timer; also notices when the recording was ended from the system UI.
+  useEffect(() => {
+    if (recStart === undefined) return;
+    const id = setInterval(() => {
+      setElapsed(Date.now() - recStart);
+      if (recorder && !recorder.isRecording) void stopRecording();
+    }, 500);
+    return () => clearInterval(id);
+  }, [recStart, recorder, stopRecording]);
+
+  // Leaving the screen mid-recording still finalises the video (the log is not written).
+  useEffect(
+    () => () => {
+      if (recRef.current) void recorder?.stop();
+    },
+    [recorder],
   );
 
   const frameOutput = useFrameOutput({
@@ -83,6 +226,7 @@ function PoseDev() {
   const lm = result?.landmarks ?? [];
   const aspect = result && result.imageHeight > 0 ? result.imageWidth / result.imageHeight : 1;
   const knee = leftKneeAngle(lm, aspect);
+  const recording = recStart !== undefined;
 
   return (
     <View className="flex-1 bg-background">
@@ -96,6 +240,11 @@ function PoseDev() {
           resizeMode="cover"
         />
         <Skeleton result={result} view={size} mirrored={facing === "front"} />
+        {recording ? (
+          <View className="absolute left-3 top-3 rounded-md bg-black/60 px-2 py-1">
+            <Text className="font-bold text-destructive">● REC {mmss(elapsed)}</Text>
+          </View>
+        ) : null}
       </View>
       <View className="gap-2 border-t border-border bg-card p-3">
         <Stat label="Camera fps" value={fmt(result?.frameFps, 0)} />
@@ -110,16 +259,48 @@ function PoseDev() {
           </Text>
         ) : null}
         <View className="flex-row flex-wrap gap-2">
-          <Button size="sm" variant="outline" onPress={() => setModel(model === "lite" ? "full" : "lite")}>
+          {/* Settings are fixed while recording so the log header stays true. */}
+          <Button
+            size="sm"
+            variant="outline"
+            disabled={recording}
+            onPress={() => setModel(model === "lite" ? "full" : "lite")}
+          >
             <Text>Model: {model}</Text>
           </Button>
-          <Button size="sm" variant="outline" onPress={() => setPreferGpu(!preferGpu)}>
+          <Button size="sm" variant="outline" disabled={recording} onPress={() => setPreferGpu(!preferGpu)}>
             <Text>Prefer {preferGpu ? "GPU" : "CPU"}</Text>
           </Button>
-          <Button size="sm" variant="outline" onPress={() => setFacing(facing === "back" ? "front" : "back")}>
+          <Button
+            size="sm"
+            variant="outline"
+            disabled={recording}
+            onPress={() => setFacing(facing === "back" ? "front" : "back")}
+          >
             <Text>Camera: {facing}</Text>
           </Button>
+          {recorder ? (
+            <Button
+              size="sm"
+              variant={recording ? "destructive" : "outline"}
+              onPress={() => void (recording ? stopRecording() : startRecording())}
+            >
+              <Text>{recording ? "Stop" : "Record"}</Text>
+            </Button>
+          ) : null}
         </View>
+        {recError ? <Text variant="muted">{recError}</Text> : null}
+        {saved ? (
+          <View className="gap-1">
+            <Text variant="small">
+              Saved {saved.name}.mp4 (Photos, Movies/OpenPhysio) and {saved.name}.json (Download/OpenPhysio)
+            </Text>
+            {saved.error ? <Text variant="muted">{saved.error}</Text> : null}
+            <Button size="sm" variant="outline" onPress={() => recorder?.share([saved.videoUri, saved.jsonUri])}>
+              <Text>Share</Text>
+            </Button>
+          </View>
+        ) : null}
       </View>
     </View>
   );
@@ -135,6 +316,11 @@ function Stat({ label, value }: { label: string; value: string }) {
 }
 
 const fmt = (n: number | undefined, digits: number) => (n === undefined ? "-" : n.toFixed(digits));
+
+const mmss = (ms: number) => {
+  const s = Math.floor(ms / 1000);
+  return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+};
 
 /** Draws landmarks over a `cover`-scaled preview. */
 function Skeleton({

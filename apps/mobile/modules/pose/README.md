@@ -24,6 +24,15 @@ const frameOutput = useFrameOutput({
 - Frames are processed in memory only. Nothing is saved.
 - Dev screen: `apps/mobile/src/app/dev/pose.tsx` (`openphysio://dev/pose`, debug builds only).
 
+## Screen recorder (dev only, Android 10+)
+
+`createScreenRecorder()` (spec `src/specs/ScreenRecorder.nitro.ts`, Kotlin `HybridScreenRecorder.kt`) records
+the screen with MediaProjection + MediaRecorder (H.264 MP4, 720 px wide, 30 fps, no audio) to
+`Movies/OpenPhysio/<name>.mp4`, and `saveText()` writes `Download/OpenPhysio/<name>`, both through MediaStore
+(no storage permission). `ScreenRecordService` is the `mediaProjection` foreground service Android 14+ requires.
+The pose screen's Record button saves the video plus `<name>.json`: a header (time, model, camera, delegate,
+device, app version, screen and image size) and one entry per pose result (`recording.ts`).
+
 ## Regenerating the bindings
 
 After changing the spec: `npx -y nitrogen@0.37.2` in this folder, then commit `nitrogen/generated`.

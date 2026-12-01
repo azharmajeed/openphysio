@@ -17,6 +17,7 @@
 
 #include "JHybridPoseLandmarkerSpec.hpp"
 #include "JHybridPoseLandmarkerFactorySpec.hpp"
+#include "JHybridScreenRecorderSpec.hpp"
 #include <NitroModules/DefaultConstructableObject.hpp>
 
 namespace margelo::nitro::openphysio::pose {
@@ -35,6 +36,14 @@ struct JHybridPoseLandmarkerFactorySpecImpl: public jni::JavaClass<JHybridPoseLa
     return javaPart->getJHybridPoseLandmarkerFactorySpec();
   }
 };
+struct JHybridScreenRecorderSpecImpl: public jni::JavaClass<JHybridScreenRecorderSpecImpl, JHybridScreenRecorderSpec::JavaPart> {
+  static constexpr auto kJavaDescriptor = "Lcom/margelo/nitro/openphysio/pose/HybridScreenRecorder;";
+  static std::shared_ptr<JHybridScreenRecorderSpec> create() {
+    static const auto constructorFn = javaClassStatic()->getConstructor<JHybridScreenRecorderSpecImpl::javaobject()>();
+    jni::local_ref<JHybridScreenRecorderSpec::JavaPart> javaPart = javaClassStatic()->newObject(constructorFn);
+    return javaPart->getJHybridScreenRecorderSpec();
+  }
+};
 
 void registerAllNatives() {
   using namespace margelo::nitro;
@@ -43,12 +52,19 @@ void registerAllNatives() {
   // Register native JNI methods
   margelo::nitro::openphysio::pose::JHybridPoseLandmarkerSpec::CxxPart::registerNatives();
   margelo::nitro::openphysio::pose::JHybridPoseLandmarkerFactorySpec::CxxPart::registerNatives();
+  margelo::nitro::openphysio::pose::JHybridScreenRecorderSpec::CxxPart::registerNatives();
 
   // Register Nitro Hybrid Objects
   HybridObjectRegistry::registerHybridObjectConstructor(
     "PoseLandmarkerFactory",
     []() -> std::shared_ptr<HybridObject> {
       return JHybridPoseLandmarkerFactorySpecImpl::create();
+    }
+  );
+  HybridObjectRegistry::registerHybridObjectConstructor(
+    "ScreenRecorder",
+    []() -> std::shared_ptr<HybridObject> {
+      return JHybridScreenRecorderSpecImpl::create();
     }
   );
 }

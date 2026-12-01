@@ -14,6 +14,12 @@
         "language": "kotlin",
         "implementationClassName": "HybridPoseLandmarkerFactory"
       }
+    },
+    "ScreenRecorder": {
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridScreenRecorder"
+      }
     }
   },
   "ignorePaths": ["**/node_modules"]

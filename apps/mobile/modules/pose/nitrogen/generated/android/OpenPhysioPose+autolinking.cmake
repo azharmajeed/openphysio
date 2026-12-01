@@ -35,9 +35,11 @@ target_sources(
   # Shared Nitrogen C++ sources
   ../nitrogen/generated/shared/c++/HybridPoseLandmarkerSpec.cpp
   ../nitrogen/generated/shared/c++/HybridPoseLandmarkerFactorySpec.cpp
+  ../nitrogen/generated/shared/c++/HybridScreenRecorderSpec.cpp
   # Android-specific Nitrogen C++ sources
   ../nitrogen/generated/android/c++/JHybridPoseLandmarkerSpec.cpp
   ../nitrogen/generated/android/c++/JHybridPoseLandmarkerFactorySpec.cpp
+  ../nitrogen/generated/android/c++/JHybridScreenRecorderSpec.cpp
 )
 
 # From node_modules/react-native/ReactAndroid/cmake-utils/folly-flags.cmake
