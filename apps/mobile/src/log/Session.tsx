@@ -1,8 +1,8 @@
 import { getExercise, type Exercise } from "@openphysio/catalog";
 import type { PlanItem } from "@openphysio/core";
-import { Stack, useRouter } from "expo-router";
+import { useNavigation, useRouter } from "expo-router";
 import { Mic, Minus, Plus, X } from "lucide-react-native";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Alert, Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Choice } from "@/components/Choice";
@@ -51,6 +51,12 @@ function Stepper(p: { label: string; value: number; step: number; unit: string; 
 
 /** One exercise per screen: media, name, target, one cue, set logging (tap or voice), then Next. Pain opens as a sheet. */
 export function Session({ workout, onDone }: { workout: W; onDone: () => void }) {
+  // Hide the screen header while a session is open and give it back on exit (a <Stack.Screen> option stayed hidden after the session ended).
+  const nav = useNavigation();
+  useLayoutEffect(() => {
+    nav.setOptions({ headerShown: false });
+    return () => nav.setOptions({ headerShown: true });
+  }, [nav]);
   const type = workout.type as LoggableType;
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -163,7 +169,6 @@ export function Session({ workout, onDone }: { workout: W; onDone: () => void })
 
   return (
     <View className="bg-background flex-1" style={{ paddingTop: insets.top }}>
-      <Stack.Screen options={{ headerShown: false }} />
       <View className="flex-row items-center gap-3 px-3 pt-2">
         <IconButton icon={X} label="Leave session" onPress={leave} />
         <View className="flex-1 flex-row gap-1">

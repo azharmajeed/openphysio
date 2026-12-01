@@ -5,12 +5,12 @@ import { Pressable, ScrollView, View } from "react-native";
 import { Choice } from "@/components/Choice";
 import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
-import { LOGGABLE_TYPES, fmtSet, type LoggableType } from "../../lib/log";
-import { plural } from "../../lib/plan";
-import { fmtDistance, fmtPace } from "../../lib/run";
-import { activeWorkout, history, startWorkout } from "../../lib/logdb";
-import { Session } from "../../log/Session";
-import { activeRun } from "../../run/rundb";
+import { LOGGABLE_TYPES, fmtSet, type LoggableType } from "../lib/log";
+import { plural } from "../lib/plan";
+import { fmtDistance, fmtPace } from "../lib/run";
+import { activeWorkout, history, startWorkout } from "../lib/logdb";
+import { Session } from "../log/Session";
+import { activeRun } from "../run/rundb";
 
 export default function Log() {
   const [active, setActive] = useState<Awaited<ReturnType<typeof activeWorkout>>>();

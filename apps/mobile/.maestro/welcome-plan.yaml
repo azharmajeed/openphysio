@@ -1,0 +1,7 @@
+# First launch, door 1: Get a plan -> the intake. Needs a fresh install (clearState).
+appId: com.openphysio.app
+---
+- launchApp:
+    clearState: true
+- tapOn: "Get a plan"
+- assertVisible: "Save and start"

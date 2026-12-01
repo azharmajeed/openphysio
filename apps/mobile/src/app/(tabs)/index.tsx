@@ -1,7 +1,7 @@
 import { playRules } from "@openphysio/catalog";
 import type { AdaptResult } from "@openphysio/core";
 import { useFocusEffect, useRouter } from "expo-router";
-import { CalendarDays, ChevronRight, Play } from "lucide-react-native";
+import { CalendarDays, ChevronRight, Dumbbell, Play } from "lucide-react-native";
 import { useCallback, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { Badge } from "@/components/ui/badge";
@@ -97,6 +97,11 @@ export default function Today() {
           </Button>
         </Card>
       )}
+
+      <Button variant="quiet" size="lg" onPress={() => router.push("/log")}>
+        <Icon as={Dumbbell} className="text-foreground size-4" />
+        <Text>Quick log</Text>
+      </Button>
 
       <BandCard />
     </ScrollView>
