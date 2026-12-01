@@ -114,8 +114,9 @@ export function openrouterProvider(opts: {
       });
       return { text: msg.content ?? "", toolCalls, ...(warn ? { warn } : {}) };
     },
-    async extract({ system, input, schema, feature }) {
+    async extract({ system, input, schema, feature, maxTokens }) {
       const { msg } = await call(feature ?? "extract", {
+        ...(maxTokens ? { max_tokens: maxTokens } : {}),
         messages: toOpenAi(system, [{ role: "user", content: input }]),
         response_format: {
           type: "json_schema",
