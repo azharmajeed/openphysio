@@ -4,7 +4,9 @@ import { and, asc, eq, isNull } from "drizzle-orm";
 import { File, Paths } from "expo-file-system";
 import * as Sharing from "expo-sharing";
 import { useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { View } from "react-native";
+import { Button } from "@/components/ui/button";
+import { Text } from "@/components/ui/text";
 import { db } from "../db";
 import { MIME, exportFilename, formatsFor, type ExportFormat } from "./name";
 
@@ -32,22 +34,18 @@ export function ExportActions({ w }: { w: Workout }) {
       (e: unknown) => setErr(e instanceof Error ? e.message : "Export failed"),
     );
   return (
-    <View style={{ marginTop: 16 }}>
-      <View style={{ flexDirection: "row", gap: 8 }}>
+    <View className="mt-4 gap-2">
+      <View className="flex-row gap-2">
         {formatsFor(w.type).map((f) => (
-          <Pressable
-            key={f}
-            onPress={() => void go(f)}
-            style={{ flex: 1, padding: 12, borderRadius: 8, borderWidth: 1, borderColor: "#2563eb", alignItems: "center" }}
-          >
-            <Text style={{ color: "#2563eb", fontWeight: "700" }}>Export {f.toUpperCase()}</Text>
-          </Pressable>
+          <Button key={f} variant="quiet" size="lg" className="flex-1" onPress={() => void go(f)}>
+            <Text>Export {f.toUpperCase()}</Text>
+          </Button>
         ))}
       </View>
-      <Text style={{ marginTop: 8, color: "#6b7280" }}>
+      <Text variant="muted">
         To upload to Strava: save the file, then on strava.com choose Upload activity and pick it.
       </Text>
-      {err ? <Text style={{ marginTop: 4, color: "#b91c1c" }}>{err}</Text> : null}
+      {err ? <Text className="text-stop">{err}</Text> : null}
     </View>
   );
 }

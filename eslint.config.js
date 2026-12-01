@@ -17,26 +17,11 @@ export const colourSelectors = [
 export const screenFiles = ["apps/mobile/src/**/*.tsx"];
 export const screenIgnores = ["apps/mobile/src/components/ui/**", "**/*.test.tsx"];
 
-// Legacy files that still break the rule; shrinks to empty in UI2a-UI2d.
-// scripts/colour-allowlist.test.mjs fails if a listed file has no violations left.
+// Legacy files that still break the rule. UI2d emptied the list except the screens v0.3 replaces (M30 intake and onboarding,
+// M31 profile, A13). ui.tsx is only used by ProfileForm. scripts/colour-lint.test.mjs fails if a listed file has no violations left.
 export const legacyColourAllowlist = [
-  "apps/mobile/src/ProfileForm.tsx",
-  "apps/mobile/src/app/(tabs)/log.tsx",
-  "apps/mobile/src/app/checkin.tsx",
-  "apps/mobile/src/app/health.tsx",
-  "apps/mobile/src/app/progress.tsx",
-  "apps/mobile/src/app/scan/[id].tsx",
-  "apps/mobile/src/app/scan/index.tsx",
-  "apps/mobile/src/app/settings.tsx",
-  "apps/mobile/src/coach/CoachScreen.tsx",
-  "apps/mobile/src/export/ExportActions.tsx",
-  "apps/mobile/src/learn/ChannelsScreen.tsx",
-  "apps/mobile/src/learn/LearnScreen.tsx",
-  "apps/mobile/src/progress/Charts.tsx",
-  "apps/mobile/src/progress/NutritionCard.tsx",
-  "apps/mobile/src/run/RunDetail.tsx",
-  "apps/mobile/src/run/Tracker.tsx",
-  "apps/mobile/src/ui.tsx",
+  "apps/mobile/src/ProfileForm.tsx", // replaced by M30/M31/A13
+  "apps/mobile/src/ui.tsx", // helpers of ProfileForm, goes with it
 ];
 
 // D-23 guard (TP-005 1.4): limits live in knowledge records or settings, not in these folders. Plain numbers other than

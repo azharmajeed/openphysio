@@ -1,6 +1,8 @@
 import { useState } from "react";
-import { Button, ScrollView, Text } from "react-native";
+import { ScrollView } from "react-native";
 import { openHealthConnectSettings, requestPermission } from "react-native-health-connect";
+import { Button } from "@/components/ui/button";
+import { Text } from "@/components/ui/text";
 import { hasPermissions, importBandData, PERMISSIONS, type ImportResult } from "../health/sync";
 
 function describe(r: ImportResult) {
@@ -26,21 +28,21 @@ export default function Health() {
   }
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 16, gap: 12 }}>
-      <Text style={{ fontWeight: "600", fontSize: 16 }}>Import band data</Text>
+    <ScrollView className="bg-background" contentContainerClassName="gap-3 px-5 pb-8 pt-4">
+      <Text variant="title">Import band data</Text>
       <Text>
         OpenPhysio reads your band data from Health Connect so training and recovery can use it:
         steps, heart rate, sleep, workouts, distance and active calories. Data stays on this phone
         (and your own server if you set one up). OpenPhysio never writes to Health Connect, and you
         can revoke access any time in Health Connect settings.
       </Text>
-      <Button
-        title={busy ? "Importing..." : "Allow access and import"}
-        onPress={run}
-        disabled={busy}
-      />
+      <Button size="xl" onPress={run} disabled={busy}>
+        <Text>{busy ? "Importing..." : "Allow access and import"}</Text>
+      </Button>
       {msg !== "" && <Text>{msg}</Text>}
-      <Button title="Health Connect settings" onPress={() => openHealthConnectSettings()} />
+      <Button size="xl" variant="quiet" onPress={() => openHealthConnectSettings()}>
+        <Text>Health Connect settings</Text>
+      </Button>
     </ScrollView>
   );
 }

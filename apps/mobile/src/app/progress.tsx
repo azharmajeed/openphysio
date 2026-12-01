@@ -6,7 +6,8 @@ import { localDate } from "@openphysio/integrations";
 import { and, desc, eq, gte, inArray, isNull } from "drizzle-orm";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { ScrollView, Text } from "react-native";
+import { ScrollView } from "react-native";
+import { Text } from "@/components/ui/text";
 import { db } from "../db";
 import { ymd } from "../lib/plan";
 import { bestPace, metricsFor, weeklyTotals, weightSeries, type Metric } from "../lib/progress";
@@ -57,7 +58,7 @@ function MetricCard({ m, d }: { m: Metric; d: Data }) {
     const v = weeklyTotals(d.hist.plyoContacts.map((c) => ({ at: c.at, value: c.contacts })), now, WEEKS);
     return (
       <Card title="Jump: weekly foot contacts" sub={`This week ${sum(v)}`}>
-        <Bars values={v} color="#d97706" />
+        <Bars values={v} tone="watch" />
       </Card>
     );
   }
@@ -67,10 +68,10 @@ function MetricCard({ m, d }: { m: Metric; d: Data }) {
   return (
     <Card title="Strength: weekly hard sets" sub={rows.length ? "By muscle group, last 8 weeks" : "No hard sets logged yet"}>
       {rows.map((r) => (
-        <Text key={r.mu} style={{ marginTop: 4 }}>
+        <Text key={r.mu} className="mt-1">
           {r.mu.replace(/_/g, " ")}: {sum(r.v)} this week
         </Text>
-      )).flatMap((t, i) => [t, <Bars key={`b${i}`} values={rows[i]!.v} color="#7c3aed" />])}
+      )).flatMap((t, i) => [t, <Bars key={`b${i}`} values={rows[i]!.v} tone="primary" />])}
     </Card>
   );
 }
@@ -82,8 +83,8 @@ export default function Progress() {
   if (!d) return null;
   const w = d.nutrition.weights;
   return (
-    <ScrollView contentContainerStyle={{ padding: 16 }}>
-      {d.metrics.length === 0 && <Text style={{ marginBottom: 12 }}>Pick goals in Profile to see trends.</Text>}
+    <ScrollView className="bg-background" contentContainerClassName="px-5 pb-8">
+      {d.metrics.length === 0 && <Text className="py-4">Pick goals in Profile to see trends.</Text>}
       {d.metrics.map((m) => (
         <MetricCard key={m.kind} m={m} d={d} />
       ))}

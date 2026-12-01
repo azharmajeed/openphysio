@@ -1,8 +1,10 @@
-import { Link } from "expo-router";
 import Storage from "expo-sqlite/kv-store";
 import { useCallback, useEffect, useState } from "react";
-import { FlatList, Image, Modal, Pressable, RefreshControl, Text, View } from "react-native";
+import { FlatList, Image, Modal, Pressable, RefreshControl, View } from "react-native";
 import { WebView } from "react-native-webview";
+import { TextLink } from "@/components/TextLink";
+import { Button } from "@/components/ui/button";
+import { Text } from "@/components/ui/text";
 import { loadConfig } from "../sync";
 import { embedUrl, ERROR_TEXT, fetchFeed, formatDate, loadCachedFeed, saveFeed, type FeedItem, type LearnError } from "./feed";
 
@@ -32,35 +34,32 @@ export default function LearnScreen() {
 
   const settings = error === "notConfigured" || error === "badToken";
   return (
-    <View style={{ flex: 1, padding: 16 }}>
-      <Link href="/channels" style={{ color: "#2563eb", marginBottom: 8 }}>
-        Channels
-      </Link>
+    <View className="flex-1 bg-background px-5 pt-2">
+      <TextLink href="/channels">Channels</TextLink>
       {error && (
-        <Text style={{ color: "#b91c1c", marginBottom: 8 }}>
-          {ERROR_TEXT[error]}
-          {error === "offline" && items.length ? " Showing saved videos." : ""}{" "}
-          {settings && (
-            <Link href="/settings" style={{ color: "#2563eb" }}>
-              Open Settings
-            </Link>
-          )}
-        </Text>
+        <View className="mb-2">
+          <Text className="text-stop">
+            {ERROR_TEXT[error]}
+            {error === "offline" && items.length ? " Showing saved videos." : ""}
+          </Text>
+          {settings && <TextLink href="/settings">Open Settings</TextLink>}
+        </View>
       )}
-      {failed > 0 && !error && <Text style={{ color: "#92400e", marginBottom: 8 }}>{failed} channel(s) could not be loaded.</Text>}
+      {failed > 0 && !error && <Text className="mb-2 text-watch">{failed} channel(s) could not be loaded.</Text>}
       <FlatList
         data={items}
         keyExtractor={(i) => i.videoId}
         refreshControl={<RefreshControl refreshing={busy} onRefresh={() => void refresh()} />}
-        ListEmptyComponent={<Text>{busy || error ? "" : "No videos yet. Pull down to refresh, or follow channels."}</Text>}
+        ListEmptyComponent={<Text variant="muted">{busy || error ? "" : "No videos yet. Pull down to refresh, or follow channels."}</Text>}
         renderItem={({ item }) => (
-          <Pressable onPress={() => setPlaying(item)} style={{ flexDirection: "row", marginBottom: 12 }}>
-            <Image source={{ uri: item.thumbnailUrl }} style={{ width: 128, height: 72, borderRadius: 6, backgroundColor: "#e5e7eb" }} />
-            <View style={{ flex: 1, marginLeft: 10 }}>
-              <Text style={{ fontWeight: "600" }} numberOfLines={3}>
+          <Pressable onPress={() => setPlaying(item)} accessibilityRole="button" className="flex-row gap-3 border-t border-border py-3">
+            {/* Thumbnails sit on the light media panel in both themes */}
+            <Image source={{ uri: item.thumbnailUrl }} className="h-[72px] w-32 rounded-chip bg-white" />
+            <View className="flex-1">
+              <Text className="font-body-medium" numberOfLines={3}>
                 {item.title}
               </Text>
-              <Text style={{ color: "#555", marginTop: 2 }}>
+              <Text variant="muted" className="mt-0.5">
                 {item.channel} · {formatDate(item.published)}
               </Text>
             </View>
@@ -68,10 +67,10 @@ export default function LearnScreen() {
         )}
       />
       <Modal visible={!!playing} animationType="slide" onRequestClose={() => setPlaying(undefined)}>
-        <View style={{ flex: 1, backgroundColor: "#000", paddingTop: 40 }}>
-          <Pressable onPress={() => setPlaying(undefined)} style={{ padding: 12 }}>
-            <Text style={{ color: "#fff", fontSize: 16 }}>Close</Text>
-          </Pressable>
+        <View className="flex-1 bg-background pt-10">
+          <Button variant="ghost" className="self-start" onPress={() => setPlaying(undefined)}>
+            <Text>Close</Text>
+          </Button>
           {playing && <WebView source={{ uri: embedUrl(playing.videoId) }} allowsFullscreenVideo style={{ flex: 1 }} />}
         </View>
       </Modal>
