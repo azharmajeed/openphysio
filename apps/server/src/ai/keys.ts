@@ -79,7 +79,7 @@ export async function storedAdapter(
 // --- per-job routing: setting `ai.provider.<job>` names a stored provider; otherwise the default.
 
 const jobOf = (feature = ""): Job =>
-  feature.startsWith("planner") ? "planner" : /^(extract|scan)/.test(feature) ? "scans" : "fast";
+  feature.startsWith("planner") ? "planner" : /^scan/.test(feature) ? "scans" : "fast";
 
 export function routedProvider(
   fallback: AiProvider,

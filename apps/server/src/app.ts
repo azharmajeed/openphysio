@@ -1,6 +1,7 @@
 import { timingSafeEqual, createHash } from "node:crypto";
 import type { BetterSQLite3Database } from "drizzle-orm/better-sqlite3";
 import { Hono } from "hono";
+import { extractRoutes, suggestRoutes } from "./ai/assist.ts";
 import { aiRoutes, type AiProvider } from "./ai/index.ts";
 import { keyRoutes, routedProvider } from "./ai/keys.ts";
 import { mockProvider } from "./ai/mock.ts";
@@ -53,6 +54,8 @@ export function createApp({
   app.route("/api/sync", syncRoutes(db));
   app.route("/api/ai/keys", keyRoutes(db, providerKeySecret, { fetch: aiFetch }));
   app.route("/api/ai", aiRoutes(ai, db, firstRunCapUsd));
+  app.route("/api/ai", extractRoutes(ai));
+  app.route("/api/ai", suggestRoutes(db, ai));
   app.route("/api/coach", coachRoutes(db, ai));
   app.route("/api/plan", planRoutes(db, ai, firstRunCapUsd));
   app.route("/api/knowledge", knowledgeRoutes());

@@ -3,6 +3,8 @@ import {
   buildHistory,
   hardSetMinRpeOf,
   injury,
+  normaliseExperience,
+  pick,
   planningContext,
   plannedSession,
   profile,
@@ -14,6 +16,7 @@ import {
   workout,
   type AdaptChange,
   type PlanItem,
+  type PlanProposal,
   type ProposalChange,
   type ValidatorResult,
   type PlannedSessionRow,
@@ -95,11 +98,72 @@ export async function chatValidate(db: BetterSQLite3Database, now: number, chang
   );
 }
 
+/**
+ * Sources for one exercise (R9, AC-2): the dose records its dose came from, and the rehab stage when an active injury
+ * touches it. Stage doses come first, as the validator clamps to them.
+ */
+function sourcesOf(db: BetterSQLite3Database, exerciseId: string): string[] {
+  const ex = facts.find((f) => f.id === exerciseId);
+  if (!ex) return [];
+  const injuries = db.select().from(injury).where(isNull(injury.deletedAt)).all().filter((i) => i.status !== "resolved");
+  const stages = injuries.flatMap((inj) => {
+    const st = records.validator.rehabStages.find((s) => s.id === inj.stageId);
+    if (!st) return [];
+    const inc = st.include.filter(
+      (i) =>
+        (i.pattern !== undefined || i.loadType !== undefined || i.muscleGroupId !== undefined) &&
+        (i.pattern === undefined || i.pattern === ex.pattern) &&
+        (i.loadType === undefined || i.loadType === ex.loadType) &&
+        (i.muscleGroupId === undefined || ex.muscleGroupIds.includes(i.muscleGroupId)),
+    );
+    const touches = ex.loads.includes(inj.bodyArea) || ex.avoidIf.includes(inj.bodyArea);
+    return inc.length || touches ? [{ id: st.id, preferred: inc.flatMap((i) => i.doseGuidelineIds) }] : [];
+  });
+  const byId = new Map(records.validator.doseGuidelines.map((r) => [r.id, r]));
+  const preferred = stages.flatMap((s) => s.preferred).map((id) => byId.get(id));
+  // dose records are scoped by quality, muscle group and experience; most specific query first
+  const exp = normaliseExperience(db.select().from(profile).all()[0]?.experience);
+  const base = { injured: injuries.length > 0, ...(exp ? { experience: exp } : {}) };
+  const queries = [undefined, ...(ex.qualities ?? [])]
+    .flatMap((q) => [undefined, ...ex.muscleGroupIds].map((g) => ({ ...base, ...(q ? { quality: q } : {}), ...(g ? { muscleGroupId: g } : {}) })))
+    .sort((a, b) => Object.keys(b).length - Object.keys(a).length);
+  const dose = resolveDose(ex, records.validator, queries, preferred);
+  return [...new Set([...(dose?.ids ?? []), ...stages.map((s) => s.id)])];
+}
+
+/**
+ * Fills the reasons the chat tools used to leave empty, so the phone shows a source for every changed item. Items the
+ * change did not touch keep the reason stored with the session. Move and shorten also cite the session rule.
+ */
+export function citeProposal(db: BetterSQLite3Database, proposal: PlanProposal, before: PlannedSessionRow, why: string, sessionRule = false): void {
+  const s = proposal.changes[0]?.after;
+  if (!s) return;
+  const old = [...before.warmup, ...before.items];
+  const reasons = (before.reasons ?? []) as { scope?: string; exerciseId?: string; text?: string; recordIds?: string[] }[];
+  const rule = pick(records.validator.sessionRules, {})?.id;
+  const changed: string[] = [];
+  for (const i of s.items) {
+    const same = old.some((o) => o.exerciseId === i.exerciseId && o.sets === i.sets && o.amount === i.amount);
+    const kept = same && reasons.find((r) => r.scope === "item" && r.exerciseId === i.exerciseId && r.recordIds?.length);
+    if (kept) i.reason = { text: kept.text ?? "", recordIds: kept.recordIds!, findingIds: [] };
+    else {
+      // no dose record fits (warm-up work the checks added): the session rule that asks for it
+      const found = sourcesOf(db, i.exerciseId);
+      const ids = found.length || !rule ? found : [rule];
+      i.reason = { text: same ? "" : why, recordIds: ids, findingIds: [] };
+      if (!same) changed.push(...ids);
+    }
+  }
+  s.reason = { text: why, recordIds: [...new Set([...(sessionRule && rule ? [rule] : []), ...changed])], findingIds: [] };
+  proposal.recordIds = [...new Set([...proposal.recordIds, ...s.reason.recordIds, ...s.items.flatMap((i) => i.reason.recordIds)])];
+}
+
 /** The change as a PlanProposal for the phone's proposal review, with its chat-mode verdict. */
-export async function proposalOf(db: BetterSQLite3Database, now: number, before: PlannedSessionRow, after: PlannedSessionRow, why: string, sessionMinutes?: number) {
+export async function proposalOf(db: BetterSQLite3Database, now: number, before: PlannedSessionRow, after: PlannedSessionRow, why: string, sessionMinutes?: number, sessionRule = false) {
   const b = sessionOfRow(before);
   const a = { ...sessionOfRow(after), reason: { ...noReason, text: why } };
   const { proposal, ...verdict } = await chatValidate(db, now, [{ before: b, after: a }], sessionMinutes);
+  citeProposal(db, proposal, before, why, sessionRule);
   return { proposal, verdict };
 }
 

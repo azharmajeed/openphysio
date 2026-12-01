@@ -230,3 +230,60 @@ describe("unsafe asks and red flags", () => {
     expect(sessionId).toBeTruthy();
   });
 });
+
+describe("chat proposals cite their records (R9, AC-2)", () => {
+  const doseIds = new Set(allRecords.doseGuidelines.map((d) => d.id));
+  const ruleIds = new Set(allRecords.sessionRules.map((d) => d.id));
+  const stageIds = new Set(allRecords.rehabStages.map((d) => d.id));
+  const repairsOfCitations = (a: Extract<ChatAction, { type: "proposal" }>) => a.verdict.repairs.filter((r) => /citation/i.test(r.message));
+
+  test("swap and dose change: the changed item cites the dose record it was dosed from, session reason carries the text", async () => {
+    const sessionId = seed();
+    for (const input of [
+      { kind: "swap", sessionId, exerciseId: "goblet_squat", toExerciseId: "terminal_knee_extension", reason: "knee" },
+      { kind: "volume", sessionId, exerciseId: "goblet_squat", sets: 4, reason: "more" },
+    ]) {
+      const a = proposalOf(only(await ask({ name: "propose_plan_change", input }).go()));
+      const after = a.proposal.changes[0]!.after!;
+      const changed = after.items.find((i) => i.exerciseId === (input.toExerciseId ?? input.exerciseId))!;
+      expect(changed.reason.recordIds.some((id) => doseIds.has(id))).toBe(true);
+      expect(changed.reason.text).toBe(input.reason);
+      expect(after.reason.recordIds.length).toBeGreaterThan(0);
+      expect(repairsOfCitations(a)).toEqual([]);
+      for (const id of changed.reason.recordIds) expect(a.proposal.recordIds).toContain(id);
+    }
+  });
+
+  test("injury-related change also cites the rehab stage record", async () => {
+    const stage = allRecords.rehabStages.find((r) => r.scope.bodyArea === "knee")!;
+    db.insert(injury).values({ ...newRow(), bodyArea: "knee", avoidAreas: [], status: "active", stageId: stage.id }).run();
+    const sessionId = seed();
+    const a = proposalOf(only(await ask({ name: "propose_plan_change", input: { kind: "swap", sessionId, exerciseId: "goblet_squat", toExerciseId: "terminal_knee_extension", reason: "knee" } }).go()));
+    const ids = a.proposal.changes[0]!.after!.items.flatMap((i) => i.reason.recordIds);
+    expect(ids.some((id) => stageIds.has(id))).toBe(true);
+    expect(ids.some((id) => doseIds.has(id))).toBe(true);
+    expect(repairsOfCitations(a)).toEqual([]);
+  });
+
+  test("move cites the session rule; untouched items keep the reason stored with the session", async () => {
+    const sessionId = seed();
+    const row = db.select().from(plannedSession).all()[0]!;
+    db.update(plannedSession).set({ reasons: [{ scope: "item", exerciseId: "goblet_squat", text: "legs", recordIds: [[...doseIds][0]!], findingIds: [] }] } as never).run();
+    void row;
+
+    const a = proposalOf(only(await ask({ name: "propose_plan_change", input: { kind: "move", sessionId, toDate: day(4), reason: "busy" } }).go()));
+    const after = a.proposal.changes[0]!.after!;
+    expect(after.reason.recordIds.some((id) => ruleIds.has(id))).toBe(true);
+    expect(after.items.find((i) => i.exerciseId === "goblet_squat")!.reason).toMatchObject({ text: "legs", recordIds: [[...doseIds][0]!] });
+  });
+
+  test("shorten cites the session rule, and every kept item has a source", async () => {
+    seed(day(0), ["goblet_squat", "band_row", "glute_bridge", "plank", "bird_dog", "dead_bug"].map((e) => item(e, 4, 12)));
+    const a = proposalOf(only(await ask({ name: "shorten_session", input: { minutes: 15 } }).go()));
+    const after = a.proposal.changes[0]!.after!;
+    expect(after.reason.recordIds.some((id) => ruleIds.has(id))).toBe(true);
+    expect(after.items.length).toBeGreaterThan(0);
+    for (const i of after.items) expect(i.reason.recordIds.length).toBeGreaterThan(0);
+    expect(repairsOfCitations(a)).toEqual([]);
+  });
+});
