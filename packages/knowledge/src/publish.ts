@@ -1,4 +1,4 @@
-import { goals, libraryExercises, SESSION_TYPES } from "@openphysio/catalog";
+import { libraryExercises, SESSION_TYPES } from "@openphysio/catalog";
 import type { KnowledgeData, Review } from "./types.ts";
 
 const SHIPS = new Set<Review["state"]>(["source-checked", "clinician-reviewed"]);
@@ -11,7 +11,8 @@ export type Ctx = {
 };
 export const catalogCtx: Ctx = {
   exerciseIds: new Set(libraryExercises.map((e) => e.id)),
-  goalIds: new Set(goals.map((g) => g.id)),
+  // goals are knowledge records now; the catalogue has none
+  goalIds: new Set(),
   sessionTypes: new Set(SESSION_TYPES),
   equipment: new Set(libraryExercises.flatMap((e) => e.equipment)),
 };

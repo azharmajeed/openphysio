@@ -6,5 +6,6 @@
   "theme": "system",
   "ai.drafter": "rules",
   "ai.model.planner": "anthropic/claude-sonnet-5.5",
-  "ai.model.fast": "anthropic/claude-haiku-5.5"
+  "ai.model.fast": "anthropic/claude-haiku-5.5",
+  "plan.hardSetMinRpe": 7
 }

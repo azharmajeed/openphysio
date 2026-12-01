@@ -1,5 +1,6 @@
-import { exercises, SESSION_TYPES, type Equipment, type Exercise, type SessionType } from "@openphysio/catalog";
-import { filterForInjuries, type WorkoutType } from "@openphysio/core";
+import { exerciseFacts, exercises, SESSION_TYPES, type Equipment, type Exercise, type SessionType } from "@openphysio/catalog";
+import { filterForInjuries, resolveDose, type WorkoutType } from "@openphysio/core";
+import { records } from "./goals";
 
 /** Workout types you log set by set (run and swim record distance and time instead). */
 export const LOGGABLE_TYPES = ["gym", "home", "plyo", "mobility"] as const satisfies readonly WorkoutType[];
@@ -21,13 +22,21 @@ export const pickerSessionTypes = SESSION_TYPES.filter((t) =>
 export const RPE_OPTIONS = [6, 7, 8, 9, 10];
 /** Stepper increments and rest rules are data, not per-exercise constants. */
 export const STEPS = { reps: 1, loadKg: 2.5, durationS: 5 };
-export const REST = { plyoS: 90, timedS: 45, heavyS: 120, lightS: 75, heavyMaxAmount: 8, adjustS: 15 };
+export const REST = { plyoS: 90, timedS: 45, lightS: 75, adjustS: 15 };
 
-/** Default rest from the catalogue entry: plyo, timed holds, low-rep (heavy) work, else moderate. */
+const facts = new Map(exerciseFacts().map((f) => [f.id, f]));
+/** The dose records give an exercise (sets, amount, rest), found by the qualities it serves and its muscle groups. */
+export function doseOf(e: Exercise) {
+  const f = facts.get(e.id);
+  return f && resolveDose(f, records.validator, e.qualities.flatMap((quality) => [undefined, ...f.muscleGroupIds].map((g) => ({ quality, ...(g ? { muscleGroupId: g } : {}) }))));
+}
+
+/** Default rest: the dose record's own when there is one, else plyo, timed holds, then moderate. */
 export function restFor(e: Exercise): number {
+  const rest = doseOf(e)?.restSec?.min;
+  if (rest) return rest;
   if (e.sessionTypes.includes("plyo")) return REST.plyoS;
-  if (e.unit !== "reps") return REST.timedS;
-  return e.rx.amount[1] <= REST.heavyMaxAmount ? REST.heavyS : REST.lightS;
+  return e.unit !== "reps" ? REST.timedS : REST.lightS;
 }
 
 export function pickerExercises(
@@ -52,9 +61,9 @@ export function pickerExercises(
 export type SetDraft = { reps: number; loadKg: number; durationS: number; rpe: number | null };
 
 export const draftFor = (e: Exercise, last?: { reps: number | null; loadKg: number | null; durationS: number | null; rpe: number | null }): SetDraft => ({
-  reps: last?.reps ?? (e.unit === "reps" ? e.rx.amount[0] : 0),
+  reps: last?.reps ?? (e.unit === "reps" ? (doseOf(e)?.amount.min ?? 0) : 0),
   loadKg: last?.loadKg ?? 0,
-  durationS: last?.durationS ?? (e.unit === "reps" ? 0 : e.rx.amount[0]),
+  durationS: last?.durationS ?? (e.unit === "reps" ? 0 : (doseOf(e)?.amount.min ?? 0)),
   rpe: last?.rpe ?? null,
 });
 

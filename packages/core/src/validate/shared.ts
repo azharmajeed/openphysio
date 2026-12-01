@@ -87,6 +87,16 @@ export const appliesTo = (scope: ScopeLike, ex: ExerciseFacts): boolean =>
   (scope.muscleGroupId === undefined || ex.muscleGroupIds.includes(String(scope.muscleGroupId))) &&
   (scope.modality === undefined || scope.modality === modalityOf(ex));
 
+/**
+ * The pace and rep time the length estimate uses, read from records: seconds per rep from the session rule that
+ * applies, minutes per kilometre from the run-distance load limit. Undefined when a record lacks them.
+ */
+export function timingFromRecords(records: Pick<ValidatorRecords, "loadLimits" | "sessionRules">, scope: ScopeLike = {}): ValidationContext["timing"] | undefined {
+  const secondsPerRep = pick(records.sessionRules, scope)?.secondsPerRep;
+  const minutesPerKm = pick(records.loadLimits.filter((l) => l.metric === "run-distance"), { ...scope, modality: "run" })?.assumedPace?.minutesPerKilometer;
+  return secondsPerRep && minutesPerKm ? { secondsPerRep, minutesPerKm } : undefined;
+}
+
 export interface ResolvedDose {
   /** Sets and rest come from the first record (the stage dose when there is one: the validator clamps to it). */
   sets: RangeLike;

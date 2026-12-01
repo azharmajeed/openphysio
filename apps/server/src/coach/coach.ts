@@ -190,29 +190,36 @@ export async function coachChat(
           })),
         ],
       });
-      convo.push({
-        role: "user",
-        content: r.toolCalls.map((c): Block => {
-          used.push(c.name);
-          if (c.name === PROPOSE_TOOL.name) {
-            const o = validateProposal(db, c.input);
-            if (!o.ok) refusals.push(o.reason);
-            else proposals.push(o.proposal);
-            return o.ok
-              ? { type: "tool_result", tool_use_id: c.id, content: "proposed; waiting for the user to tap Apply" }
-              : { type: "tool_result", tool_use_id: c.id, content: o.reason, is_error: true };
-          }
-          const out = tools.run(c.name, c.input);
-          return out === undefined
-            ? {
-                type: "tool_result",
-                tool_use_id: c.id,
-                content: `unknown tool ${c.name}`,
-                is_error: true,
-              }
-            : { type: "tool_result", tool_use_id: c.id, content: JSON.stringify(out) };
-        }),
-      });
+      const results: Block[] = [];
+      for (const c of r.toolCalls) {
+        results.push(
+          await (async (): Promise<Block> => {
+            used.push(c.name);
+            if (c.name === PROPOSE_TOOL.name) {
+              const o = await validateProposal(db, c.input);
+              if (!o.ok) refusals.push(o.reason);
+              else proposals.push(o.proposal);
+              return o.ok
+                ? {
+                    type: "tool_result",
+                    tool_use_id: c.id,
+                    content: "proposed; waiting for the user to tap Apply",
+                  }
+                : { type: "tool_result", tool_use_id: c.id, content: o.reason, is_error: true };
+            }
+            const out = tools.run(c.name, c.input);
+            return out === undefined
+              ? {
+                  type: "tool_result",
+                  tool_use_id: c.id,
+                  content: `unknown tool ${c.name}`,
+                  is_error: true,
+                }
+              : { type: "tool_result", tool_use_id: c.id, content: JSON.stringify(out) };
+          })(),
+        );
+      }
+      convo.push({ role: "user", content: results });
     }
     reply = { text, citations: resolveCitations(text), redFlag: false, proposals, refusals };
   }

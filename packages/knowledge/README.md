@@ -54,7 +54,7 @@ data/sources/  muscles/  muscle-groups/  exercise-muscles/  cues/  faults/  clai
 data/goals/  doses/  progression-rules/  session-rules/  load-limits/  rehab-stages/  pain-models/  safety/
 data/suggestions/  assessment-tests/  measurement-methods/  reference-values/  finding-rules/  retest-rules/
 data/body-map-areas.json   slugs of react-native-body-highlighter 3.2.0 (Muscle.bodyMapArea must be one)
-data/top-exercises.json    the 30 most-planned exercises (pnpm --filter @openphysio/knowledge top)
+data/top-exercises.json    the 30 most-planned exercises of the old template planner (kept for reference; the script went with the planner)
 ```
 
 `src/data.ts` imports every file statically (Metro has no globbing).

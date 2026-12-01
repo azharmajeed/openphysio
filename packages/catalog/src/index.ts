@@ -2,7 +2,6 @@ import type { BodyArea, ExerciseFacts, Impact, LoadType, MovementPattern, PlayRu
 import data from "./exercises.json" with { type: "json" };
 import playData from "./play.json" with { type: "json" };
 
-export * from "./goals.ts";
 export { default as exerciseMedia } from "./media.json" with { type: "json" };
 
 export const name = "@openphysio/catalog";
@@ -37,8 +36,6 @@ export const SESSION_TYPE_META: Record<SessionType, { countsTowardLoad: boolean 
 };
 
 export type Equipment = "bodyweight" | "band" | "dumbbell" | "gym" | "pool";
-export const ROLES = ["easy", "quality", "long", "recovery", "technique", "endurance"] as const;
-export type Role = (typeof ROLES)[number];
 export type Unit = "reps" | "seconds" | "meters" | "minutes";
 
 export type Exercise = {
@@ -60,14 +57,8 @@ export type Exercise = {
   level: 1 | 2 | 3;
   /** Training qualities it serves (knowledge `Quality` ids); the composer matches goal needs to these. */
   qualities: string[];
-  /** Template role for run / swim / conditioning entries. */
-  role?: Role;
-  /** How hard a template should feel. */
-  intensity?: string;
   cues: string[];
   unit: Unit;
-  /** Default prescription ranges: sets [min,max], amount [min,max] in `unit`. */
-  rx: { sets: [number, number]; amount: [number, number] };
   /** Ground contacts per rep (both feet = 2, single leg = 1), for plyo caps. */
   footContactsPerRep?: number;
   /** Easier variant, used as the pain swap. */
@@ -86,13 +77,11 @@ export type Exercise = {
   };
 };
 
-/** A library entry: library additions (v0.3) carry no default dose; doses come from knowledge records (D-23). */
-export type LibraryExercise = Omit<Exercise, "rx"> & { rx?: Exercise["rx"] };
+export type LibraryExercise = Exercise;
 
-/** Everything the exercise library shows (J11, AC-19). Run, swim and other templates have a `role`. */
+/** Everything the exercise library shows (J11, AC-19) and the composer may plan. Doses come from knowledge records (D-23). */
 export const libraryExercises = data as LibraryExercise[];
-/** What the plan engine and logging use: entries with a default dose. */
-export const exercises = libraryExercises.filter((e): e is Exercise => e.rx !== undefined);
+export const exercises = libraryExercises;
 const libraryById = new Map(libraryExercises.map((e) => [e.id, e]));
 export const getLibraryExercise = (id: string) => libraryById.get(id);
 

@@ -39,6 +39,11 @@ export const hoursOf = (a: AmountLike): number => {
   return a.unit === "days" ? a.min * HOURS_PER_DAY : s / (MINUTES_PER_HOUR * SECONDS_PER_MINUTE);
 };
 
+/** Core's profile vocabulary (new, some, experienced) and knowledge's (beginner, intermediate, advanced): one mapping. */
+const EXPERIENCE_ALIASES: Record<string, string> = { new: "beginner", some: "intermediate", experienced: "advanced" };
+/** Knowledge's experience id for either vocabulary; anything else passes through. */
+export const normaliseExperience = (e: string | null | undefined): string | null => (e ? (EXPERIENCE_ALIASES[e] ?? e) : null);
+
 export const dayNum = (date: string) => Math.floor(Date.parse(date) / MS_PER_DAY);
 export const dateOf = (n: number) => new Date(n * MS_PER_DAY).toISOString().split("T")[0]!;
 export const weekdayOf = (date: string) => new Date(dayNum(date) * MS_PER_DAY).getUTCDay();

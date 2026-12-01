@@ -1,13 +1,15 @@
 import { exercises } from "@openphysio/catalog";
 import { expect, test } from "vitest";
-import { pickerExercises, REST, restFor } from "./log.ts";
+import { doseOf, pickerExercises, REST, restFor } from "./log.ts";
 
-test("rest comes from catalogue data", () => {
+test("rest comes from the dose record, else a fallback by kind of exercise", () => {
+  const squat = exercises.find((e) => e.id === "goblet_squat")!;
+  expect(doseOf(squat)?.restSec?.min).toBeGreaterThan(0);
+  expect(restFor(squat)).toBe(doseOf(squat)!.restSec!.min);
   const plyo = exercises.find((e) => e.sessionTypes.includes("plyo"))!;
-  expect(restFor(plyo)).toBe(REST.plyoS);
-  expect(restFor({ ...plyo, sessionTypes: ["lower_strength"], unit: "seconds" })).toBe(REST.timedS);
-  expect(restFor({ ...plyo, sessionTypes: ["lower_strength"], unit: "reps", rx: { sets: [3, 3], amount: [4, 6] } })).toBe(REST.heavyS);
-  expect(restFor({ ...plyo, sessionTypes: ["lower_strength"], unit: "reps", rx: { sets: [3, 3], amount: [10, 15] } })).toBe(REST.lightS);
+  expect(restFor({ ...plyo, id: "nope" })).toBe(REST.plyoS);
+  expect(restFor({ ...plyo, id: "nope", sessionTypes: ["lower_strength"], unit: "seconds" })).toBe(REST.timedS);
+  expect(restFor({ ...plyo, id: "nope", sessionTypes: ["lower_strength"], unit: "reps" })).toBe(REST.lightS);
 });
 
 test("picker honours injuries, equipment and search", () => {

@@ -1,4 +1,4 @@
-import { goals } from "@openphysio/catalog";
+import { nutritionGoals } from "../lib/goals";
 import { adjustFromTrend, dailyTargets, newRow, resolveNutrition, weightEntry, type WeightPoint } from "@openphysio/core";
 import { useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
@@ -25,7 +25,7 @@ const STATUS = {
 export function NutritionCard({ d, onAdded }: { d: NutritionData; onAdded: () => void }) {
   const [kg, setKg] = useState("");
   const now = new Date();
-  const n = resolveNutrition(goals, d.profile.goals);
+  const n = resolveNutrition(nutritionGoals, d.profile.goals);
   const ready = d.profile.birthYear && d.profile.sex && d.profile.heightCm && d.latestKg;
   const trend = adjustFromTrend(d.weights, now, n);
   const t = ready

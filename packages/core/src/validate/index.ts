@@ -1,7 +1,7 @@
 import { spikeGuard, type SpikeMetric } from "../safety/spike-guard.ts";
 import type { PlanProposal, ProposalItem, ProposalSession, ValidatorVerdict } from "../proposal/index.ts";
 import { DAYS_PER_WEEK, FLOAT_EPSILON, HOURS_PER_DAY, METERS_PER_KM } from "../units.ts";
-import { baseRange, dateOf, dayNum, hoursOf, modalityOf, pick, secondsRange, stageOf, weekdayOf, weekIndex } from "./scope.ts";
+import { baseRange, dateOf, dayNum, hoursOf, modalityOf, normaliseExperience, pick, secondsRange, stageOf, weekdayOf, weekIndex } from "./scope.ts";
 import { amountRange, appliesTo, includeMatches, injuryConflict, itemMinutes, resolveDose, stageDoseOf } from "./shared.ts";
 import type {
   ExerciseFacts,
@@ -14,7 +14,8 @@ import type {
 } from "./types.ts";
 
 export * from "./types.ts";
-export { pick } from "./scope.ts";
+export { normaliseExperience, pick } from "./scope.ts";
+export { resolveDose, timingFromRecords } from "./shared.ts";
 
 export type ValidatorResult = ValidatorVerdict & { proposal: PlanProposal };
 
@@ -76,7 +77,7 @@ function once(
   ]);
   const injured = ctx.injuries.filter((i) => i.status !== "resolved" && i.deletedAt == null);
   const stageOfInjury = (i: (typeof injured)[number]) => records.rehabStages.find((s) => s.id === i.stageId);
-  const base = { injured: injured.length > 0, ...(ctx.profile.experience ? { experience: ctx.profile.experience } : {}) };
+  const base = { injured: injured.length > 0, ...(normaliseExperience(ctx.profile.experience) ? { experience: normaliseExperience(ctx.profile.experience)! } : {}) };
   const have = new Set(["bodyweight", ...ctx.profile.equipment]);
   const gaps = new Set<string>();
 
@@ -582,7 +583,7 @@ function once(
         kind: "other",
         fix: () => {
           const ex = warm.map((id) => exById.get(id)).find((e) => e && !conflict(e) && usable(e, s.date));
-          const d = ex && resolveDose(ex, records, [{ ...base, quality: "mobility", sessionType: "warmup" }, { ...base, quality: "mobility" }]);
+          const d = ex && resolveDose(ex, records, [{ ...base, quality: "mobility", sessionType: "warmup", modality: "mobility" }, { ...base, quality: "mobility", modality: "mobility" }]);
           if (!ex || !d) return null;
           s.items.unshift({
             exerciseId: ex.id,
@@ -596,6 +597,26 @@ function once(
           return `Added warm-up ${ex.id} to ${s.title} (${rule.id}).`;
         },
       });
+  }
+
+  // ---- 6. Session rules, continued: most exercises in a session (the warm-up and protected stage work stay) ----
+  for (const s of own()) {
+    const rule = pick(records.sessionRules, { ...base, sessionType: s.type }) ?? general;
+    const max = rule?.maxExercisesPerSession;
+    if (!rule || max === undefined) continue;
+    const warmIds = rule.warmup?.exerciseIds ?? [];
+    const counted = () => s.items.filter((i) => !warmIds.includes(i.exerciseId));
+    const removable = () => counted().filter((i) => { const e = exOf(i); return !(e && stageDose(e)); });
+    if (counted().length <= max || removable().length === 0) continue;
+    raise({
+      recordId: rule.id,
+      text: `${s.title} has ${counted().length} exercises; the limit is ${max} (${rule.id}).`,
+      kind: "other",
+      fix: () => {
+        for (const i of [...removable()].reverse()) if (counted().length > max) removeItem(s, i);
+        return `Removed the last exercises from ${s.title} to keep ${max} (${rule.id}).`;
+      },
+    });
   }
 
   // ---- 7b. Fit: equipment, pool days, session length ----

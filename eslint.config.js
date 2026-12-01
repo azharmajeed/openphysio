@@ -67,9 +67,7 @@ export const magicNumberRules = {
 // Legacy files that still hold plan numbers; they go when the composer (C22), adaptation (C23) and the pain model
 // replace them. Do not add to this list.
 export const legacyMagicNumberFiles = [
-  "packages/core/src/plan/generate.ts",
   "packages/core/src/plan/adapt.ts",
-  "packages/core/src/plan/history.ts", // hard set = RPE 7 or more: needs a record (C23)
   "packages/core/src/safety/pain-monitor.ts",
 ];
 

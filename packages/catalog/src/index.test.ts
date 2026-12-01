@@ -66,11 +66,12 @@ test("any exercise that loads the knee under load is flagged for the knee", () =
     expect(e.avoidIf, e.id).toContain("knee");
 });
 
-test("library additions have no default dose, stay out of the plan engine, and carry a credit when imported", () => {
-  const noDose = libraryExercises.filter((e) => !e.rx);
-  expect(noDose.length).toBeGreaterThan(0);
-  for (const e of noDose) expect(exercises.find((x) => x.id === e.id)).toBeUndefined();
-  expect(exercises).toHaveLength(libraryExercises.length - noDose.length);
+test("exercises carry no dose, name what they train, and carry a credit when imported", () => {
+  for (const e of libraryExercises) {
+    expect(e as unknown as Record<string, unknown>, e.id).not.toHaveProperty("rx");
+    expect(e.qualities.length, e.id).toBeGreaterThan(0);
+    expect([1, 2, 3], e.id).toContain(e.level);
+  }
   for (const e of libraryExercises.filter((x) => x.credit)) {
     expect(e.credit!.attribution).toBeTruthy();
     expect(e.credit!.sourcePage).toMatch(/^https:\/\//);

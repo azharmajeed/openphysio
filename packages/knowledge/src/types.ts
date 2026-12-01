@@ -300,6 +300,10 @@ export type SessionRule = Cited & { scope: Scope } & (
         restBetweenHardSessions: Amount;
         maxSessionsPerDay: number;
         maxHardSessionsPerDay: number;
+        /** Most exercises in one session, warm-up excluded; protected rehab work is never dropped for it. */
+        maxExercisesPerSession: number;
+        /** Seconds one repetition takes, to estimate session length. */
+        secondsPerRep: number;
       }
     | {
         /** How a goal's rank position (first = 1) becomes a weight (TP-005 5.3). */
