@@ -5,28 +5,12 @@ import type { LoadLimitRecord } from "../validate/types.ts";
 import type { BodyArea, PainKind } from "../types/index.ts";
 import type { PlanExercise, PlanHistory, PlanItem, PlannedSessionRow } from "./types.ts";
 
-/** Adaptation settings that are not clinical limits (D-25 `plan.adapt`): evidence counts and look-back windows. */
-export interface AdaptSettings {
-  /** Logged sets of an exercise needed before its average RPE counts. */
-  minSets: number;
-  /** Poor sleep: mean of the last sleepDays nights. */
-  sleepDays: number;
-  /** Resting HR: mean of the last hrDays days against the earlier baseline (needs hrBaselineMinDays of it). */
-  hrDays: number;
-  hrBaselineMinDays: number;
-  /** How far back recovery rows count. */
-  recoveryWindowDays: number;
-  /** The Today check-in appears when this many days or fewer remain in the plan week. */
-  checkinDays: number;
-}
-
 /** The knowledge records adaptation reads; callers pick the ones that apply and pass them in. */
 export interface AdaptRules {
   progression: ProgressionRuleRecord;
   painModel: PainModelRecord;
   /** For the spike guard on growth steps. */
   loadLimits: readonly LoadLimitRecord[];
-  settings: AdaptSettings;
 }
 
 export type ChangeKind = "regress" | "progress" | "remove" | "lower_intensity" | "keep" | "swap" | "volume" | "move";
@@ -100,9 +84,9 @@ type Tired = { note: string; action: "hold" | "regress" };
 
 /** First readiness rule of the record that fires on the recent recovery rows. */
 function recoveryNote(recovery: AdaptInput["recovery"], today: string, rules: AdaptRules): Tired | null {
-  const c = rules.settings;
+  const c = rules.progression.readinessWindow;
   const rows = recovery
-    .filter((r) => r.date <= today && day(today) - day(r.date) < c.recoveryWindowDays * DAY_MS)
+    .filter((r) => r.date <= today && day(today) - day(r.date) < c.lookbackDays * DAY_MS)
     .sort((a, b) => b.date.localeCompare(a.date));
   const vals = (k: "sleepMin" | "restingHr", from: number, to?: number) =>
     rows.slice(from, to).map((r) => r[k]).filter((v): v is number => v != null);
@@ -128,7 +112,7 @@ const PAIN_RANK = Object.fromEntries(PAIN_ORDER.map((a, i) => [a, i])) as Record
 
 /** Adjusts next week's planned sessions from what this week actually looked like. Pure; never mutates the input. */
 export function adaptNextWeek(input: AdaptInput): AdaptResult {
-  const { progression: pr, painModel, settings: c } = input.rules;
+  const { progression: pr, painModel } = input.rules;
   const lower = pr.steps.removeSets ?? 0;
   const today = iso(input.now);
   const week = weekWindow(input.block, today);
@@ -153,7 +137,7 @@ export function adaptNextWeek(input: AdaptInput): AdaptResult {
   for (const l of input.logs) if (l.rpe != null) rpes.set(l.exerciseId, [...(rpes.get(l.exerciseId) ?? []), l.rpe]);
   const rpeAvg = (id: string) => {
     const r = rpes.get(id) ?? [];
-    return r.length >= c.minSets ? mean(r) : null;
+    return r.length >= pr.progress.minSets ? mean(r) : null;
   };
 
   // Worst advice per body area, plus the exercises the pain was logged on.

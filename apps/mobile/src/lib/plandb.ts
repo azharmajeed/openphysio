@@ -2,7 +2,7 @@ import { exerciseFacts, historyLookup } from "@openphysio/catalog";
 import {
   buildHistory,
   composeWeek,
-  getSetting,
+  hardSetMinRpeOf,
   injury,
   newRow,
   planningContext,
@@ -64,7 +64,7 @@ export async function generatePlan(now = new Date()): Promise<{ count: number; w
   const startDate = doneToday ? addDays(today, 1) : today;
 
   const ctx = planningContext(
-    { profile: p, injuries, planned: [], history: buildHistory(ws, sets, historyLookup, await getSetting(db, "plan.hardSetMinRpe")), exercises: facts },
+    { profile: p, injuries, planned: [], history: buildHistory(ws, sets, historyLookup, hardSetMinRpeOf(records.validator.loadLimits)), exercises: facts },
     records.validator,
     now.getTime(),
     startDate,

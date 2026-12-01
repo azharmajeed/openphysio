@@ -1,3 +1,4 @@
+import type { MorningContext } from "../checks/index.ts";
 import type { ProposalSession } from "../proposal/index.ts";
 
 // Knowledge records are typed structurally here. @openphysio/knowledge depends on core, so core must not import it
@@ -25,6 +26,8 @@ export interface LoadLimitRecord {
   /** A weekly floor, for example the rest days a week must keep. */
   weeklyMin?: AmountLike;
   starter?: AmountLike;
+  /** Hard-sets only: a logged set at or above this RPE (or with none) counts as a hard set. */
+  hardSetMinRpe?: number;
   spike?: { maxRatio: number; windowDays: number };
   deload?: { blockWeeks: number; week: number; factor: number };
   /** Run distance only: turns planned run minutes into distance. */
@@ -111,6 +114,11 @@ export interface ValidationContext {
     avoidAreas: readonly string[];
     stageId: string | null;
   }[];
+  /**
+   * Next-morning answers (checks/applyMorningCheck) that still bind the plan: a worse answer holds progress on the
+   * injured area, a flare also cuts its load and keeps only protected stage work (PainModel record).
+   */
+  morning?: readonly MorningContext[];
   /** Screening item ids of open red flags. */
   openRedFlagIds: readonly string[];
   exercises: readonly ExerciseFacts[];

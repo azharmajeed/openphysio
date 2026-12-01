@@ -1,10 +1,17 @@
 import type { PlanHistory } from "./types.ts";
 
+/** The RPE from which a logged set counts as hard: the hard-sets load limit record (D-23). */
+export function hardSetMinRpeOf(limits: readonly { metric: string; hardSetMinRpe?: number }[]): number {
+  const v = limits.find((l) => l.metric === "hard-sets" && l.hardSetMinRpe != null)?.hardSetMinRpe;
+  if (v == null) throw new Error("Knowledge missing: hard-sets load limit with hardSetMinRpe");
+  return v;
+}
+
 /** What buildHistory needs to know about an exercise; the catalogue supplies it (core does not import the catalogue). */
 export type HistoryLookup = (id: string) => { primaryMuscles: readonly string[]; countsTowardLoad: boolean } | undefined;
 
 /**
- * Plan history from logged rows. Hard set = a set with rpe at or above `hardSetMinRpe` (setting plan.hardSetMinRpe) or no rpe, on an exercise that counts toward load;
+ * Plan history from logged rows. Hard set = a set with rpe at or above `hardSetMinRpe` (hardSetMinRpeOf) or no rpe, on an exercise that counts toward load;
  * it counts for each of the exercise's primaryMuscles, one entry per workout and muscle.
  */
 export function buildHistory(

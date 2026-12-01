@@ -198,10 +198,9 @@ export function validateV2(d: KnowledgeData, ctx: Ctx): string[] {
     within(r.id, "progress.completionMin", r.progress.completionMin, 0, 1);
     bad(Number.isInteger(r.progress.minSessions) && r.progress.minSessions >= 1, `${r.id}: minSessions must be a whole number of at least 1`);
     within(r.id, "regress.rpeMin", r.regress.rpeMin, 0, 10);
-    within(r.id, "regress.completionMax", r.regress.completionMax, 0, 1);
-    within(r.id, "regress.painMin", r.regress.painMin, 0, 10);
+    for (const [k, v] of Object.entries({ ...r.readinessWindow, "progress.minSets": r.progress.minSets, "weeklyReview.offerDaysLeft": r.weeklyReview.offerDaysLeft }))
+      bad(Number.isInteger(v) && v >= 1, `${r.id}: ${k} must be a whole number of at least 1`);
     bad(r.progress.rpeMax < r.regress.rpeMin, `${r.id}: progress RPE band must sit below the regress band`);
-    bad(r.regress.completionMax < r.progress.completionMin, `${r.id}: regress completion must be below progress completion`);
     bad(Object.values(r.steps).some((v) => v !== undefined), `${r.id}: needs at least one step size`);
     for (const [k, v] of Object.entries(r.steps)) bad(num(v) && v > 0, `${r.id}: step ${k} must be above 0`);
     for (const x of r.readiness) {

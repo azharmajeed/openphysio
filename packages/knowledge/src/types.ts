@@ -266,8 +266,27 @@ export const READINESS_METRICS = ["sleep-hours", "resting-hr-above-baseline-bpm"
 export type ProgressionRule = Cited & {
   scope: Scope;
   /** RPE 0 to 10, completion 0 to 1 (share of planned sets done), pain 0 to 10. */
-  progress: { rpeMax: number; completionMin: number; minSessions: number };
-  regress: { rpeMin: number; completionMax: number; painMin: number };
+  progress: {
+    rpeMax: number;
+    completionMin: number;
+    minSessions: number;
+    /** Logged sets of one exercise needed before its average RPE counts. */
+    minSets: number;
+  };
+  regress: { rpeMin: number };
+  /** How far back the readiness signals look (days). */
+  readinessWindow: {
+    /** Poor sleep: mean of this many latest nights. */
+    sleepDays: number;
+    /** Resting heart rate: mean of this many latest days against the earlier baseline. */
+    hrDays: number;
+    /** Earlier days needed before a baseline counts. */
+    hrBaselineMinDays: number;
+    /** Rows older than this many days are ignored. */
+    lookbackDays: number;
+  };
+  /** The Today review tile appears when this many days or fewer remain in the plan week. */
+  weeklyReview: { offerDaysLeft: number };
   steps: { addSets?: number; removeSets?: number; loadPercent?: number; runTimeRatio?: number };
   readiness: {
     metric: (typeof READINESS_METRICS)[number];
@@ -351,6 +370,8 @@ export type LoadLimit = Cited & {
   spike?: { maxRatio: number; windowDays: number };
   /** Deload: in week `week` of each block of `blockWeeks`, load is multiplied by `factor`. */
   deload?: { blockWeeks: number; week: number; factor: number };
+  /** Hard-sets only: a logged set counts as hard at or above this RPE (or when it has no RPE). */
+  hardSetMinRpe?: number;
   /** Run distance only: the pace assumed to turn planned run minutes into distance for these checks. */
   assumedPace?: { minutesPerKilometer: number };
 };

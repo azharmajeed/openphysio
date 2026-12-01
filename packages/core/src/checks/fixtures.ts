@@ -17,8 +17,10 @@ export const painModel: PainModelRecord = {
 
 export const progression: ProgressionRuleRecord = {
   id: "progression-general",
-  progress: { rpeMax: 8, completionMin: 0.75, minSessions: 2 },
-  regress: { rpeMin: 9, completionMax: 0.5, painMin: 6 },
+  progress: { rpeMax: 8, completionMin: 0.75, minSessions: 2, minSets: 2 },
+  regress: { rpeMin: 9 },
+  readinessWindow: { sleepDays: 3, hrDays: 3, hrBaselineMinDays: 5, lookbackDays: 28 },
+  weeklyReview: { offerDaysLeft: 2 },
   steps: { addSets: 1, removeSets: 1, runTimeRatio: 1.05 },
   readiness: [
     { metric: "sleep-hours", direction: "below", threshold: 6, action: "regress" },

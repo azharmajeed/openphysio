@@ -1,7 +1,7 @@
 import { exerciseFacts, getExercise, historyLookup, type Exercise } from "@openphysio/catalog";
 import {
   buildHistory,
-  getSetting,
+  hardSetMinRpeOf,
   injury,
   planningContext,
   plannedSession,
@@ -64,7 +64,7 @@ async function history(db: BetterSQLite3Database, now: number) {
         .where(and(isNull(setLog.deletedAt), inArray(setLog.workoutId, ws.map((w) => w.id))))
         .all()
     : [];
-  return buildHistory(ws, sets, historyLookup, await getSetting(db, "plan.hardSetMinRpe"));
+  return buildHistory(ws, sets, historyLookup, hardSetMinRpeOf(records.validator.loadLimits));
 }
 
 const facts = exerciseFacts();

@@ -5,17 +5,25 @@
     "progress": {
       "rpeMax": 8,
       "completionMin": 0.75,
-      "minSessions": 2
+      "minSessions": 2,
+      "minSets": 2
     },
     "regress": {
-      "rpeMin": 9,
-      "completionMax": 0.5,
-      "painMin": 6
+      "rpeMin": 9
     },
     "steps": {
       "addSets": 1,
       "removeSets": 1,
       "runTimeRatio": 1.05
+    },
+    "readinessWindow": {
+      "sleepDays": 3,
+      "hrDays": 3,
+      "hrBaselineMinDays": 5,
+      "lookbackDays": 28
+    },
+    "weeklyReview": {
+      "offerDaysLeft": 2
     },
     "readiness": [
       {
@@ -40,7 +48,7 @@
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "Grade C: every threshold is a coaching convention (as ADAPT_CONFIG said). Six hours is the not-recommended line in the AASM/SRS consensus. Old heart-rate rule was 8% over baseline; the schema takes bpm, so 5 bpm (about equal at 60 bpm). regress.completionMax 0.5 is new (schema requires one). painMin 6 matches the pain-monitor limit of 5 (K27 owns it); keep in step."
+      "notes": "Grade C: every threshold is a coaching convention (they were ADAPT_CONFIG and plan.adapt.* settings). Six hours is the not-recommended line in the AASM/SRS consensus. Old heart-rate rule was 8% over baseline; the schema takes bpm, so 5 bpm (about equal at 60 bpm). minSets, the readiness windows and offerDaysLeft are the old tuning defaults moved here. regress.completionMax and regress.painMin were removed (TP-005 5.6 has no completion-based regress rule, and pain advice is the pain model's)."
     }
   }
 ]
