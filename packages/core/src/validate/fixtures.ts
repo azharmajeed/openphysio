@@ -11,7 +11,10 @@ export interface Fixture {
   otherRecordIds: string[];
 }
 
-const ex = (e: Partial<ExerciseFacts> & { id: string }): ExerciseFacts => ({
+type Rx = { sets: [number, number]; amount: [number, number] };
+/** Default dose a test item starts from (not an ExerciseFacts field: doses come from records). */
+const RX: Record<string, Rx> = {};
+const ex = ({ rx = { sets: [2, 3], amount: [8, 12] }, ...e }: Partial<ExerciseFacts> & { id: string; rx?: Rx }): ExerciseFacts => (RX[e.id] = rx, {
   sessionTypes: ["gym"],
   equipment: ["bodyweight"],
   loads: [],
@@ -21,7 +24,6 @@ const ex = (e: Partial<ExerciseFacts> & { id: string }): ExerciseFacts => ({
   impact: "low",
   muscleGroupIds: [],
   unit: "reps",
-  rx: { sets: [2, 3], amount: [8, 12] },
   countsTowardLoad: true,
   ...e,
 });
@@ -76,6 +78,7 @@ export const records = (): Fixture =>
       { id: "dose-quads", scope: { muscleGroupId: "quads", modality: "strength" }, sets: { min: 2, max: 4 }, work: { reps: { min: 6, max: 12 } }, restBetweenSets: { min: 60, max: 120, unit: "seconds" } },
       { id: "dose-strength", scope: { modality: "strength" }, sets: { min: 1, max: 5 }, work: { reps: { min: 5, max: 15 } }, restBetweenSets: { min: 30, max: 180, unit: "seconds" } },
       { id: "dose-plyo", scope: { modality: "plyometric" }, sets: { min: 2, max: 3 }, work: { reps: { min: 5, max: 10 } } },
+      { id: "dose-warm", scope: { modality: "mobility", quality: "mobility" }, sets: { min: 1, max: 2 }, work: { time: { min: 30, max: 60, unit: "seconds" } } },
       { id: "dose-run", scope: { modality: "run" }, sets: { min: 1, max: 1 }, work: { distance: { min: 1000, max: 30000, unit: "meters" } } },
       { id: "dose-iso-calf", scope: { muscleGroupId: "calves", modality: "isometric" }, sets: { min: 3, max: 5 }, work: { time: { min: 30, max: 45, unit: "seconds" } }, restBetweenSets: { min: 30, max: 60, unit: "seconds" } },
     ],
@@ -85,7 +88,7 @@ export const records = (): Fixture =>
       { id: "ll-sets", scope: {}, metric: "hard-sets", weeklyMax: { min: 0, max: 14, unit: "sets" }, starter: { min: 6, max: 6, unit: "sets" }, spike: { maxRatio: 1.1, windowDays: 30 } },
       { id: "ll-hard", scope: {}, metric: "hard-sessions", weeklyMax: { min: 0, max: 5, unit: "sessions" } },
       { id: "ll-hard-injured", scope: { injured: true }, metric: "hard-sessions", weeklyMax: { min: 0, max: 3, unit: "sessions" } },
-      { id: "ll-rest", scope: {}, metric: "rest-days", weeklyMax: { min: 1, max: 1, unit: "days" } },
+      { id: "ll-rest", scope: {}, metric: "rest-days", weeklyMin: { min: 1, max: 1, unit: "days" } },
     ],
     sessionRules: [
       { id: "sr-general", scope: {}, order: ["rehab", "power", "strength", "accessory", "conditioning", "mobility"], restBetweenHardSessions: { min: 24, max: 24, unit: "hours" }, maxSessionsPerDay: 2, maxHardSessionsPerDay: 1 },
@@ -125,8 +128,8 @@ export const item = (exerciseId: string, over: Partial<ProposalItem> = {}): Prop
   const e = exercises.find((x) => x.id === exerciseId)!;
   return {
     exerciseId,
-    sets: e.rx.sets[0],
-    amount: e.rx.amount[0],
+    sets: RX[e.id]!.sets[0],
+    amount: RX[e.id]!.amount[0],
     unit: e.unit,
     restSec: 60,
     notes: null,

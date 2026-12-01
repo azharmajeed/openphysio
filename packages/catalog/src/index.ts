@@ -1,4 +1,4 @@
-import type { BodyArea, Impact, LoadType, MovementPattern, PlayRules } from "@openphysio/core";
+import type { BodyArea, ExerciseFacts, Impact, LoadType, MovementPattern, PlayRules } from "@openphysio/core";
 import data from "./exercises.json" with { type: "json" };
 import playData from "./play.json" with { type: "json" };
 
@@ -56,8 +56,10 @@ export type Exercise = {
   /** If the user has an active injury in any of these areas, exclude the exercise. */
   avoidIf: BodyArea[];
   primaryMuscles: string[];
-  /** Staging: with no history for a pattern, level n waits until week n. */
+  /** Difficulty. The composer prefers the level that matches the person's experience. */
   level: 1 | 2 | 3;
+  /** Training qualities it serves (knowledge `Quality` ids); the composer matches goal needs to these. */
+  qualities: string[];
   /** Template role for run / swim / conditioning entries. */
   role?: Role;
   /** How hard a template should feel. */
@@ -109,3 +111,23 @@ export const historyLookup = (id: string) => {
     }
   );
 };
+
+/** What core's validator and composer read about an exercise. Muscle groups are the catalogue's primary muscles. */
+export const exerciseFacts = (list: readonly LibraryExercise[] = libraryExercises): ExerciseFacts[] =>
+  list.map((e) => ({
+    id: e.id,
+    sessionTypes: e.sessionTypes,
+    equipment: e.equipment,
+    loads: e.loads,
+    avoidIf: e.avoidIf,
+    pattern: e.pattern,
+    loadType: e.loadType,
+    impact: e.impact,
+    muscleGroupIds: e.primaryMuscles.filter((m) => m !== "cardio"),
+    qualities: e.qualities,
+    level: e.level,
+    unit: e.unit,
+    footContactsPerRep: e.footContactsPerRep,
+    regressionId: e.regressionId,
+    countsTowardLoad: e.sessionTypes.some((t) => SESSION_TYPE_META[t].countsTowardLoad),
+  }));

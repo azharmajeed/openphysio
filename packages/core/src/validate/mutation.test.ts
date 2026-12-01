@@ -33,7 +33,7 @@ const cases: Case[] = [
   { name: "hard sets starter", p: quads(), change: (r) => (rec(r.loadLimits, "ll-sets").starter!.min = 8) },
   { name: "hard sessions a week", p: week(6), change: (r) => (rec(r.loadLimits, "ll-hard").weeklyMax!.max = 6) },
   { name: "hard sessions a week while injured", p: proposal([0, 1, 2, 3, 4].map((n) => gym(day(n), item("bear")))), c: context({ injuries: [{ ...ankle, stageId: null }] }), change: (r) => (rec(r.loadLimits, "ll-hard-injured").weeklyMax!.max = 5) },
-  { name: "rest days a week", p: proposal([0, 1, 2, 3, 4, 5, 6].map((n) => session(day(n), [item("warm")], "mobility"))), change: (r) => (rec(r.loadLimits, "ll-rest").weeklyMax!.min = 0) },
+  { name: "rest days a week", p: proposal([0, 1, 2, 3, 4, 5, 6].map((n) => session(day(n), [item("warm")], "mobility"))), change: (r) => (rec(r.loadLimits, "ll-rest").weeklyMin!.min = 0) },
   { name: "dose sets max", p: proposal([gym(day(0), item("goblet", { sets: 5 }))]), change: (r) => (rec(r.doseGuidelines, "dose-quads").sets.max = 5) },
   { name: "dose sets min", p: proposal([gym(day(0), item("goblet", { sets: 2 }))]), change: (r) => (rec(r.doseGuidelines, "dose-quads").sets.min = 3) },
   { name: "dose reps max", p: proposal([gym(day(0), item("goblet", { amount: 12 }))]), change: (r) => (rec(r.doseGuidelines, "dose-quads").work.reps!.max = 10) },

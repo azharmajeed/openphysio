@@ -14,4 +14,5 @@ export * from "./settings/index.ts";
 export * from "./proposal/index.ts";
 export * from "./units.ts";
 export * from "./validate/index.ts";
+export * from "./compose/index.ts";
 export * from "./pose/index.ts";
