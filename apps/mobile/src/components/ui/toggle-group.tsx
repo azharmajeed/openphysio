@@ -1,3 +1,4 @@
+import { TapeMark } from '@/components/TapeMark';
 import { Icon } from '@/components/ui/icon';
 import { TextClassContext } from '@/components/ui/text';
 import { toggleVariants } from '@/components/ui/toggle';
@@ -26,7 +27,7 @@ function ToggleGroup({
       )}
       {...props}>
       <ToggleGroupContext.Provider value={{ variant, size }}>
-        {children}
+        {children as React.ReactNode}
       </ToggleGroupContext.Provider>
     </ToggleGroupPrimitive.Root>
   );
@@ -69,14 +70,17 @@ function ToggleGroupItem({
           }),
           props.disabled && 'opacity-50',
           ToggleGroupPrimitive.utils.getIsSelected(value, props.value) && 'bg-card',
-          'min-w-0 shrink-0 rounded-chip border-0 shadow-none',
+          'relative min-w-0 shrink-0 rounded-chip border-0 shadow-none',
           Platform.select({
             web: 'flex-1 focus:z-10 focus-visible:z-10',
           }),
           className
         )}
         {...props}>
-        {children}
+        {children as React.ReactNode}
+        {ToggleGroupPrimitive.utils.getIsSelected(value, props.value) ? (
+          <TapeMark className="absolute bottom-0 left-2 right-2" />
+        ) : null}
       </ToggleGroupPrimitive.Item>
     </TextClassContext.Provider>
   );

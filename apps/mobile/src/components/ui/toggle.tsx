@@ -1,3 +1,4 @@
+import { TapeMark } from '@/components/TapeMark';
 import { Icon } from '@/components/ui/icon';
 import { TextClassContext } from '@/components/ui/text';
 import { cn } from '@/lib/utils';
@@ -57,10 +58,13 @@ function Toggle({
           toggleVariants({ variant, size }),
           props.disabled && 'opacity-50',
           props.pressed && 'bg-accent',
+          'relative',
           className
         )}
-        {...props}
-      />
+        {...props}>
+        {props.children as React.ReactNode}
+        {props.pressed ? <TapeMark className="absolute bottom-0 left-2 right-2" /> : null}
+      </TogglePrimitive.Root>
     </TextClassContext.Provider>
   );
 }
