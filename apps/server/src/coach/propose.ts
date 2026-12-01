@@ -14,12 +14,15 @@ import {
   workout,
   type AdaptChange,
   type PlanItem,
+  type ProposalChange,
+  type ValidatorResult,
   type PlannedSessionRow,
 } from "@openphysio/core";
 import { composeRecords } from "@openphysio/knowledge";
 import { and, eq, gte, inArray, isNull } from "drizzle-orm";
 import type { BetterSQLite3Database } from "drizzle-orm/better-sqlite3";
 import type { ToolDef } from "../ai/index.ts";
+import { recordVersion } from "../plan/records.ts";
 
 /** A validated change, in C4's AdaptChange shape, plus the session as it would look so the phone can save it as is. */
 export type Proposal = { change: AdaptChange; session: PlannedSessionRow };
@@ -71,37 +74,43 @@ const facts = exerciseFacts();
 const records = composeRecords();
 const minutesPerKm = records.validator.loadLimits.find((l) => l.metric === "run-distance")?.assumedPace?.minutesPerKilometer ?? 1;
 
-/**
- * What the shared validator (TP-005 5.2) says about the changed session, in chat mode: anything it would repair or
- * block. Problems the session already had are not held against the change: only new ones count.
- */
-async function check(db: BetterSQLite3Database, now: number, before: PlannedSessionRow, after: PlannedSessionRow): Promise<string | undefined> {
+const vr = { ...records.validator, otherRecordIds: records.goals.map((g) => g.id) };
+
+/** The chat-mode validator (TP-005 5.2) over `changes`; `sessionMinutes` overrides the profile's length limit. */
+export async function chatValidate(db: BetterSQLite3Database, now: number, changes: ProposalChange[], sessionMinutes?: number): Promise<ValidatorResult> {
   const planned = db.select().from(plannedSession).where(isNull(plannedSession.deletedAt)).all() as unknown as PlannedSessionRow[];
   const injuries = db.select().from(injury).where(isNull(injury.deletedAt)).all();
   const ctx = planningContext(
     { profile: db.select().from(profile).all()[0], injuries, planned, history: await history(db, now), exercises: facts },
     records.validator,
     now,
-    planned.map((p) => p.date).sort()[0] ?? before.date,
+    planned.map((p) => p.date).sort()[0] ?? changes[0]?.before?.date ?? changes[0]?.after?.date ?? "",
   );
-  const vr = { ...records.validator, otherRecordIds: records.goals.map((g) => g.id) };
-  const run = (row: PlannedSessionRow) =>
-    validate(
-      {
-        scope: "session",
-        changes: [{ before: sessionOfRow(before), after: sessionOfRow(row) }],
-        recordIds: [],
-        findingIds: [],
-        recordVersion: "",
-        source: "chat",
-        model: null,
-      },
-      ctx,
-      vr,
-      "chat",
-    );
-  const had = new Set(run(before).repairs.map((r) => r.message));
-  const res = run(after);
+  if (sessionMinutes) ctx.profile = { ...ctx.profile, sessionMinutes };
+  return validate(
+    { scope: "session", changes, recordIds: [], findingIds: [], recordVersion: recordVersion(), source: "chat", model: null },
+    ctx,
+    vr,
+    "chat",
+  );
+}
+
+/** The change as a PlanProposal for the phone's proposal review, with its chat-mode verdict. */
+export async function proposalOf(db: BetterSQLite3Database, now: number, before: PlannedSessionRow, after: PlannedSessionRow, why: string, sessionMinutes?: number) {
+  const b = sessionOfRow(before);
+  const a = { ...sessionOfRow(after), reason: { ...noReason, text: why } };
+  const { proposal, ...verdict } = await chatValidate(db, now, [{ before: b, after: a }], sessionMinutes);
+  return { proposal, verdict };
+}
+
+/**
+ * What the validator says about the changed session: anything it would repair or block. Problems the session already
+ * had are not held against the change: only new ones count.
+ */
+async function check(db: BetterSQLite3Database, now: number, before: PlannedSessionRow, after: PlannedSessionRow): Promise<string | undefined> {
+  const run = (row: PlannedSessionRow) => chatValidate(db, now, [{ before: sessionOfRow(before), after: sessionOfRow(row) }]);
+  const had = new Set((await run(before)).repairs.map((r) => r.message));
+  const res = await run(after);
   const fresh = res.repairs.find((r) => !had.has(r.message));
   if (fresh) return fresh.message;
   if (res.verdict === "blocked") return res.issues.find((i) => !i.message.includes("no source record"))?.message ?? "the plan checks block this change";

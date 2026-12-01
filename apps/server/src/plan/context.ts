@@ -1,11 +1,11 @@
 import { exerciseFacts, historyLookup } from "@openphysio/catalog";
 import {
-  applyMorningCheck,
   buildHistory,
   finding,
   hardSetMinRpeOf,
   injury,
   morningCheck,
+  morningContextFromOutcome,
   painEntry,
   planningContext,
   plannedSession,
@@ -20,7 +20,6 @@ import {
   type PlannedSessionRow,
   type ValidationContext,
 } from "@openphysio/core";
-import type { PainModel } from "@openphysio/knowledge";
 import { allRecords, composeRecords, select } from "@openphysio/knowledge";
 import { and, desc, gte, inArray, isNull } from "drizzle-orm";
 import type { BetterSQLite3Database } from "drizzle-orm/better-sqlite3";
@@ -40,17 +39,6 @@ const ageBand = (birthYear: number | null | undefined, now: number) => {
   const age = new Date(now).getUTCFullYear() - birthYear;
   return age < 18 ? "under-18" : age < 40 ? "18-39" : age < 60 ? "40-59" : "60-plus";
 };
-
-/**
- * Pain readings that make applyMorningCheck return a given outcome under the model's own thresholds (the row keeps
- * the outcome, not the two readings). Going through applyMorningCheck keeps the factors in the record.
- */
-const READINGS = (m: PainModel): Record<MorningOutcome, { painBefore: number; painNow: number }> => ({
-  settled: { painBefore: 1, painNow: 0 },
-  same: { painBefore: 10, painNow: 10 },
-  worse: { painBefore: 0, painNow: m.nextMorning.worseRise },
-  flare: { painBefore: 0, painNow: m.nextMorning.flareRise },
-});
 
 /** The red-flag screening items the person's latest answer stops on. */
 function openRedFlags(rows: { itemId: string; answer: unknown; at: number }[]) {
@@ -102,8 +90,7 @@ export async function buildPlanInput(db: BetterSQLite3Database, req: PlanRequest
     return [...latest.values()].flatMap((m) => {
       const inj = injuries.find((i) => i.id === m.injuryId);
       const model = inj && select("painModels", { bodyArea: inj.bodyArea, ...(inj.injuryType ? { injuryType: inj.injuryType as never } : {}), ...(inj.stageId ? { stageId: inj.stageId } : {}), injured: true }).record;
-      const readings = model && READINGS(model)[m.answer as MorningOutcome];
-      return readings ? [applyMorningCheck({ check: m, ...readings, now: m.at! }, model).context] : [];
+      return model ? [morningContextFromOutcome(m.answer as MorningOutcome, inj, model)] : [];
     });
   };
   const records = composeRecords();
