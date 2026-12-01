@@ -315,7 +315,7 @@ test("per-job routing: setting picks provider and that job's model; default othe
   expect(JSON.parse(net.mock.calls[1]![1]!.body as string).model).toBe("fast-m");
   // routed to a provider with no stored key: unavailable
   await set("ai.provider.scans", "google");
-  await expect(r.extract({ input: "i", schema: {}, feature: "extract" })).rejects.toThrow(
+  await expect(r.extract({ input: "i", schema: {}, feature: "scan" })).rejects.toThrow(
     /no google key/,
   );
 });

@@ -12,7 +12,7 @@ import { and, eq, isNull } from "drizzle-orm";
 import type { BetterSQLite3Database } from "drizzle-orm/better-sqlite3";
 import { AiCapError, AiConsentError, AiUnavailableError, type AiProvider, type ToolDef } from "../ai/index.ts";
 import { proposePlan } from "../plan/propose.ts";
-import { chatValidate, proposalOf, type Proposal } from "./propose.ts";
+import { chatValidate, citeProposal, proposalOf, type Proposal } from "./propose.ts";
 
 /**
  * What the phone gets for each chat tool (TP-005 5.4, journeys principle 13). The server applies nothing:
@@ -40,7 +40,7 @@ export async function actionOfChange(db: BetterSQLite3Database, p: Proposal, now
     type: "proposal",
     tool: "propose_plan_change",
     summary: `${p.change.kind}: ${p.change.from} to ${p.change.to}`,
-    ...(await proposalOf(db, now, before, p.session, p.change.reason)),
+    ...(await proposalOf(db, now, before, p.session, p.change.reason, undefined, p.change.kind === "move")),
   };
 }
 
@@ -72,6 +72,7 @@ const shorten: Run = async (db, _ai, i, now) => {
   const after = proposal.changes[0]?.after;
   if (!after || after.items.length >= before.items.length)
     return refuse(verdict.issues[0]?.message ?? `${s.title} already fits ${minutes} minutes`);
+  citeProposal(db, proposal, s, `Shortened to about ${minutes} minutes`, true);
   return { ok: true, action: { type: "proposal", tool: "shorten_session", summary: `${s.title} to about ${minutes} minutes`, proposal, verdict } };
 };
 
