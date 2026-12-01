@@ -147,8 +147,9 @@ export function openaiProvider(
       });
       return { text: msg.content ?? "", toolCalls, ...(warn ? { warn } : {}) };
     },
-    async extract({ system, input, schema, feature }: ExtractInput) {
+    async extract({ system, input, schema, feature, maxTokens }: ExtractInput) {
       const { msg } = await call(feature ?? "extract", {
+        ...(maxTokens ? { [compat ? "max_tokens" : "max_completion_tokens"]: maxTokens } : {}),
         messages: toOpenAi(compat ? jsonPrompt(system, schema) : system, [
           { role: "user", content: input },
         ]),
@@ -239,11 +240,15 @@ export function googleProvider(o: AdapterOpts): AiProvider {
       });
       return { text: joined(parts), toolCalls, ...(warn ? { warn } : {}) };
     },
-    async extract({ system, input, schema, feature }) {
+    async extract({ system, input, schema, feature, maxTokens }) {
       const { parts } = await call(
         feature ?? "extract",
         { ...sys(system), contents: toGemini([{ role: "user", content: input }]) },
-        { responseMimeType: "application/json", responseJsonSchema: schema },
+        {
+          responseMimeType: "application/json",
+          responseJsonSchema: schema,
+          ...(maxTokens ? { maxOutputTokens: maxTokens } : {}),
+        },
       );
       return checkExtract(schema, JSON.parse(joined(parts)));
     },

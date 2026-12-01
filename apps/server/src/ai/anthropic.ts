@@ -35,8 +35,9 @@ export function anthropicProvider(o: AdapterOpts): AiProvider {
       );
       return { text, toolCalls };
     },
-    async extract({ system, input, schema, feature }) {
+    async extract({ system, input, schema, feature, maxTokens }) {
       const content = await call(feature ?? "extract", {
+        ...(maxTokens ? { max_tokens: maxTokens } : {}),
         system,
         messages: [{ role: "user", content: input }],
         tools: [

@@ -19,6 +19,8 @@ export type ExtractInput = {
   input: string;
   schema: Record<string, unknown>;
   feature?: string;
+  /** Output token limit; the adapters' small default cuts a plan proposal off. */
+  maxTokens?: number;
 };
 
 export interface AiProvider {
