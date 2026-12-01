@@ -1,7 +1,7 @@
 # UI2d: Remaining screens on the kit, dark mode back, live theme switching
 Project / milestone / feature: OpenPhysio / v0.3 slice 0 (v0.2 leftover, PRD-003 open question 5) / PRD-003
 Lane: Mobile
-Status: Ready
+Status: In review
 Approved scope reference: docs/tasks/v0.3/README.md (slice 0); docs/tasks/v0.2/README.md (UI2d row)
 Approved product specification ID/version: PRD-003 0.3.2 (D-23, D-24, D-25); retro R10 (dark mode returns)
 Approved technical plan ID/version: TP-005 v1 sections 2 and 12 (D-25)
@@ -28,3 +28,18 @@ Execution budget and retry limit: one implementation run + one repair after revi
 When to request a product or consequential technical decision: a screen that cannot meet contrast in dark mode with the token set: stop and report
 Completion condition: validated result + PR -> In review
 Merge authority: Azhar
+
+
+## Checkpoint (implementer, 2026-12-01)
+State: In review (single PR, not split).
+Done:
+- Kit and tokens on Coach, Progress (and Charts, NutritionCard), Settings, Learn videos and Channels, Log tab, run tracker and detail, export actions, swim (via QuickLog, already on the kit), scan import and review, band data, check-in. `today-points` is the UI-built PointsSheet, unchanged. Lists are hairline rows, not boxed cards.
+- Dark mode back: `Uniwind.setTheme("light")` removed. Settings has Light / Dark / System (`lib/theme.ts`), stored in the core `app_setting` table (`theme`, default `system`), applied live with `Uniwind.setTheme`, and restored in `_layout.tsx` before `ready` (spinner until then, no flash).
+- Allowlist: now only `ProfileForm.tsx` and `ui.tsx` (its helpers), commented as replaced by M30/M31/A13. The colour-lint test passes.
+- Tab header icons (Progress, Settings) now follow the theme (they were black on the dark header).
+Evidence: docs/evidence/UI2d/*-light.png, *-dark.png, theme-live-1..4.png.
+Notes:
+- The native Android Alert (Leave session, Discard run) stays light in dark mode; not themed by this task.
+- Log tab keeps no header after a Session screen unmounts until the app restarts (Stack.Screen headerShown false in log/Session.tsx, UI2c); not changed here.
+- Metro on this machine did not pick up edits after start; restarted Metro before the final screenshots.
+Next: Azhar reviews and merges.

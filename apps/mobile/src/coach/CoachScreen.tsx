@@ -1,7 +1,12 @@
-import { Link } from "expo-router";
 import Storage from "expo-sqlite/kv-store";
 import { useEffect, useRef, useState } from "react";
-import { ActivityIndicator, FlatList, KeyboardAvoidingView, Linking, Platform, Pressable, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, FlatList, KeyboardAvoidingView, Linking, Platform, View } from "react-native";
+import { TextLink } from "@/components/TextLink";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Text } from "@/components/ui/text";
+import { cn } from "@/lib/utils";
 import { applyProposal } from "../lib/adaptdb";
 import { loadConfig, syncNow } from "../sync";
 import { buildRequest, ERROR_TEXT, formatCitations, sendChat, type ChatError, type Proposal, type Reply } from "./chat";
@@ -12,19 +17,19 @@ const KEY = "coach.conversation";
 function ProposalCard({ p, state, onApply, onDismiss }: { p: Proposal; state?: "applied" | "dismissed"; onApply: () => void; onDismiss: () => void }) {
   const c = p.change;
   return (
-    <View style={{ marginTop: 8, padding: 8, borderRadius: 8, backgroundColor: "#fff", borderWidth: 1, borderColor: "#2563eb" }}>
-      <Text style={{ fontWeight: "700", color: "#111" }}>Proposed change: {c.kind} ({p.session.title}, {p.session.date})</Text>
-      <Text style={{ color: "#111" }}>{c.from} to {c.to}</Text>
-      {!!c.reason && <Text style={{ color: "#444" }}>{c.reason}</Text>}
+    <Card className="mt-2 gap-1 border-primary px-3 py-3">
+      <Text className="font-body-bold">Proposed change: {c.kind} ({p.session.title}, {p.session.date})</Text>
+      <Text>{c.from} to {c.to}</Text>
+      {!!c.reason && <Text variant="muted">{c.reason}</Text>}
       {state ? (
-        <Text style={{ marginTop: 4, color: "#444" }}>{state === "applied" ? "Applied to your plan." : "Dismissed."}</Text>
+        <Text variant="muted" className="mt-1">{state === "applied" ? "Applied to your plan." : "Dismissed."}</Text>
       ) : (
-        <View style={{ flexDirection: "row", gap: 16, marginTop: 6 }}>
-          <Pressable onPress={onApply}><Text style={{ color: "#2563eb", fontWeight: "600" }}>Apply</Text></Pressable>
-          <Pressable onPress={onDismiss}><Text style={{ color: "#666" }}>Dismiss</Text></Pressable>
+        <View className="mt-2 flex-row gap-2">
+          <Button size="sm" onPress={onApply}><Text>Apply</Text></Button>
+          <Button size="sm" variant="quiet" onPress={onDismiss}><Text>Dismiss</Text></Button>
         </View>
       )}
-    </View>
+    </Card>
   );
 }
 
@@ -34,32 +39,21 @@ function Bubble({ m, onResolve }: { m: Item; onResolve: (k: number, s: "applied"
   const f = m.reply ? formatCitations(m.content, m.reply.citations) : { text: m.content, chips: [] };
   return (
     <View
-      style={{
-        alignSelf: mine ? "flex-end" : "flex-start",
-        maxWidth: "85%",
-        marginBottom: 8,
-        padding: 10,
-        borderRadius: 10,
-        backgroundColor: red ? "#fee2e2" : mine ? "#2563eb" : "#e5e7eb",
-        borderWidth: red ? 2 : 0,
-        borderColor: "#b91c1c",
-      }}
+      className={cn(
+        "mb-2 max-w-[85%] rounded-xl px-3 py-2.5",
+        mine ? "self-end bg-primary" : "self-start bg-secondary",
+        red && "border-2 border-stop bg-card",
+      )}
     >
-      {red && <Text style={{ fontWeight: "700", color: "#b91c1c", marginBottom: 4 }}>Stop and get this checked</Text>}
-      <Text style={{ color: mine ? "#fff" : "#111" }}>{f.text}</Text>
+      {red && <Text className="mb-1 font-body-bold text-stop">Stop and get this checked</Text>}
+      <Text className={cn(mine && "text-primary-foreground")}>{f.text}</Text>
       {f.chips.map((c) => (
-        <Pressable
-          key={c.n}
-          onPress={() => void Linking.openURL(c.url)}
-          style={{ marginTop: 6, paddingVertical: 4, paddingHorizontal: 10, borderRadius: 14, borderWidth: 1, borderColor: "#2563eb", backgroundColor: "#fff" }}
-        >
-          <Text style={{ color: "#2563eb" }}>
-            [{c.n}] {c.label}
-          </Text>
-        </Pressable>
+        <Button key={c.n} variant="quiet" size="sm" className="mt-1.5 self-start" onPress={() => void Linking.openURL(c.url)}>
+          <Text>[{c.n}] {c.label}</Text>
+        </Button>
       ))}
       {m.reply?.refusals.map((r, k) => (
-        <Text key={k} style={{ marginTop: 6, color: "#b91c1c" }}>{r}</Text>
+        <Text key={k} className="mt-1.5 text-stop">{r}</Text>
       ))}
       {m.reply?.proposals.map((p, k) => (
         <ProposalCard
@@ -121,41 +115,31 @@ export default function CoachScreen() {
   }
 
   return (
-    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+    <KeyboardAvoidingView className="flex-1 bg-background" behavior={Platform.OS === "ios" ? "padding" : undefined}>
       <FlatList
         ref={list}
-        style={{ flex: 1 }}
-        contentContainerStyle={{ padding: 12 }}
+        className="flex-1"
+        contentContainerClassName="p-5"
         data={items}
         keyExtractor={(_, i) => String(i)}
         renderItem={({ item, index }) => <Bubble m={item} onResolve={(k, s) => void resolve(index, k, s)} />}
         onContentSizeChange={() => list.current?.scrollToEnd()}
-        ListEmptyComponent={<Text style={{ color: "#666" }}>Ask about training, recovery or your plan. The coach reads your synced logs and cites its sources.</Text>}
+        ListEmptyComponent={<Text variant="muted">Ask about training, recovery or your plan. The coach reads your synced logs and cites its sources.</Text>}
       />
       {error && (
-        <View style={{ padding: 10, backgroundColor: "#fef3c7" }}>
-          <Text>{ERROR_TEXT[error]}</Text>
-          {(error === "notConfigured" || error === "badToken") && (
-            <Link href="/settings" style={{ color: "#2563eb", marginTop: 4 }}>
-              Open Settings
-            </Link>
-          )}
+        <View className="border-t border-watch bg-card px-5 py-3">
+          <Text className="text-watch">{ERROR_TEXT[error]}</Text>
+          {(error === "notConfigured" || error === "badToken") && <TextLink href="/settings">Open Settings</TextLink>}
         </View>
       )}
-      <View style={{ flexDirection: "row", padding: 8, gap: 8, alignItems: "center" }}>
-        <TextInput
-          style={{ flex: 1, borderWidth: 1, borderColor: "#999", borderRadius: 6, padding: 8 }}
-          value={text}
-          onChangeText={setText}
-          placeholder="Ask the coach"
-          multiline
-        />
+      <View className="flex-row items-center gap-2 border-t border-border px-5 py-2">
+        <Input className="flex-1" value={text} onChangeText={setText} placeholder="Ask the coach" multiline={false} onSubmitEditing={() => void send()} returnKeyType="send" />
         {busy ? (
           <ActivityIndicator />
         ) : (
-          <Pressable onPress={() => void send()}>
-            <Text style={{ color: "#2563eb", fontWeight: "600" }}>Send</Text>
-          </Pressable>
+          <Button onPress={() => void send()}>
+            <Text>Send</Text>
+          </Button>
         )}
       </View>
     </KeyboardAvoidingView>

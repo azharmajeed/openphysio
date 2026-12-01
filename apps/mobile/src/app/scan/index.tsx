@@ -1,11 +1,13 @@
 import TextRecognition from "@react-native-ml-kit/text-recognition";
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { Button, Text, View } from "react-native";
+import { View } from "react-native";
 import DocumentScanner from "react-native-document-scanner-plugin";
+import { Choice } from "@/components/Choice";
+import { Button } from "@/components/ui/button";
+import { Text } from "@/components/ui/text";
 import { uploadScan } from "../../scan/api";
 import { SCAN_KINDS, type ScanKind } from "../../scan/scan";
-import { Chips } from "../../ui";
 
 export default function ImportScan() {
   const router = useRouter();
@@ -33,14 +35,16 @@ export default function ImportScan() {
   }
 
   return (
-    <View style={{ padding: 16 }}>
-      <Text style={{ marginBottom: 8 }}>What are you scanning?</Text>
-      <Chips options={SCAN_KINDS} value={kind} onChange={setKind} />
-      <Button title={step ?? "Scan"} onPress={() => void go()} disabled={!!step} />
-      <Text style={{ marginTop: 12, color: "#6b7280" }}>
+    <View className="flex-1 gap-3 bg-background px-5 pt-4">
+      <Text variant="title">What are you scanning?</Text>
+      <Choice options={SCAN_KINDS} value={kind} onChange={setKind} label="Scan kind" />
+      <Button size="xl" onPress={() => void go()} disabled={!!step}>
+        <Text>{step ?? "Scan"}</Text>
+      </Button>
+      <Text variant="muted">
         Text is read on this phone. The picture goes only to your own server, and nothing is saved until you approve it.
       </Text>
-      {err ? <Text style={{ marginTop: 12, color: "#b91c1c" }}>{err}</Text> : null}
+      {err ? <Text className="text-stop">{err}</Text> : null}
     </View>
   );
 }

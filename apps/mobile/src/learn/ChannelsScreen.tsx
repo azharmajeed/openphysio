@@ -1,8 +1,10 @@
-import { Link } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
-import { Button, FlatList, Pressable, Text, TextInput, View } from "react-native";
+import { FlatList, View } from "react-native";
+import { TextLink } from "@/components/TextLink";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Text } from "@/components/ui/text";
 import { loadConfig } from "../sync";
-import { input } from "../ui";
 import { addChannel, ERROR_TEXT, listChannels, removeChannel, type Channel } from "./feed";
 
 export default function ChannelsScreen() {
@@ -29,32 +31,31 @@ export default function ChannelsScreen() {
   };
 
   return (
-    <View style={{ flex: 1, padding: 16 }}>
+    <View className="flex-1 gap-3 bg-background px-5 pt-4">
       {msg && (
-        <Text style={{ color: "#b91c1c", marginBottom: 8 }}>
-          {msg}{" "}
-          <Link href="/settings" style={{ color: "#2563eb" }}>
-            Settings
-          </Link>
-        </Text>
+        <View>
+          <Text className="text-stop">{msg}</Text>
+          <TextLink href="/settings">Settings</TextLink>
+        </View>
       )}
       <FlatList
         data={rows}
         keyExtractor={(c) => c.channelId}
         renderItem={({ item }) => (
-          <View style={{ flexDirection: "row", alignItems: "center", marginBottom: 8 }}>
-            <Text style={{ flex: 1 }}>{item.name}</Text>
-            <Pressable onPress={() => void run((cfg) => removeChannel(cfg, item.channelId))}>
-              <Text style={{ color: "#b91c1c" }}>Remove</Text>
-            </Pressable>
+          <View className="min-h-12 flex-row items-center gap-2 border-t border-border">
+            <Text className="flex-1">{item.name}</Text>
+            <Button variant="ghost" size="sm" onPress={() => void run((cfg) => removeChannel(cfg, item.channelId))}>
+              <Text className="text-stop">Remove</Text>
+            </Button>
           </View>
         )}
       />
-      <Text style={{ fontWeight: "600", marginBottom: 4 }}>Follow a channel</Text>
-      <TextInput style={input} placeholder="Channel id (starts with UC)" autoCapitalize="none" autoCorrect={false} value={id} onChangeText={setId} />
-      <TextInput style={input} placeholder="Name" value={name} onChangeText={setName} />
+      <Text variant="title">Follow a channel</Text>
+      <Input placeholder="Channel id (starts with UC)" autoCapitalize="none" autoCorrect={false} value={id} onChangeText={setId} />
+      <Input placeholder="Name" value={name} onChangeText={setName} />
       <Button
-        title="Add"
+        size="xl"
+        className="mb-4"
         disabled={!id.trim() || !name.trim()}
         onPress={() =>
           void run((cfg) => addChannel(cfg, id, name)).then((err) => {
@@ -64,7 +65,9 @@ export default function ChannelsScreen() {
             }
           })
         }
-      />
+      >
+        <Text>Add</Text>
+      </Button>
     </View>
   );
 }
