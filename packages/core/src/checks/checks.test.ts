@@ -90,7 +90,7 @@ describe("shipped records", () => {
   test("fixtures match the real K24, K27 and K29b records", () => {
     const pick = <T extends object>(real: T, keys: (keyof T)[]) => Object.fromEntries(keys.map((k) => [k, real[k]]));
     expect(pick(realPain[0]!, ["bands", "nextMorning", "flare"])).toEqual({ bands: painModel.bands, nextMorning: painModel.nextMorning, flare: painModel.flare });
-    expect(pick(realProgression[0]!, ["progress", "regress", "steps", "readiness"])).toEqual({ progress: progression.progress, regress: progression.regress, steps: progression.steps, readiness: progression.readiness });
+    expect(pick(realProgression[0]!, ["progress", "regress", "steps", "readiness", "readinessWindow", "weeklyReview"])).toEqual({ progress: progression.progress, regress: progression.regress, steps: progression.steps, readiness: progression.readiness, readinessWindow: progression.readinessWindow, weeklyReview: progression.weeklyReview });
     expect(pick(realRetest[0]!, ["cadenceWeeks", "onFlare"])).toEqual({ cadenceWeeks: retestRule.cadenceWeeks, onFlare: retestRule.onFlare });
   });
 
@@ -103,7 +103,7 @@ describe("shipped records", () => {
       pain: [], recovery: [], exercises: [{ id: "goblet_squat", loads: [], regressionId: undefined, primaryMuscles: ["quads"], unit: "reps" } as never],
       history: { runs: [], plyoContacts: [], hardSetsByMuscle: {} },
       now: Date.parse("2026-11-15T12:00:00Z"),
-      rules: { progression: realProgression[0] as never, painModel: realPain[0] as never, loadLimits: [], settings: { minSets: 2, sleepDays: 3, hrDays: 3, hrBaselineMinDays: 5, recoveryWindowDays: 28, checkinDays: 2 } },
+      rules: { progression: realProgression[0] as never, painModel: realPain[0] as never, loadLimits: [] },
     });
     expect(r.changes.find((c) => c.kind === "lower_intensity")).toMatchObject({ grade: "C" });
     expect(r.sessions[0]!.items[0]!.sets).toBe(2);
