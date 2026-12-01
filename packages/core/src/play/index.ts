@@ -34,7 +34,7 @@ function analyse(input: PlayInput) {
   );
   const sets = live(input.sets);
   // Pain stop = the pain monitor's "stop_see_physio" (sharp, swelling, giving way). Reused, not re-derived.
-  const stops = live(input.pain).filter((p) => painAdvice({ score: p.score, kind: p.kind }) === "stop_see_physio");
+  const stops = live(input.pain).filter((p) => painAdvice({ score: p.score, kind: p.kind }, input.painModel) === "stop_see_physio");
   const startOf = new Map(workouts.map((w) => [w.id, w.startedAt]));
 
   const out: Candidate[] = [];

@@ -1,5 +1,5 @@
 import { playRules } from "@openphysio/catalog";
-import { ADAPT_CONFIG, daysLeftInWeek, type AdaptResult } from "@openphysio/core";
+import type { AdaptResult } from "@openphysio/core";
 import { useFocusEffect, useRouter } from "expo-router";
 import { CalendarDays, ChevronRight, Play } from "lucide-react-native";
 import { useCallback, useState } from "react";
@@ -13,7 +13,7 @@ import { Ring } from "../../components/Ring";
 import { StatTile } from "../../components/StatTile";
 import { WeekStrip } from "../../components/WeekStrip";
 import { BandCard } from "../../health/BandCard";
-import { proposeNextWeek, reviewedWeek } from "../../lib/adaptdb";
+import { proposeNextWeek, reviewDue } from "../../lib/adaptdb";
 import { plural, ymd } from "../../lib/plan";
 import { allPlanned, type Planned } from "../../lib/plandb";
 import { usePlay } from "../../play/usePlay";
@@ -27,9 +27,9 @@ export default function Today() {
   useFocusEffect(
     useCallback(() => {
       void allPlanned().then(setAll);
-      void proposeNextWeek().then((r: AdaptResult) =>
-        setReview(!!r.week && daysLeftInWeek(r.week, ymd(new Date())) <= ADAPT_CONFIG.checkinDays && r.changes.length > 0 && reviewedWeek() !== r.week.next.start),
-      );
+      void proposeNextWeek()
+        .then((r: AdaptResult) => reviewDue(r, ymd(new Date())))
+        .then(setReview);
     }, []),
   );
   if (!all || !play) return null;

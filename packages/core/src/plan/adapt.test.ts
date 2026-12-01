@@ -1,6 +1,7 @@
 import { exercises } from "@openphysio/catalog";
 import { describe, expect, test } from "vitest";
-import { ADAPT_CONFIG, adaptNextWeek, weekWindow, type AdaptInput } from "./adapt.ts";
+import { painModel, progression } from "../checks/fixtures.ts";
+import { adaptNextWeek, weekWindow, type AdaptInput } from "./adapt.ts";
 import type { PlanItem, PlannedSessionRow } from "./types.ts";
 
 const NOW = Date.parse("2026-11-15T12:00:00Z"); // last day of plan week 1
@@ -12,7 +13,14 @@ const week = (status: PlannedSessionRow["status"]) => [row("a", "2026-11-09", st
 const nextWeek = [row("n1", "2026-11-16", "planned", [item("goblet_squat"), item("glute_bridge", 3, ["glutes"])]), row("n2", "2026-11-19", "planned", [item("dumbbell_lunge", 2)])];
 const sets = (id: string, rpe: number | null, n = 3) => Array.from({ length: n }, () => ({ exerciseId: id, rpe, at: NOW - DAY }));
 const hist = (muscle: string, v: number) => ({ runs: [], plyoContacts: [], hardSetsByMuscle: { [muscle]: [{ at: NOW - 3 * DAY, sets: v }] } });
-const base: AdaptInput = { block: [...week("done"), ...nextWeek], logs: [], pain: [], recovery: [], exercises: exercises as never, history: { runs: [], plyoContacts: [], hardSetsByMuscle: {} }, now: NOW };
+const settings = { minSets: 2, sleepDays: 3, hrDays: 3, hrBaselineMinDays: 5, recoveryWindowDays: 28, checkinDays: 2 };
+const loadLimits = [
+  { id: "l1", scope: {}, metric: "run-distance", spike: { maxRatio: 1.1, windowDays: 30 } },
+  { id: "l2", scope: {}, metric: "foot-contacts", spike: { maxRatio: 1.1, windowDays: 30 } },
+  { id: "l3", scope: {}, metric: "hard-sets", spike: { maxRatio: 1.1, windowDays: 30 } },
+] as const;
+const rules = { progression, painModel, loadLimits, settings };
+const base: AdaptInput = { block: [...week("done"), ...nextWeek], logs: [], pain: [], recovery: [], exercises: exercises as never, history: { runs: [], plyoContacts: [], hardSetsByMuscle: {} }, now: NOW, rules };
 const run = (o: Partial<AdaptInput> = {}) => adaptNextWeek({ ...base, ...o });
 
 describe("adaptNextWeek", () => {
@@ -35,7 +43,7 @@ describe("adaptNextWeek", () => {
   });
 
   test("RPE 9 on average regresses to the catalogue easier variant; 8.5 does not", () => {
-    const r = run({ logs: sets("goblet_squat", ADAPT_CONFIG.rpeHigh) });
+    const r = run({ logs: sets("goblet_squat", progression.regress.rpeMin) });
     const c = r.changes.find((c) => c.kind === "regress")!;
     expect([c.from, c.to]).toEqual(["goblet squat", "bodyweight squat"]);
     expect(r.sessions.find((s) => s.id === "n1")!.items[0]!.exerciseId).toBe("bodyweight_squat");
@@ -80,11 +88,11 @@ describe("adaptNextWeek", () => {
   });
 
   test("poor sleep lowers intensity one notch, labelled grade C, and blocks progression", () => {
-    const recovery = [0, 1, 2].map((d) => ({ date: new Date(NOW - d * DAY).toISOString().slice(0, 10), sleepMin: ADAPT_CONFIG.sleepLowMin - 60, restingHr: 55 }));
+    const recovery = [0, 1, 2].map((d) => ({ date: new Date(NOW - d * DAY).toISOString().slice(0, 10), sleepMin: progression.readiness[0]!.threshold * 60 - 60, restingHr: 55 }));
     const r = run({ recovery, logs: sets("goblet_squat", 7), history: hist("quads", 6) });
     const low = r.changes.filter((c) => c.kind === "lower_intensity");
     expect(low).toHaveLength(2);
-    expect(low[0]).toMatchObject({ grade: "C", sourceIds: ["src-ioc-load-2016"] });
+    expect(low[0]).toMatchObject({ grade: "C", sourceIds: progression.sourceIds });
     expect(low[0]!.reason).toMatch(/slept/);
     expect(r.sessions.find((s) => s.id === "n1")!.items.map((i) => i.sets)).toEqual([2, 2]);
     expect(r.changes.some((c) => c.kind === "progress")).toBe(false);

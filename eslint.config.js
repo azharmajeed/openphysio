@@ -64,12 +64,8 @@ export const magicNumberRules = {
   ],
 };
 
-// Legacy files that still hold plan numbers; they go when the composer (C22), adaptation (C23) and the pain model
-// replace them. Do not add to this list.
-export const legacyMagicNumberFiles = [
-  "packages/core/src/plan/adapt.ts",
-  "packages/core/src/safety/pain-monitor.ts",
-];
+// Legacy files that still hold plan numbers. Empty since C23; do not add to this list.
+export const legacyMagicNumberFiles = [];
 
 export default tseslint.config(
   { ignores: ["**/node_modules/**", "**/dist/**", ".expo/**", "workers/**", ".claude/**"] },
