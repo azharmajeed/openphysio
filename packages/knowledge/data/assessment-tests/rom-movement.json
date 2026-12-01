@@ -17,22 +17,33 @@
       "Never force the knee forward; stop if you feel a sharp pinch at the front of the ankle or pulling in the Achilles or calf.",
       "If the heel lifts, the reading does not count."
     ],
-    "kit": [],
+    "kit": [
+      "wall",
+      "tape-measure",
+      "phone-prop"
+    ],
     "demoMediaId": "illus-test-ankle-dorsiflexion-wall",
     "methods": [
       {
         "methodId": "method-camera-pose-angle",
         "camera": {
-          "view": "side-on",
-          "angle": [
-            "vertical-up",
-            "ankle",
-            "knee"
+          "measures": [
+            {
+              "id": "shin-angle",
+              "label": "Shin angle against vertical",
+              "view": "side-on",
+              "angle": [
+                "vertical-up",
+                "ankle",
+                "knee"
+              ],
+              "plane": "sagittal",
+              "phase": "bottom"
+            }
           ],
-          "plane": "sagittal",
-          "phase": "bottom",
           "minConfidence": 0.6,
-          "minHoldSeconds": 2
+          "minHoldSeconds": 2,
+          "framingMargin": 0.05
         }
       },
       {
@@ -75,7 +86,6 @@
       "uninjuredSideFirst": true
     },
     "stopAtPain": 4,
-    "inRetest": true,
     "sourceIds": [
       "src-bennell-1998-wblt",
       "src-powden-2015-wblt",
@@ -104,22 +114,31 @@
       "Stop if you feel a sharp pinch at the front of the hip or in the groin.",
       "Do not pull the knee with a jerk."
     ],
-    "kit": [],
+    "kit": [
+      "phone-prop"
+    ],
     "demoMediaId": "illus-test-hip-flexion",
     "methods": [
       {
         "methodId": "method-camera-pose-angle",
         "camera": {
-          "view": "side-on",
-          "angle": [
-            "horizontal-forward",
-            "hip",
-            "knee"
+          "measures": [
+            {
+              "id": "thigh-angle",
+              "label": "Thigh angle against flat",
+              "view": "side-on",
+              "angle": [
+                "horizontal-forward",
+                "hip",
+                "knee"
+              ],
+              "plane": "sagittal",
+              "phase": "top"
+            }
           ],
-          "plane": "sagittal",
-          "phase": "top",
           "minConfidence": 0.6,
-          "minHoldSeconds": 2
+          "minHoldSeconds": 2,
+          "framingMargin": 0.05
         }
       },
       {
@@ -152,7 +171,6 @@
       "uninjuredSideFirst": true
     },
     "stopAtPain": 4,
-    "inRetest": true,
     "sourceIds": [
       "src-roach-miles-1991-hip-rom",
       "src-boone-azen-1979-rom"
@@ -180,22 +198,32 @@
       "Stop if you feel a sharp pinch in the hip or groin, or any knee twisting pain.",
       "Keep the thigh still; moving the knee sideways changes the result."
     ],
-    "kit": [],
+    "kit": [
+      "chair",
+      "phone-prop"
+    ],
     "demoMediaId": "illus-test-hip-internal-rotation",
     "methods": [
       {
         "methodId": "method-camera-pose-angle",
         "camera": {
-          "view": "front-on",
-          "angle": [
-            "vertical-up",
-            "knee",
-            "ankle"
+          "measures": [
+            {
+              "id": "shin-swing",
+              "label": "Shin angle against vertical",
+              "view": "front-on",
+              "angle": [
+                "vertical-up",
+                "knee",
+                "ankle"
+              ],
+              "plane": "frontal",
+              "phase": "top"
+            }
           ],
-          "plane": "frontal",
-          "phase": "top",
           "minConfidence": 0.6,
-          "minHoldSeconds": 2
+          "minHoldSeconds": 2,
+          "framingMargin": 0.05
         }
       },
       {
@@ -234,7 +262,6 @@
       "uninjuredSideFirst": true
     },
     "stopAtPain": 4,
-    "inRetest": true,
     "sourceIds": [
       "src-roach-miles-1991-hip-rom",
       "src-boone-azen-1979-rom"
@@ -262,22 +289,31 @@
       "Stop if you feel pain in the lower back, buttock, or tingling or shooting feelings down the leg.",
       "Lift and lower slowly."
     ],
-    "kit": [],
+    "kit": [
+      "phone-prop"
+    ],
     "demoMediaId": "illus-test-straight-leg-raise",
     "methods": [
       {
         "methodId": "method-camera-pose-angle",
         "camera": {
-          "view": "side-on",
-          "angle": [
-            "horizontal-forward",
-            "hip",
-            "knee"
+          "measures": [
+            {
+              "id": "leg-angle",
+              "label": "Leg angle against flat",
+              "view": "side-on",
+              "angle": [
+                "horizontal-forward",
+                "hip",
+                "knee"
+              ],
+              "plane": "sagittal",
+              "phase": "top"
+            }
           ],
-          "plane": "sagittal",
-          "phase": "top",
           "minConfidence": 0.6,
-          "minHoldSeconds": 2
+          "minHoldSeconds": 2,
+          "framingMargin": 0.05
         }
       },
       {
@@ -310,7 +346,6 @@
       "uninjuredSideFirst": true
     },
     "stopAtPain": 4,
-    "inRetest": true,
     "sourceIds": [
       "src-davis-2008-hamstring"
     ],
@@ -337,22 +372,34 @@
       "Do not hang the leg with force; let it settle.",
       "Stop if you feel pain in the front of the hip, groin or lower back."
     ],
-    "kit": [],
+    "kit": [
+      "phone-prop"
+    ],
     "demoMediaId": "illus-test-thomas",
     "methods": [
       {
         "methodId": "method-camera-pose-angle",
         "camera": {
-          "view": "side-on",
-          "angle": [
-            "horizontal-forward",
-            "hip",
-            "knee"
+          "measures": [
+            {
+              "id": "thigh-vs-flat",
+              "label": "Thigh above or below flat",
+              "view": "side-on",
+              "angle": [
+                "horizontal-forward",
+                "hip",
+                "knee"
+              ],
+              "plane": "sagittal",
+              "phase": "bottom",
+              "signed": {
+                "positiveToward": "up"
+              }
+            }
           ],
-          "plane": "sagittal",
-          "phase": "bottom",
           "minConfidence": 0.6,
-          "minHoldSeconds": 2
+          "minHoldSeconds": 2,
+          "framingMargin": 0.05
         }
       },
       {
@@ -384,14 +431,13 @@
       "uninjuredSideFirst": true
     },
     "stopAtPain": 4,
-    "inRetest": false,
     "sourceIds": [
       "src-eimiller-2024-thomas"
     ],
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "K29a: steps, safety notes and the contraindication list are our own wording and convention (grade C). Contraindications have no stage ids yet because rehab stages (K25) are not merged; add stage ids when they exist. Illustration ids are placeholders for the screen design step (P9)."
+      "notes": "K29a: steps, safety notes and the contraindication list are our own wording and convention (grade C). Contraindications have no stage ids yet because rehab stages (K25) are not merged; add stage ids when they exist. Illustration ids are placeholders for the screen design step (P9). K20c: angle is signed, positive when the thigh is above flat."
     }
   },
   {
@@ -411,7 +457,9 @@
       "Stop if you feel sharp pain in the back, ribs or shoulder, or any tingling in the arm.",
       "Breathe normally throughout."
     ],
-    "kit": [],
+    "kit": [
+      "tape-measure"
+    ],
     "demoMediaId": "illus-test-thoracic-rotation",
     "methods": [
       {
@@ -453,15 +501,15 @@
       "uninjuredSideFirst": true
     },
     "stopAtPain": 4,
-    "inRetest": false,
     "sourceIds": [
       "src-johnson-2012-thoracic-rotation"
     ],
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "K29a: steps, safety notes and the contraindication list are our own wording and convention (grade C). Contraindications have no stage ids yet because rehab stages (K25) are not merged; add stage ids when they exist. Illustration ids are placeholders for the screen design step (P9)."
-    }
+      "notes": "K29a: steps, safety notes and the contraindication list are our own wording and convention (grade C). Contraindications have no stage ids yet because rehab stages (K25) are not merged; add stage ids when they exist. Illustration ids are placeholders for the screen design step (P9). K20c: rotation is marked camera-unsupported: one phone view cannot read a twist reliably."
+    },
+    "cameraUnsupported": "rotation"
   },
   {
     "id": "test-shoulder-flexion",
@@ -479,22 +527,31 @@
       "Stop if you feel sharp pain, a catch, or tingling in the arm.",
       "Do not arch the back to gain range; that does not count."
     ],
-    "kit": [],
+    "kit": [
+      "phone-prop"
+    ],
     "demoMediaId": "illus-test-shoulder-flexion",
     "methods": [
       {
         "methodId": "method-camera-pose-angle",
         "camera": {
-          "view": "side-on",
-          "angle": [
-            "hip",
-            "shoulder",
-            "elbow"
+          "measures": [
+            {
+              "id": "arm-raise",
+              "label": "Arm raise",
+              "view": "side-on",
+              "angle": [
+                "hip",
+                "shoulder",
+                "elbow"
+              ],
+              "plane": "sagittal",
+              "phase": "top"
+            }
           ],
-          "plane": "sagittal",
-          "phase": "top",
           "minConfidence": 0.6,
-          "minHoldSeconds": 2
+          "minHoldSeconds": 2,
+          "framingMargin": 0.05
         }
       },
       {
@@ -527,7 +584,6 @@
       "uninjuredSideFirst": true
     },
     "stopAtPain": 4,
-    "inRetest": true,
     "sourceIds": [
       "src-boone-azen-1979-rom",
       "src-vandenhoorn-2025-shoulder-camera"
@@ -554,22 +610,31 @@
       "Stop if you feel a catch, sharp pain or tingling in the arm.",
       "Do not lean back to gain range."
     ],
-    "kit": [],
+    "kit": [
+      "phone-prop"
+    ],
     "demoMediaId": "illus-test-shoulder-rotation",
     "methods": [
       {
         "methodId": "method-camera-pose-angle",
         "camera": {
-          "view": "side-on",
-          "angle": [
-            "horizontal-forward",
-            "elbow",
-            "wrist"
+          "measures": [
+            {
+              "id": "forearm-angle",
+              "label": "Forearm angle",
+              "view": "side-on",
+              "angle": [
+                "horizontal-forward",
+                "elbow",
+                "wrist"
+              ],
+              "plane": "sagittal",
+              "phase": "top"
+            }
           ],
-          "plane": "sagittal",
-          "phase": "top",
           "minConfidence": 0.6,
-          "minHoldSeconds": 2
+          "minHoldSeconds": 2,
+          "framingMargin": 0.05
         }
       },
       {
@@ -602,7 +667,6 @@
       "uninjuredSideFirst": true
     },
     "stopAtPain": 4,
-    "inRetest": false,
     "sourceIds": [
       "src-boone-azen-1979-rom",
       "src-vandenhoorn-2025-shoulder-camera"
@@ -630,22 +694,73 @@
       "Stop if you feel a sharp pinch at the front of the hip, knee pain, or any back pain.",
       "Use a wall or chair to steady yourself if balance is a worry."
     ],
-    "kit": [],
+    "kit": [
+      "phone-prop"
+    ],
     "demoMediaId": "illus-test-bodyweight-squat",
     "methods": [
       {
         "methodId": "method-camera-pose-angle",
         "camera": {
-          "view": "side-on",
-          "angle": [
-            "hip",
-            "knee",
-            "ankle"
+          "measures": [
+            {
+              "id": "depth",
+              "label": "Squat depth (knee angle)",
+              "view": "side-on",
+              "angle": [
+                "hip",
+                "knee",
+                "ankle"
+              ],
+              "plane": "sagittal",
+              "phase": "bottom"
+            },
+            {
+              "id": "trunk-lean",
+              "label": "Trunk lean forward",
+              "view": "side-on",
+              "angle": [
+                "shoulder",
+                "hip",
+                "vertical-up"
+              ],
+              "plane": "sagittal",
+              "phase": "bottom",
+              "threshold": {
+                "flagWhen": "above",
+                "degrees": 50,
+                "grade": "C",
+                "sourceIds": [
+                  "src-yue-2026-blazepose-knee",
+                  "src-sabo-2024-vision-goniometry"
+                ]
+              }
+            },
+            {
+              "id": "knee-valgus",
+              "label": "Knee drifting inward",
+              "view": "front-on",
+              "angle": [
+                "hip",
+                "knee",
+                "ankle"
+              ],
+              "plane": "frontal",
+              "phase": "bottom",
+              "threshold": {
+                "flagWhen": "below",
+                "degrees": 165,
+                "grade": "C",
+                "sourceIds": [
+                  "src-crossley-2011-single-leg-squat",
+                  "src-ugalde-2015-single-leg-squat"
+                ]
+              }
+            }
           ],
-          "plane": "sagittal",
-          "phase": "bottom",
           "minConfidence": 0.6,
-          "minHoldSeconds": 1
+          "minHoldSeconds": 1,
+          "framingMargin": 0.05
         }
       },
       {
@@ -684,7 +799,6 @@
       "uninjuredSideFirst": false
     },
     "stopAtPain": 4,
-    "inRetest": true,
     "sourceIds": [
       "src-macrum-2012-squat-dorsiflexion",
       "src-yue-2026-blazepose-knee"
@@ -692,7 +806,7 @@
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "K29a: steps, safety notes and the contraindication list are our own wording and convention (grade C). Contraindications have no stage ids yet because rehab stages (K25) are not merged; add stage ids when they exist. Illustration ids are placeholders for the screen design step (P9)."
+      "notes": "K29a: steps, safety notes and the contraindication list are our own wording and convention (grade C). Contraindications have no stage ids yet because rehab stages (K25) are not merged; add stage ids when they exist. Illustration ids are placeholders for the screen design step (P9). K20c: added form measures (thresholds are grade C conventions, camera error is about 15 degrees so only large deviations are meant to flag). Review."
     }
   },
   {
@@ -712,22 +826,53 @@
       "Only go as low as you can control without pain; shallow is fine.",
       "Stop if you feel knee, hip or Achilles pain."
     ],
-    "kit": [],
+    "kit": [
+      "wall",
+      "phone-prop"
+    ],
     "demoMediaId": "illus-test-single-leg-squat",
     "methods": [
       {
         "methodId": "method-camera-pose-angle",
         "camera": {
-          "view": "front-on",
-          "angle": [
-            "hip",
-            "knee",
-            "ankle"
+          "measures": [
+            {
+              "id": "knee-valgus",
+              "label": "Knee drifting inward (front view knee angle)",
+              "view": "front-on",
+              "angle": [
+                "hip",
+                "knee",
+                "ankle"
+              ],
+              "plane": "frontal",
+              "phase": "bottom"
+            },
+            {
+              "id": "trunk-lean",
+              "label": "Trunk lean to the side",
+              "view": "front-on",
+              "angle": [
+                "shoulder",
+                "hip",
+                "vertical-up"
+              ],
+              "plane": "frontal",
+              "phase": "bottom",
+              "threshold": {
+                "flagWhen": "above",
+                "degrees": 15,
+                "grade": "C",
+                "sourceIds": [
+                  "src-yue-2026-blazepose-knee",
+                  "src-sabo-2024-vision-goniometry"
+                ]
+              }
+            }
           ],
-          "plane": "frontal",
-          "phase": "bottom",
           "minConfidence": 0.6,
-          "minHoldSeconds": 1
+          "minHoldSeconds": 1,
+          "framingMargin": 0.05
         }
       },
       {
@@ -775,7 +920,6 @@
       "uninjuredSideFirst": true
     },
     "stopAtPain": 3,
-    "inRetest": true,
     "sourceIds": [
       "src-ugalde-2015-single-leg-squat",
       "src-crossley-2011-single-leg-squat"
@@ -783,7 +927,7 @@
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "K29a: steps, safety notes and the contraindication list are our own wording and convention (grade C). Contraindications have no stage ids yet because rehab stages (K25) are not merged; add stage ids when they exist. Illustration ids are placeholders for the screen design step (P9)."
+      "notes": "K29a: steps, safety notes and the contraindication list are our own wording and convention (grade C). Contraindications have no stage ids yet because rehab stages (K25) are not merged; add stage ids when they exist. Illustration ids are placeholders for the screen design step (P9). K20c: added form measures (thresholds are grade C conventions, camera error is about 15 degrees so only large deviations are meant to flag). Review."
     }
   },
   {
@@ -803,22 +947,73 @@
       "Stop lowering at the point where pain starts.",
       "Stop if you feel pain in the front knee, hip or groin."
     ],
-    "kit": [],
+    "kit": [
+      "phone-prop"
+    ],
     "demoMediaId": "illus-test-split-squat",
     "methods": [
       {
         "methodId": "method-camera-pose-angle",
         "camera": {
-          "view": "side-on",
-          "angle": [
-            "hip",
-            "knee",
-            "ankle"
+          "measures": [
+            {
+              "id": "front-knee",
+              "label": "Front knee angle",
+              "view": "side-on",
+              "angle": [
+                "hip",
+                "knee",
+                "ankle"
+              ],
+              "plane": "sagittal",
+              "phase": "bottom"
+            },
+            {
+              "id": "knee-valgus",
+              "label": "Knee drifting inward",
+              "view": "front-on",
+              "angle": [
+                "hip",
+                "knee",
+                "ankle"
+              ],
+              "plane": "frontal",
+              "phase": "bottom",
+              "threshold": {
+                "flagWhen": "below",
+                "degrees": 165,
+                "grade": "C",
+                "sourceIds": [
+                  "src-crossley-2011-single-leg-squat",
+                  "src-ugalde-2015-single-leg-squat"
+                ]
+              }
+            },
+            {
+              "id": "trunk-lean",
+              "label": "Trunk lean forward",
+              "view": "side-on",
+              "angle": [
+                "shoulder",
+                "hip",
+                "vertical-up"
+              ],
+              "plane": "sagittal",
+              "phase": "bottom",
+              "threshold": {
+                "flagWhen": "above",
+                "degrees": 50,
+                "grade": "C",
+                "sourceIds": [
+                  "src-yue-2026-blazepose-knee",
+                  "src-sabo-2024-vision-goniometry"
+                ]
+              }
+            }
           ],
-          "plane": "sagittal",
-          "phase": "bottom",
           "minConfidence": 0.6,
-          "minHoldSeconds": 1
+          "minHoldSeconds": 1,
+          "framingMargin": 0.05
         }
       },
       {
@@ -857,7 +1052,6 @@
       "uninjuredSideFirst": true
     },
     "stopAtPain": 4,
-    "inRetest": false,
     "sourceIds": [
       "src-yue-2026-blazepose-knee",
       "src-crossley-2011-single-leg-squat"
@@ -865,7 +1059,131 @@
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "K29a: steps, safety notes and the contraindication list are our own wording and convention (grade C). Contraindications have no stage ids yet because rehab stages (K25) are not merged; add stage ids when they exist. Illustration ids are placeholders for the screen design step (P9)."
+      "notes": "K29a: steps, safety notes and the contraindication list are our own wording and convention (grade C). Contraindications have no stage ids yet because rehab stages (K25) are not merged; add stage ids when they exist. Illustration ids are placeholders for the screen design step (P9). K20c: added form measures (thresholds are grade C conventions, camera error is about 15 degrees so only large deviations are meant to flag). Review."
+    }
+  },
+  {
+    "id": "test-step-down",
+    "name": "Step-down",
+    "category": "movement-quality",
+    "bodyArea": "knee",
+    "sides": "both-sides-compare",
+    "steps": [
+      "Stand on the edge of a low, stable step on one leg, with the other foot hanging free beside it. Keep a hand near a wall or sturdy rail. Prop the phone front-on, about two metres away at hip height, so both legs show.",
+      "Slowly bend the standing knee and lower the free heel toward the floor, keeping the hips level and the knee tracking over the middle of the foot.",
+      "Touch the floor lightly with the heel without putting weight on it, pause until the beep, then straighten the standing leg. Repeat on the other leg, uninjured side first."
+    ],
+    "safetyNotes": [
+      "Use a stable, non-slip step and keep a hand near a wall or rail; stop if you lose balance.",
+      "Go only as low as you can control without pain; use a lower step if the lowering is jerky.",
+      "Stop if you feel pain in the knee or the front of the hip."
+    ],
+    "kit": [
+      "step",
+      "phone-prop"
+    ],
+    "demoMediaId": "illus-test-step-down",
+    "methods": [
+      {
+        "methodId": "method-camera-pose-angle",
+        "camera": {
+          "measures": [
+            {
+              "id": "knee-valgus",
+              "label": "Knee drifting inward",
+              "view": "front-on",
+              "angle": [
+                "hip",
+                "knee",
+                "ankle"
+              ],
+              "plane": "frontal",
+              "phase": "bottom",
+              "threshold": {
+                "flagWhen": "below",
+                "degrees": 165,
+                "grade": "C",
+                "sourceIds": [
+                  "src-crossley-2011-single-leg-squat",
+                  "src-ugalde-2015-single-leg-squat"
+                ]
+              }
+            },
+            {
+              "id": "trunk-lean",
+              "label": "Trunk lean to the side",
+              "view": "front-on",
+              "angle": [
+                "shoulder",
+                "hip",
+                "vertical-up"
+              ],
+              "plane": "frontal",
+              "phase": "bottom",
+              "threshold": {
+                "flagWhen": "above",
+                "degrees": 15,
+                "grade": "C",
+                "sourceIds": [
+                  "src-yue-2026-blazepose-knee",
+                  "src-sabo-2024-vision-goniometry"
+                ]
+              }
+            }
+          ],
+          "minConfidence": 0.6,
+          "minHoldSeconds": 1,
+          "framingMargin": 0.05
+        }
+      },
+      {
+        "methodId": "method-self-rating"
+      }
+    ],
+    "contraindications": [
+      {
+        "bodyArea": "knee",
+        "stageIds": [
+          "rehab-knee-1",
+          "rehab-knee-2",
+          "rehab-patellofemoral-pain-1",
+          "rehab-patellofemoral-pain-2",
+          "rehab-patellar-tendinopathy-1",
+          "rehab-patellar-tendinopathy-2"
+        ],
+        "irritability": [
+          "moderate",
+          "high"
+        ]
+      },
+      {
+        "bodyArea": "hip",
+        "irritability": [
+          "high"
+        ]
+      },
+      {
+        "bodyArea": "ankle",
+        "irritability": [
+          "high"
+        ]
+      }
+    ],
+    "order": {
+      "stage": "loaded",
+      "uninjuredSideFirst": true
+    },
+    "stopAtPain": 3,
+    "sourceIds": [
+      "src-crossley-2011-single-leg-squat",
+      "src-ugalde-2015-single-leg-squat",
+      "src-yue-2026-blazepose-knee",
+      "src-sabo-2024-vision-goniometry"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K20c: added for the gap K29a listed. Steps, safety notes, contraindications and the form thresholds are our own wording and convention (grade C): the sources support the single-leg task and the camera method, not the numbers. Knee stages 1 and 2 skip the test whatever the irritability (either condition skips). Illustration id is a placeholder (P9). Review."
     }
   },
   {
@@ -884,22 +1202,52 @@
       "Stop if you feel a pinch in the hip, or tingling or shooting feelings in the leg.",
       "Keep the knees soft, not locked and not squatting."
     ],
-    "kit": [],
+    "kit": [
+      "phone-prop"
+    ],
     "demoMediaId": "illus-test-hip-hinge",
     "methods": [
       {
         "methodId": "method-camera-pose-angle",
         "camera": {
-          "view": "side-on",
-          "angle": [
-            "shoulder",
-            "hip",
-            "knee"
+          "measures": [
+            {
+              "id": "hip-angle",
+              "label": "Hip angle",
+              "view": "side-on",
+              "angle": [
+                "shoulder",
+                "hip",
+                "knee"
+              ],
+              "plane": "sagittal",
+              "phase": "bottom"
+            },
+            {
+              "id": "knee-bend",
+              "label": "Knee bend",
+              "view": "side-on",
+              "angle": [
+                "hip",
+                "knee",
+                "ankle"
+              ],
+              "plane": "sagittal",
+              "phase": "bottom",
+              "threshold": {
+                "flagWhen": "below",
+                "degrees": 140,
+                "grade": "C",
+                "sourceIds": [
+                  "src-yue-2026-blazepose-knee",
+                  "src-sabo-2024-vision-goniometry"
+                ]
+              }
+            }
           ],
-          "plane": "sagittal",
-          "phase": "bottom",
           "minConfidence": 0.6,
-          "minHoldSeconds": 1
+          "minHoldSeconds": 1,
+          "framingMargin": 0.05
         }
       },
       {
@@ -932,7 +1280,6 @@
       "uninjuredSideFirst": false
     },
     "stopAtPain": 4,
-    "inRetest": false,
     "sourceIds": [
       "src-yue-2026-blazepose-knee",
       "src-sabo-2024-vision-goniometry"
@@ -940,7 +1287,7 @@
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "K29a: steps, safety notes and the contraindication list are our own wording and convention (grade C). Contraindications have no stage ids yet because rehab stages (K25) are not merged; add stage ids when they exist. Illustration ids are placeholders for the screen design step (P9)."
+      "notes": "K29a: steps, safety notes and the contraindication list are our own wording and convention (grade C). Contraindications have no stage ids yet because rehab stages (K25) are not merged; add stage ids when they exist. Illustration ids are placeholders for the screen design step (P9). K20c: added form measures (thresholds are grade C conventions, camera error is about 15 degrees so only large deviations are meant to flag). Review."
     }
   },
   {
@@ -959,22 +1306,31 @@
       "Stop if you feel pain in the wrist, elbow, shoulder or lower back.",
       "Do not let the hips sag or the lower back dip."
     ],
-    "kit": [],
+    "kit": [
+      "phone-prop"
+    ],
     "demoMediaId": "illus-test-pushup-form",
     "methods": [
       {
         "methodId": "method-camera-pose-angle",
         "camera": {
-          "view": "side-on",
-          "angle": [
-            "shoulder",
-            "hip",
-            "ankle"
+          "measures": [
+            {
+              "id": "body-line",
+              "label": "Body line",
+              "view": "side-on",
+              "angle": [
+                "shoulder",
+                "hip",
+                "ankle"
+              ],
+              "plane": "sagittal",
+              "phase": "top"
+            }
           ],
-          "plane": "sagittal",
-          "phase": "top",
           "minConfidence": 0.6,
-          "minHoldSeconds": 2
+          "minHoldSeconds": 2,
+          "framingMargin": 0.05
         }
       },
       {
@@ -1015,7 +1371,6 @@
       "uninjuredSideFirst": false
     },
     "stopAtPain": 3,
-    "inRetest": false,
     "sourceIds": [
       "src-yue-2026-blazepose-knee"
     ],
@@ -1042,22 +1397,32 @@
       "Stop if you feel ankle, knee or hip pain.",
       "Stop and try again later if you feel dizzy."
     ],
-    "kit": [],
+    "kit": [
+      "wall",
+      "phone-prop"
+    ],
     "demoMediaId": "illus-test-single-leg-balance",
     "methods": [
       {
         "methodId": "method-camera-pose-angle",
         "camera": {
-          "view": "front-on",
-          "angle": [
-            "shoulder",
-            "hip",
-            "vertical-up"
+          "measures": [
+            {
+              "id": "trunk-lean",
+              "label": "Trunk lean to the side",
+              "view": "front-on",
+              "angle": [
+                "shoulder",
+                "hip",
+                "vertical-up"
+              ],
+              "plane": "frontal",
+              "phase": "whole"
+            }
           ],
-          "plane": "frontal",
-          "phase": "whole",
           "minConfidence": 0.6,
-          "minHoldSeconds": 5
+          "minHoldSeconds": 5,
+          "framingMargin": 0.05
         }
       },
       {
@@ -1099,7 +1464,6 @@
       "uninjuredSideFirst": true
     },
     "stopAtPain": 4,
-    "inRetest": true,
     "sourceIds": [
       "src-springer-2007-single-leg-stance"
     ],

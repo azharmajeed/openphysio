@@ -7,7 +7,8 @@
     "rule": {
       "kind": "balance",
       "axis": "push-pull",
-      "maxRatio": 1.5
+      "maxRatio": 1.5,
+      "unit": "sets"
     },
     "sourceIds": [
       "src-ratamess-2009",
@@ -20,6 +21,27 @@
     }
   },
   {
+    "id": "sug-balance-upper-lower",
+    "scope": {},
+    "weight": 0.5,
+    "reason": "Your routine is mostly upper body or mostly lower body. Add a session or two for the other half so the whole body keeps up.",
+    "rule": {
+      "kind": "balance",
+      "axis": "upper-lower",
+      "maxRatio": 1.5,
+      "unit": "sets"
+    },
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K20c: convention content, grade C, same ratio as the other balance axes; not yet source-checked by Azhar."
+    }
+  },
+  {
     "id": "sug-balance-front-back",
     "scope": {},
     "weight": 0.6,
@@ -27,7 +49,8 @@
     "rule": {
       "kind": "balance",
       "axis": "front-back",
-      "maxRatio": 1.5
+      "maxRatio": 1.5,
+      "unit": "sets"
     },
     "sourceIds": [
       "src-ratamess-2009",
@@ -47,7 +70,8 @@
     "rule": {
       "kind": "balance",
       "axis": "left-right",
-      "maxRatio": 1.25
+      "maxRatio": 1.25,
+      "unit": "sets"
     },
     "sourceIds": [
       "src-ratamess-2009",
@@ -704,6 +728,12 @@
     "reason": "A full body routine you can do at home with no equipment and one resistance band: legs, push, pull and core. Exercises that clash with an injury are filtered out when you add them.",
     "rule": {
       "kind": "starter",
+      "label": "Full body at home",
+      "place": "home",
+      "equipment": [
+        "band"
+      ],
+      "durationMinutes": 40,
       "exerciseIds": [
         "bodyweight_squat",
         "split_squat",
@@ -719,7 +749,7 @@
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar. K20c: label, place, equipment and duration are structured fields now; duration is a convention."
     }
   },
   {
@@ -729,6 +759,12 @@
     "reason": "A full body routine for the gym using dumbbells and machines: squat, hinge, push, pull and core.",
     "rule": {
       "kind": "starter",
+      "label": "Full body at the gym",
+      "place": "gym",
+      "equipment": [
+        "gym"
+      ],
+      "durationMinutes": 50,
       "exerciseIds": [
         "goblet_squat",
         "dumbbell_rdl",
@@ -744,7 +780,7 @@
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar. K20c: label, place, equipment and duration are structured fields now; duration is a convention."
     }
   },
   {
@@ -756,6 +792,12 @@
     "reason": "A lower body routine for the gym: squat, hinge, single-leg work, glutes and calves.",
     "rule": {
       "kind": "starter",
+      "label": "Lower body at the gym",
+      "place": "gym",
+      "equipment": [
+        "gym"
+      ],
+      "durationMinutes": 45,
       "exerciseIds": [
         "leg_press",
         "romanian_deadlift",
@@ -770,7 +812,7 @@
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar. K20c: label, place, equipment and duration are structured fields now; duration is a convention."
     }
   },
   {
@@ -782,6 +824,12 @@
     "reason": "A lower body routine at home: squat, lunge, glute bridges, calves and outer hip work.",
     "rule": {
       "kind": "starter",
+      "label": "Lower body at home",
+      "place": "home",
+      "equipment": [
+        "bodyweight"
+      ],
+      "durationMinutes": 35,
       "exerciseIds": [
         "bodyweight_squat",
         "split_squat",
@@ -796,7 +844,7 @@
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar. K20c: label, place, equipment and duration are structured fields now; duration is a convention."
     }
   },
   {
@@ -808,6 +856,12 @@
     "reason": "A pushing routine for the gym: chest, shoulders and triceps. Add a pulling routine on another day.",
     "rule": {
       "kind": "starter",
+      "label": "Upper body push at the gym",
+      "place": "gym",
+      "equipment": [
+        "gym"
+      ],
+      "durationMinutes": 40,
       "exerciseIds": [
         "dumbbell_bench_press",
         "dumbbell_shoulder_press",
@@ -821,7 +875,7 @@
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar. K20c: label, place, equipment and duration are structured fields now; duration is a convention."
     }
   },
   {
@@ -833,6 +887,12 @@
     "reason": "A pulling routine for the gym: lats, upper back, rear shoulders and biceps.",
     "rule": {
       "kind": "starter",
+      "label": "Upper body pull at the gym",
+      "place": "gym",
+      "equipment": [
+        "gym"
+      ],
+      "durationMinutes": 40,
       "exerciseIds": [
         "lat_pulldown",
         "seated_cable_row",
@@ -847,7 +907,7 @@
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar. K20c: label, place, equipment and duration are structured fields now; duration is a convention."
     }
   },
   {
@@ -859,6 +919,12 @@
     "reason": "An upper body routine at home with a resistance band: pushing and pulling in equal measure.",
     "rule": {
       "kind": "starter",
+      "label": "Upper body at home",
+      "place": "home",
+      "equipment": [
+        "band"
+      ],
+      "durationMinutes": 35,
       "exerciseIds": [
         "pushup",
         "band_row",
@@ -873,7 +939,7 @@
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar. K20c: label, place, equipment and duration are structured fields now; duration is a convention."
     }
   },
   {
@@ -885,6 +951,12 @@
     "reason": "A gentle core and back routine: low-load trunk control that suits most people to start with.",
     "rule": {
       "kind": "starter",
+      "label": "Core and back",
+      "place": "anywhere",
+      "equipment": [
+        "bodyweight"
+      ],
+      "durationMinutes": 20,
       "exerciseIds": [
         "dead_bug",
         "bird_dog",
@@ -899,7 +971,7 @@
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar. K20c: label, place, equipment and duration are structured fields now; duration is a convention."
     }
   },
   {
@@ -911,6 +983,12 @@
     "reason": "A short mobility routine for the hips, hamstrings and shoulders. Good for mornings or a rest day.",
     "rule": {
       "kind": "starter",
+      "label": "Short mobility",
+      "place": "anywhere",
+      "equipment": [
+        "bodyweight"
+      ],
+      "durationMinutes": 10,
       "exerciseIds": [
         "worlds_greatest_stretch",
         "cat_cow",
@@ -926,7 +1004,7 @@
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar. K20c: label, place, equipment and duration are structured fields now; duration is a convention."
     }
   },
   {
@@ -938,6 +1016,12 @@
     "reason": "A quick warm-up to get the hips, shoulders and glutes ready before a strength session.",
     "rule": {
       "kind": "starter",
+      "label": "Warm-up",
+      "place": "anywhere",
+      "equipment": [
+        "band"
+      ],
+      "durationMinutes": 10,
       "exerciseIds": [
         "leg_swing",
         "inchworm",
@@ -952,7 +1036,7 @@
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar. K20c: label, place, equipment and duration are structured fields now; duration is a convention."
     }
   },
   {
@@ -964,6 +1048,12 @@
     "reason": "A desk-break routine to undo sitting: open the hips and chest, wake up the upper back.",
     "rule": {
       "kind": "starter",
+      "label": "Desk break",
+      "place": "anywhere",
+      "equipment": [
+        "band"
+      ],
+      "durationMinutes": 5,
       "exerciseIds": [
         "cat_cow",
         "arm_circles",
@@ -978,7 +1068,26 @@
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar. K20c: label, place, equipment and duration are structured fields now; duration is a convention."
+    }
+  },
+  {
+    "id": "sug-limit-shown",
+    "scope": {},
+    "weight": 0,
+    "reason": "Shows only the few most useful suggestions at a time, highest weight first, so the list stays easy to act on.",
+    "rule": {
+      "kind": "limit",
+      "maxShown": 3
+    },
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K20c: P14 cap (at most three shown). Weight is not used. The sources are the same as the balance rules; the cap is a product decision, not a health claim."
     }
   }
 ]

@@ -6,6 +6,7 @@
       "ageBand": "18-39"
     },
     "unit": "degrees",
+    "direction": "higher-is-better",
     "limitedBelow": 35,
     "typical": {
       "min": 38,
@@ -30,6 +31,7 @@
       "ageBand": "18-39"
     },
     "unit": "degrees",
+    "direction": "higher-is-better",
     "limitedBelow": 100,
     "typical": {
       "min": 110,
@@ -53,6 +55,7 @@
       "ageBand": "18-39"
     },
     "unit": "degrees",
+    "direction": "higher-is-better",
     "limitedBelow": 25,
     "typical": {
       "min": 30,
@@ -76,6 +79,7 @@
       "ageBand": "18-39"
     },
     "unit": "degrees",
+    "direction": "higher-is-better",
     "limitedBelow": 70,
     "typical": {
       "min": 75,
@@ -97,11 +101,7 @@
       "testId": "test-thomas"
     },
     "unit": "degrees",
-    "limitedBelow": 0,
-    "typical": {
-      "min": 0,
-      "max": 360
-    },
+    "direction": "lower-is-better",
     "asymmetryPercent": 10,
     "sourceIds": [
       "src-eimiller-2024-thomas"
@@ -109,8 +109,9 @@
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "K29a: left and right comparison only. No defensible reference range was found: the source covers repeatability, not healthy values. The open band never flags; only the 10 percent side gap is used. The camera angle is unsigned, so it cannot tell a thigh resting below flat from one held above it; read it only as a rough side-to-side comparison. Review."
-    }
+      "notes": "K29a: left and right comparison only. No defensible reference range was found: the source covers repeatability, not healthy values. The open band never flags; only the 10 percent side gap is used. The camera angle is unsigned, so it cannot tell a thigh resting below flat from one held above it; read it only as a rough side-to-side comparison. Review. K20c: marked symmetry-only; the open band is removed."
+    },
+    "symmetryOnly": true
   },
   {
     "id": "ref-thoracic-rotation-all",
@@ -118,11 +119,7 @@
       "testId": "test-thoracic-rotation"
     },
     "unit": "degrees",
-    "limitedBelow": 0,
-    "typical": {
-      "min": 0,
-      "max": 360
-    },
+    "direction": "higher-is-better",
     "asymmetryPercent": 15,
     "sourceIds": [
       "src-johnson-2012-thoracic-rotation"
@@ -130,8 +127,9 @@
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "K29a: left and right comparison only. The source shows the measure is repeatable but gives no reference range we can rely on. The open band never flags; only the 15 percent side gap is used (wider than other tests because the angle is hard to read). There is no camera method: a flat rotation of the trunk cannot be read from a side-on or front-on triplet, so the inclinometer comes first. Review."
-    }
+      "notes": "K29a: left and right comparison only. The source shows the measure is repeatable but gives no reference range we can rely on. The open band never flags; only the 15 percent side gap is used (wider than other tests because the angle is hard to read). There is no camera method: a flat rotation of the trunk cannot be read from a side-on or front-on triplet, so the inclinometer comes first. Review. K20c: marked symmetry-only; the open band is removed."
+    },
+    "symmetryOnly": true
   },
   {
     "id": "ref-shoulder-flexion-18-39",
@@ -140,6 +138,7 @@
       "ageBand": "18-39"
     },
     "unit": "degrees",
+    "direction": "higher-is-better",
     "limitedBelow": 150,
     "typical": {
       "min": 160,
@@ -163,6 +162,7 @@
       "ageBand": "18-39"
     },
     "unit": "degrees",
+    "direction": "higher-is-better",
     "limitedBelow": 70,
     "typical": {
       "min": 80,
@@ -186,7 +186,7 @@
       "ageBand": "18-39"
     },
     "unit": "degrees",
-    "limitedBelow": 0,
+    "direction": "lower-is-better",
     "typical": {
       "min": 50,
       "max": 95
@@ -198,8 +198,9 @@
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "K29a: angle is at the knee at the bottom (thigh to shin, so a smaller angle is deeper; level thighs read about 65 to 80 degrees). Because smaller is deeper, only the above-band condition applies: a reading above the band means a shallow squat. There is no limited-below band, so limitedBelow is 0. The band is a screening convention for a squat down to about level thighs. Knee valgus and trunk lean are not read by this record (one camera angle per test); use the self-rating. Review."
-    }
+      "notes": "K29a: angle is at the knee at the bottom (thigh to shin, so a smaller angle is deeper; level thighs read about 65 to 80 degrees). Because smaller is deeper, only the above-band condition applies: a reading above the band means a shallow squat. There is no limited-below band, so limitedBelow is 0. The band is a screening convention for a squat down to about level thighs. Knee valgus and trunk lean are not read by this record (one camera angle per test); use the self-rating. Review. K20c: lower is better (a smaller knee angle is a deeper squat); limited above the top of the typical band."
+    },
+    "limitedAbove": 95
   },
   {
     "id": "ref-single-leg-squat-18-39",
@@ -208,6 +209,7 @@
       "ageBand": "18-39"
     },
     "unit": "degrees",
+    "direction": "higher-is-better",
     "limitedBelow": 160,
     "typical": {
       "min": 165,
@@ -230,11 +232,7 @@
       "testId": "test-split-squat"
     },
     "unit": "degrees",
-    "limitedBelow": 0,
-    "typical": {
-      "min": 0,
-      "max": 360
-    },
+    "direction": "lower-is-better",
     "asymmetryPercent": 15,
     "sourceIds": [
       "src-yue-2026-blazepose-knee",
@@ -243,8 +241,9 @@
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "K29a: left and right comparison only. No defensible depth band exists for a split squat. The open band never flags; only a 15 percent side gap in front-knee angle is used. Review."
-    }
+      "notes": "K29a: left and right comparison only. No defensible depth band exists for a split squat. The open band never flags; only a 15 percent side gap in front-knee angle is used. Review. K20c: marked symmetry-only; the open band is removed."
+    },
+    "symmetryOnly": true
   },
   {
     "id": "ref-pushup-form-18-39",
@@ -253,6 +252,7 @@
       "ageBand": "18-39"
     },
     "unit": "degrees",
+    "direction": "higher-is-better",
     "limitedBelow": 155,
     "typical": {
       "min": 165,
@@ -274,6 +274,7 @@
       "ageBand": "18-39"
     },
     "unit": "seconds",
+    "direction": "higher-is-better",
     "limitedBelow": 30,
     "typical": {
       "min": 38,
@@ -296,6 +297,7 @@
       "ageBand": "40-59"
     },
     "unit": "seconds",
+    "direction": "higher-is-better",
     "limitedBelow": 25,
     "typical": {
       "min": 33,
@@ -309,6 +311,25 @@
     "review": {
       "state": "draft",
       "notes": "K29a: as for 18 to 39 with slightly lower bands (the source shows a small fall with age before 60). Review. No band for under 18 or 60 and over: the app reports Knowledge missing there rather than guess."
+    }
+  },
+  {
+    "id": "ref-step-down-all",
+    "scope": {
+      "testId": "test-step-down"
+    },
+    "unit": "degrees",
+    "direction": "higher-is-better",
+    "symmetryOnly": true,
+    "asymmetryPercent": 5,
+    "sourceIds": [
+      "src-crossley-2011-single-leg-squat",
+      "src-ugalde-2015-single-leg-squat"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K20c: left and right comparison only, same side gap as the single-leg squat. No defensible band exists for the step-down knee angle. Review."
     }
   }
 ]

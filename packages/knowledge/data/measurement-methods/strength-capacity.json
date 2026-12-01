@@ -13,5 +13,19 @@
       "state": "draft",
       "notes": "K29b: band is the between-day limit of agreement for single-leg heel rises (about 6 reps); other counts may be noisier. Counting by tap, voice or number pad; camera counting is not used."
     }
+  },
+  {
+    "id": "method-distance",
+    "kind": "distance",
+    "unit": "meters",
+    "weakAt": [],
+    "sourceIds": [
+      "src-ats-2002-6mwt"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K20c: distance covered in a timed walk or run, from the number of laps and the lap length. No error band yet, so a change over time cannot be called (Knowledge missing); the six-minute walk guideline gives the course method, not an error figure."
+    }
   }
 ]

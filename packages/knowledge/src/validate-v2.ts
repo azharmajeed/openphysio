@@ -3,9 +3,13 @@ import { BODY_AREAS, IMPACT_LEVELS, LOAD_TYPES, MOVEMENT_PATTERNS, PAIN_KINDS } 
 import type { Ctx } from "./publish.ts";
 import {
   AGE_BANDS,
+  ASSESSMENT_KIT,
+  BALANCE_UNITS,
+  CAMERA_PLANES,
   CAMERA_VIEWS,
   EXPERIENCE_LEVELS,
   FINDING_CONDITIONS,
+  FLAG_DIRECTIONS,
   GRADES,
   INJURY_TYPES,
   IRRITABILITY,
@@ -19,9 +23,9 @@ import {
   PAIN_ADVICE,
   PARK_CONDITIONS,
   PHASES,
-  PLANES,
   QUALITIES,
   READINESS_METRICS,
+  REFERENCE_DIRECTIONS,
   REFERENCE_SEXES,
   SCREENING_KINDS,
   SEE_PHYSIO_PATTERNS,
@@ -29,6 +33,8 @@ import {
   SESSION_ORDER_STAGES,
   SESSION_RULE_KINDS,
   SIDE_HANDLING,
+  SIGN_DIRECTIONS,
+  STARTER_PLACES,
   SUGGESTION_AXES,
   TALK_LEVELS,
   TEST_CATEGORIES,
@@ -353,14 +359,34 @@ export function validateV2(d: KnowledgeData, ctx: Ctx): string[] {
     bad(new Set(r.words).size === r.words.length, `${r.id}: words repeat`);
   }
 
-  const camera = (id: string, c: NonNullable<KnowledgeData["assessmentTests"][number]["methods"][number]["camera"]>) => {
-    bad(has(CAMERA_VIEWS, c.view), `${id}: unknown camera view`);
-    bad(Array.isArray(c.angle) && c.angle.length === 3 && c.angle.every((l) => has(LANDMARKS, l)), `${id}: camera angle needs three known landmarks`);
-    bad(c.angle?.[1] !== "vertical-up" && c.angle?.[1] !== "horizontal-forward", `${id}: the middle landmark must be a body landmark`);
-    bad(has(PLANES, c.plane), `${id}: unknown plane`);
-    bad(has(PHASES, c.phase), `${id}: unknown phase`);
+  type Camera = NonNullable<KnowledgeData["assessmentTests"][number]["methods"][number]["camera"]>;
+  const camera = (id: string, c: Camera) => {
     within(id, "camera minConfidence", c.minConfidence, 0, 1);
     within(id, "camera minHoldSeconds", c.minHoldSeconds, 0, 600);
+    within(id, "camera framingMargin", c.framingMargin, 0, 0.5);
+    bad(Array.isArray(c.measures) && c.measures.length > 0, `${id}: camera needs at least one measure`);
+    bad(new Set((c.measures ?? []).map((m) => m.id)).size === (c.measures ?? []).length, `${id}: camera measure ids repeat`);
+    (c.measures ?? []).forEach((m, i) => {
+      const mid = `${id}/${m.id}`;
+      nonEmpty(mid, "id", m.id);
+      nonEmpty(mid, "label", m.label);
+      prose(mid, "label", m.label);
+      bad(has(CAMERA_VIEWS, m.view), `${mid}: unknown camera view`);
+      bad(Array.isArray(m.angle) && m.angle.length === 3 && m.angle.every((l) => has(LANDMARKS, l)), `${mid}: camera angle needs three known landmarks`);
+      bad(m.angle?.[1] !== "vertical-up" && m.angle?.[1] !== "horizontal-forward", `${mid}: the middle landmark must be a body landmark`);
+      bad(has(CAMERA_PLANES, m.plane), `${mid}: plane must be sagittal or frontal (a camera cannot read rotation)`);
+      bad(has(PHASES, m.phase), `${mid}: unknown phase`);
+      if (m.signed) {
+        bad(has(SIGN_DIRECTIONS, m.signed.positiveToward), `${mid}: unknown sign direction`);
+        bad(m.angle?.[2] !== "vertical-up" && m.angle?.[2] !== "horizontal-forward", `${mid}: a signed angle needs a body landmark last (the sign follows that limb)`);
+      }
+      bad(i === 0 || !!m.threshold, `${mid}: a form measure needs a threshold`);
+      if (m.threshold) {
+        bad(has(FLAG_DIRECTIONS, m.threshold.flagWhen), `${mid}: threshold must flag above or below`);
+        within(mid, "threshold degrees", m.threshold.degrees, -180, 180);
+        cited(`${mid} threshold`, m.threshold);
+      }
+    });
   };
   for (const t of d.assessmentTests) {
     nonEmpty(t.id, "name", t.name);
@@ -370,7 +396,8 @@ export function validateV2(d: KnowledgeData, ctx: Ctx): string[] {
     bad(t.steps.length > 0, `${t.id}: needs steps`);
     bad(t.safetyNotes.length > 0, `${t.id}: needs safety notes`);
     for (const s of [t.name, ...t.steps, ...t.safetyNotes]) prose(t.id, "text", s);
-    for (const k of t.kit) bad(ctx.equipment.has(k), `${t.id}: kit ${k} is not catalogue equipment`);
+    for (const k of t.kit) bad(ctx.equipment.has(k) || has(ASSESSMENT_KIT, k), `${t.id}: kit ${k} is not catalogue equipment or assessment kit`);
+    bad(new Set(t.kit).size === t.kit.length, `${t.id}: kit repeats`);
     bad(t.methods.length > 0, `${t.id}: needs at least one method`);
     t.methods.forEach((m, i) => {
       const def = methods.get(m.methodId);
@@ -382,20 +409,31 @@ export function validateV2(d: KnowledgeData, ctx: Ctx): string[] {
       if (m.holdSeconds !== undefined) within(t.id, "holdSeconds", m.holdSeconds, 0, 3600);
       if (m.targetReps !== undefined) within(t.id, "targetReps", m.targetReps, 1, 1000);
     });
+    // A contraindication is the injured area plus stages OR irritability (either one skips the test); see the type.
     for (const c of t.contraindications) {
       bad(areaOk(c.bodyArea), `${t.id}: contraindication area unknown`);
-      for (const s of c.stageIds ?? []) bad(stages.has(s), `${t.id}: contraindication stage ${s} unknown`);
+      bad(c.stageIds === undefined || c.stageIds.length > 0, `${t.id}: contraindication stageIds is empty, leave it out`);
+      bad(c.irritability === undefined || c.irritability.length > 0, `${t.id}: contraindication irritability is empty, leave it out`);
+      for (const s of c.stageIds ?? []) {
+        bad(stages.has(s), `${t.id}: contraindication stage ${s} unknown`);
+        const stage = d.rehabStages.find((x) => x.id === s);
+        if (stage) bad(stage.scope.bodyArea === c.bodyArea, `${t.id}: contraindication stage ${s} is not a ${c.bodyArea} stage`);
+      }
       all(t.id, "irritability", c.irritability ?? [], IRRITABILITY);
+    }
+    if (t.cameraUnsupported) {
+      bad(t.cameraUnsupported === "rotation", `${t.id}: unknown cameraUnsupported reason`);
+      bad(!t.methods.some((m) => m.camera), `${t.id}: a camera-unsupported test has no camera method`);
     }
     bad(has(TEST_STAGES, t.order?.stage) && typeof t.order.uninjuredSideFirst === "boolean", `${t.id}: order needs a stage and uninjuredSideFirst`);
     within(t.id, "stopAtPain", t.stopAtPain, 0, 10);
-    bad(typeof t.inRetest === "boolean", `${t.id}: inRetest must be true or false`);
   }
 
   const methodUnit: Record<string, string> = {
     "camera-pose-angle": "degrees",
     "phone-inclinometer": "degrees",
     tape: "centimeters",
+    distance: "meters",
     count: "reps",
     timer: "seconds",
     "self-rating": "points",
@@ -413,15 +451,28 @@ export function validateV2(d: KnowledgeData, ctx: Ctx): string[] {
     bad(!!r.scope?.testId && !!t, `${r.id}: scope.testId must name a test`);
     bad(has(MEASURE_UNITS, r.unit), `${r.id}: unknown unit`);
     if (t) bad(t.methods.some((m) => methods.get(m.methodId)?.unit === r.unit), `${r.id}: no method of ${t.id} measures in ${r.unit}`);
-    within(r.id, "limitedBelow", r.limitedBelow, 0, Infinity);
-    range(r.id, "typical band", r.typical, 0, Infinity);
-    bad(r.limitedBelow <= r.typical?.min, `${r.id}: limitedBelow must not exceed the typical minimum`);
+    bad(has(REFERENCE_DIRECTIONS, r.direction), `${r.id}: direction must be higher-is-better or lower-is-better`);
+    if (r.symmetryOnly) {
+      bad(r.symmetryOnly === true, `${r.id}: symmetryOnly must be true when present`);
+      bad(r.limitedBelow === undefined && r.limitedAbove === undefined && r.typical === undefined, `${r.id}: a symmetry-only record has no bands`);
+      bad(r.asymmetryPercent !== undefined, `${r.id}: a symmetry-only record needs asymmetryPercent`);
+    } else {
+      range(r.id, "typical band", r.typical, 0, Infinity);
+      const higher = r.direction === "higher-is-better";
+      bad((higher ? r.limitedAbove : r.limitedBelow) === undefined, `${r.id}: ${r.direction} uses ${higher ? "limitedBelow" : "limitedAbove"} only`);
+      const limit = higher ? r.limitedBelow : r.limitedAbove;
+      within(r.id, higher ? "limitedBelow" : "limitedAbove", limit, 0, Infinity);
+      if (r.typical && num(limit)) bad(higher ? limit <= r.typical.min : limit >= r.typical.max, `${r.id}: ${higher ? "limitedBelow must not exceed the typical minimum" : "limitedAbove must not be below the typical maximum"}`);
+    }
     if (r.asymmetryPercent !== undefined) within(r.id, "asymmetryPercent", r.asymmetryPercent, 0, 100);
   }
 
   for (const r of d.findingRules) {
     bad(!!r.scope?.testId, `${r.id}: scope.testId is required`);
     bad(has(FINDING_CONDITIONS, r.when), `${r.id}: unknown condition`);
+    const measures = (testById.get(r.scope?.testId ?? "")?.methods ?? []).flatMap((m) => m.camera?.measures ?? []);
+    if (r.when === "form-flag") bad(measures.some((m) => m.id === r.measureId && !!m.threshold), `${r.id}: a form-flag names a camera measure with a threshold on its test`);
+    else bad(r.measureId === undefined, `${r.id}: measureId is only for form-flag`);
     nonEmpty(r.id, "label", r.label);
     nonEmpty(r.id, "meaning", r.meaning);
     prose(r.id, "label", r.label);
@@ -449,6 +500,7 @@ export function validateV2(d: KnowledgeData, ctx: Ctx): string[] {
     if (x.kind === "balance") {
       bad(has(SUGGESTION_AXES, x.axis), `${r.id}: unknown axis`);
       bad(num(x.maxRatio) && x.maxRatio > 1, `${r.id}: maxRatio must be above 1`);
+      bad(has(BALANCE_UNITS, x.unit), `${r.id}: balance unit must be one of ${BALANCE_UNITS.join(", ")}`);
     } else if (x.kind === "gap") {
       bad(groups.has(x.muscleGroupId), `${r.id}: muscle group ${x.muscleGroupId} unknown`);
       bad(Number.isInteger(x.afterDays) && x.afterDays >= 1, `${r.id}: afterDays must be a whole number of at least 1`);
@@ -457,8 +509,17 @@ export function validateV2(d: KnowledgeData, ctx: Ctx): string[] {
     } else if (x.kind === "starter") {
       bad(x.exerciseIds.length > 0, `${r.id}: a starter needs exercises`);
       for (const e of x.exerciseIds) bad(ctx.exerciseIds.has(e), `${r.id}: exercise ${e} not in catalogue`);
+      nonEmpty(r.id, "label", x.label);
+      prose(r.id, "label", x.label);
+      bad(has(STARTER_PLACES, x.place), `${r.id}: unknown place`);
+      all(r.id, "equipment", x.equipment ?? [], [...ctx.equipment]);
+      within(r.id, "durationMinutes", x.durationMinutes, 1, 180);
+    } else if (x.kind === "limit") {
+      bad(Number.isInteger(x.maxShown) && x.maxShown >= 1 && x.maxShown <= 3, `${r.id}: maxShown must be a whole number from 1 to 3 (P14)`);
     } else bad(false, `${r.id}: unknown rule kind`);
   }
+
+  bad(d.suggestionRules.filter((r) => r.rule.kind === "limit").length <= 1, "suggestionRules: at most one limit rule");
 
   return errs;
 }

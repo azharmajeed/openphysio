@@ -18,7 +18,10 @@
       "Stop for pain or pulling in the Achilles, calf or foot above your stop level, or a sudden pop or sharp pain at the back of the ankle.",
       "The same set-up must be used every time (flat floor, same tempo, same support), or results will not compare."
     ],
-    "kit": [],
+    "kit": [
+      "wall",
+      "phone-prop"
+    ],
     "demoMediaId": "illus-test-single-leg-calf-raise",
     "methods": [
       {
@@ -62,7 +65,6 @@
       "uninjuredSideFirst": true
     },
     "stopAtPain": 4,
-    "inRetest": true,
     "sourceIds": [
       "src-lunsford-1995-heel-rise",
       "src-hebert-losier-2017-heel-rise",
@@ -136,7 +138,6 @@
       "uninjuredSideFirst": true
     },
     "stopAtPain": 4,
-    "inRetest": true,
     "sourceIds": [
       "src-freckleton-2014-slhb"
     ],
@@ -165,7 +166,9 @@
       "Stop for back pain, not just effort: shaking and burning in the side of the trunk is normal at the end, a sharp or pinching back pain is not.",
       "Stop the test the moment pain reaches your stop level; that stop is the result, not a failure."
     ],
-    "kit": [],
+    "kit": [
+      "phone-prop"
+    ],
     "demoMediaId": "illus-test-side-plank",
     "methods": [
       {
@@ -208,7 +211,6 @@
       "uninjuredSideFirst": true
     },
     "stopAtPain": 4,
-    "inRetest": true,
     "sourceIds": [
       "src-mcgill-1999-endurance",
       "src-evans-2007-trunk-endurance"
@@ -237,7 +239,9 @@
       "Do the same version each time (forearms, not hands) or results will not compare.",
       "Stop the test the moment pain reaches your stop level; that stop is the result, not a failure."
     ],
-    "kit": [],
+    "kit": [
+      "phone-prop"
+    ],
     "demoMediaId": "illus-test-prone-bridge-hold",
     "methods": [
       {
@@ -280,7 +284,6 @@
       "uninjuredSideFirst": false
     },
     "stopAtPain": 4,
-    "inRetest": false,
     "sourceIds": [
       "src-schellenberg-2007-bridge",
       "src-strand-2014-plank"
@@ -309,7 +312,9 @@
       "The study version was done a little differently, so use the same version every time and treat the band as a rough guide.",
       "Stop the test the moment pain reaches your stop level; that stop is the result, not a failure."
     ],
-    "kit": [],
+    "kit": [
+      "phone-prop"
+    ],
     "demoMediaId": "illus-test-supine-bridge-hold",
     "methods": [
       {
@@ -345,7 +350,6 @@
       "uninjuredSideFirst": false
     },
     "stopAtPain": 4,
-    "inRetest": false,
     "sourceIds": [
       "src-schellenberg-2007-bridge",
       "src-mcgill-1999-endurance"
@@ -419,7 +423,6 @@
       "uninjuredSideFirst": false
     },
     "stopAtPain": 3,
-    "inRetest": true,
     "sourceIds": [
       "src-yang-2019-pushup"
     ],
@@ -447,7 +450,10 @@
       "Keep the knees pointing in line with the toes.",
       "Stop the test the moment pain reaches your stop level; that stop is the result, not a failure."
     ],
-    "kit": [],
+    "kit": [
+      "wall",
+      "phone-prop"
+    ],
     "demoMediaId": "illus-test-wall-sit",
     "methods": [
       {
@@ -484,7 +490,6 @@
       "uninjuredSideFirst": false
     },
     "stopAtPain": 3,
-    "inRetest": false,
     "sourceIds": [
       "src-coussens-2024-wall-sit"
     ],
@@ -513,7 +518,10 @@
       "Do not do it when tired, in the first hours after hard training, or in unsuitable footwear; use grip shoes on a non-slip floor.",
       "Do not attempt this test to prove you are ready; a gap between the legs is useful information, not a failure."
     ],
-    "kit": [],
+    "kit": [
+      "tape-measure",
+      "phone-prop"
+    ],
     "demoMediaId": "illus-test-single-leg-hop-distance",
     "methods": [
       {
@@ -647,7 +655,6 @@
       "uninjuredSideFirst": true
     },
     "stopAtPain": 3,
-    "inRetest": true,
     "sourceIds": [
       "src-gustavsson-2006-hop",
       "src-grindem-2016-rts",
@@ -679,7 +686,10 @@
       "Use grip shoes on a non-slip floor with free space past the finish line to slow down.",
       "A shorter time is better, so the side gap is the injured leg being slower."
     ],
-    "kit": [],
+    "kit": [
+      "tape-measure",
+      "phone-prop"
+    ],
     "demoMediaId": "illus-test-six-meter-timed-hop",
     "methods": [
       {
@@ -814,7 +824,6 @@
       "uninjuredSideFirst": true
     },
     "stopAtPain": 3,
-    "inRetest": false,
     "sourceIds": [
       "src-reid-2007-hop",
       "src-grindem-2016-rts",
@@ -832,11 +841,11 @@
     "category": "capacity",
     "sides": "not-sided",
     "steps": [
-      "Choose a flat, straight path where you can walk back and forth without obstacles; indoors on a long corridor or a quiet footpath is fine.",
+      "Choose a flat, straight path where you can walk back and forth without obstacles; indoors on a long corridor or a quiet footpath is fine. Mark both ends with the tape measure so you know the length of one lap.",
       "Warm up with a minute of easy walking. Then start the timer and walk at a brisk, steady pace that you could keep up while talking in short sentences.",
       "You may slow down or stop to rest if you need to; the timer keeps running. Stop the test if you hit a stop reason.",
       "At the end rate how hard it felt on a zero to ten scale, and mention any pain and where.",
-      "The app records the time you walked before stopping (the full six minutes if you finish) and your rating."
+      "The app records the distance you covered, the time you walked before stopping (the full six minutes if you finish) and your rating."
     ],
     "safetyNotes": [
       "Stop at once for chest pain, severe breathlessness, leg cramps, feeling faint or unsteady, a cold sweat, or looking very pale. These are standard reasons to end a walk test.",
@@ -844,9 +853,14 @@
       "For a lower-limb injury, stop when pain reaches your stop level.",
       "Use it as a check before returning to running: finishing the full time without pain or heavy effort is the sign you are ready to try easy running intervals."
     ],
-    "kit": [],
+    "kit": [
+      "tape-measure"
+    ],
     "demoMediaId": "illus-test-walk-six-minute",
     "methods": [
+      {
+        "methodId": "method-distance"
+      },
       {
         "methodId": "method-timer",
         "holdSeconds": 360
@@ -910,7 +924,6 @@
       "uninjuredSideFirst": false
     },
     "stopAtPain": 4,
-    "inRetest": false,
     "sourceIds": [
       "src-ats-2002-6mwt",
       "src-casanova-2011-6mwd"
@@ -918,7 +931,7 @@
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "K29b: Walk distance cannot be stored (no metres unit among measurements), so the measure is the time walked, up to the full six minutes, with a self rating. Gate for return to running is a convention. Stop reasons are paraphrased from the guideline; reviewer to confirm. Review."
+      "notes": "K29b: time walked and a self rating. K20c: distance is now recorded too (metres, from the laps and the marked lap length), and is the headline result; there is no distance band yet (Knowledge missing: reference equations need age, sex and height), so the limited-below gate stays on the time walked. Gate for return to running is a convention. Stop reasons are paraphrased from the guideline; reviewer to confirm. Review."
     }
   }
 ]
