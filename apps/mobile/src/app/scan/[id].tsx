@@ -41,7 +41,7 @@ export default function ReviewScan() {
           {unreadable ? "Could not read this." : "Nothing found in this scan."} Enter it manually:
         </Text>
       )}
-      {items.length === 0 && <TextLink href="/profile">Add an injury in your profile</TextLink>}
+      {items.length === 0 && <TextLink href="/edit-profile">Add an injury in your profile</TextLink>}
       {items.length === 0 && <TextLink href="/log">Log a session</TextLink>}
       {items.length > 0 && (
         <Text variant="muted">

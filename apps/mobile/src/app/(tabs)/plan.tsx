@@ -13,6 +13,7 @@ import { allPlanned, generatePlan, savedWarnings, type Planned } from "../../lib
 import { PlanWeek } from "../../plan/PlanWeek";
 import { changesLabel, dayHeading } from "../../plan/planView";
 import { SessionCard } from "../../plan/SessionCard";
+import { AssessmentOffer } from "../welcome/AssessmentOffer";
 
 export default function Plan() {
   const router = useRouter();
@@ -123,6 +124,8 @@ export default function Plan() {
           </Button>
         </Card>
       )}
+
+      <AssessmentOffer />
 
       <Dialog open={confirm} onOpenChange={setConfirm}>
         <DialogContent>

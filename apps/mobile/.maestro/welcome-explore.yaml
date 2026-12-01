@@ -1,0 +1,15 @@
+# First launch, door 2: Explore on my own -> Anything hurting? -> Learn, then the tab bar.
+appId: com.openphysio.app
+---
+- launchApp:
+    clearState: true
+- tapOn: "Explore on my own"
+- assertVisible: "Anything hurting?"
+- assertVisible: "Stop and see a professional if you have"
+- tapOn: "Nothing, skip"
+- assertVisible: "Learn"
+- assertVisible: "Today"
+- assertVisible: "Plan"
+- assertVisible: "Coach"
+- assertVisible: "Profile"
+- assertNotVisible: "Log"

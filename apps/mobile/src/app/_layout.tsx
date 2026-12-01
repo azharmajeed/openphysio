@@ -31,7 +31,7 @@ export default function RootLayout() {
     void Promise.all([loadForm(), loadTheme()]).then(([r, theme]) => {
       Uniwind.setTheme(theme);
       setReady(true);
-      if (!r.exists) router.replace("/intake");
+      if (!r.exists) router.replace("/welcome");
     });
   }, [success, router]);
 
@@ -71,7 +71,10 @@ function Screens() {
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen name="settings" options={{ title: "Settings" }} />
       <Stack.Screen name="intake" options={{ title: "Welcome", headerBackVisible: false, gestureEnabled: false }} />
-      <Stack.Screen name="profile" options={{ title: "Profile" }} />
+      <Stack.Screen name="welcome/index" options={{ headerShown: false, gestureEnabled: false }} />
+      <Stack.Screen name="welcome/hurting" options={{ headerShown: false, gestureEnabled: false }} />
+      <Stack.Screen name="edit-profile" options={{ title: "Profile" }} />
+      <Stack.Screen name="log" options={{ title: "Log" }} />
       <Stack.Screen name="health" options={{ title: "Band data" }} />
       <Stack.Screen name="checkin" options={{ title: "Next week" }} />
       <Stack.Screen name="session/[id]" options={{ title: "Session" }} />
