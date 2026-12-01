@@ -13,10 +13,6 @@
     "cues": ["Feet shoulder width", "Knees track over toes", "Chest up, sit between the hips"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [10, 20]
-    },
     "progressionId": "goblet_squat",
     "demo": {
       "status": "film-it"
@@ -41,10 +37,6 @@
     ],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 4],
-      "amount": [8, 12]
-    },
     "regressionId": "bodyweight_squat",
     "progressionId": "back_squat",
     "demo": {
@@ -66,10 +58,6 @@
     "cues": ["Brace before each rep", "Bar sits on upper back", "Stand tall at the top"],
     "level": 2,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 5],
-      "amount": [4, 8]
-    },
     "regressionId": "goblet_squat",
     "demo": {
       "status": "film-it"
@@ -90,10 +78,6 @@
     "cues": ["Feet flat on the platform", "Lower under control", "Do not lock the knees out"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 4],
-      "amount": [8, 12]
-    },
     "regressionId": "goblet_squat",
     "demo": {
       "status": "film-it"
@@ -118,10 +102,6 @@
     ],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [8, 12]
-    },
     "regressionId": "split_squat",
     "demo": {
       "status": "film-it"
@@ -142,10 +122,6 @@
     "cues": ["Step back, not down", "Weight stays on the front foot", "Keep hips square"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [8, 12]
-    },
     "regressionId": "split_squat",
     "demo": {
       "status": "film-it"
@@ -166,10 +142,6 @@
     "cues": ["Smooth steps, no rushing", "Back knee hovers over the floor", "Stay tall"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [10, 16]
-    },
     "regressionId": "split_squat",
     "demo": {
       "status": "film-it"
@@ -194,10 +166,6 @@
     ],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [8, 12]
-    },
     "progressionId": "dumbbell_split_squat",
     "demo": {
       "status": "film-it"
@@ -218,10 +186,6 @@
     "cues": ["Dumbbells at your sides", "Lower straight down", "Drive through the front heel"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 4],
-      "amount": [8, 12]
-    },
     "regressionId": "split_squat",
     "demo": {
       "status": "film-it"
@@ -246,10 +210,6 @@
     ],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [8, 12]
-    },
     "regressionId": "glute_bridge",
     "demo": {
       "status": "film-it"
@@ -270,10 +230,6 @@
     "cues": ["Hips back, soft knees", "Bar slides down the thighs", "Flat back throughout"],
     "level": 2,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 4],
-      "amount": [6, 10]
-    },
     "regressionId": "dumbbell_rdl",
     "demo": {
       "status": "film-it"
@@ -298,10 +254,6 @@
     ],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [8, 12]
-    },
     "regressionId": "glute_bridge",
     "progressionId": "romanian_deadlift",
     "demo": {
@@ -323,10 +275,6 @@
     "cues": ["Brace before pulling", "Push the floor away", "Lock out with the glutes"],
     "level": 2,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 5],
-      "amount": [3, 6]
-    },
     "regressionId": "romanian_deadlift",
     "demo": {
       "status": "film-it"
@@ -347,10 +295,6 @@
     "cues": ["Feet close to the hips", "Squeeze glutes at the top", "Ribs down, no arching"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [10, 15]
-    },
     "progressionId": "single_leg_glute_bridge",
     "demo": {
       "status": "film-it"
@@ -371,10 +315,6 @@
     "cues": ["Hips stay level", "Drive through the heel", "Other leg held in line"],
     "level": 2,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [8, 12]
-    },
     "regressionId": "glute_bridge",
     "demo": {
       "status": "film-it"
@@ -395,10 +335,6 @@
     "cues": ["Upper back on the bench", "Chin tucked", "Pause at the top"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 4],
-      "amount": [6, 10]
-    },
     "regressionId": "glute_bridge",
     "demo": {
       "status": "film-it"
@@ -419,10 +355,6 @@
     "cues": ["Band above the knees", "Push knees out against the band", "Squeeze at the top"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [12, 20]
-    },
     "regressionId": "glute_bridge",
     "demo": {
       "status": "film-it"
@@ -443,10 +375,6 @@
     "cues": ["Pad snug above the heels", "Curl smoothly", "Return slowly"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [8, 12]
-    },
     "progressionId": "nordic_curl",
     "demo": {
       "status": "film-it"
@@ -467,10 +395,6 @@
     "cues": ["Hips pressed into the pad", "Curl without bouncing", "Lower for three seconds"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [8, 12]
-    },
     "demo": {
       "status": "film-it"
     },
@@ -490,10 +414,6 @@
     "cues": ["Anchor the heels", "Lower as slowly as you can", "Hips stay straight"],
     "level": 3,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [4, 8]
-    },
     "regressionId": "lying_leg_curl",
     "demo": {
       "status": "film-it"
@@ -514,10 +434,6 @@
     "cues": ["Pad above the ankles", "Extend smoothly", "Lower slowly"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [10, 15]
-    },
     "demo": {
       "status": "film-it"
     },
@@ -537,10 +453,6 @@
     "cues": ["Rise high onto the toes", "Pause at the top", "Lower for two seconds"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [10, 20]
-    },
     "progressionId": "dumbbell_calf_raise",
     "demo": {
       "status": "film-it"
@@ -561,10 +473,6 @@
     "cues": ["Hold dumbbells at your sides", "Full range, slow lowering", "Do not bounce"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [10, 15]
-    },
     "regressionId": "calf_raise",
     "demo": {
       "status": "film-it"
@@ -585,10 +493,6 @@
     "cues": ["Band under the balls of the feet", "Rise high", "Lower under control"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [12, 20]
-    },
     "regressionId": "calf_raise",
     "demo": {
       "status": "film-it"
@@ -609,10 +513,6 @@
     "cues": ["Pad on the lower thigh", "Full stretch at the bottom", "Pause at the top"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [10, 15]
-    },
     "regressionId": "calf_raise",
     "demo": {
       "status": "film-it"
@@ -633,10 +533,6 @@
     "cues": ["Side-lying, knees bent", "Open the top knee, feet together", "Keep the pelvis still"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [12, 20]
-    },
     "progressionId": "lateral_band_walk",
     "demo": {
       "status": "film-it"
@@ -657,10 +553,6 @@
     "cues": ["Band above the knees", "Small steps, stay low", "Toes forward"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [10, 15]
-    },
     "demo": {
       "status": "film-it"
     },
@@ -680,10 +572,6 @@
     "cues": ["Back flat on the wall", "Thighs near parallel", "Breathe steadily"],
     "level": 1,
     "unit": "seconds",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [20, 45]
-    },
     "demo": {
       "status": "film-it"
     },
@@ -703,10 +591,6 @@
     "cues": ["Body in one line", "Elbows about 45 degrees", "Chest to just above the floor"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [8, 15]
-    },
     "regressionId": "incline_pushup",
     "progressionId": "feet_elevated_pushup",
     "demo": {
@@ -728,10 +612,6 @@
     "cues": ["Hands on a bench or counter", "Body in one line", "Lower the chest to the edge"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [8, 15]
-    },
     "progressionId": "pushup",
     "demo": {
       "status": "film-it"
@@ -752,10 +632,6 @@
     "cues": ["Feet on a step", "Brace the belly", "Press the floor away"],
     "level": 2,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [6, 12]
-    },
     "regressionId": "pushup",
     "demo": {
       "status": "film-it"
@@ -776,10 +652,6 @@
     "cues": ["Hands under the chest", "Elbows brush the ribs", "Full lockout"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [6, 12]
-    },
     "regressionId": "incline_pushup",
     "demo": {
       "status": "film-it"
@@ -800,10 +672,6 @@
     "cues": ["Shoulder blades pinched back", "Press up and slightly in", "Lower to chest level"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 4],
-      "amount": [6, 12]
-    },
     "regressionId": "pushup",
     "demo": {
       "status": "film-it"
@@ -824,10 +692,6 @@
     "cues": ["Slight bend in the elbows", "Open to chest height only", "Squeeze up in an arc"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [10, 15]
-    },
     "regressionId": "dumbbell_bench_press",
     "demo": {
       "status": "film-it"
@@ -848,10 +712,6 @@
     "cues": ["Ribs down, no leaning back", "Press straight overhead", "Lower to ear level"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [6, 12]
-    },
     "regressionId": "band_shoulder_press",
     "demo": {
       "status": "film-it"
@@ -872,10 +732,6 @@
     "cues": ["Stand on the band", "Press overhead without arching", "Control the return"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [10, 15]
-    },
     "progressionId": "dumbbell_shoulder_press",
     "demo": {
       "status": "film-it"
@@ -896,10 +752,6 @@
     "cues": ["Lead with the elbows", "Raise to shoulder height", "Lower slowly"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [10, 15]
-    },
     "regressionId": "band_lateral_raise",
     "demo": {
       "status": "film-it"
@@ -920,10 +772,6 @@
     "cues": ["Stand on the band", "Raise to shoulder height", "No shrugging"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [12, 20]
-    },
     "progressionId": "dumbbell_lateral_raise",
     "demo": {
       "status": "film-it"
@@ -944,10 +792,6 @@
     "cues": ["Hinge with a flat back", "Open the arms wide", "Squeeze the shoulder blades"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [10, 15]
-    },
     "regressionId": "band_pull_apart",
     "demo": {
       "status": "film-it"
@@ -972,10 +816,6 @@
     ],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [12, 20]
-    },
     "progressionId": "dumbbell_reverse_fly",
     "demo": {
       "status": "film-it"
@@ -996,10 +836,6 @@
     "cues": ["Pull toward the face", "Elbows high and wide", "Pause with hands by the ears"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [12, 20]
-    },
     "regressionId": "band_pull_apart",
     "demo": {
       "status": "film-it"
@@ -1020,10 +856,6 @@
     "cues": ["Start from a dead hang", "Pull the chest to the bar", "Lower fully under control"],
     "level": 2,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [4, 10]
-    },
     "regressionId": "lat_pulldown",
     "demo": {
       "status": "film-it"
@@ -1048,10 +880,6 @@
     ],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [8, 12]
-    },
     "progressionId": "pullup",
     "demo": {
       "status": "film-it"
@@ -1072,10 +900,6 @@
     "cues": ["Hand and knee on a bench", "Pull the elbow to the hip", "Keep the back flat"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [8, 12]
-    },
     "demo": {
       "status": "film-it"
     },
@@ -1095,10 +919,6 @@
     "cues": ["Hinge to a flat back", "Pull both elbows back", "Do not jerk the weight"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [8, 12]
-    },
     "regressionId": "dumbbell_row",
     "demo": {
       "status": "film-it"
@@ -1119,10 +939,6 @@
     "cues": ["Hinge and brace", "Pull the bar to the lower ribs", "Lower without losing posture"],
     "level": 2,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 4],
-      "amount": [6, 10]
-    },
     "regressionId": "bent_over_dumbbell_row",
     "demo": {
       "status": "film-it"
@@ -1147,10 +963,6 @@
     ],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [8, 12]
-    },
     "regressionId": "band_row",
     "demo": {
       "status": "film-it"
@@ -1175,10 +987,6 @@
     ],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [10, 20]
-    },
     "progressionId": "seated_cable_row",
     "demo": {
       "status": "film-it"
@@ -1199,10 +1007,6 @@
     "cues": ["Body straight under a bar or table", "Pull the chest to the bar", "Lower fully"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [6, 12]
-    },
     "regressionId": "band_row",
     "demo": {
       "status": "film-it"
@@ -1223,10 +1027,6 @@
     "cues": ["Elbows pinned to the sides", "Curl without swinging", "Lower slowly"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [8, 15]
-    },
     "demo": {
       "status": "film-it"
     },
@@ -1246,10 +1046,6 @@
     "cues": ["Palms face each other", "Elbows still", "Control the lowering"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [8, 15]
-    },
     "demo": {
       "status": "film-it"
     },
@@ -1269,10 +1065,6 @@
     "cues": ["Elbows tight to the ribs", "Extend fully", "Return slowly"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [10, 15]
-    },
     "progressionId": "bench_dip",
     "demo": {
       "status": "film-it"
@@ -1293,10 +1085,6 @@
     "cues": ["Upper arm parallel to the floor", "Straighten the elbow", "Do not swing"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [10, 15]
-    },
     "progressionId": "close_grip_pushup",
     "demo": {
       "status": "film-it"
@@ -1321,10 +1109,6 @@
     ],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [8, 12]
-    },
     "regressionId": "close_grip_pushup",
     "demo": {
       "status": "film-it"
@@ -1345,10 +1129,6 @@
     "cues": ["Low back stays on the floor", "Opposite arm and leg lower together", "Move slowly"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [8, 12]
-    },
     "demo": {
       "status": "film-it"
     },
@@ -1368,10 +1148,6 @@
     "cues": ["Hips and shoulders level", "Reach long, not high", "Pause for a second"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [8, 12]
-    },
     "demo": {
       "status": "film-it"
     },
@@ -1391,10 +1167,6 @@
     "cues": ["Elbows under the shoulders", "Body in one line", "Squeeze glutes and belly"],
     "level": 1,
     "unit": "seconds",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [20, 60]
-    },
     "progressionId": "side_plank",
     "demo": {
       "status": "film-it"
@@ -1415,10 +1187,6 @@
     "cues": ["Elbow under the shoulder", "Hips lifted in line", "Breathe steadily"],
     "level": 2,
     "unit": "seconds",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [15, 45]
-    },
     "regressionId": "plank",
     "demo": {
       "status": "film-it"
@@ -1443,10 +1211,6 @@
     ],
     "level": 2,
     "unit": "seconds",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [15, 40]
-    },
     "regressionId": "dead_bug",
     "demo": {
       "status": "film-it"
@@ -1467,10 +1231,6 @@
     "cues": ["Lie face down, reach long", "Lift arms and legs slightly", "Pause, then lower"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [8, 12]
-    },
     "demo": {
       "status": "film-it"
     },
@@ -1490,10 +1250,6 @@
     "cues": ["Move from the hips", "Rise to a straight line only", "Lower slowly"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [8, 12]
-    },
     "regressionId": "bird_dog",
     "demo": {
       "status": "film-it"
@@ -1514,10 +1270,6 @@
     "cues": ["Hold the bench firmly", "Swing legs up to body line", "Lower with control"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [10, 15]
-    },
     "regressionId": "superman",
     "demo": {
       "status": "film-it"
@@ -1538,10 +1290,6 @@
     "cues": ["Stand side-on to the cable", "Press out and resist the twist", "Hold one second"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [8, 12]
-    },
     "regressionId": "band_pallof_press",
     "demo": {
       "status": "film-it"
@@ -1566,10 +1314,6 @@
     ],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [8, 12]
-    },
     "progressionId": "cable_pallof_press",
     "demo": {
       "status": "film-it"
@@ -1590,10 +1334,6 @@
     "cues": ["Hands under the shoulders", "Drive knees alternately", "Hips stay low"],
     "level": 1,
     "unit": "seconds",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [20, 40]
-    },
     "regressionId": "plank",
     "demo": {
       "status": "film-it"
@@ -1614,10 +1354,6 @@
     "cues": ["Hang without swinging", "Curl the pelvis up", "Lower slowly"],
     "level": 2,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [6, 12]
-    },
     "regressionId": "dead_bug",
     "demo": {
       "status": "film-it"
@@ -1638,10 +1374,6 @@
     "cues": ["Kneel under the cable", "Curl the ribs to the pelvis", "Hips stay still"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [10, 15]
-    },
     "demo": {
       "status": "film-it"
     },
@@ -1665,10 +1397,6 @@
     ],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [10, 20]
-    },
     "regressionId": "dead_bug",
     "progressionId": "cable_crunch",
     "demo": {
@@ -1690,10 +1418,6 @@
     "cues": ["On hands and knees", "Round then arch slowly", "Move with your breathing"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [8, 12]
-    },
     "progressionId": "bird_dog",
     "demo": {
       "status": "film-it"
@@ -1714,10 +1438,6 @@
     "cues": ["Stand tall, shoulders back", "Short, even steps", "Do not lean to one side"],
     "level": 1,
     "unit": "meters",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [20, 40]
-    },
     "demo": {
       "status": "film-it"
     },
@@ -1737,10 +1457,6 @@
     "cues": ["Heels about 30 cm from a wall", "Lift the toes toward the shins", "Lower slowly"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [12, 25]
-    },
     "progressionId": "banded_tibialis_raise",
     "demo": {
       "status": "film-it"
@@ -1761,10 +1477,6 @@
     "cues": ["Seated, band over the foot", "Pull the toes up against the band", "Lower slowly"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [12, 20]
-    },
     "regressionId": "tibialis_raise",
     "demo": {
       "status": "film-it"
@@ -1785,10 +1497,6 @@
     "cues": ["Short, relaxed steps", "Reach back with the toe first", "Stay on a safe, clear path"],
     "level": 1,
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [5, 10]
-    },
     "progressionId": "step_down",
     "demo": {
       "status": "film-it"
@@ -1809,10 +1517,6 @@
     "cues": ["Band behind the knee", "Straighten the knee fully", "Squeeze the thigh for a second"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [12, 20]
-    },
     "progressionId": "spanish_squat",
     "demo": {
       "status": "film-it"
@@ -1837,10 +1541,6 @@
     ],
     "level": 2,
     "unit": "seconds",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [30, 45]
-    },
     "regressionId": "terminal_knee_extension",
     "demo": {
       "status": "film-it"
@@ -1865,10 +1565,6 @@
     ],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [6, 10]
-    },
     "regressionId": "wall_sit",
     "demo": {
       "status": "film-it"
@@ -1889,10 +1585,6 @@
     "cues": ["Soft knee, tall posture", "Eyes forward", "Switch legs"],
     "level": 1,
     "unit": "seconds",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [20, 45]
-    },
     "progressionId": "step_down",
     "demo": {
       "status": "film-it"
@@ -1913,10 +1605,6 @@
     "cues": ["Lie with one knee bent", "Tighten the thigh, lift the straight leg", "Lower slowly"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [10, 15]
-    },
     "progressionId": "leg_extension",
     "demo": {
       "status": "film-it"
@@ -1937,10 +1625,6 @@
     "cues": ["Straight leg, hinge forward", "Stop at a mild stretch", "Never bounce"],
     "level": 1,
     "unit": "seconds",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [20, 40]
-    },
     "progressionId": "inchworm",
     "demo": {
       "status": "film-it"
@@ -1961,10 +1645,6 @@
     "cues": ["Back heel flat", "Lean the hips toward the wall", "Stop at a mild stretch"],
     "level": 1,
     "unit": "seconds",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [20, 40]
-    },
     "progressionId": "knee_to_wall",
     "demo": {
       "status": "film-it"
@@ -1985,10 +1665,6 @@
     "cues": ["Pad under the knee", "Tuck the pelvis, tall chest", "Shift forward gently"],
     "level": 1,
     "unit": "seconds",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [20, 40]
-    },
     "progressionId": "worlds_greatest_stretch",
     "demo": {
       "status": "film-it"
@@ -2009,10 +1685,6 @@
     "cues": ["Hold the ankle, knees together", "Tuck the pelvis", "Stop at a mild stretch"],
     "level": 1,
     "unit": "seconds",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [20, 40]
-    },
     "progressionId": "kneeling_hip_flexor_stretch",
     "demo": {
       "status": "film-it"
@@ -2033,10 +1705,6 @@
     "cues": ["Toes a hand width from the wall", "Drive the knee over the toes", "Heel stays down"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [10, 15]
-    },
     "demo": {
       "status": "film-it"
     },
@@ -2056,10 +1724,6 @@
     "cues": ["Slow, big circles", "Move only the ankle", "Both directions"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [10, 15]
-    },
     "progressionId": "knee_to_wall",
     "demo": {
       "status": "film-it"
@@ -2080,10 +1744,6 @@
     "cues": ["Start small, grow the circles", "Keep the neck relaxed", "Both directions"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [10, 20]
-    },
     "demo": {
       "status": "film-it"
     },
@@ -2103,10 +1763,6 @@
     "cues": ["Hold a wall for balance", "Swing from the hip", "Keep the torso still"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [10, 15]
-    },
     "demo": {
       "status": "film-it"
     },
@@ -2126,10 +1782,6 @@
     "cues": ["Walk the hands out slowly", "Hold a short plank", "Walk the feet to the hands"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [6, 10]
-    },
     "demo": {
       "status": "film-it"
     },
@@ -2149,10 +1801,6 @@
     "cues": ["Lift the knee, open the hip", "Large slow circles", "Both directions"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [8, 12]
-    },
     "progressionId": "worlds_greatest_stretch",
     "demo": {
       "status": "film-it"
@@ -2173,10 +1821,6 @@
     "cues": ["Long lunge, hand inside the foot", "Rotate the chest to the ceiling", "Switch sides"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [4, 8]
-    },
     "demo": {
       "status": "film-it"
     },
@@ -2196,10 +1840,6 @@
     "cues": ["Quick light steps", "Lift the knees to hip height", "Tall posture"],
     "level": 1,
     "unit": "seconds",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [20, 30]
-    },
     "progressionId": "a_skip",
     "demo": {
       "status": "film-it"
@@ -2220,10 +1860,6 @@
     "cues": ["Light bouncing steps", "Heels toward the glutes", "Tall posture"],
     "level": 1,
     "unit": "seconds",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [20, 30]
-    },
     "demo": {
       "status": "film-it"
     },
@@ -2243,10 +1879,6 @@
     "cues": ["Soft landings", "Arms overhead", "Steady rhythm"],
     "level": 1,
     "unit": "seconds",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [20, 40]
-    },
     "progressionId": "jump_rope",
     "demo": {
       "status": "film-it"
@@ -2267,10 +1899,6 @@
     "cues": ["Band above the knees", "Side steps with a soft knee", "Feel the outer hip work"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [10, 12]
-    },
     "demo": {
       "status": "film-it"
     },
@@ -2290,10 +1918,6 @@
     "cues": ["Stiff ankles, quick bounces", "Land on the balls of the feet", "Short ground time"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [10, 20]
-    },
     "footContactsPerRep": 2,
     "progressionId": "single_leg_pogo",
     "demo": {
@@ -2315,10 +1939,6 @@
     "cues": ["Stay tall on one leg", "Quick small bounces", "Hold the landing steady"],
     "level": 2,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [8, 15]
-    },
     "footContactsPerRep": 1,
     "regressionId": "pogo_hop",
     "demo": {
@@ -2340,10 +1960,6 @@
     "cues": ["Wrists turn the rope", "Small hops, quiet landings", "Stay on the balls of the feet"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [20, 50]
-    },
     "footContactsPerRep": 2,
     "regressionId": "pogo_hop",
     "demo": {
@@ -2365,10 +1981,6 @@
     "cues": ["Knee drives up, opposite arm swings", "Rhythm: step, hop", "Light on the feet"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [10, 20]
-    },
     "footContactsPerRep": 1,
     "demo": {
       "status": "film-it"
@@ -2393,10 +2005,6 @@
     ],
     "level": 2,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [5, 10]
-    },
     "footContactsPerRep": 2,
     "regressionId": "bodyweight_squat",
     "progressionId": "box_jump",
@@ -2423,10 +2031,6 @@
     ],
     "level": 3,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [4, 8]
-    },
     "footContactsPerRep": 2,
     "regressionId": "squat_jump",
     "demo": {
@@ -2452,10 +2056,6 @@
     ],
     "level": 3,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [4, 6]
-    },
     "footContactsPerRep": 2,
     "regressionId": "squat_jump",
     "demo": {
@@ -2477,10 +2077,6 @@
     "cues": ["Push off the outside leg", "Land on one foot, hold it", "Hips and knees soft"],
     "level": 3,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [6, 10]
-    },
     "footContactsPerRep": 1,
     "regressionId": "squat_jump",
     "demo": {
@@ -2502,10 +2098,6 @@
     "cues": ["Start in a short lunge", "Jump and switch legs", "Land softly, torso upright"],
     "level": 2,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [6, 10]
-    },
     "footContactsPerRep": 2,
     "regressionId": "split_squat",
     "demo": {
@@ -2531,10 +2123,6 @@
     ],
     "level": 3,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [5, 8]
-    },
     "footContactsPerRep": 1,
     "regressionId": "squat_jump",
     "demo": {
@@ -2560,10 +2148,6 @@
     ],
     "level": 3,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [4, 6]
-    },
     "footContactsPerRep": 2,
     "regressionId": "step_down",
     "demo": {
@@ -2585,10 +2169,6 @@
     "cues": ["Hop side to side on one leg", "Stick each landing", "Reach the other leg behind"],
     "level": 3,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [8, 12]
-    },
     "footContactsPerRep": 1,
     "regressionId": "lateral_band_walk",
     "demo": {
@@ -2609,13 +2189,7 @@
     "primaryMuscles": ["cardio"],
     "cues": ["Conversational pace", "Short quick steps", "Relax shoulders and hands"],
     "level": 1,
-    "role": "easy",
-    "intensity": "Easy: you can talk in full sentences",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [20, 45]
-    },
     "progressionId": "run_long",
     "demo": {
       "status": "film-it"
@@ -2635,13 +2209,7 @@
     "primaryMuscles": ["cardio"],
     "cues": ["Slower than easy", "Flat ground", "Stop if anything hurts"],
     "level": 1,
-    "role": "recovery",
-    "intensity": "Very easy recovery jog",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [15, 30]
-    },
     "progressionId": "run_easy",
     "demo": {
       "status": "film-it"
@@ -2665,13 +2233,7 @@
       "Keep the effort easy"
     ],
     "level": 1,
-    "role": "long",
-    "intensity": "Easy and steady, conversational pace",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [50, 120]
-    },
     "regressionId": "run_easy",
     "demo": {
       "status": "film-it"
@@ -2695,13 +2257,7 @@
       "Walk back to recover"
     ],
     "level": 1,
-    "role": "easy",
-    "intensity": "Easy jog with 6 relaxed 20 s strides",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [15, 30]
-    },
     "regressionId": "run_easy",
     "demo": {
       "status": "film-it"
@@ -2725,13 +2281,7 @@
       "Recover until breathing settles"
     ],
     "level": 1,
-    "role": "quality",
-    "intensity": "Easy with surges of 1 min hard whenever you like",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [25, 45]
-    },
     "regressionId": "run_easy",
     "demo": {
       "status": "film-it"
@@ -2755,13 +2305,7 @@
       "Cool down easy"
     ],
     "level": 1,
-    "role": "quality",
-    "intensity": "Comfortably hard: short sentences only, after an easy warm-up and before a cool-down",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [20, 40]
-    },
     "regressionId": "run_fartlek",
     "demo": {
       "status": "film-it"
@@ -2785,13 +2329,7 @@
       "Cool down easy"
     ],
     "level": 1,
-    "role": "quality",
-    "intensity": "After an easy warm-up: 3 min hard / 2 min easy repeats, then cool down",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [20, 35]
-    },
     "regressionId": "run_fartlek",
     "demo": {
       "status": "film-it"
@@ -2815,13 +2353,7 @@
       "Jog down to recover"
     ],
     "level": 1,
-    "role": "quality",
-    "intensity": "Easy jog with short uphill efforts, walk back down",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [25, 40]
-    },
     "regressionId": "run_strides",
     "demo": {
       "status": "film-it"
@@ -2845,12 +2377,7 @@
       "Rest briefly at the wall as needed"
     ],
     "level": 1,
-    "role": "endurance",
     "unit": "meters",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [400, 1200]
-    },
     "progressionId": "swim_endurance",
     "demo": {
       "status": "film-it"
@@ -2874,12 +2401,7 @@
       "Rest 15 seconds between lengths"
     ],
     "level": 1,
-    "role": "technique",
     "unit": "meters",
-    "rx": {
-      "sets": [4, 8],
-      "amount": [25, 50]
-    },
     "demo": {
       "status": "film-it"
     },
@@ -2898,12 +2420,7 @@
     "primaryMuscles": ["cardio"],
     "cues": ["Hard but repeatable pace", "Fixed rest 15-30 seconds", "Hold form as you tire"],
     "level": 1,
-    "role": "quality",
     "unit": "meters",
-    "rx": {
-      "sets": [6, 12],
-      "amount": [50, 100]
-    },
     "regressionId": "swim_easy",
     "demo": {
       "status": "film-it"
@@ -2927,12 +2444,7 @@
       "Small fast kick"
     ],
     "level": 1,
-    "role": "technique",
     "unit": "meters",
-    "rx": {
-      "sets": [4, 8],
-      "amount": [25, 50]
-    },
     "demo": {
       "status": "film-it"
     },
@@ -2955,12 +2467,7 @@
       "Rotate the body each stroke"
     ],
     "level": 1,
-    "role": "technique",
     "unit": "meters",
-    "rx": {
-      "sets": [4, 6],
-      "amount": [50, 100]
-    },
     "regressionId": "swim_drills",
     "demo": {
       "status": "film-it"
@@ -2984,12 +2491,7 @@
       "Keep the effort easy-moderate"
     ],
     "level": 1,
-    "role": "endurance",
     "unit": "meters",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [1000, 2000]
-    },
     "regressionId": "swim_easy",
     "demo": {
       "status": "film-it"
@@ -3013,12 +2515,7 @@
       "Keep each length clean"
     ],
     "level": 1,
-    "role": "technique",
     "unit": "meters",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [800, 1600]
-    },
     "regressionId": "swim_easy",
     "demo": {
       "status": "film-it"
@@ -3038,12 +2535,7 @@
     "primaryMuscles": ["cardio"],
     "cues": ["Light resistance, smooth pedalling", "Saddle at hip height", "Stay conversational"],
     "level": 1,
-    "role": "easy",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [20, 60]
-    },
     "demo": {
       "status": "film-it"
     },
@@ -3066,12 +2558,7 @@
       "Cool down easy"
     ],
     "level": 1,
-    "role": "quality",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [20, 40]
-    },
     "demo": {
       "status": "film-it"
     },
@@ -3090,12 +2577,7 @@
     "primaryMuscles": ["cardio"],
     "cues": ["Steady easy effort", "Sip water through the session", "Keep cadence smooth"],
     "level": 1,
-    "role": "long",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [45, 90]
-    },
     "demo": {
       "status": "film-it"
     },
@@ -3114,12 +2596,7 @@
     "primaryMuscles": ["cardio"],
     "cues": ["Upright posture, light grip", "Smooth full strides", "Stay conversational"],
     "level": 1,
-    "role": "easy",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [20, 45]
-    },
     "demo": {
       "status": "film-it"
     },
@@ -3138,12 +2615,7 @@
     "primaryMuscles": ["cardio"],
     "cues": ["Warm up easy first", "Hard efforts of 1-3 minutes, easy between", "Cool down easy"],
     "level": 1,
-    "role": "quality",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [20, 35]
-    },
     "demo": {
       "status": "film-it"
     },
@@ -3166,12 +2638,7 @@
       "Keep shoulders relaxed"
     ],
     "level": 1,
-    "role": "long",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [40, 75]
-    },
     "demo": {
       "status": "film-it"
     },
@@ -3190,12 +2657,7 @@
     "primaryMuscles": ["cardio"],
     "cues": ["Legs, then body, then arms", "Keep the back long, not rounded", "Easy, even strokes"],
     "level": 1,
-    "role": "easy",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [15, 30]
-    },
     "demo": {
       "status": "film-it"
     },
@@ -3218,12 +2680,7 @@
       "Keep form as you tire"
     ],
     "level": 1,
-    "role": "quality",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [15, 30]
-    },
     "demo": {
       "status": "film-it"
     },
@@ -3246,12 +2703,7 @@
       "Stay conversational"
     ],
     "level": 1,
-    "role": "easy",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [20, 40]
-    },
     "demo": {
       "status": "film-it"
     },
@@ -3274,12 +2726,7 @@
       "Keep the same upright form"
     ],
     "level": 1,
-    "role": "quality",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [20, 35]
-    },
     "demo": {
       "status": "film-it"
     },
@@ -3298,12 +2745,7 @@
     "primaryMuscles": ["cardio"],
     "cues": ["Steady easy effort", "Upright, tall posture", "Sip water at the wall"],
     "level": 1,
-    "role": "long",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [30, 60]
-    },
     "demo": {
       "status": "film-it"
     },

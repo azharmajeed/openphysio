@@ -1,5 +1,5 @@
 import { exercises, historyLookup, playRules } from "@openphysio/catalog";
-import { adaptNextWeek, buildHistory, healthDaily, painEntry, plannedSession, setLog, workout, type AdaptResult, type PlannedSessionRow } from "@openphysio/core";
+import { adaptNextWeek, buildHistory, getSetting, healthDaily, painEntry, plannedSession, setLog, workout, type AdaptResult, type PlannedSessionRow } from "@openphysio/core";
 import { and, eq, gte, inArray, isNull } from "drizzle-orm";
 import Storage from "expo-sqlite/kv-store";
 import { db } from "../db";
@@ -27,7 +27,7 @@ export async function proposeNextWeek(now = Date.now()): Promise<AdaptResult> {
     pain,
     recovery,
     exercises,
-    history: buildHistory(ws, sets, historyLookup),
+    history: buildHistory(ws, sets, historyLookup, await getSetting(db, "plan.hardSetMinRpe")),
     now,
   });
 }

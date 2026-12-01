@@ -1,38 +1,14 @@
 // Helpers for the composer's scenario tests: the real records and the real catalogue, a person, and a plan printout.
 // Not shipped logic.
 import { exerciseFacts } from "@openphysio/catalog";
-import { composeWeek, type ComposeRecords, type ComposeWeekResult, type ValidationContext } from "@openphysio/core";
-import { all } from "./data.ts";
-import { select } from "./select.ts";
-import type { SessionRule } from "./types.ts";
+import { composeWeek, timingFromRecords, type ComposeWeekResult, type ValidationContext } from "@openphysio/core";
+import { composeRecords } from "./planning.ts";
 
 export const MONDAY = "2026-11-30";
 const DAY_MS = 86_400_000;
 export const day = (n: number) => new Date(Date.parse(MONDAY) + n * DAY_MS).toISOString().split("T")[0]!;
 
-/** What the app passes in: records chosen by `select`, the rest as they are. */
-export const composeRecords = (): ComposeRecords => {
-  const kind = <K extends SessionRule["kind"]>(k: K) => select("sessionRules", {}, all, { kind: k }).record as Extract<SessionRule, { kind: K }> | undefined;
-  const priority = kind("priority");
-  const periodisation = kind("periodisation");
-  const light = kind("light-session");
-  return {
-    validator: {
-      doseGuidelines: all.doseGuidelines,
-      loadLimits: all.loadLimits,
-      sessionRules: all.sessionRules.filter((r): r is Extract<SessionRule, { kind: "session" }> => r.kind === "session"),
-      rehabStages: all.rehabStages,
-      otherRecordIds: [],
-    },
-    goals: all.goals,
-    priority,
-    periodisation,
-    lightSession: light,
-    retestRuleId: all.retestRules[0]?.id,
-  };
-};
-
-export const paceOf = () => all.loadLimits.find((l) => l.metric === "run-distance")?.assumedPace?.minutesPerKilometer ?? 0;
+export { composeRecords };
 
 export const exercises = exerciseFacts();
 
@@ -61,7 +37,7 @@ export const context = (p: Person = {}): ValidationContext => ({
   findingIds: [],
   history: { runs: [], contacts: [], hardSets: {} },
   plan: [],
-  timing: { secondsPerRep: 4, minutesPerKm: paceOf() },
+  timing: timingFromRecords(composeRecords().validator)!,
 });
 
 export const knee = { id: "inj-knee", status: "active", bodyArea: "knee", avoidAreas: ["knee"], stageId: "rehab-knee-1" };

@@ -1,6 +1,9 @@
 import { painAdvice, spikeGuard, type SpikeMetric } from "../safety/index.ts";
 import type { BodyArea, PainKind } from "../types/index.ts";
-import { LEGACY_SPIKE, type PlanExercise, type PlanHistory, type PlanItem, type PlannedSessionRow } from "./generate.ts";
+import type { PlanExercise, PlanHistory, PlanItem, PlannedSessionRow } from "./types.ts";
+
+/** Spike guard numbers for growth steps. C23 replaces this with the load-limit record. */
+const GROWTH_SPIKE = { maxRatio: 1.1, windowDays: 30 } as const;
 
 /**
  * Every threshold the weekly adaptation uses. Tuning defaults, not clinical limits:
@@ -85,7 +88,6 @@ const day = (d: string) => Date.parse(`${d}T12:00:00Z`);
 const iso = (ms: number) => new Date(ms).toISOString().slice(0, 10);
 const plus = (d: string, n: number) => iso(day(d) + n * DAY_MS);
 const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
-const clamp = (v: number, [lo, hi]: readonly [number, number]) => Math.max(lo, Math.min(hi, v));
 const words = (s: string) => s.replace(/[-_]/g, " ");
 
 /** Plan weeks are 7-day chunks from the first session; null when today is outside the plan or no later week exists. */
@@ -182,7 +184,7 @@ export function adaptNextWeek(input: AdaptInput): AdaptResult {
         const reg = ex.get(ex.get(i.exerciseId)?.regressionId ?? "");
         if (reg) {
           log({ kind: "regress", exerciseId: i.exerciseId, from: words(i.exerciseId), to: words(reg.id), reason: `${why}, so next week uses the easier version.` });
-          items.push({ ...i, exerciseId: reg.id, unit: reg.unit, amount: clamp(i.amount, reg.rx.amount), muscles: [...reg.primaryMuscles] });
+          items.push({ ...i, exerciseId: reg.id, unit: reg.unit, muscles: [...reg.primaryMuscles] });
           continue;
         }
         if (i.sets > 1) {
@@ -224,7 +226,7 @@ function grow(i: PlanItem, all: PlanItem[], input: AdaptInput, date: string): Pl
   const c = ADAPT_CONFIG;
   const at = Date.parse(`${date}T12:00:00Z`);
   const capped = (metric: SpikeMetric, planned: number, history: { at: number; value: number }[]) =>
-    spikeGuard({ metric, planned, history, now: at, starter: 0, ...LEGACY_SPIKE }).capped;
+    spikeGuard({ metric, planned, history, now: at, starter: 0, ...GROWTH_SPIKE }).capped;
   if (i.distanceM) {
     const amount = Math.round(i.amount * c.progressRunRatio);
     const m = (i.distanceM * amount) / i.amount;

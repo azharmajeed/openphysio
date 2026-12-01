@@ -1,6 +1,7 @@
-import type { PlanGoal, WeightPoint } from "@openphysio/core";
+import type { WeightPoint } from "@openphysio/core";
 import { addDays } from "./plan";
 
+type GoalLike = { id: string; modalities: readonly string[]; needs: readonly { quality: string; muscleGroupId?: string }[] };
 const WEEK_MS = 7 * 86_400_000;
 
 export type Metric =
@@ -9,17 +10,24 @@ export type Metric =
   | { kind: "plyo" }
   | { kind: "strength"; muscles: string[] };
 
+/** Quality names whose work is hard sets of a muscle group (the others are cardio or mobility). */
+const SET_QUALITIES = new Set(["strength", "hypertrophy", "muscular-endurance", "power", "tissue-capacity"]);
+
 /**
- * Which trend cards the profile's goals call for, read from the goals' demands (no goal ids):
- * run demand -> run, swim workoutType -> swim, plyo demand -> plyo, strength demands -> hard sets per their muscles.
+ * Which trend cards the profile's goals call for, read from the goals' modalities and needs: run, swim and plyometric
+ * modalities give those cards; strength modality gives hard sets for the muscle groups the needs name (all groups when
+ * a goal asks for strength in general).
  */
-export function metricsFor(goals: readonly PlanGoal[], profileGoalIds: readonly string[]): Metric[] {
-  const demands = goals.filter((g) => profileGoalIds.includes(g.id)).flatMap((g) => g.demands);
+export function metricsFor(goals: readonly GoalLike[], profileGoalIds: readonly string[], allGroups: readonly string[] = []): Metric[] {
+  const mine = goals.filter((g) => profileGoalIds.includes(g.id));
+  const has = (m: string) => mine.some((g) => g.modalities.includes(m));
   const out: Metric[] = [];
-  if (demands.some((d) => d.kind === "run")) out.push({ kind: "run" });
-  if (demands.some((d) => d.workoutType === "swim")) out.push({ kind: "swim" });
-  if (demands.some((d) => d.kind === "plyo")) out.push({ kind: "plyo" });
-  const muscles = [...new Set(demands.filter((d) => d.kind === "strength").flatMap((d) => d.muscles ?? []))];
+  if (has("run")) out.push({ kind: "run" });
+  if (has("swim")) out.push({ kind: "swim" });
+  if (has("plyometric")) out.push({ kind: "plyo" });
+  const needs = mine.filter((g) => g.modalities.includes("strength")).flatMap((g) => g.needs.filter((n) => SET_QUALITIES.has(n.quality)));
+  const named = needs.flatMap((n) => (n.muscleGroupId ? [n.muscleGroupId] : []));
+  const muscles = [...new Set(needs.some((n) => !n.muscleGroupId) ? [...named, ...allGroups] : named)];
   if (muscles.length) out.push({ kind: "strength", muscles });
   return out;
 }

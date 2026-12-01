@@ -1,6 +1,6 @@
 import type { PlanProposal, ProposalItem, ProposalSession } from "../proposal/index.ts";
 import { DAYS_PER_WEEK, HOURS_PER_DAY, TITLE_TARGETS } from "../units.ts";
-import { dateOf, dayNum, hoursOf, pick, stageOf, weekdayOf, weekIndex } from "../validate/scope.ts";
+import { dateOf, dayNum, hoursOf, normaliseExperience, pick, stageOf, weekdayOf, weekIndex } from "../validate/scope.ts";
 import { appliesTo, includeMatches, injuryConflict, itemMinutes, resolveDose, stageDoseOf, type ResolvedDose } from "../validate/shared.ts";
 import { validate } from "../validate/index.ts";
 import type { DoseRecord, ExerciseFacts, RehabStageRecord, ScopeLike, ValidationContext } from "../validate/types.ts";
@@ -9,6 +9,7 @@ import type { ComposeInput, ComposeWeekResult, FindingNeeds, NeedLike, Parked } 
 
 export * from "./types.ts";
 export { composeOutline };
+export * from "./context.ts";
 
 // TP-005 5.3. Deterministic and pure. Every number comes from a record: weights from the priority rule, dose and
 // weekly frequency from dose records, the week's ramp from the periodisation record, caps from load limits (the
@@ -49,7 +50,7 @@ interface Bin {
   family: Work["family"];
   pool: boolean;
   works: { w: Work; item: ProposalItem }[];
-  warm?: { ex: ExerciseFacts; item: ProposalItem };
+  warms: { ex: ExerciseFacts; item: ProposalItem }[];
   minutes: number;
   light: boolean;
   date?: string;
@@ -65,7 +66,8 @@ export function composeWeek(input: ComposeInput): ComposeWeekResult {
   const injured = ctx.injuries.filter((i) => i.status !== "resolved" && i.deletedAt == null);
   const stageOfInjury = (i: Injured) => v.rehabStages.find((s) => s.id === i.stageId);
   const doseById = new Map(v.doseGuidelines.map((r) => [r.id, r]));
-  const base: ScopeLike = { injured: injured.length > 0, ...(ctx.profile.experience ? { experience: ctx.profile.experience } : {}) };
+  const experience = normaliseExperience(ctx.profile.experience);
+  const base: ScopeLike = { injured: injured.length > 0, ...(experience ? { experience } : {}) };
   const have = new Set(["bodyweight", ...ctx.profile.equipment]);
   const dates = Array.from({ length: DAYS_PER_WEEK }, (_, k) => dateOf(dayNum(weekStart) + k));
   const avail = dates.filter((d) => ctx.profile.availableWeekdays.includes(weekdayOf(d)));
@@ -97,7 +99,7 @@ export function composeWeek(input: ComposeInput): ComposeWeekResult {
   const usable = ctx.exercises.filter(
     (e) => e.equipment.some((q) => have.has(q)) && (!poolOnly(e) || poolDates.length > 0) && !injuryConflict(e, injured, stageOfInjury),
   );
-  const target = EXPERIENCE_ORDER.indexOf(ctx.profile.experience ?? "") + 1;
+  const target = EXPERIENCE_ORDER.indexOf(experience ?? "") + 1;
   const levelGap = (e: ExerciseFacts) => Math.abs((e.level ?? 1) - target);
   const byId = (a: ExerciseFacts, b: ExerciseFacts) => a.id.localeCompare(b.id);
 
@@ -178,13 +180,13 @@ export function composeWeek(input: ComposeInput): ComposeWeekResult {
     : s.kind === "group" ? !!e.qualities?.includes(s.quality) && e.loadType !== "cardio" && !!s.groupId && e.muscleGroupIds.includes(s.groupId)
     : s.kind === "cardio" ? e.loadType === "cardio" && !!e.qualities?.includes(s.quality)
     : !!e.qualities?.includes(s.quality) && e.loadType !== "cardio" && !!s.bodyArea && e.loads.includes(s.bodyArea);
-  const queriesFor = (e: ExerciseFacts, covered: Slot[]): ScopeLike[] => {
+  const queriesFor = (e: ExerciseFacts, covered: Slot[], warm = false): ScopeLike[] => {
     const cardio = e.loadType === "cardio";
     // a machine or pool session has no modality of its own: only the session type scopes it
     const own: ScopeLike = cardio && !e.sessionTypes.includes("run") && !e.sessionTypes.includes("swim") ? { modality: undefined, sessionType: e.sessionTypes[0] } : {};
     const q = (s: Slot, extra: ScopeLike = {}) => ({ ...base, ...own, ...extra, ...(s.quality ? { quality: s.quality } : {}), ...(s.groupId ? { muscleGroupId: s.groupId } : {}) });
-    // dynamic drills tagged as warm-up are dosed by the warm-up record
-    return covered.flatMap((s) => [q(s), ...(e.sessionTypes.includes("warmup") ? [q(s, { sessionType: "warmup" })] : [])]);
+    // warm-up drills are dosed by the warm-up record
+    return covered.flatMap((s) => warm ? [q(s, { sessionType: "warmup", modality: "mobility" })] : [q(s)]);
   };
   const doseFor = (e: ExerciseFacts, covered: Slot[]) =>
     resolveDose(e, v, queriesFor(e, covered), [stageDoseOf(e, injured, stageOfInjury, doseById), ...covered.flatMap((s) => stageDoses.get(s) ?? [])]);
@@ -289,34 +291,44 @@ export function composeWeek(input: ComposeInput): ComposeWeekResult {
   const newBin = (w: Work): Bin | undefined => {
     if (bins.length >= maxBins) return undefined;
     if (w.ex.countsTowardLoad && bins.filter(hardOf).length >= maxHard) return undefined;
-    const b: Bin = { family: w.family, pool: poolOnly(w.ex), works: [], minutes: 0, light: w.family === "mobility" };
+    const b: Bin = { family: w.family, pool: poolOnly(w.ex), works: [], minutes: 0, warms: [], light: w.family === "mobility" };
     bins.push(b);
     return b;
   };
-  /** The warm-up is the session rule's own list; with none in the records there is no warm-up to add. */
-  const warmupFor = (b: Bin, first: Work): Bin["warm"] => {
+  /** The warm-up is the session rule's own list of drills, added until its minutes are met; none listed, none added. */
+  const warmupFor = (b: Bin, first: Work): Bin["warms"] => {
     const rule = pick(v.sessionRules, { ...base, sessionType: b.family === "lift" ? "gym" : b.family }) ?? general;
     const ids = rule?.warmup?.exerciseIds ?? [];
-    if (ids.length === 0) return gap("warm-up: the session rule lists no warm-up exercises"), undefined;
+    if (ids.length === 0) return gap("warm-up: the session rule lists no warm-up exercises"), [];
     const groups = new Set(first.ex.muscleGroupIds);
-    const best = usable
+    const ranked = usable
       .filter((e) => ids.includes(e.id) && !poolOnly(e))
-      .map((e) => ({ e, d: resolveDose(e, v, queriesFor(e, [warmSlot]), [stageDoseOf(e, injured, stageOfInjury, doseById)]) }))
+      .map((e) => ({ e, d: resolveDose(e, v, queriesFor(e, [warmSlot], true), [stageDoseOf(e, injured, stageOfInjury, doseById)]) }))
       .filter((c) => !!c.d)
-      .sort((a, b) => b.e.muscleGroupIds.filter((g) => groups.has(g)).length - a.e.muscleGroupIds.filter((g) => groups.has(g)).length || byId(a.e, b.e))[0];
-    if (!best) return gap("warm-up: none of the session rule's warm-up exercises can be used or dosed"), undefined;
-    const w: Work = { ex: best.e, dose: best.d!, slots: [], prot: false, weight: 0, freq: 1, family: "mobility" };
-    const item = draft(w, fraction, "Warm-up.");
-    item.reason = { text: "Warm-up.", recordIds: cite([rule!.id, ...best.d!.ids.filter((id) => doseById.get(id) && appliesTo(doseById.get(id)!.scope, best.e))]), findingIds: [] };
-    return { ex: best.e, item };
+      .sort((a, b) => b.e.muscleGroupIds.filter((g) => groups.has(g)).length - a.e.muscleGroupIds.filter((g) => groups.has(g)).length || byId(a.e, b.e));
+    if (ranked.length === 0) return gap("warm-up: none of the session rule's warm-up exercises can be used or dosed"), [];
+    const out: Bin["warms"] = [];
+    let minutes = 0;
+    for (const c of ranked) {
+      if (minutes >= (rule!.warmup?.minutes?.min ?? 0) && out.length > 0) break;
+      const w: Work = { ex: c.e, dose: c.d!, slots: [], prot: false, weight: 0, freq: 1, family: "mobility" };
+      const item = draft(w, fraction, "Warm-up.");
+      item.reason = { text: "Warm-up.", recordIds: cite([rule!.id, ...c.d!.ids.filter((id) => doseById.get(id) && appliesTo(doseById.get(id)!.scope, c.e))]), findingIds: [] };
+      out.push({ ex: c.e, item });
+      minutes += itemMinutes(item, ctx.timing);
+    }
+    return out;
   };
-  const reserved = (b: Bin) => (b.warm ? itemMinutes(b.warm.item, ctx.timing) : 0);
+  const reserved = (b: Bin) => b.warms.reduce((n, x) => n + itemMinutes(x.item, ctx.timing), 0);
+  const maxExercises = general?.maxExercisesPerSession ?? Infinity;
   const put = (b: Bin, w: Work) => {
-    if (b.works.length === 0 && b.family !== "mobility") b.warm = warmupFor(b, w);
+    if (b.works.length === 0) b.warms = warmupFor(b, w);
+    // the rule's cap on exercises; protected stage work is never refused for it
+    if (!w.prot && b.works.length >= maxExercises) return false;
     const item = draft(w, b.light ? fraction * lightFraction : fraction, whyText(w));
     const minutes = itemMinutes(item, ctx.timing);
     if (b.minutes + reserved(b) + minutes > sessionMinutes) {
-      if (b.works.length === 0) b.warm = undefined;
+      if (b.works.length === 0) b.warms = [];
       return false;
     }
     b.works.push({ w, item });
@@ -406,7 +418,7 @@ export function composeWeek(input: ComposeInput): ComposeWeekResult {
       const lead = [...b.works].sort((p, q) => q.w.weight - p.w.weight);
       const targets = cite(lead.flatMap((x) => x.w.slots.map((s) => s.groupId ?? s.bodyArea ?? (s.quality || s.include?.loadType || "")))).filter(Boolean).slice(0, TITLE_TARGETS);
       const label = b.family === "lift" ? "Strength" : b.family === "mobility" ? "Mobility" : b.family === "run" ? "Run" : b.family === "swim" ? "Swim" : "Cardio";
-      const items = [...(b.warm ? [b.warm.item] : []), ...sorted.map((x) => x.item)];
+      const items = [...b.warms.map((x) => x.item), ...sorted.map((x) => x.item)];
       return {
         sessionId: null,
         date: b.date!,

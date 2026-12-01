@@ -17,7 +17,12 @@ function sound(r: ComposeWeekResult, p: Person = {}) {
   const again = validate(r.proposal, ctx, recs, "auto");
   expect(again.proposal.changes).toEqual(r.proposal.changes);
   const days = new Set(sessionsOf(r).map((s) => s.date));
+  const rules = allRecords.sessionRules.filter((x) => x.kind === "session");
+  const warm = new Set(rules.flatMap((x) => (x.kind === "session" ? (x.warmup?.exerciseIds ?? []) : [])));
+  const max = Math.min(...rules.map((x) => (x.kind === "session" ? x.maxExercisesPerSession : Infinity)));
   for (const s of sessionsOf(r)) {
+    // the session rule's cap on exercises, warm-up apart (protected stage work is never dropped for it, so injured plans may pass it)
+    if (!p.injuries?.length) expect(s.items.filter((i) => !warm.has(i.exerciseId)).length).toBeLessThanOrEqual(max);
     expect(ctx.profile.availableWeekdays).toContain(new Date(s.date).getUTCDay());
     expect(s.items.length).toBeGreaterThan(0);
     for (const i of s.items) expect(i.reason.recordIds.length).toBeGreaterThan(0);
@@ -54,6 +59,20 @@ describe("scenarios", () => {
     expect(have(r, (e) => e.sessionTypes.includes("run"))).toBe(true);
     expect(have(r, (e) => e.qualities?.includes("strength") === true && e.loadType === "dynamic")).toBe(true);
     expect(r.proposal.source).toBe("rules");
+    // warm-ups are composed from the session rule's list, first in every session, and sessions stay within its cap
+    const rule = allRecords.sessionRules.find((x) => x.id === "session-rule-general")!;
+    const ids = rule.kind === "session" ? rule.warmup!.exerciseIds : [];
+    const cap = rule.kind === "session" ? rule.maxExercisesPerSession : 0;
+    for (const s of sessionsOf(r)) {
+      expect(ids).toContain(s.items[0]!.exerciseId);
+      expect(s.items.filter((i) => !ids.includes(i.exerciseId)).length).toBeLessThanOrEqual(cap);
+    }
+  });
+
+  test("experience: core's vocabulary plans the same as knowledge's", () => {
+    const a = compose(RUN_STRENGTH, { experience: "some" });
+    const b = compose(RUN_STRENGTH, { experience: "intermediate" });
+    expect(a.proposal.changes).toEqual(b.proposal.changes);
   });
 
   test("knee active, early stage: protected quads work, lower-body strength kept, no run, jump or lunge", () => {

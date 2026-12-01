@@ -51,6 +51,7 @@ const cases: Case[] = [
     change: (r) => r.sessionRules.forEach((s) => (s.maxHardSessionsPerDay = 2)),
   },
   { name: "rest between hard sessions", p: proposal([gym(day(0)), gym(day(1))]), change: (r) => r.sessionRules.forEach((s) => (s.restBetweenHardSessions = { min: 48, max: 48, unit: "hours" })) },
+  { name: "exercises a session", p: proposal([session(day(0), [item("warm"), item("goblet"), item("boxsquat"), item("bear")])]), change: (r) => (rec(r.sessionRules, "sr-gym").maxExercisesPerSession = 2) },
   { name: "session order", p: proposal([session(day(0), [item("warm"), item("bear"), item("goblet")])]), change: (r) => rec(r.sessionRules, "sr-gym").order.reverse() },
   { name: "warm-up exercises", p: proposal([session(day(0), [item("goblet")])]), change: (r) => (rec(r.sessionRules, "sr-gym").warmup = { exerciseIds: [] }) },
   { name: "stage excluded load types", p: proposal([session(day(0), [item("warm"), item("jump"), item("isocalf", { sets: 3, amount: 30, restSec: 30 })])]), c: context({ injuries: [ankle] }), change: (r) => (rec(r.rehabStages, "stage-ankle-1").exclude.loadTypes = []) },

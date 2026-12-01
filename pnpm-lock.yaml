@@ -47,6 +47,9 @@ importers:
       '@openphysio/integrations':
         specifier: workspace:*
         version: link:../../packages/integrations
+      '@openphysio/knowledge':
+        specifier: workspace:*
+        version: link:../../packages/knowledge
       '@openphysio/ui-tokens':
         specifier: workspace:*
         version: link:../../packages/ui-tokens

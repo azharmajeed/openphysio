@@ -74,7 +74,7 @@ export const fixture = (): KnowledgeData =>
       { ...cited("fx-dose-general"), scope: {}, sets: { min: 2, max: 3 }, work: { reps: { min: 8, max: 12 } }, intensity: { kind: "rpe", range: { min: 6, max: 8 } }, sessionsPerWeek: { min: 2, max: 3 } },
     ],
     progressionRules: [{ ...cited("fx-prog"), scope: {}, progress: { rpeMax: 7, completionMin: 0.9, minSessions: 2 }, regress: { rpeMin: 9, completionMax: 0.6, painMin: 6 }, steps: { addSets: 1 }, readiness: [{ metric: "sleep-hours", direction: "below", threshold: 6, action: "hold" }] }],
-    sessionRules: [{ ...cited("fx-session"), kind: "session", scope: { sessionType: "lower_strength" }, warmup: { minutes: { min: 5, max: 10 }, exerciseIds: ["glute_bridge"] }, order: ["rehab", "strength", "accessory"], restBetweenHardSessions: { min: 48, max: 48, unit: "hours" }, maxSessionsPerDay: 2, maxHardSessionsPerDay: 1 },
+    sessionRules: [{ ...cited("fx-session"), kind: "session", scope: { sessionType: "lower_strength" }, warmup: { minutes: { min: 5, max: 10 }, exerciseIds: ["glute_bridge"] }, order: ["rehab", "strength", "accessory"], restBetweenHardSessions: { min: 48, max: 48, unit: "hours" }, maxSessionsPerDay: 2, maxHardSessionsPerDay: 1, maxExercisesPerSession: 6, secondsPerRep: 4 },
       { ...cited("fx-priority"), kind: "priority", scope: {}, rankWeights: [1, 0.6], beyondWeight: 0.3 },
       { ...cited("fx-period"), kind: "periodisation", scope: {}, blockWeeks: 2, phases: [{ name: "Build", week: 1, focus: "build", doseFraction: 0.5 }, { name: "Lighter", week: 2, focus: "deload", doseFraction: 0.8 }], retestWeek: 2 },
       { ...cited("fx-light"), kind: "light-session", scope: {}, doseFraction: 0.3 }],

@@ -1,7 +1,7 @@
 import { exercises } from "@openphysio/catalog";
 import { describe, expect, test } from "vitest";
 import { ADAPT_CONFIG, adaptNextWeek, weekWindow, type AdaptInput } from "./adapt.ts";
-import type { PlanItem, PlannedSessionRow } from "./generate.ts";
+import type { PlanItem, PlannedSessionRow } from "./types.ts";
 
 const NOW = Date.parse("2026-11-15T12:00:00Z"); // last day of plan week 1
 const DAY = 86_400_000;

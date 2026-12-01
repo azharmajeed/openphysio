@@ -219,6 +219,8 @@ export function validateV2(d: KnowledgeData, ctx: Ctx): string[] {
       amount(r.id, "rest between hard sessions", r.restBetweenHardSessions, TIME_UNITS);
       bad(Number.isInteger(r.maxSessionsPerDay) && r.maxSessionsPerDay >= 1, `${r.id}: maxSessionsPerDay must be a whole number of at least 1`);
       bad(Number.isInteger(r.maxHardSessionsPerDay) && r.maxHardSessionsPerDay >= 0 && r.maxHardSessionsPerDay <= r.maxSessionsPerDay, `${r.id}: maxHardSessionsPerDay must be from 0 to maxSessionsPerDay`);
+      bad(Number.isInteger(r.maxExercisesPerSession) && r.maxExercisesPerSession >= 1, `${r.id}: maxExercisesPerSession must be a whole number of at least 1`);
+      bad(typeof r.secondsPerRep === "number" && r.secondsPerRep > 0 && r.secondsPerRep <= 30, `${r.id}: secondsPerRep must be above 0 and at most 30`);
       if (r.warmup) {
         range(r.id, "warm-up minutes", r.warmup.minutes, 0, 120);
         for (const e of r.warmup.exerciseIds) bad(ctx.exerciseIds.has(e), `${r.id}: exercise ${e} not in catalogue`);

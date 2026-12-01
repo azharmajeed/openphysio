@@ -24,8 +24,24 @@
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "Grade C convention. Order follows the exercise-order guidance in the ACSM stand; one hard session a day plus one light one is the old PLAN_CONFIG rule. Code had no minimum gap between hard sessions (0). Same-muscle spacing lives in the dose records."
-    }
+      "notes": "Grade C convention. Order follows the exercise-order guidance in the ACSM stand; one hard session a day plus one light one is the old PLAN_CONFIG rule. Code had no minimum gap between hard sessions (0). Same-muscle spacing lives in the dose records. C22b additions, all grade C conventions with no source checked: warm-up of 5 to 10 minutes from general dynamic drills (the composer adds drills until the minutes are met); at most 6 exercises per session besides the warm-up (about what fits 45 to 60 minutes at these doses); 4 seconds per repetition (about the 2 to 3 second tempo of the dose records plus a pause). Product choices for Azhar to review."
+    },
+    "warmup": {
+      "minutes": {
+        "min": 5,
+        "max": 10
+      },
+      "exerciseIds": [
+        "arm_circles",
+        "leg_swing",
+        "hip_circles",
+        "ankle_circles",
+        "glute_activation_walk",
+        "knee_to_wall"
+      ]
+    },
+    "maxExercisesPerSession": 6,
+    "secondsPerRep": 4
   },
   {
     "id": "session-rule-injured",
@@ -55,8 +71,24 @@
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "Grade C. Rehab work goes first while an injury is active (TP-005 5.3); other limits match the general rule."
-    }
+      "notes": "Grade C. Rehab work goes first while an injury is active (TP-005 5.3); other limits match the general rule. C22b additions, all grade C conventions with no source checked: warm-up of 5 to 10 minutes from general dynamic drills (the composer adds drills until the minutes are met); at most 6 exercises per session besides the warm-up (about what fits 45 to 60 minutes at these doses); 4 seconds per repetition (about the 2 to 3 second tempo of the dose records plus a pause). Product choices for Azhar to review."
+    },
+    "warmup": {
+      "minutes": {
+        "min": 5,
+        "max": 10
+      },
+      "exerciseIds": [
+        "arm_circles",
+        "leg_swing",
+        "hip_circles",
+        "ankle_circles",
+        "glute_activation_walk",
+        "knee_to_wall"
+      ]
+    },
+    "maxExercisesPerSession": 6,
+    "secondsPerRep": 4
   },
   {
     "id": "session-rule-priority",

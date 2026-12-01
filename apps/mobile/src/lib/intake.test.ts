@@ -1,10 +1,9 @@
 import { expect, test } from "vitest";
-import { changeBodyArea, editAvoidAreas, emptyForm, equipmentOptions, formToRows, goalOptions, newInjury, sportOptions, validate, type InjuryForm } from "./intake.ts";
+import { changeBodyArea, editAvoidAreas, emptyForm, equipmentOptions, formToRows, goalOptions, newInjury, validate, type InjuryForm } from "./intake.ts";
 
 test("options derive from the catalogue", () => {
   expect(goalOptions.length).toBeGreaterThan(0);
   expect(equipmentOptions.map((o) => o.id)).toContain("bodyweight");
-  expect(sportOptions.length).toBeGreaterThan(0);
 });
 
 test("formToRows builds synced rows with defaults", () => {

@@ -1,12 +1,13 @@
-import { goals } from "@openphysio/catalog";
+import { goals, muscleGroupIds } from "./goals.ts";
 import { expect, test } from "vitest";
 import { bestPace, metricsFor, weeklyTotals, weightSeries } from "./progress.ts";
 
-test("cards follow the goals' demands", () => {
-  expect(metricsFor(goals, ["swim_more"])).toEqual([{ kind: "swim" }]);
+test("cards follow the goals' modalities and needs", () => {
+  expect(metricsFor(goals, ["swim_more"]).map((m) => m.kind)).toEqual(["swim", "strength"]);
   expect(metricsFor(goals, ["run_faster_longer", "jump_higher"]).map((m) => m.kind)).toEqual(["run", "plyo", "strength"]);
-  const s = metricsFor(goals, ["stronger_back"])[0]!;
-  expect(s.kind === "strength" && s.muscles).toContain("lats");
+  const s = metricsFor(goals, ["stronger_back"]).find((m) => m.kind === "strength")!;
+  expect(s.kind === "strength" && s.muscles).toContain("lower_back");
+  expect(metricsFor(goals, ["general_strength"], muscleGroupIds).find((m) => m.kind === "strength")).toMatchObject({ muscles: expect.arrayContaining(["quads", "chest"]) });
   expect(metricsFor(goals, [])).toEqual([]);
 });
 

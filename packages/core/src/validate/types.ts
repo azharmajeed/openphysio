@@ -27,6 +27,8 @@ export interface LoadLimitRecord {
   starter?: AmountLike;
   spike?: { maxRatio: number; windowDays: number };
   deload?: { blockWeeks: number; week: number; factor: number };
+  /** Run distance only: turns planned run minutes into distance. */
+  assumedPace?: { minutesPerKilometer: number };
 }
 export interface SessionRuleRecord {
   id: string;
@@ -37,6 +39,10 @@ export interface SessionRuleRecord {
   restBetweenHardSessions: AmountLike;
   maxSessionsPerDay: number;
   maxHardSessionsPerDay: number;
+  /** Most exercises in a session, warm-up excluded. */
+  maxExercisesPerSession?: number;
+  /** Seconds one repetition takes. */
+  secondsPerRep?: number;
 }
 export interface RehabStageRecord {
   id: string;

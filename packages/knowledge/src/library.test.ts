@@ -14,8 +14,8 @@ const NO_SECONDARY: Record<string, string> = {
   wrist_extension: "isolation of the wrist extensors",
 };
 
-// Run, swim and other session templates carry a `role` and are not in the muscle library.
-const movements = libraryExercises.filter((e) => !e.role);
+// Cardio session templates (run, swim, machines) are not in the muscle library.
+const movements = libraryExercises.filter((e) => e.loadType !== "cardio");
 const { exerciseMuscles, muscleGroups, claims, faults } = allRecords;
 const groupsOf = (muscleId: string) =>
   muscleGroups.filter((g) => g.muscleIds.includes(muscleId)).map((g) => g.id);

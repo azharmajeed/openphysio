@@ -17,6 +17,7 @@
     "@openphysio/catalog": "workspace:*",
     "@openphysio/core": "workspace:*",
     "@openphysio/integrations": "workspace:*",
+    "@openphysio/knowledge": "workspace:*",
     "@openphysio/ui-tokens": "workspace:*",
     "@react-native-ml-kit/text-recognition": "2.0.0",
     "@rn-primitives/avatar": "^1.5.2",
