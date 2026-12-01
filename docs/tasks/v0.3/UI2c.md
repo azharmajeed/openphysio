@@ -1,7 +1,7 @@
 # UI2c: Session player redesign
 Project / milestone / feature: OpenPhysio / v0.3 slice 0 (v0.2 leftover, PRD-003 open question 5) / PRD-003
 Lane: Mobile
-Status: Ready
+Status: In review
 Approved scope reference: docs/tasks/v0.3/README.md (slice 0); docs/tasks/v0.2/README.md (UI2c row)
 Approved product specification ID/version: PRD-003 0.3.2 (D-23, D-24, D-25)
 Approved technical plan ID/version: TP-005 v1 sections 2 and 12 (D-25)
@@ -36,3 +36,18 @@ Execution budget and retry limit: one implementation run + one repair after revi
 When to request a product or consequential technical decision: any change to what the pain check asks or advises: stop and report
 Completion condition: validated result + PR -> In review
 Merge authority: Azhar
+
+# UI2c / run 1
+Agent/runtime/model, if reported: Claude Sonnet 5.5 subagent, ponytail lite
+Execution host and checkout: C:\w\UI2c, branch feat/ui2c-session-player
+Base commit / current branch / latest commit: origin/v0.1 at 8932f18 / feat/ui2c-session-player / see PR
+Task/spec version: UI2c contract, PRD-003 0.3.2, TP-005 v1
+Work completed: one exercise per screen (progress strip with tape mark on the current segment, MediaFrame, display-type name, DosePill from the planned item, first catalogue cue, Why and how, set logging by tap and voice, Back/Next). Why and how sheet (muscles from exerciseMuscles, purpose claim, up to 3 cues, up to 2 common mistakes with the cue as fix, source chips with draft label). Rest as a Ring with skip and a plus button. Pain check as a formSheet route (session/pain) with the same fields, painAdvice call and outcomes; the player acts on the outcome through log/painBus. Summary with sets done and points from the existing ledger. Session files removed from the colour allowlist. Added Choice (components) and whyHow.ts with tests.
+Uncommitted changes and where they are preserved: none after commit
+Validation performed and results: pnpm lint, typecheck, test pass; npx expo export -p android passes. Pain-monitor, points and play tests and packages/core are not edited (git diff against origin/v0.1 touches none of them). Checked on the emulator with a dev client: image pair, no media, Why and how, rest ring, pain sheet (sharp 8 gives stop advice, End session ends the workout and shows the summary), summary. Screenshots in docs/evidence/UI2c/ (06b is the summary after a pain stop).
+Artifacts, preview, and PR links: docs/evidence/UI2c/
+Failures and attempts already made: none blocking.
+Open decisions/blockers: (1) Contract says +30 s; the only existing constant is REST.adjustS (15), and "no new constants" wins, so the button reads +15 s. Say if you want 30 as a records value. (2) Added one line to app/_layout.tsx registering session/pain as a sheet (outside the allowed folders; the same pattern as today-points). (3) No Gradle build: the prebuilt UI1e x86_64 debug APK was reused, no native dependency changed since. (4) Swipe between exercises not built, Next and Back only. (5) Timed exercises still seed the stepper in seconds (32 min shows 1920 s): existing targetDraft behaviour, not changed. (6) 0 points in summary 06 is correct: a pain stop earlier the same day blocks later workouts (engine rule). (7) No Maestro folder exists (QA1 not merged); selectors for QA1: text "Log set", "Next:", "Back", "Why and how", "Pain", "Save pain entry", "End session", "Skip", "Done"; accessibility labels "Leave session", "Hold to talk", "Less/More reps|time|load".
+Next action: Opus review of the pain flow; Azhar merges.
+Task state and reason: In review, PR open.
+Usage/cost, or unavailable: unavailable

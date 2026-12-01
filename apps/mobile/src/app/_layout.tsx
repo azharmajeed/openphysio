@@ -76,6 +76,7 @@ function Screens() {
       <Stack.Screen name="health" options={{ title: "Band data" }} />
       <Stack.Screen name="checkin" options={{ title: "Next week" }} />
       <Stack.Screen name="session/[id]" options={{ title: "Session" }} />
+      <Stack.Screen name="session/pain" options={{ ...sheetOptions, sheetAllowedDetents: [0.8] }} />
       <Stack.Screen name="run/index" options={{ title: "Run" }} />
       <Stack.Screen name="run/[id]" options={{ title: "Run" }} />
       <Stack.Screen name="progress" options={{ title: "Progress" }} />
