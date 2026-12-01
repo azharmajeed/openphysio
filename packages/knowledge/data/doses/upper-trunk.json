@@ -1,0 +1,1760 @@
+[
+  {
+    "id": "dose-chest-strength",
+    "scope": {
+      "quality": "strength",
+      "muscleGroupId": "chest"
+    },
+    "sets": {
+      "min": 3,
+      "max": 4
+    },
+    "work": {
+      "reps": {
+        "min": 5,
+        "max": 8
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 7,
+        "max": 9
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 120,
+      "max": 180,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-load-2017",
+      "src-grgic-rest-2017",
+      "src-grgic-freq-2018"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft",
+      "notes": "ACSM progression model for trained adults (heavier loads, fewer reps, longer rests); heavy-load and rest-interval reviews agree. Two to three sessions a week suits strength when weekly volume is matched."
+    }
+  },
+  {
+    "id": "dose-chest-strength-beginner",
+    "scope": {
+      "quality": "strength",
+      "experience": "beginner",
+      "muscleGroupId": "chest"
+    },
+    "sets": {
+      "min": 1,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 8,
+        "max": 12
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 60,
+        "max": 70
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 90,
+      "max": 150,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft",
+      "notes": "ACSM novice recommendation: moderate loads, moderate reps, few sets, two to three days per week."
+    }
+  },
+  {
+    "id": "dose-chest-hypertrophy",
+    "scope": {
+      "quality": "hypertrophy",
+      "muscleGroupId": "chest"
+    },
+    "sets": {
+      "min": 2,
+      "max": 4
+    },
+    "work": {
+      "reps": {
+        "min": 6,
+        "max": 12
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 7,
+        "max": 9
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 90,
+      "max": 150,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-volume-2017",
+      "src-schoenfeld-freq-2016",
+      "src-lopez-load-2021",
+      "src-schoenfeld-rest-2016"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "Weekly set volume (sets per session times sessions) lands in the range the volume meta-analysis supports; training each muscle at least twice a week beats once. A wide band of loads builds similar muscle if sets end near failure; longer rests helped in trained men."
+    }
+  },
+  {
+    "id": "dose-chest-muscular-endurance",
+    "scope": {
+      "quality": "muscular-endurance",
+      "muscleGroupId": "chest"
+    },
+    "sets": {
+      "min": 2,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 15,
+        "max": 25
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 6,
+        "max": 8
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 30,
+      "max": 60,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-load-2017"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft",
+      "notes": "ACSM endurance recommendation (light loads, high reps, short rests); the load review shows light loads taken close to failure still work."
+    }
+  },
+  {
+    "id": "dose-shoulders-strength",
+    "scope": {
+      "quality": "strength",
+      "muscleGroupId": "shoulders"
+    },
+    "sets": {
+      "min": 3,
+      "max": 4
+    },
+    "work": {
+      "reps": {
+        "min": 5,
+        "max": 8
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 7,
+        "max": 9
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 120,
+      "max": 180,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-load-2017",
+      "src-grgic-rest-2017",
+      "src-grgic-freq-2018"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft",
+      "notes": "ACSM progression model for trained adults (heavier loads, fewer reps, longer rests); heavy-load and rest-interval reviews agree. Two to three sessions a week suits strength when weekly volume is matched."
+    }
+  },
+  {
+    "id": "dose-shoulders-strength-beginner",
+    "scope": {
+      "quality": "strength",
+      "experience": "beginner",
+      "muscleGroupId": "shoulders"
+    },
+    "sets": {
+      "min": 1,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 8,
+        "max": 12
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 60,
+        "max": 70
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 90,
+      "max": 150,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft",
+      "notes": "ACSM novice recommendation: moderate loads, moderate reps, few sets, two to three days per week."
+    }
+  },
+  {
+    "id": "dose-shoulders-hypertrophy",
+    "scope": {
+      "quality": "hypertrophy",
+      "muscleGroupId": "shoulders"
+    },
+    "sets": {
+      "min": 2,
+      "max": 4
+    },
+    "work": {
+      "reps": {
+        "min": 6,
+        "max": 12
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 7,
+        "max": 9
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 90,
+      "max": 150,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-volume-2017",
+      "src-schoenfeld-freq-2016",
+      "src-lopez-load-2021",
+      "src-schoenfeld-rest-2016"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "Weekly set volume (sets per session times sessions) lands in the range the volume meta-analysis supports; training each muscle at least twice a week beats once. A wide band of loads builds similar muscle if sets end near failure; longer rests helped in trained men."
+    }
+  },
+  {
+    "id": "dose-shoulders-muscular-endurance",
+    "scope": {
+      "quality": "muscular-endurance",
+      "muscleGroupId": "shoulders"
+    },
+    "sets": {
+      "min": 2,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 15,
+        "max": 25
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 6,
+        "max": 8
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 30,
+      "max": 60,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-load-2017"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft",
+      "notes": "ACSM endurance recommendation (light loads, high reps, short rests); the load review shows light loads taken close to failure still work."
+    }
+  },
+  {
+    "id": "dose-upper-back-strength",
+    "scope": {
+      "quality": "strength",
+      "muscleGroupId": "upper_back"
+    },
+    "sets": {
+      "min": 3,
+      "max": 4
+    },
+    "work": {
+      "reps": {
+        "min": 5,
+        "max": 8
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 7,
+        "max": 9
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 120,
+      "max": 180,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-load-2017",
+      "src-grgic-rest-2017",
+      "src-grgic-freq-2018"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft",
+      "notes": "ACSM progression model for trained adults (heavier loads, fewer reps, longer rests); heavy-load and rest-interval reviews agree. Two to three sessions a week suits strength when weekly volume is matched."
+    }
+  },
+  {
+    "id": "dose-upper-back-strength-beginner",
+    "scope": {
+      "quality": "strength",
+      "experience": "beginner",
+      "muscleGroupId": "upper_back"
+    },
+    "sets": {
+      "min": 1,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 8,
+        "max": 12
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 60,
+        "max": 70
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 90,
+      "max": 150,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft",
+      "notes": "ACSM novice recommendation: moderate loads, moderate reps, few sets, two to three days per week."
+    }
+  },
+  {
+    "id": "dose-upper-back-hypertrophy",
+    "scope": {
+      "quality": "hypertrophy",
+      "muscleGroupId": "upper_back"
+    },
+    "sets": {
+      "min": 2,
+      "max": 4
+    },
+    "work": {
+      "reps": {
+        "min": 6,
+        "max": 12
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 7,
+        "max": 9
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 90,
+      "max": 150,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-volume-2017",
+      "src-schoenfeld-freq-2016",
+      "src-lopez-load-2021",
+      "src-schoenfeld-rest-2016"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "Weekly set volume (sets per session times sessions) lands in the range the volume meta-analysis supports; training each muscle at least twice a week beats once. A wide band of loads builds similar muscle if sets end near failure; longer rests helped in trained men."
+    }
+  },
+  {
+    "id": "dose-upper-back-muscular-endurance",
+    "scope": {
+      "quality": "muscular-endurance",
+      "muscleGroupId": "upper_back"
+    },
+    "sets": {
+      "min": 2,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 15,
+        "max": 25
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 6,
+        "max": 8
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 30,
+      "max": 60,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-load-2017"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft",
+      "notes": "ACSM endurance recommendation (light loads, high reps, short rests); the load review shows light loads taken close to failure still work."
+    }
+  },
+  {
+    "id": "dose-lats-strength",
+    "scope": {
+      "quality": "strength",
+      "muscleGroupId": "lats"
+    },
+    "sets": {
+      "min": 3,
+      "max": 4
+    },
+    "work": {
+      "reps": {
+        "min": 5,
+        "max": 8
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 7,
+        "max": 9
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 120,
+      "max": 180,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-load-2017",
+      "src-grgic-rest-2017",
+      "src-grgic-freq-2018"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft",
+      "notes": "ACSM progression model for trained adults (heavier loads, fewer reps, longer rests); heavy-load and rest-interval reviews agree. Two to three sessions a week suits strength when weekly volume is matched."
+    }
+  },
+  {
+    "id": "dose-lats-strength-beginner",
+    "scope": {
+      "quality": "strength",
+      "experience": "beginner",
+      "muscleGroupId": "lats"
+    },
+    "sets": {
+      "min": 1,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 8,
+        "max": 12
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 60,
+        "max": 70
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 90,
+      "max": 150,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft",
+      "notes": "ACSM novice recommendation: moderate loads, moderate reps, few sets, two to three days per week."
+    }
+  },
+  {
+    "id": "dose-lats-hypertrophy",
+    "scope": {
+      "quality": "hypertrophy",
+      "muscleGroupId": "lats"
+    },
+    "sets": {
+      "min": 2,
+      "max": 4
+    },
+    "work": {
+      "reps": {
+        "min": 6,
+        "max": 12
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 7,
+        "max": 9
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 90,
+      "max": 150,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-volume-2017",
+      "src-schoenfeld-freq-2016",
+      "src-lopez-load-2021",
+      "src-schoenfeld-rest-2016"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "Weekly set volume (sets per session times sessions) lands in the range the volume meta-analysis supports; training each muscle at least twice a week beats once. A wide band of loads builds similar muscle if sets end near failure; longer rests helped in trained men."
+    }
+  },
+  {
+    "id": "dose-lats-muscular-endurance",
+    "scope": {
+      "quality": "muscular-endurance",
+      "muscleGroupId": "lats"
+    },
+    "sets": {
+      "min": 2,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 15,
+        "max": 25
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 6,
+        "max": 8
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 30,
+      "max": 60,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-load-2017"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft",
+      "notes": "ACSM endurance recommendation (light loads, high reps, short rests); the load review shows light loads taken close to failure still work."
+    }
+  },
+  {
+    "id": "dose-biceps-strength",
+    "scope": {
+      "quality": "strength",
+      "muscleGroupId": "biceps"
+    },
+    "sets": {
+      "min": 2,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 6,
+        "max": 10
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 7,
+        "max": 9
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 90,
+      "max": 150,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-load-2017",
+      "src-grgic-rest-2017"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Grade C: group-specific numbers are a coaching convention extended from the general resistance-training guidance; no source gives a dose for this group alone. Rep range and rest are the general strength pattern scaled down for smaller or isolation work."
+    }
+  },
+  {
+    "id": "dose-biceps-strength-beginner",
+    "scope": {
+      "quality": "strength",
+      "experience": "beginner",
+      "muscleGroupId": "biceps"
+    },
+    "sets": {
+      "min": 1,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 8,
+        "max": 12
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 60,
+        "max": 70
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 90,
+      "max": 150,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft",
+      "notes": "ACSM novice recommendation: moderate loads, moderate reps, few sets, two to three days per week."
+    }
+  },
+  {
+    "id": "dose-biceps-hypertrophy",
+    "scope": {
+      "quality": "hypertrophy",
+      "muscleGroupId": "biceps"
+    },
+    "sets": {
+      "min": 2,
+      "max": 4
+    },
+    "work": {
+      "reps": {
+        "min": 6,
+        "max": 12
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 7,
+        "max": 9
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 90,
+      "max": 150,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-volume-2017",
+      "src-schoenfeld-freq-2016",
+      "src-lopez-load-2021",
+      "src-schoenfeld-rest-2016"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "Weekly set volume (sets per session times sessions) lands in the range the volume meta-analysis supports; training each muscle at least twice a week beats once. A wide band of loads builds similar muscle if sets end near failure; longer rests helped in trained men."
+    }
+  },
+  {
+    "id": "dose-biceps-muscular-endurance",
+    "scope": {
+      "quality": "muscular-endurance",
+      "muscleGroupId": "biceps"
+    },
+    "sets": {
+      "min": 2,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 15,
+        "max": 25
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 6,
+        "max": 8
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 30,
+      "max": 60,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-load-2017"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft",
+      "notes": "ACSM endurance recommendation (light loads, high reps, short rests); the load review shows light loads taken close to failure still work."
+    }
+  },
+  {
+    "id": "dose-triceps-strength",
+    "scope": {
+      "quality": "strength",
+      "muscleGroupId": "triceps"
+    },
+    "sets": {
+      "min": 2,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 6,
+        "max": 10
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 7,
+        "max": 9
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 90,
+      "max": 150,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-load-2017",
+      "src-grgic-rest-2017"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Grade C: group-specific numbers are a coaching convention extended from the general resistance-training guidance; no source gives a dose for this group alone. Rep range and rest are the general strength pattern scaled down for smaller or isolation work."
+    }
+  },
+  {
+    "id": "dose-triceps-strength-beginner",
+    "scope": {
+      "quality": "strength",
+      "experience": "beginner",
+      "muscleGroupId": "triceps"
+    },
+    "sets": {
+      "min": 1,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 8,
+        "max": 12
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 60,
+        "max": 70
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 90,
+      "max": 150,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft",
+      "notes": "ACSM novice recommendation: moderate loads, moderate reps, few sets, two to three days per week."
+    }
+  },
+  {
+    "id": "dose-triceps-hypertrophy",
+    "scope": {
+      "quality": "hypertrophy",
+      "muscleGroupId": "triceps"
+    },
+    "sets": {
+      "min": 2,
+      "max": 4
+    },
+    "work": {
+      "reps": {
+        "min": 6,
+        "max": 12
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 7,
+        "max": 9
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 90,
+      "max": 150,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-volume-2017",
+      "src-schoenfeld-freq-2016",
+      "src-lopez-load-2021",
+      "src-schoenfeld-rest-2016"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "Weekly set volume (sets per session times sessions) lands in the range the volume meta-analysis supports; training each muscle at least twice a week beats once. A wide band of loads builds similar muscle if sets end near failure; longer rests helped in trained men."
+    }
+  },
+  {
+    "id": "dose-triceps-muscular-endurance",
+    "scope": {
+      "quality": "muscular-endurance",
+      "muscleGroupId": "triceps"
+    },
+    "sets": {
+      "min": 2,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 15,
+        "max": 25
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 6,
+        "max": 8
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 30,
+      "max": 60,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-load-2017"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft",
+      "notes": "ACSM endurance recommendation (light loads, high reps, short rests); the load review shows light loads taken close to failure still work."
+    }
+  },
+  {
+    "id": "dose-forearms-strength",
+    "scope": {
+      "quality": "strength",
+      "muscleGroupId": "forearms"
+    },
+    "sets": {
+      "min": 2,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 6,
+        "max": 10
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 7,
+        "max": 9
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 90,
+      "max": 150,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-load-2017",
+      "src-grgic-rest-2017"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Grade C: group-specific numbers are a coaching convention extended from the general resistance-training guidance; no source gives a dose for this group alone. Rep range and rest are the general strength pattern scaled down for smaller or isolation work."
+    }
+  },
+  {
+    "id": "dose-forearms-strength-beginner",
+    "scope": {
+      "quality": "strength",
+      "experience": "beginner",
+      "muscleGroupId": "forearms"
+    },
+    "sets": {
+      "min": 1,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 8,
+        "max": 12
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 6,
+        "max": 8
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 90,
+      "max": 150,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Grade C: group-specific numbers are a coaching convention extended from the general resistance-training guidance; no source gives a dose for this group alone. Novice pattern from the ACSM stand, expressed as RPE because percent of one-rep max is not meaningful for this group."
+    }
+  },
+  {
+    "id": "dose-forearms-hypertrophy",
+    "scope": {
+      "quality": "hypertrophy",
+      "muscleGroupId": "forearms"
+    },
+    "sets": {
+      "min": 2,
+      "max": 4
+    },
+    "work": {
+      "reps": {
+        "min": 6,
+        "max": 12
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 7,
+        "max": 9
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 90,
+      "max": 150,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-volume-2017",
+      "src-schoenfeld-freq-2016",
+      "src-lopez-load-2021",
+      "src-schoenfeld-rest-2016"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "Weekly set volume (sets per session times sessions) lands in the range the volume meta-analysis supports; training each muscle at least twice a week beats once. A wide band of loads builds similar muscle if sets end near failure; longer rests helped in trained men."
+    }
+  },
+  {
+    "id": "dose-forearms-muscular-endurance",
+    "scope": {
+      "quality": "muscular-endurance",
+      "muscleGroupId": "forearms"
+    },
+    "sets": {
+      "min": 2,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 15,
+        "max": 25
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 6,
+        "max": 8
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 30,
+      "max": 60,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-load-2017"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft",
+      "notes": "ACSM endurance recommendation (light loads, high reps, short rests); the load review shows light loads taken close to failure still work."
+    }
+  },
+  {
+    "id": "dose-abdominals-strength",
+    "scope": {
+      "quality": "strength",
+      "muscleGroupId": "abdominals"
+    },
+    "sets": {
+      "min": 2,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 8,
+        "max": 12
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 6,
+        "max": 8
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 90,
+      "max": 150,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-load-2017",
+      "src-grgic-rest-2017"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Grade C: group-specific numbers are a coaching convention extended from the general resistance-training guidance; no source gives a dose for this group alone. Rep range and rest are the general strength pattern scaled down for smaller or isolation work."
+    }
+  },
+  {
+    "id": "dose-abdominals-strength-beginner",
+    "scope": {
+      "quality": "strength",
+      "experience": "beginner",
+      "muscleGroupId": "abdominals"
+    },
+    "sets": {
+      "min": 1,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 8,
+        "max": 12
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 6,
+        "max": 8
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 90,
+      "max": 150,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Grade C: group-specific numbers are a coaching convention extended from the general resistance-training guidance; no source gives a dose for this group alone. Novice pattern from the ACSM stand, expressed as RPE because percent of one-rep max is not meaningful for this group."
+    }
+  },
+  {
+    "id": "dose-abdominals-hypertrophy",
+    "scope": {
+      "quality": "hypertrophy",
+      "muscleGroupId": "abdominals"
+    },
+    "sets": {
+      "min": 2,
+      "max": 4
+    },
+    "work": {
+      "reps": {
+        "min": 8,
+        "max": 15
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 7,
+        "max": 9
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 90,
+      "max": 150,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-volume-2017",
+      "src-schoenfeld-freq-2016",
+      "src-lopez-load-2021"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Grade C: group-specific numbers are a coaching convention extended from the general resistance-training guidance; no source gives a dose for this group alone. Weekly set volume and twice-weekly frequency come from the general hypertrophy reviews; the trunk is treated like any other muscle group."
+    }
+  },
+  {
+    "id": "dose-abdominals-muscular-endurance",
+    "scope": {
+      "quality": "muscular-endurance",
+      "muscleGroupId": "abdominals"
+    },
+    "sets": {
+      "min": 2,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 15,
+        "max": 25
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 6,
+        "max": 8
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 30,
+      "max": 60,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-load-2017"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft",
+      "notes": "ACSM endurance recommendation (light loads, high reps, short rests); the load review shows light loads taken close to failure still work."
+    }
+  },
+  {
+    "id": "dose-lower-back-strength",
+    "scope": {
+      "quality": "strength",
+      "muscleGroupId": "lower_back"
+    },
+    "sets": {
+      "min": 2,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 8,
+        "max": 12
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 6,
+        "max": 8
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 90,
+      "max": 150,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-load-2017",
+      "src-grgic-rest-2017"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Grade C: group-specific numbers are a coaching convention extended from the general resistance-training guidance; no source gives a dose for this group alone. Rep range and rest are the general strength pattern scaled down for smaller or isolation work."
+    }
+  },
+  {
+    "id": "dose-lower-back-strength-beginner",
+    "scope": {
+      "quality": "strength",
+      "experience": "beginner",
+      "muscleGroupId": "lower_back"
+    },
+    "sets": {
+      "min": 1,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 8,
+        "max": 12
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 6,
+        "max": 8
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 90,
+      "max": 150,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Grade C: group-specific numbers are a coaching convention extended from the general resistance-training guidance; no source gives a dose for this group alone. Novice pattern from the ACSM stand, expressed as RPE because percent of one-rep max is not meaningful for this group."
+    }
+  },
+  {
+    "id": "dose-lower-back-hypertrophy",
+    "scope": {
+      "quality": "hypertrophy",
+      "muscleGroupId": "lower_back"
+    },
+    "sets": {
+      "min": 2,
+      "max": 4
+    },
+    "work": {
+      "reps": {
+        "min": 8,
+        "max": 15
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 7,
+        "max": 9
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 90,
+      "max": 150,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-volume-2017",
+      "src-schoenfeld-freq-2016",
+      "src-lopez-load-2021"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Grade C: group-specific numbers are a coaching convention extended from the general resistance-training guidance; no source gives a dose for this group alone. Weekly set volume and twice-weekly frequency come from the general hypertrophy reviews; the trunk is treated like any other muscle group."
+    }
+  },
+  {
+    "id": "dose-lower-back-muscular-endurance",
+    "scope": {
+      "quality": "muscular-endurance",
+      "muscleGroupId": "lower_back"
+    },
+    "sets": {
+      "min": 2,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 15,
+        "max": 25
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 6,
+        "max": 8
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 30,
+      "max": 60,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-load-2017"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft",
+      "notes": "ACSM endurance recommendation (light loads, high reps, short rests); the load review shows light loads taken close to failure still work."
+    }
+  },
+  {
+    "id": "dose-abdominals-endurance-isometric",
+    "scope": {
+      "quality": "muscular-endurance",
+      "modality": "isometric",
+      "muscleGroupId": "abdominals"
+    },
+    "sets": {
+      "min": 2,
+      "max": 4
+    },
+    "work": {
+      "time": {
+        "min": 15,
+        "max": 30,
+        "unit": "seconds"
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 5,
+        "max": 7
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 3,
+      "max": 5
+    },
+    "restBetweenSets": {
+      "min": 30,
+      "max": 60,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-mcgill-core-2010"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Grade C: trunk-endurance convention. McGill advises several shorter holds with rests rather than one long hold, building time gradually. Hold length is kept short so form stays good."
+    }
+  },
+  {
+    "id": "dose-lower-back-endurance-isometric",
+    "scope": {
+      "quality": "muscular-endurance",
+      "modality": "isometric",
+      "muscleGroupId": "lower_back"
+    },
+    "sets": {
+      "min": 2,
+      "max": 4
+    },
+    "work": {
+      "time": {
+        "min": 15,
+        "max": 30,
+        "unit": "seconds"
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 5,
+        "max": 7
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 3,
+      "max": 5
+    },
+    "restBetweenSets": {
+      "min": 30,
+      "max": 60,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-mcgill-core-2010"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Grade C: trunk-endurance convention. McGill advises several shorter holds with rests rather than one long hold, building time gradually. Hold length is kept short so form stays good."
+    }
+  },
+  {
+    "id": "dose-chest-power",
+    "scope": {
+      "quality": "power",
+      "muscleGroupId": "chest"
+    },
+    "sets": {
+      "min": 2,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 3,
+        "max": 6
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 30,
+        "max": 60
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 120,
+      "max": 180,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft",
+      "notes": "ACSM power recommendation for the upper body: light to moderate load moved fast, few reps, long rests so every rep stays quick."
+    }
+  },
+  {
+    "id": "dose-shoulders-power",
+    "scope": {
+      "quality": "power",
+      "muscleGroupId": "shoulders"
+    },
+    "sets": {
+      "min": 2,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 3,
+        "max": 6
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 30,
+        "max": 60
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 120,
+      "max": 180,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft",
+      "notes": "ACSM power recommendation for the upper body: light to moderate load moved fast, few reps, long rests so every rep stays quick."
+    }
+  }
+]

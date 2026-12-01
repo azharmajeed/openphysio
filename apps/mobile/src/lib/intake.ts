@@ -1,5 +1,6 @@
 import { newRow, type BodyArea, type InjuryStatus, type Sex, type Side } from "@openphysio/core";
-import { exercises, goals } from "@openphysio/catalog";
+import { exercises } from "@openphysio/catalog";
+import { goals } from "./goals";
 
 export type Option = { id: string; label: string };
 
@@ -9,9 +10,6 @@ const opt = (id: string): Option => ({ id, label: humanize(id) });
 /** Options come from catalogue data, never literals. */
 export const goalOptions: Option[] = goals.map((g) => ({ id: g.id, label: g.label }));
 export const equipmentOptions: Option[] = [...new Set(exercises.flatMap((e) => e.equipment))].map(opt);
-export const sportOptions: Option[] = [
-  ...new Set(goals.flatMap((g) => g.demands.map((d) => d.sport).filter((s): s is string => !!s))),
-].map(opt);
 /** Date.getDay() numbers 0..6 with locale short names (2023-01-01 is a Sunday). */
 export const weekdayOptions = [0, 1, 2, 3, 4, 5, 6].map((n) => ({
   id: n,
@@ -50,7 +48,6 @@ export type IntakeForm = {
   weightKg: string;
   goals: string[];
   equipment: string[];
-  /** Empty sports means "all" to the plan engine, so every derived sport is preselected. */
   sports: string[];
   poolDays: number[];
   injuries: InjuryForm[];
@@ -64,7 +61,7 @@ export const emptyForm = (): IntakeForm => ({
   weightKg: "",
   goals: [],
   equipment: [],
-  sports: sportOptions.map((s) => s.id),
+  sports: [],
   poolDays: [],
   injuries: [],
 });

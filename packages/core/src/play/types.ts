@@ -1,3 +1,4 @@
+import type { PainModelRecord } from "../safety/pain-monitor.ts";
 import type { PainKind } from "../types/index.ts";
 
 export const PLAY_EVENTS = [
@@ -38,6 +39,8 @@ export type PlayInput = {
   /** Local YYYY-MM-DD dates the user did the weekly check-in. */
   checkIns: readonly string[];
   rules: PlayRules;
+  /** Decides which pain reports are a stop. */
+  painModel: Pick<PainModelRecord, "bands">;
   /** ms to local YYYY-MM-DD. Default: the device's local time. */
   toDate?: (ms: number) => string;
 };

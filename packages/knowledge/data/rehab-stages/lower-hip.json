@@ -1,0 +1,280 @@
+[
+  {
+    "id": "rehab-hip-1",
+    "scope": {
+      "bodyArea": "hip"
+    },
+    "order": 1,
+    "name": "Settle and keep moving",
+    "aim": "Let an irritated hip settle by easing off the movements and positions that provoke it, while keeping walking and gentle activity going.",
+    "include": [
+      {
+        "quality": "muscular-endurance",
+        "pattern": "hinge",
+        "muscleGroupId": "glutes",
+        "doseGuidelineIds": [
+          "dose-glutes-muscular-endurance"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "muscular-endurance",
+        "pattern": "isolation",
+        "muscleGroupId": "abductors",
+        "doseGuidelineIds": [
+          "dose-abductors-muscular-endurance"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric",
+        "stretch"
+      ],
+      "impacts": [
+        "moderate",
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 3
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-ardern-2016-rts",
+      "src-kemp-2020-hip-pain",
+      "src-griffin-2016-warwick",
+      "src-grimaldi-2015-gluteal"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline, and general stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-hip-2",
+    "scope": {
+      "bodyArea": "hip"
+    },
+    "order": 2,
+    "name": "Restore movement and basic strength",
+    "aim": "Bring back comfortable movement and light strength work for the hip muscles, keeping within the pain limits.",
+    "include": [
+      {
+        "quality": "strength",
+        "pattern": "hinge",
+        "muscleGroupId": "glutes",
+        "doseGuidelineIds": [
+          "dose-glutes-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "isolation",
+        "muscleGroupId": "abductors",
+        "doseGuidelineIds": [
+          "dose-abductors-strength"
+        ],
+        "protected": true
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric",
+        "stretch"
+      ],
+      "impacts": [
+        "moderate",
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 7
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-ardern-2016-rts",
+      "src-kemp-2020-hip-pain",
+      "src-griffin-2016-warwick",
+      "src-grimaldi-2015-gluteal"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline, and general stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-hip-3",
+    "scope": {
+      "bodyArea": "hip"
+    },
+    "order": 3,
+    "name": "Build capacity",
+    "aim": "Raise the load on the hip and thigh muscles step by step, with jumping and fast changes of direction still left out.",
+    "include": [
+      {
+        "quality": "strength",
+        "pattern": "hinge",
+        "muscleGroupId": "glutes",
+        "doseGuidelineIds": [
+          "dose-glutes-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "isolation",
+        "muscleGroupId": "abductors",
+        "doseGuidelineIds": [
+          "dose-abductors-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "squat",
+        "muscleGroupId": "quads",
+        "doseGuidelineIds": [
+          "dose-quads-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-ardern-2016-rts",
+      "src-kemp-2020-hip-pain",
+      "src-griffin-2016-warwick",
+      "src-grimaldi-2015-gluteal"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline, and general stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-hip-4",
+    "scope": {
+      "bodyArea": "hip"
+    },
+    "order": 4,
+    "name": "Return to normal activity",
+    "aim": "Return to normal training with the hip strength work kept as part of the week.",
+    "include": [
+      {
+        "quality": "strength",
+        "pattern": "hinge",
+        "muscleGroupId": "glutes",
+        "doseGuidelineIds": [
+          "dose-glutes-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "muscular-endurance",
+        "pattern": "isolation",
+        "muscleGroupId": "abductors",
+        "doseGuidelineIds": [
+          "dose-abductors-muscular-endurance"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "squat",
+        "muscleGroupId": "quads",
+        "doseGuidelineIds": [
+          "dose-quads-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [],
+      "impacts": [],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 2,
+      "afterMax": 2
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 1
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-ardern-2016-rts",
+      "src-kemp-2020-hip-pain",
+      "src-griffin-2016-warwick",
+      "src-grimaldi-2015-gluteal"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline, and general stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  }
+]

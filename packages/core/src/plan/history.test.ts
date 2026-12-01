@@ -15,7 +15,7 @@ test("history: runs, plyo contacts, hard sets (rpe >= 7 or none; non-load exerci
     { workoutId: "b", exerciseId: "quad", rpe: 6, footContacts: null },
     { workoutId: "b", exerciseId: "warm", rpe: null, footContacts: null },
   ];
-  const h = buildHistory(w, s, lookup);
+  const h = buildHistory(w, s, lookup, 7);
   expect(h.runs).toEqual([{ at: 1, distanceM: 5000 }]);
   expect(h.plyoContacts).toEqual([{ at: 2, contacts: 40 }]);
   expect(h.hardSetsByMuscle).toEqual({ quads: [{ at: 2, sets: 2 }] });
@@ -35,5 +35,5 @@ test("phone rows (plain) and server rows (extra columns) give identical history"
   const phoneS = [{ workoutId: "w", exerciseId: hard.id, rpe: null, footContacts: 4 }];
   const serverW = [{ ...phoneW[0]!, deletedAt: null, updatedAt: 9 }];
   const serverS = [{ ...phoneS[0]!, id: "s1", deletedAt: null }];
-  expect(buildHistory(serverW, serverS, historyLookup)).toEqual(buildHistory(phoneW, phoneS, historyLookup));
+  expect(buildHistory(serverW, serverS, historyLookup, 7)).toEqual(buildHistory(phoneW, phoneS, historyLookup, 7));
 });

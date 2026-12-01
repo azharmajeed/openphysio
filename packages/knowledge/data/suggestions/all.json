@@ -1,0 +1,1093 @@
+[
+  {
+    "id": "sug-balance-push-pull",
+    "scope": {},
+    "weight": 0.8,
+    "reason": "You are pushing a lot more than pulling. Adding some rowing or pulling work keeps the shoulders and upper back in step with the chest and arms.",
+    "rule": {
+      "kind": "balance",
+      "axis": "push-pull",
+      "maxRatio": 1.5,
+      "unit": "sets"
+    },
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "sug-balance-upper-lower",
+    "scope": {},
+    "weight": 0.5,
+    "reason": "Your routine is mostly upper body or mostly lower body. Add a session or two for the other half so the whole body keeps up.",
+    "rule": {
+      "kind": "balance",
+      "axis": "upper-lower",
+      "maxRatio": 1.5,
+      "unit": "sets"
+    },
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K20c: convention content, grade C, same ratio as the other balance axes; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "sug-balance-front-back",
+    "scope": {},
+    "weight": 0.6,
+    "reason": "Your routine leans on the front of the body (thighs, chest). Add a hip hinge, a glute exercise or a back exercise so the back of the body keeps up.",
+    "rule": {
+      "kind": "balance",
+      "axis": "front-back",
+      "maxRatio": 1.5,
+      "unit": "sets"
+    },
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "sug-balance-left-right",
+    "scope": {},
+    "weight": 0.5,
+    "reason": "One side is getting clearly more single-sided work than the other. Even it out so the weaker side is not left behind.",
+    "rule": {
+      "kind": "balance",
+      "axis": "left-right",
+      "maxRatio": 1.25,
+      "unit": "sets"
+    },
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "sug-gap-quads",
+    "scope": {
+      "muscleGroupId": "quads"
+    },
+    "weight": 0.5,
+    "reason": "You have not trained your thighs for a while. A short session soon keeps them from slipping behind the rest of your routine.",
+    "rule": {
+      "kind": "gap",
+      "muscleGroupId": "quads",
+      "afterDays": 7
+    },
+    "sourceIds": [
+      "src-schoenfeld-frequency-2016",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "sug-gap-hamstrings",
+    "scope": {
+      "muscleGroupId": "hamstrings"
+    },
+    "weight": 0.5,
+    "reason": "You have not trained your hamstrings for a while. A short session soon keeps them from slipping behind the rest of your routine.",
+    "rule": {
+      "kind": "gap",
+      "muscleGroupId": "hamstrings",
+      "afterDays": 7
+    },
+    "sourceIds": [
+      "src-schoenfeld-frequency-2016",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "sug-gap-glutes",
+    "scope": {
+      "muscleGroupId": "glutes"
+    },
+    "weight": 0.5,
+    "reason": "You have not trained your glutes for a while. A short session soon keeps them from slipping behind the rest of your routine.",
+    "rule": {
+      "kind": "gap",
+      "muscleGroupId": "glutes",
+      "afterDays": 7
+    },
+    "sourceIds": [
+      "src-schoenfeld-frequency-2016",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "sug-gap-chest",
+    "scope": {
+      "muscleGroupId": "chest"
+    },
+    "weight": 0.5,
+    "reason": "You have not trained your chest for a while. A short session soon keeps them from slipping behind the rest of your routine.",
+    "rule": {
+      "kind": "gap",
+      "muscleGroupId": "chest",
+      "afterDays": 7
+    },
+    "sourceIds": [
+      "src-schoenfeld-frequency-2016",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "sug-gap-shoulders",
+    "scope": {
+      "muscleGroupId": "shoulders"
+    },
+    "weight": 0.5,
+    "reason": "You have not trained your shoulders for a while. A short session soon keeps them from slipping behind the rest of your routine.",
+    "rule": {
+      "kind": "gap",
+      "muscleGroupId": "shoulders",
+      "afterDays": 7
+    },
+    "sourceIds": [
+      "src-schoenfeld-frequency-2016",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "sug-gap-upper-back",
+    "scope": {
+      "muscleGroupId": "upper_back"
+    },
+    "weight": 0.5,
+    "reason": "You have not trained your upper back for a while. A short session soon keeps them from slipping behind the rest of your routine.",
+    "rule": {
+      "kind": "gap",
+      "muscleGroupId": "upper_back",
+      "afterDays": 7
+    },
+    "sourceIds": [
+      "src-schoenfeld-frequency-2016",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "sug-gap-lats",
+    "scope": {
+      "muscleGroupId": "lats"
+    },
+    "weight": 0.5,
+    "reason": "You have not trained your lats for a while. A short session soon keeps them from slipping behind the rest of your routine.",
+    "rule": {
+      "kind": "gap",
+      "muscleGroupId": "lats",
+      "afterDays": 7
+    },
+    "sourceIds": [
+      "src-schoenfeld-frequency-2016",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "sug-gap-abdominals",
+    "scope": {
+      "muscleGroupId": "abdominals"
+    },
+    "weight": 0.5,
+    "reason": "You have not trained your core for a while. A short session soon keeps them from slipping behind the rest of your routine.",
+    "rule": {
+      "kind": "gap",
+      "muscleGroupId": "abdominals",
+      "afterDays": 7
+    },
+    "sourceIds": [
+      "src-schoenfeld-frequency-2016",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "sug-gap-lower-back",
+    "scope": {
+      "muscleGroupId": "lower_back"
+    },
+    "weight": 0.5,
+    "reason": "You have not trained your lower back for a while. A short session soon keeps them from slipping behind the rest of your routine.",
+    "rule": {
+      "kind": "gap",
+      "muscleGroupId": "lower_back",
+      "afterDays": 7
+    },
+    "sourceIds": [
+      "src-schoenfeld-frequency-2016",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "sug-gap-biceps",
+    "scope": {
+      "muscleGroupId": "biceps"
+    },
+    "weight": 0.4,
+    "reason": "You have not trained your biceps for a while. A short session soon keeps them from slipping behind the rest of your routine.",
+    "rule": {
+      "kind": "gap",
+      "muscleGroupId": "biceps",
+      "afterDays": 10
+    },
+    "sourceIds": [
+      "src-schoenfeld-frequency-2016",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "sug-gap-triceps",
+    "scope": {
+      "muscleGroupId": "triceps"
+    },
+    "weight": 0.4,
+    "reason": "You have not trained your triceps for a while. A short session soon keeps them from slipping behind the rest of your routine.",
+    "rule": {
+      "kind": "gap",
+      "muscleGroupId": "triceps",
+      "afterDays": 10
+    },
+    "sourceIds": [
+      "src-schoenfeld-frequency-2016",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "sug-gap-calves",
+    "scope": {
+      "muscleGroupId": "calves"
+    },
+    "weight": 0.4,
+    "reason": "You have not trained your calves for a while. A short session soon keeps them from slipping behind the rest of your routine.",
+    "rule": {
+      "kind": "gap",
+      "muscleGroupId": "calves",
+      "afterDays": 10
+    },
+    "sourceIds": [
+      "src-schoenfeld-frequency-2016",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "sug-gap-abductors",
+    "scope": {
+      "muscleGroupId": "abductors"
+    },
+    "weight": 0.4,
+    "reason": "You have not trained your outer hips for a while. A short session soon keeps them from slipping behind the rest of your routine.",
+    "rule": {
+      "kind": "gap",
+      "muscleGroupId": "abductors",
+      "afterDays": 10
+    },
+    "sourceIds": [
+      "src-schoenfeld-frequency-2016",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "sug-gap-adductors",
+    "scope": {
+      "muscleGroupId": "adductors"
+    },
+    "weight": 0.4,
+    "reason": "You have not trained your inner thighs for a while. A short session soon keeps them from slipping behind the rest of your routine.",
+    "rule": {
+      "kind": "gap",
+      "muscleGroupId": "adductors",
+      "afterDays": 10
+    },
+    "sourceIds": [
+      "src-schoenfeld-frequency-2016",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "sug-gap-hip-flexors",
+    "scope": {
+      "muscleGroupId": "hip_flexors"
+    },
+    "weight": 0.4,
+    "reason": "You have not trained your hip flexors for a while. A short session soon keeps them from slipping behind the rest of your routine.",
+    "rule": {
+      "kind": "gap",
+      "muscleGroupId": "hip_flexors",
+      "afterDays": 10
+    },
+    "sourceIds": [
+      "src-schoenfeld-frequency-2016",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "sug-gap-forearms",
+    "scope": {
+      "muscleGroupId": "forearms"
+    },
+    "weight": 0.3,
+    "reason": "You have not trained your forearms for a while. A short session soon keeps them from slipping behind the rest of your routine.",
+    "rule": {
+      "kind": "gap",
+      "muscleGroupId": "forearms",
+      "afterDays": 14
+    },
+    "sourceIds": [
+      "src-schoenfeld-frequency-2016",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "sug-gap-tibialis",
+    "scope": {
+      "muscleGroupId": "tibialis"
+    },
+    "weight": 0.3,
+    "reason": "You have not trained your shins for a while. A short session soon keeps them from slipping behind the rest of your routine.",
+    "rule": {
+      "kind": "gap",
+      "muscleGroupId": "tibialis",
+      "afterDays": 14
+    },
+    "sourceIds": [
+      "src-schoenfeld-frequency-2016",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "sug-pair-quads-hamstrings",
+    "scope": {
+      "muscleGroupId": "quads"
+    },
+    "weight": 0.4,
+    "reason": "Thigh work pairs well with hamstring work: the back of the leg shares the load at the knee.",
+    "rule": {
+      "kind": "pairs-with",
+      "muscleGroupId": "quads",
+      "withMuscleGroupId": "hamstrings"
+    },
+    "sourceIds": [
+      "src-robbins-paired-sets-2010",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "sug-pair-hamstrings-quads",
+    "scope": {
+      "muscleGroupId": "hamstrings"
+    },
+    "weight": 0.4,
+    "reason": "Hamstring work pairs well with thigh work, so the front of the leg is trained alongside the back.",
+    "rule": {
+      "kind": "pairs-with",
+      "muscleGroupId": "hamstrings",
+      "withMuscleGroupId": "quads"
+    },
+    "sourceIds": [
+      "src-robbins-paired-sets-2010",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "sug-pair-chest-upper-back",
+    "scope": {
+      "muscleGroupId": "chest"
+    },
+    "weight": 0.5,
+    "reason": "Chest work pairs well with upper back work: pressing and rowing balance each other at the shoulders.",
+    "rule": {
+      "kind": "pairs-with",
+      "muscleGroupId": "chest",
+      "withMuscleGroupId": "upper_back"
+    },
+    "sourceIds": [
+      "src-robbins-paired-sets-2010",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "sug-pair-upper-back-chest",
+    "scope": {
+      "muscleGroupId": "upper_back"
+    },
+    "weight": 0.4,
+    "reason": "Upper back work pairs well with chest work, so you press as well as you pull.",
+    "rule": {
+      "kind": "pairs-with",
+      "muscleGroupId": "upper_back",
+      "withMuscleGroupId": "chest"
+    },
+    "sourceIds": [
+      "src-robbins-paired-sets-2010",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "sug-pair-shoulders-lats",
+    "scope": {
+      "muscleGroupId": "shoulders"
+    },
+    "weight": 0.4,
+    "reason": "Overhead pressing pairs well with pulling down: the same joint, working the opposite way.",
+    "rule": {
+      "kind": "pairs-with",
+      "muscleGroupId": "shoulders",
+      "withMuscleGroupId": "lats"
+    },
+    "sourceIds": [
+      "src-robbins-paired-sets-2010",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "sug-pair-biceps-triceps",
+    "scope": {
+      "muscleGroupId": "biceps"
+    },
+    "weight": 0.3,
+    "reason": "Biceps work pairs well with triceps work for balanced arms.",
+    "rule": {
+      "kind": "pairs-with",
+      "muscleGroupId": "biceps",
+      "withMuscleGroupId": "triceps"
+    },
+    "sourceIds": [
+      "src-robbins-paired-sets-2010",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "sug-pair-triceps-biceps",
+    "scope": {
+      "muscleGroupId": "triceps"
+    },
+    "weight": 0.3,
+    "reason": "Triceps work pairs well with biceps work for balanced arms.",
+    "rule": {
+      "kind": "pairs-with",
+      "muscleGroupId": "triceps",
+      "withMuscleGroupId": "biceps"
+    },
+    "sourceIds": [
+      "src-robbins-paired-sets-2010",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "sug-pair-glutes-hip-flexors",
+    "scope": {
+      "muscleGroupId": "glutes"
+    },
+    "weight": 0.4,
+    "reason": "Glute work pairs well with a hip flexor stretch or drill: loosen the front of the hip while you strengthen the back.",
+    "rule": {
+      "kind": "pairs-with",
+      "muscleGroupId": "glutes",
+      "withMuscleGroupId": "hip_flexors"
+    },
+    "sourceIds": [
+      "src-robbins-paired-sets-2010",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "sug-pair-abdominals-lower-back",
+    "scope": {
+      "muscleGroupId": "abdominals"
+    },
+    "weight": 0.4,
+    "reason": "Core front work pairs well with lower back work, so the trunk is supported from both sides.",
+    "rule": {
+      "kind": "pairs-with",
+      "muscleGroupId": "abdominals",
+      "withMuscleGroupId": "lower_back"
+    },
+    "sourceIds": [
+      "src-robbins-paired-sets-2010",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "sug-pair-lower-back-abdominals",
+    "scope": {
+      "muscleGroupId": "lower_back"
+    },
+    "weight": 0.4,
+    "reason": "Lower back work pairs well with core front work, so the trunk is supported from both sides.",
+    "rule": {
+      "kind": "pairs-with",
+      "muscleGroupId": "lower_back",
+      "withMuscleGroupId": "abdominals"
+    },
+    "sourceIds": [
+      "src-robbins-paired-sets-2010",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "sug-pair-abductors-adductors",
+    "scope": {
+      "muscleGroupId": "abductors"
+    },
+    "weight": 0.3,
+    "reason": "Outer hip work pairs well with inner thigh work for a steady hip and knee.",
+    "rule": {
+      "kind": "pairs-with",
+      "muscleGroupId": "abductors",
+      "withMuscleGroupId": "adductors"
+    },
+    "sourceIds": [
+      "src-robbins-paired-sets-2010",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "sug-pair-calves-tibialis",
+    "scope": {
+      "muscleGroupId": "calves"
+    },
+    "weight": 0.3,
+    "reason": "Calf work pairs well with shin (tibialis) work, so both sides of the lower leg are trained.",
+    "rule": {
+      "kind": "pairs-with",
+      "muscleGroupId": "calves",
+      "withMuscleGroupId": "tibialis"
+    },
+    "sourceIds": [
+      "src-robbins-paired-sets-2010",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "sug-start-full-body-home",
+    "scope": {},
+    "weight": 0.5,
+    "reason": "A full body routine you can do at home with no equipment and one resistance band: legs, push, pull and core. Exercises that clash with an injury are filtered out when you add them.",
+    "rule": {
+      "kind": "starter",
+      "label": "Full body at home",
+      "place": "home",
+      "equipment": [
+        "band"
+      ],
+      "durationMinutes": 40,
+      "exerciseIds": [
+        "bodyweight_squat",
+        "split_squat",
+        "glute_bridge",
+        "pushup",
+        "band_row",
+        "dead_bug"
+      ]
+    },
+    "sourceIds": [
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar. K20c: label, place, equipment and duration are structured fields now; duration is a convention."
+    }
+  },
+  {
+    "id": "sug-start-full-body-gym",
+    "scope": {},
+    "weight": 0.5,
+    "reason": "A full body routine for the gym using dumbbells and machines: squat, hinge, push, pull and core.",
+    "rule": {
+      "kind": "starter",
+      "label": "Full body at the gym",
+      "place": "gym",
+      "equipment": [
+        "gym"
+      ],
+      "durationMinutes": 50,
+      "exerciseIds": [
+        "goblet_squat",
+        "dumbbell_rdl",
+        "dumbbell_bench_press",
+        "lat_pulldown",
+        "dumbbell_shoulder_press",
+        "plank"
+      ]
+    },
+    "sourceIds": [
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar. K20c: label, place, equipment and duration are structured fields now; duration is a convention."
+    }
+  },
+  {
+    "id": "sug-start-lower-gym",
+    "scope": {
+      "sessionType": "lower_strength"
+    },
+    "weight": 0.5,
+    "reason": "A lower body routine for the gym: squat, hinge, single-leg work, glutes and calves.",
+    "rule": {
+      "kind": "starter",
+      "label": "Lower body at the gym",
+      "place": "gym",
+      "equipment": [
+        "gym"
+      ],
+      "durationMinutes": 45,
+      "exerciseIds": [
+        "leg_press",
+        "romanian_deadlift",
+        "dumbbell_split_squat",
+        "hip_thrust",
+        "seated_calf_raise"
+      ]
+    },
+    "sourceIds": [
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar. K20c: label, place, equipment and duration are structured fields now; duration is a convention."
+    }
+  },
+  {
+    "id": "sug-start-lower-home",
+    "scope": {
+      "sessionType": "lower_strength"
+    },
+    "weight": 0.5,
+    "reason": "A lower body routine at home: squat, lunge, glute bridges, calves and outer hip work.",
+    "rule": {
+      "kind": "starter",
+      "label": "Lower body at home",
+      "place": "home",
+      "equipment": [
+        "bodyweight"
+      ],
+      "durationMinutes": 35,
+      "exerciseIds": [
+        "bodyweight_squat",
+        "split_squat",
+        "single_leg_glute_bridge",
+        "calf_raise",
+        "clam"
+      ]
+    },
+    "sourceIds": [
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar. K20c: label, place, equipment and duration are structured fields now; duration is a convention."
+    }
+  },
+  {
+    "id": "sug-start-upper-push-gym",
+    "scope": {
+      "sessionType": "upper_strength"
+    },
+    "weight": 0.5,
+    "reason": "A pushing routine for the gym: chest, shoulders and triceps. Add a pulling routine on another day.",
+    "rule": {
+      "kind": "starter",
+      "label": "Upper body push at the gym",
+      "place": "gym",
+      "equipment": [
+        "gym"
+      ],
+      "durationMinutes": 40,
+      "exerciseIds": [
+        "dumbbell_bench_press",
+        "dumbbell_shoulder_press",
+        "dumbbell_lateral_raise",
+        "triceps_pushdown"
+      ]
+    },
+    "sourceIds": [
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar. K20c: label, place, equipment and duration are structured fields now; duration is a convention."
+    }
+  },
+  {
+    "id": "sug-start-upper-pull-gym",
+    "scope": {
+      "sessionType": "upper_strength"
+    },
+    "weight": 0.5,
+    "reason": "A pulling routine for the gym: lats, upper back, rear shoulders and biceps.",
+    "rule": {
+      "kind": "starter",
+      "label": "Upper body pull at the gym",
+      "place": "gym",
+      "equipment": [
+        "gym"
+      ],
+      "durationMinutes": 40,
+      "exerciseIds": [
+        "lat_pulldown",
+        "seated_cable_row",
+        "face_pull",
+        "dumbbell_reverse_fly",
+        "dumbbell_curl"
+      ]
+    },
+    "sourceIds": [
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar. K20c: label, place, equipment and duration are structured fields now; duration is a convention."
+    }
+  },
+  {
+    "id": "sug-start-upper-home",
+    "scope": {
+      "sessionType": "upper_strength"
+    },
+    "weight": 0.5,
+    "reason": "An upper body routine at home with a resistance band: pushing and pulling in equal measure.",
+    "rule": {
+      "kind": "starter",
+      "label": "Upper body at home",
+      "place": "home",
+      "equipment": [
+        "band"
+      ],
+      "durationMinutes": 35,
+      "exerciseIds": [
+        "pushup",
+        "band_row",
+        "band_shoulder_press",
+        "band_pull_apart",
+        "close_grip_pushup"
+      ]
+    },
+    "sourceIds": [
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar. K20c: label, place, equipment and duration are structured fields now; duration is a convention."
+    }
+  },
+  {
+    "id": "sug-start-core-back",
+    "scope": {
+      "sessionType": "back_core"
+    },
+    "weight": 0.5,
+    "reason": "A gentle core and back routine: low-load trunk control that suits most people to start with.",
+    "rule": {
+      "kind": "starter",
+      "label": "Core and back",
+      "place": "anywhere",
+      "equipment": [
+        "bodyweight"
+      ],
+      "durationMinutes": 20,
+      "exerciseIds": [
+        "dead_bug",
+        "bird_dog",
+        "side_plank",
+        "plank",
+        "glute_bridge"
+      ]
+    },
+    "sourceIds": [
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar. K20c: label, place, equipment and duration are structured fields now; duration is a convention."
+    }
+  },
+  {
+    "id": "sug-start-mobility-short",
+    "scope": {
+      "modality": "mobility"
+    },
+    "weight": 0.4,
+    "reason": "A short mobility routine for the hips, hamstrings and shoulders. Good for mornings or a rest day.",
+    "rule": {
+      "kind": "starter",
+      "label": "Short mobility",
+      "place": "anywhere",
+      "equipment": [
+        "bodyweight"
+      ],
+      "durationMinutes": 10,
+      "exerciseIds": [
+        "worlds_greatest_stretch",
+        "cat_cow",
+        "kneeling_hip_flexor_stretch",
+        "hamstring_stretch",
+        "arm_circles",
+        "hip_circles"
+      ]
+    },
+    "sourceIds": [
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar. K20c: label, place, equipment and duration are structured fields now; duration is a convention."
+    }
+  },
+  {
+    "id": "sug-start-warmup",
+    "scope": {
+      "sessionType": "warmup"
+    },
+    "weight": 0.4,
+    "reason": "A quick warm-up to get the hips, shoulders and glutes ready before a strength session.",
+    "rule": {
+      "kind": "starter",
+      "label": "Warm-up",
+      "place": "anywhere",
+      "equipment": [
+        "band"
+      ],
+      "durationMinutes": 10,
+      "exerciseIds": [
+        "leg_swing",
+        "inchworm",
+        "arm_circles",
+        "hip_circles",
+        "glute_activation_walk"
+      ]
+    },
+    "sourceIds": [
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar. K20c: label, place, equipment and duration are structured fields now; duration is a convention."
+    }
+  },
+  {
+    "id": "sug-start-desk-break",
+    "scope": {
+      "modality": "mobility"
+    },
+    "weight": 0.3,
+    "reason": "A desk-break routine to undo sitting: open the hips and chest, wake up the upper back.",
+    "rule": {
+      "kind": "starter",
+      "label": "Desk break",
+      "place": "anywhere",
+      "equipment": [
+        "band"
+      ],
+      "durationMinutes": 5,
+      "exerciseIds": [
+        "cat_cow",
+        "arm_circles",
+        "hip_circles",
+        "kneeling_hip_flexor_stretch",
+        "band_pull_apart"
+      ]
+    },
+    "sourceIds": [
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K28: convention content, grade C; not yet source-checked by Azhar. K20c: label, place, equipment and duration are structured fields now; duration is a convention."
+    }
+  },
+  {
+    "id": "sug-limit-shown",
+    "scope": {},
+    "weight": 0,
+    "reason": "Shows only the few most useful suggestions at a time, highest weight first, so the list stays easy to act on.",
+    "rule": {
+      "kind": "limit",
+      "maxShown": 3
+    },
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-nsca-essentials-4e"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K20c: P14 cap (at most three shown). Weight is not used. The sources are the same as the balance rules; the cap is a product decision, not a health claim."
+    }
+  }
+]

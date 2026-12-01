@@ -1,12 +1,23 @@
 import { name as coreName } from "@openphysio/core";
 import * as SecureStore from "expo-secure-store";
-import { Link } from "expo-router";
 import { useEffect, useState } from "react";
+import { ScrollView, View } from "react-native";
+import { Choice } from "@/components/Choice";
+import { TextLink } from "@/components/TextLink";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Text } from "@/components/ui/text";
 import { db } from "../db";
+import { chooseTheme, loadTheme, type ThemeChoice } from "../lib/theme";
 import { lastResult, SERVER_KEYS, syncNow, type SyncResult } from "../sync";
-import { Button, Text, TextInput, View } from "react-native";
 
-const input = { borderWidth: 1, padding: 8, marginBottom: 12 };
+const THEME_OPTIONS = [
+  { id: "light", label: "Light" },
+  { id: "dark", label: "Dark" },
+  { id: "system", label: "System" },
+] as const;
+
+const Label = ({ children }: { children: string }) => <Text className="font-body-medium">{children}</Text>;
 
 export default function Settings() {
   const [url, setUrl] = useState("");
@@ -14,12 +25,14 @@ export default function Settings() {
   const [saved, setSaved] = useState(false);
   const [last, setLast] = useState<SyncResult>();
   const [busy, setBusy] = useState(false);
+  const [theme, setTheme] = useState<ThemeChoice>("system");
 
   useEffect(() => {
     void (async () => {
       setUrl((await SecureStore.getItemAsync(SERVER_KEYS.url)) ?? "");
       setToken((await SecureStore.getItemAsync(SERVER_KEYS.token)) ?? "");
       setLast(await lastResult(db));
+      setTheme(await loadTheme());
     })();
   }, []);
 
@@ -37,28 +50,45 @@ export default function Settings() {
   }
 
   return (
-    <View style={{ padding: 16 }}>
-      <Link href="/profile" style={{ marginBottom: 16, color: "#2563eb" }}>Edit profile</Link>
-      <Link href="/health" style={{ marginBottom: 16, color: "#2563eb" }}>Import band data</Link>
-      <Link href="/scan" style={{ marginBottom: 16, color: "#2563eb" }}>Import scan</Link>
-      {__DEV__ && <Link href="/gallery" style={{ marginBottom: 16, color: "#2563eb" }}>Component gallery (dev)</Link>}
-      <Text>Server URL</Text>
-      <TextInput style={input} value={url} onChangeText={setUrl} autoCapitalize="none" keyboardType="url" />
-      <Text>Token</Text>
-      <TextInput style={input} value={token} onChangeText={setToken} autoCapitalize="none" secureTextEntry />
-      <Button title="Save" onPress={save} />
-      {saved && <Text>Saved</Text>}
-      <View style={{ marginTop: 24 }}>
-        <Button title={busy ? "Syncing..." : "Sync now"} onPress={sync} disabled={busy || !url || !token} />
-        {!last ? (
-          <Text>Not synced yet.</Text>
-        ) : last.ok ? (
-          <Text>Last sync {new Date(last.at).toLocaleString()}: sent {last.sent}, received {last.received} rows.</Text>
-        ) : (
-          <Text style={{ color: "#b91c1c" }}>Sync failed ({new Date(last.at).toLocaleString()}): {last.error}</Text>
-        )}
+    <ScrollView className="bg-background" contentContainerClassName="gap-3 px-5 pb-8 pt-4">
+      <Text variant="title">Appearance</Text>
+      <Choice
+        options={[...THEME_OPTIONS]}
+        value={theme}
+        label="Theme"
+        onChange={(t) => {
+          setTheme(t);
+          void chooseTheme(t);
+        }}
+      />
+
+      <View className="mt-4">
+        <TextLink href="/profile">Edit profile</TextLink>
+        <TextLink href="/health">Import band data</TextLink>
+        <TextLink href="/scan">Import scan</TextLink>
+        {__DEV__ && <TextLink href="/gallery">Component gallery (dev)</TextLink>}
       </View>
-      <Text style={{ marginTop: 24 }}>core: {coreName}</Text>
-    </View>
+
+      <Text variant="title" className="mt-4">Server</Text>
+      <Label>Server URL</Label>
+      <Input value={url} onChangeText={setUrl} autoCapitalize="none" keyboardType="url" />
+      <Label>Token</Label>
+      <Input value={token} onChangeText={setToken} autoCapitalize="none" secureTextEntry />
+      <Button variant="quiet" size="lg" onPress={save}>
+        <Text>Save</Text>
+      </Button>
+      {saved && <Text variant="muted">Saved</Text>}
+      <Button size="lg" onPress={sync} disabled={busy || !url || !token}>
+        <Text>{busy ? "Syncing..." : "Sync now"}</Text>
+      </Button>
+      {!last ? (
+        <Text variant="muted">Not synced yet.</Text>
+      ) : last.ok ? (
+        <Text variant="muted">Last sync {new Date(last.at).toLocaleString()}: sent {last.sent}, received {last.received} rows.</Text>
+      ) : (
+        <Text className="text-stop">Sync failed ({new Date(last.at).toLocaleString()}): {last.error}</Text>
+      )}
+      <Text variant="caption" className="mt-4 text-muted-foreground">core: {coreName}</Text>
+    </ScrollView>
   );
 }

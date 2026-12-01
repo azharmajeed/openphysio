@@ -1,4 +1,4 @@
-import { loadNotes, searchNotes } from "@openphysio/catalog/knowledge";
+import { loadNotes, searchNotes } from "@openphysio/knowledge";
 import { Hono } from "hono";
 
 export function knowledgeRoutes(notes = loadNotes()) {

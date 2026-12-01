@@ -1,0 +1,274 @@
+[
+  {
+    "id": "ankle-sprain-return",
+    "topic": "Returning after an ankle sprain",
+    "sourceIds": [
+      "src-jospt-ankle-2021"
+    ],
+    "grade": "A",
+    "body": "Guidelines favour early, guided movement over long rest after a sprain. Once walking is tolerable, work on range of motion, calf and foot strength and single-leg balance. Progress from standing balance to uneven surfaces, then hopping and cutting only when pain and swelling are settled. Return to running and sport stepwise. A bad sprain, inability to bear weight or a feeling of instability warrants assessment.",
+    "review": {
+      "state": "draft",
+      "notes": "Moved from packages/catalog/knowledge (K20); not yet source-checked."
+    }
+  },
+  {
+    "id": "back-care-sitting",
+    "topic": "Back care for long sitting",
+    "sourceIds": [],
+    "grade": "C",
+    "body": "Staying in one position for long stretches tends to stiffen the back and hips, and the best posture is the next one. Stand, walk or change position every 30 to 45 minutes. Short mobility breaks such as hip flexor stretches, gentle back extensions and glute bridges help many people. Build back and core endurance with simple moves like bird dogs and side planks. Back pain with leg numbness, weakness or loss of bladder control needs urgent medical review.",
+    "review": {
+      "state": "draft",
+      "notes": "Moved from packages/catalog/knowledge (K20); not yet source-checked."
+    }
+  },
+  {
+    "id": "calorie-estimate",
+    "topic": "Estimating daily calories",
+    "sourceIds": [
+      "src-mifflin-1990"
+    ],
+    "grade": "A",
+    "body": "A resting energy equation from weight, height, age and sex gives a starting estimate of what the body burns at rest. Multiply by an activity factor to get a maintenance guess. It is an estimate and can be off by a few hundred calories either way. Track your weight trend for two to three weeks and adjust from real results, not from the formula.",
+    "review": {
+      "state": "draft",
+      "notes": "Moved from packages/catalog/knowledge (K20); not yet source-checked."
+    }
+  },
+  {
+    "id": "energy-surplus",
+    "topic": "Eating for muscle gain",
+    "sourceIds": [
+      "src-energy-surplus"
+    ],
+    "grade": "C",
+    "body": "Gaining muscle needs energy to spare, but a big surplus mostly adds fat. A modest surplus of roughly 10 to 20 percent above maintenance, aiming for about a quarter to half a percent of bodyweight gained per week, is a sensible start. Weigh weekly averages, not single days. If weight is not moving after two to three weeks, nudge intake up a little. If it climbs faster than the range, trim it. Beginners can usually gain faster than experienced lifters.",
+    "review": {
+      "state": "draft",
+      "notes": "Moved from packages/catalog/knowledge (K20); not yet source-checked."
+    }
+  },
+  {
+    "id": "evidence-grades",
+    "topic": "How we grade evidence",
+    "sourceIds": [
+      "src-pedro-2024"
+    ],
+    "grade": "B",
+    "body": "Grade A means a position stand, guideline or consensus from experts reviewing many studies. Grade B means a smaller body of research or a good summary of one. Grade C means a coaching convention or a practical rule with little direct trial evidence. Databases like PEDro rate physio trials so claims can be checked. When the app gives a rule, it tells you the grade and where it came from.",
+    "review": {
+      "state": "draft",
+      "notes": "Moved from packages/catalog/knowledge (K20); not yet source-checked."
+    }
+  },
+  {
+    "id": "knee-strengthening",
+    "topic": "Knee strengthening",
+    "sourceIds": [],
+    "grade": "C",
+    "body": "Strong quads, hips and calves share the work at the knee. Start with controlled squats to a comfortable depth, step-ups, glute bridges and calf raises. Keep the knee tracking in line with the toes and use a slow lowering phase. Mild discomfort that settles is usually fine, sharp pain, locking, giving way or swelling is not. Progress load slowly over weeks and choose an easier variant first if the knee is sore.",
+    "review": {
+      "state": "draft",
+      "notes": "Moved from packages/catalog/knowledge (K20); not yet source-checked."
+    }
+  },
+  {
+    "id": "load-management",
+    "topic": "Load management basics",
+    "sourceIds": [
+      "src-ioc-load-2016"
+    ],
+    "grade": "A",
+    "body": "Injuries often follow a mismatch between what the body has been doing and what it is asked to do now. Load means volume, intensity and frequency combined. Raise one thing at a time, keep most weeks similar, and slot an easier week in every third or fourth week. Tissue adapts slowly, so patience beats heroics. If a week felt too hard, repeat it rather than push on. This is general guidance, not a prescription for any one person, and any active injury changes it.",
+    "review": {
+      "state": "draft",
+      "notes": "Moved from packages/catalog/knowledge (K20); not yet source-checked."
+    }
+  },
+  {
+    "id": "pain-easier-variant",
+    "topic": "Swap to an easier variant",
+    "sourceIds": [],
+    "grade": "C",
+    "body": "If pain rises above a mild ache or hangs around into the next day, drop to an easier version of the movement rather than stopping everything. That can mean a smaller range, lighter load, fewer reps, slower tempo or more support. Keep the pattern going so the area stays moving. Retry the harder version only after a few pain-free sessions. If the easier version also hurts, stop that movement and speak to a professional.",
+    "review": {
+      "state": "draft",
+      "notes": "Moved from packages/catalog/knowledge (K20); not yet source-checked."
+    }
+  },
+  {
+    "id": "pain-monitoring",
+    "topic": "Pain monitoring during sessions",
+    "sourceIds": [
+      "src-ioc-load-2016"
+    ],
+    "grade": "C",
+    "body": "A mild ache that stays low while you train and settles by the next morning is usually acceptable. Pain that climbs during a set, changes how you move, or is still worse the next day is a signal to back off. Rate pain from zero to ten before and after. Sharp, stabbing, catching or giving-way pain is different from an ache and means stop. This is a coaching convention, not a validated clinical threshold, so when unsure choose the cautious option.",
+    "review": {
+      "state": "draft",
+      "notes": "Moved from packages/catalog/knowledge (K20); not yet source-checked."
+    }
+  },
+  {
+    "id": "plyometric-dosing",
+    "topic": "Plyometric dosing",
+    "sourceIds": [
+      "src-ioc-load-2016"
+    ],
+    "grade": "C",
+    "body": "Jumps load tendons and joints hard, so dose them in ground contacts, not just sets. A beginner block might be 30 to 60 contacts per session, two sessions a week, with a day or more between. Land softly on a stable surface, stop when landings get loud or sloppy, and do them early in a session while fresh. Build contacts over weeks. Skip plyometrics with an active knee, ankle or shin problem until a professional clears it. Contact counts here are a coaching convention.",
+    "review": {
+      "state": "draft",
+      "notes": "Moved from packages/catalog/knowledge (K20); not yet source-checked."
+    }
+  },
+  {
+    "id": "progression-rule",
+    "topic": "How to progress exercises",
+    "sourceIds": [
+      "src-ioc-load-2016"
+    ],
+    "grade": "C",
+    "body": "Progress one thing at a time: add a rep, add a set, slow the tempo, or add a small amount of weight. Move up when you can finish all sets with good form and the day after feels normal. Keep increases small, around five percent or one to two reps. If pain or form slips, step back to the previous level and build again. Progress is not a straight line.",
+    "review": {
+      "state": "draft",
+      "notes": "Moved from packages/catalog/knowledge (K20); not yet source-checked."
+    }
+  },
+  {
+    "id": "protein-intake",
+    "topic": "Protein intake for training",
+    "sourceIds": [
+      "src-issn-protein-2017"
+    ],
+    "grade": "A",
+    "body": "People who train regularly generally do well on about 1.4 to 2.0 grams of protein per kilogram of bodyweight each day. Spreading it over three to five meals is practical and works fine. Going above that range rarely adds much. Food sources like eggs, dairy, fish, meat, pulses and tofu all count. Anyone with kidney disease or a medical diet should check with a clinician first. This is general nutrition information, not personal advice.",
+    "review": {
+      "state": "draft",
+      "notes": "Moved from packages/catalog/knowledge (K20); not yet source-checked."
+    }
+  },
+  {
+    "id": "red-flags",
+    "topic": "Red flags: stop and see a professional",
+    "sourceIds": [],
+    "grade": "C",
+    "body": "General guidance, not a diagnosis. Stop training and seek medical help promptly for chest pain, fainting, severe shortness of breath, sudden severe headache, or new numbness or weakness in a limb. See a professional soon for a joint that locks, gives way or swells quickly, pain at night or at rest that does not ease, sharp pain on a specific bone point, loss of bladder or bowel control, unexplained weight loss with pain, fever with pain, or pain that keeps worsening over several days. If unsure, check it out.",
+    "review": {
+      "state": "draft",
+      "notes": "Moved from packages/catalog/knowledge (K20); not yet source-checked."
+    }
+  },
+  {
+    "id": "resistance-training",
+    "topic": "Resistance training basics",
+    "sourceIds": [
+      "src-acsm-2026"
+    ],
+    "grade": "B",
+    "body": "Strength and muscle grow across a wide range of loads, from fairly heavy to light, as long as sets finish close to hard effort. Two or three sessions a week covering the main movement patterns is enough for most people. Train each muscle group about twice weekly, use two to four sets per exercise, and add reps or weight slowly. Choose movements you can do without pain and with control.",
+    "review": {
+      "state": "draft",
+      "notes": "Moved from packages/catalog/knowledge (K20); not yet source-checked."
+    }
+  },
+  {
+    "id": "rest-days",
+    "topic": "Rest days and spacing hard sessions",
+    "sourceIds": [
+      "src-ioc-load-2016"
+    ],
+    "grade": "C",
+    "body": "Keep hard sessions apart so the same tissue is not stressed on consecutive days. Alternate lower body, upper body and running days, with easy days in between. A rest day can include a gentle walk or mobility. Do not stack plyometrics, long runs and heavy legs on adjacent days. If soreness is still high at the next planned session, shift it by a day.",
+    "review": {
+      "state": "draft",
+      "notes": "Moved from packages/catalog/knowledge (K20); not yet source-checked."
+    }
+  },
+  {
+    "id": "running-load-spikes",
+    "topic": "Running load spikes",
+    "sourceIds": [
+      "src-frandsen-2025-bjsm",
+      "src-ioc-load-2016"
+    ],
+    "grade": "B",
+    "body": "A sudden jump in running, such as a much longer single run or a big weekly total after a quiet spell, is linked to more injuries than gradual build-up. Keep your longest run within a modest step above recent runs and avoid piling a hard week on a gap. After illness or a break, restart lower than you left off. The app flags sessions that jump above your recent pattern. Treat the flag as a prompt to shorten or slow down, not as a diagnosis.",
+    "review": {
+      "state": "draft",
+      "notes": "Moved from packages/catalog/knowledge (K20); not yet source-checked."
+    }
+  },
+  {
+    "id": "running-progression",
+    "topic": "Running progression",
+    "sourceIds": [
+      "src-frandsen-2025-bjsm",
+      "src-ioc-load-2016"
+    ],
+    "grade": "B",
+    "body": "New or returning runners do best mixing short run and walk intervals, then lengthening the run portions over several weeks. Run two to three days a week at an easy pace where you could hold a conversation. Add only one variable at a time: time, or frequency, or pace. Every fourth week, ease off. If a niggle appears, shorten the next run and watch how it settles before going on.",
+    "review": {
+      "state": "draft",
+      "notes": "Moved from packages/catalog/knowledge (K20); not yet source-checked."
+    }
+  },
+  {
+    "id": "sleep-recovery",
+    "topic": "Sleep and recovery",
+    "sourceIds": [],
+    "grade": "C",
+    "body": "Adaptation happens between sessions, so rest counts as training. Aim for about seven to nine hours of sleep and a regular schedule. Poor sleep, high stress or lingering soreness are good reasons to cut a session short or swap hard work for a walk. Plan at least one fully easy day each week. Persistent fatigue, low mood or falling performance over weeks deserves a conversation with a professional.",
+    "review": {
+      "state": "draft",
+      "notes": "Moved from packages/catalog/knowledge (K20); not yet source-checked."
+    }
+  },
+  {
+    "id": "swim-technique",
+    "topic": "Swim technique basics",
+    "sourceIds": [],
+    "grade": "C",
+    "body": "Most gain in swimming comes from position and rhythm, not power. Keep your head neutral, hips near the surface and body long. Reach forward, catch water with a high elbow and push it back past the hip. Breathe out steadily underwater and turn your head to breathe rather than lifting it. Kick from the hips with loose ankles. Use short repeats with rests and focus on one cue per length. Stop if you feel shoulder pinching.",
+    "review": {
+      "state": "draft",
+      "notes": "Moved from packages/catalog/knowledge (K20); not yet source-checked."
+    }
+  },
+  {
+    "id": "tibialis-shin",
+    "topic": "Tibialis and shin work",
+    "sourceIds": [],
+    "grade": "C",
+    "body": "The muscle at the front of the shin helps control the foot as it lands and is often neglected in runners. Simple work includes heel walks, toe raises against a wall and slow band dorsiflexion. Do two or three sets of 15 to 25 slow reps on non-running days. Shin soreness that follows a rise in running is usually a load issue, so reduce running first. Pain at one spot on the bone that hurts when pressed or at rest needs a professional look.",
+    "review": {
+      "state": "draft",
+      "notes": "Moved from packages/catalog/knowledge (K20); not yet source-checked."
+    }
+  },
+  {
+    "id": "warm-up",
+    "topic": "Warming up",
+    "sourceIds": [],
+    "grade": "C",
+    "body": "A warm-up of five to ten minutes raises temperature and rehearses the movements to come. Start with easy cardio, then mobility for the joints you will use, then a couple of light practice sets of the first exercise. Keep it short and specific. Skip long static stretches before heavy work and save them for after. If a joint feels stiff or sore as you warm up and does not ease, go easier.",
+    "review": {
+      "state": "draft",
+      "notes": "Moved from packages/catalog/knowledge (K20); not yet source-checked."
+    }
+  },
+  {
+    "id": "weekly-activity",
+    "topic": "Weekly activity targets",
+    "sourceIds": [
+      "src-who-2020"
+    ],
+    "grade": "A",
+    "body": "For most adults the guidance is 150 to 300 minutes of moderate activity each week, or half that of vigorous activity, plus muscle-strengthening on two or more days. Any movement counts and more is better, with benefits even from small amounts. Break it up however suits your week. People with health conditions or an injury should adapt the targets and check with a clinician.",
+    "review": {
+      "state": "draft",
+      "notes": "Moved from packages/catalog/knowledge (K20); not yet source-checked."
+    }
+  }
+]

@@ -1,15 +1,20 @@
 import { exercises, historyLookup, playRules } from "@openphysio/catalog";
-import { adaptNextWeek, buildHistory, healthDaily, painEntry, plannedSession, setLog, workout, type AdaptResult, type PlannedSessionRow } from "@openphysio/core";
+import { adaptNextWeek, daysLeftInWeek, hardSetMinRpeOf, buildHistory, healthDaily, painEntry, plannedSession, setLog, workout, type AdaptResult, type PlannedSessionRow } from "@openphysio/core";
 import { and, eq, gte, inArray, isNull } from "drizzle-orm";
 import Storage from "expo-sqlite/kv-store";
 import { db } from "../db";
 import { addCheckIn } from "../play/checkins";
+import { loadLimits, painModel, progression } from "./adaptrecords";
 import { allPlanned } from "./plandb";
 
 const REVIEWED_KEY = "adapt.reviewed";
 const CHECKINS_KEY = "play.checkins";
 const HISTORY_DAYS = 60;
 const DAY_MS = 86_400_000;
+
+/** Whether Today should offer the weekly check-in: few days left in the plan week and something to review. */
+export const reviewDue = (r: AdaptResult, today: string): boolean =>
+  !!r.week && daysLeftInWeek(r.week, today) <= progression.weeklyReview.offerDaysLeft && r.changes.length > 0 && reviewedWeek() !== r.week.next.start;
 
 /** What next week should change, from this week's logs, pain and recovery. */
 export async function proposeNextWeek(now = Date.now()): Promise<AdaptResult> {
@@ -27,8 +32,9 @@ export async function proposeNextWeek(now = Date.now()): Promise<AdaptResult> {
     pain,
     recovery,
     exercises,
-    history: buildHistory(ws, sets, historyLookup),
+    history: buildHistory(ws, sets, historyLookup, hardSetMinRpeOf(loadLimits)),
     now,
+    rules: { progression, painModel, loadLimits },
   });
 }
 

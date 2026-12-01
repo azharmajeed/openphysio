@@ -17,32 +17,35 @@ export const colourSelectors = [
 export const screenFiles = ["apps/mobile/src/**/*.tsx"];
 export const screenIgnores = ["apps/mobile/src/components/ui/**", "**/*.test.tsx"];
 
-// Legacy files that still break the rule; shrinks to empty in UI2a-UI2d.
-// scripts/colour-allowlist.test.mjs fails if a listed file has no violations left.
+// Legacy files that still break the rule. UI2d emptied the list except the screens v0.3 replaces (M30 intake and onboarding,
+// M31 profile, A13). ui.tsx is only used by ProfileForm. scripts/colour-lint.test.mjs fails if a listed file has no violations left.
 export const legacyColourAllowlist = [
-  "apps/mobile/src/ProfileForm.tsx",
-  "apps/mobile/src/app/(tabs)/log.tsx",
-  "apps/mobile/src/app/checkin.tsx",
-  "apps/mobile/src/app/health.tsx",
-  "apps/mobile/src/app/progress.tsx",
-  "apps/mobile/src/app/scan/[id].tsx",
-  "apps/mobile/src/app/scan/index.tsx",
-  "apps/mobile/src/app/session/[id].tsx",
-  "apps/mobile/src/app/settings.tsx",
-  "apps/mobile/src/coach/CoachScreen.tsx",
-  "apps/mobile/src/export/ExportActions.tsx",
-  "apps/mobile/src/learn/ChannelsScreen.tsx",
-  "apps/mobile/src/learn/LearnScreen.tsx",
-  "apps/mobile/src/log/Pain.tsx",
-  "apps/mobile/src/log/Picker.tsx",
-  "apps/mobile/src/log/Rest.tsx",
-  "apps/mobile/src/log/Session.tsx",
-  "apps/mobile/src/progress/Charts.tsx",
-  "apps/mobile/src/progress/NutritionCard.tsx",
-  "apps/mobile/src/run/RunDetail.tsx",
-  "apps/mobile/src/run/Tracker.tsx",
-  "apps/mobile/src/ui.tsx",
+  "apps/mobile/src/ProfileForm.tsx", // replaced by M30/M31/A13
+  "apps/mobile/src/ui.tsx", // helpers of ProfileForm, goes with it
 ];
+
+// D-23 guard (TP-005 1.4): limits live in knowledge records or settings, not in these folders. Plain numbers other than
+// 0, 1 and -1 fail, and so do named numeric constants (no-magic-numbers allows `const X = 5`, so a selector adds that).
+// Calendar and unit facts live in packages/core/src/units.ts, which is outside these folders.
+export const magicNumberFolders = [
+  "packages/core/src/validate/**/*.ts",
+  "packages/core/src/compose/**/*.ts",
+  "packages/core/src/plan/**/*.ts",
+  "packages/core/src/safety/**/*.ts",
+  "packages/core/src/pose/**/*.ts",
+];
+export const magicNumberIgnores = ["**/*.test.ts", "**/fixtures.ts"];
+const NAMED_NUMBER = "VariableDeclarator > Literal[raw=/^(?![01]$)[0-9]/]";
+export const magicNumberRules = {
+  "no-magic-numbers": ["error", { ignore: [0, 1, -1], detectObjects: true, ignoreDefaultValues: false }],
+  "no-restricted-syntax": [
+    "error",
+    { selector: NAMED_NUMBER, message: "No named numeric constants here: read the limit from a knowledge record or a setting (D-23), or use units.ts." },
+  ],
+};
+
+// Legacy files that still hold plan numbers. Empty since C23; do not add to this list.
+export const legacyMagicNumberFiles = [];
 
 export default tseslint.config(
   { ignores: ["**/node_modules/**", "**/dist/**", ".expo/**", "workers/**", ".claude/**"] },
@@ -52,6 +55,11 @@ export default tseslint.config(
     files: screenFiles,
     ignores: screenIgnores,
     rules: { "no-restricted-syntax": ["error", ...colourSelectors] },
+  },
+  {
+    files: magicNumberFolders,
+    ignores: [...magicNumberIgnores, ...legacyMagicNumberFiles],
+    rules: magicNumberRules,
   },
   {
     // escape glob characters in route paths like (tabs) and [id]

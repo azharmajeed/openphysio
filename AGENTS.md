@@ -15,7 +15,7 @@ OpenPhysio is an open-source, self-hostable AI physio and training coach. v0.1 i
 
 - Product scope (PRD) and technical plan (TP) each need Azhar's explicit, versioned approval, recorded in `docs/decisions/`. A missing answer is not approval.
 - Tasks stay **Draft** until both approvals exist. Then a task contract (`docs/tasks/<ID>.md`, template in `docs/templates/WORK-TEMPLATES.md` section 4) moves it to **Ready**.
-- Task states: Draft, Ready, Running, Blocked, In review, Done, Cancelled. An open PR is **In review**, never Done. Only Azhar merges.
+- Task states: Draft, Ready, Running, Blocked, In review, Done, Cancelled. An open PR is **In review**, never Done. Only Azhar merges `v0.1` → `main`. During v0.3 the orchestrator merges reviewed task PRs into `v0.1` after green CI (D-26).
 - One task = one branch = one git worktree. One active claim per task.
 - Save a checkpoint (template section 6) in the task file at handoff, blocking or completion.
 - Use the review packet (template section 7) as the PR description.

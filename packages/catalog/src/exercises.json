@@ -5,19 +5,19 @@
     "sessionTypes": ["lower_strength", "warmup"],
     "equipment": ["bodyweight"],
     "loads": ["knee", "hip"],
+    "pattern": "squat",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["knee"],
     "primaryMuscles": ["quads"],
     "cues": ["Feet shoulder width", "Knees track over toes", "Chest up, sit between the hips"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [10, 20]
-    },
     "progressionId": "goblet_squat",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "goblet_squat",
@@ -25,6 +25,9 @@
     "sessionTypes": ["lower_strength"],
     "equipment": ["dumbbell", "gym"],
     "loads": ["knee", "hip"],
+    "pattern": "squat",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["knee"],
     "primaryMuscles": ["quads"],
     "cues": [
@@ -34,15 +37,12 @@
     ],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 4],
-      "amount": [8, 12]
-    },
     "regressionId": "bodyweight_squat",
     "progressionId": "back_squat",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "back_squat",
@@ -50,19 +50,19 @@
     "sessionTypes": ["lower_strength"],
     "equipment": ["gym"],
     "loads": ["knee", "hip", "lower_back"],
+    "pattern": "squat",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["knee", "lower_back"],
     "primaryMuscles": ["quads"],
     "cues": ["Brace before each rep", "Bar sits on upper back", "Stand tall at the top"],
     "level": 2,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 5],
-      "amount": [4, 8]
-    },
     "regressionId": "goblet_squat",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "leg_press",
@@ -70,19 +70,19 @@
     "sessionTypes": ["lower_strength"],
     "equipment": ["gym"],
     "loads": ["knee", "hip"],
+    "pattern": "squat",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["knee"],
     "primaryMuscles": ["quads"],
     "cues": ["Feet flat on the platform", "Lower under control", "Do not lock the knees out"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 4],
-      "amount": [8, 12]
-    },
     "regressionId": "goblet_squat",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "dumbbell_lunge",
@@ -90,6 +90,9 @@
     "sessionTypes": ["lower_strength"],
     "equipment": ["dumbbell", "gym"],
     "loads": ["knee", "hip"],
+    "pattern": "lunge",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["knee"],
     "primaryMuscles": ["quads"],
     "cues": [
@@ -99,14 +102,11 @@
     ],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [8, 12]
-    },
     "regressionId": "split_squat",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "reverse_lunge",
@@ -114,19 +114,19 @@
     "sessionTypes": ["lower_strength"],
     "equipment": ["dumbbell", "gym"],
     "loads": ["knee", "hip"],
+    "pattern": "lunge",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["knee"],
     "primaryMuscles": ["quads"],
     "cues": ["Step back, not down", "Weight stays on the front foot", "Keep hips square"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [8, 12]
-    },
     "regressionId": "split_squat",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "walking_lunge",
@@ -134,19 +134,19 @@
     "sessionTypes": ["lower_strength", "warmup"],
     "equipment": ["bodyweight"],
     "loads": ["knee", "hip"],
+    "pattern": "lunge",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["knee"],
     "primaryMuscles": ["quads"],
     "cues": ["Smooth steps, no rushing", "Back knee hovers over the floor", "Stay tall"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [10, 16]
-    },
     "regressionId": "split_squat",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "split_squat",
@@ -154,6 +154,9 @@
     "sessionTypes": ["lower_strength"],
     "equipment": ["bodyweight"],
     "loads": ["knee", "hip"],
+    "pattern": "lunge",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["knee"],
     "primaryMuscles": ["quads"],
     "cues": [
@@ -163,14 +166,11 @@
     ],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [8, 12]
-    },
     "progressionId": "dumbbell_split_squat",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "dumbbell_split_squat",
@@ -178,19 +178,19 @@
     "sessionTypes": ["lower_strength"],
     "equipment": ["dumbbell", "gym"],
     "loads": ["knee", "hip"],
+    "pattern": "lunge",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["knee"],
     "primaryMuscles": ["quads"],
     "cues": ["Dumbbells at your sides", "Lower straight down", "Drive through the front heel"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 4],
-      "amount": [8, 12]
-    },
     "regressionId": "split_squat",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "step_up",
@@ -198,6 +198,9 @@
     "sessionTypes": ["lower_strength"],
     "equipment": ["bodyweight"],
     "loads": ["knee", "hip"],
+    "pattern": "lunge",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["knee"],
     "primaryMuscles": ["glutes"],
     "cues": [
@@ -207,14 +210,11 @@
     ],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [8, 12]
-    },
     "regressionId": "glute_bridge",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "romanian_deadlift",
@@ -222,19 +222,19 @@
     "sessionTypes": ["lower_strength"],
     "equipment": ["gym"],
     "loads": ["hip", "hamstring", "lower_back"],
+    "pattern": "hinge",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["lower_back", "hamstring"],
     "primaryMuscles": ["hamstrings"],
     "cues": ["Hips back, soft knees", "Bar slides down the thighs", "Flat back throughout"],
     "level": 2,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 4],
-      "amount": [6, 10]
-    },
     "regressionId": "dumbbell_rdl",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "dumbbell_rdl",
@@ -242,6 +242,9 @@
     "sessionTypes": ["lower_strength"],
     "equipment": ["dumbbell", "gym"],
     "loads": ["hip", "hamstring", "lower_back"],
+    "pattern": "hinge",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["lower_back", "hamstring"],
     "primaryMuscles": ["hamstrings"],
     "cues": [
@@ -251,15 +254,12 @@
     ],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [8, 12]
-    },
     "regressionId": "glute_bridge",
     "progressionId": "romanian_deadlift",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "deadlift",
@@ -267,19 +267,19 @@
     "sessionTypes": ["lower_strength"],
     "equipment": ["gym"],
     "loads": ["hip", "hamstring", "lower_back", "knee"],
+    "pattern": "hinge",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["knee", "lower_back", "hamstring"],
     "primaryMuscles": ["lower_back"],
     "cues": ["Brace before pulling", "Push the floor away", "Lock out with the glutes"],
     "level": 2,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 5],
-      "amount": [3, 6]
-    },
     "regressionId": "romanian_deadlift",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "glute_bridge",
@@ -287,19 +287,19 @@
     "sessionTypes": ["lower_strength", "back_core", "warmup"],
     "equipment": ["bodyweight"],
     "loads": ["hip", "lower_back"],
+    "pattern": "hinge",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["glutes"],
     "cues": ["Feet close to the hips", "Squeeze glutes at the top", "Ribs down, no arching"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [10, 15]
-    },
     "progressionId": "single_leg_glute_bridge",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "single_leg_glute_bridge",
@@ -307,19 +307,19 @@
     "sessionTypes": ["lower_strength"],
     "equipment": ["bodyweight"],
     "loads": ["hip", "hamstring", "lower_back"],
+    "pattern": "hinge",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["hamstring"],
     "primaryMuscles": ["glutes"],
     "cues": ["Hips stay level", "Drive through the heel", "Other leg held in line"],
     "level": 2,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [8, 12]
-    },
     "regressionId": "glute_bridge",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "hip_thrust",
@@ -327,19 +327,19 @@
     "sessionTypes": ["lower_strength"],
     "equipment": ["gym"],
     "loads": ["hip", "lower_back"],
+    "pattern": "hinge",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["lower_back"],
     "primaryMuscles": ["glutes"],
     "cues": ["Upper back on the bench", "Chin tucked", "Pause at the top"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 4],
-      "amount": [6, 10]
-    },
     "regressionId": "glute_bridge",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "banded_hip_lift",
@@ -347,19 +347,19 @@
     "sessionTypes": ["lower_strength"],
     "equipment": ["band"],
     "loads": ["hip", "lower_back"],
+    "pattern": "hinge",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["glutes"],
     "cues": ["Band above the knees", "Push knees out against the band", "Squeeze at the top"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [12, 20]
-    },
     "regressionId": "glute_bridge",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "seated_leg_curl",
@@ -367,19 +367,19 @@
     "sessionTypes": ["lower_strength"],
     "equipment": ["gym"],
     "loads": ["hamstring", "knee"],
+    "pattern": "hinge",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["hamstring", "knee"],
     "primaryMuscles": ["hamstrings"],
     "cues": ["Pad snug above the heels", "Curl smoothly", "Return slowly"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [8, 12]
-    },
     "progressionId": "nordic_curl",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "lying_leg_curl",
@@ -387,18 +387,18 @@
     "sessionTypes": ["lower_strength"],
     "equipment": ["gym"],
     "loads": ["hamstring", "knee"],
+    "pattern": "hinge",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["hamstring", "knee"],
     "primaryMuscles": ["hamstrings"],
     "cues": ["Hips pressed into the pad", "Curl without bouncing", "Lower for three seconds"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [8, 12]
-    },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "nordic_curl",
@@ -406,19 +406,19 @@
     "sessionTypes": ["lower_strength"],
     "equipment": ["bodyweight"],
     "loads": ["hamstring", "knee"],
+    "pattern": "hinge",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["hamstring", "knee", "lower_back"],
     "primaryMuscles": ["hamstrings"],
     "cues": ["Anchor the heels", "Lower as slowly as you can", "Hips stay straight"],
     "level": 3,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [4, 8]
-    },
     "regressionId": "lying_leg_curl",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "leg_extension",
@@ -426,18 +426,18 @@
     "sessionTypes": ["lower_strength"],
     "equipment": ["gym"],
     "loads": ["knee"],
+    "pattern": "isolation",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["knee"],
     "primaryMuscles": ["quads"],
     "cues": ["Pad above the ankles", "Extend smoothly", "Lower slowly"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [10, 15]
-    },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "calf_raise",
@@ -445,19 +445,19 @@
     "sessionTypes": ["lower_strength", "mobility"],
     "equipment": ["bodyweight"],
     "loads": ["calf", "achilles", "ankle"],
+    "pattern": "isolation",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["achilles", "calf"],
     "primaryMuscles": ["calves"],
     "cues": ["Rise high onto the toes", "Pause at the top", "Lower for two seconds"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [10, 20]
-    },
     "progressionId": "dumbbell_calf_raise",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "dumbbell_calf_raise",
@@ -465,19 +465,19 @@
     "sessionTypes": ["lower_strength"],
     "equipment": ["dumbbell", "gym"],
     "loads": ["calf", "achilles", "ankle"],
+    "pattern": "isolation",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["achilles", "calf"],
     "primaryMuscles": ["calves"],
     "cues": ["Hold dumbbells at your sides", "Full range, slow lowering", "Do not bounce"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [10, 15]
-    },
     "regressionId": "calf_raise",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "banded_calf_raise",
@@ -485,19 +485,19 @@
     "sessionTypes": ["lower_strength"],
     "equipment": ["band"],
     "loads": ["calf", "achilles", "ankle"],
+    "pattern": "isolation",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["achilles", "calf"],
     "primaryMuscles": ["calves"],
     "cues": ["Band under the balls of the feet", "Rise high", "Lower under control"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [12, 20]
-    },
     "regressionId": "calf_raise",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "seated_calf_raise",
@@ -505,19 +505,19 @@
     "sessionTypes": ["lower_strength"],
     "equipment": ["gym"],
     "loads": ["calf", "ankle"],
+    "pattern": "isolation",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["calf"],
     "primaryMuscles": ["calves"],
     "cues": ["Pad on the lower thigh", "Full stretch at the bottom", "Pause at the top"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [10, 15]
-    },
     "regressionId": "calf_raise",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "clam",
@@ -525,19 +525,19 @@
     "sessionTypes": ["lower_strength", "mobility"],
     "equipment": ["bodyweight", "band"],
     "loads": ["hip"],
+    "pattern": "isolation",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["abductors"],
     "cues": ["Side-lying, knees bent", "Open the top knee, feet together", "Keep the pelvis still"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [12, 20]
-    },
     "progressionId": "lateral_band_walk",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "lateral_band_walk",
@@ -545,18 +545,18 @@
     "sessionTypes": ["lower_strength", "mobility", "warmup"],
     "equipment": ["band"],
     "loads": ["hip", "knee"],
+    "pattern": "isolation",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["abductors"],
     "cues": ["Band above the knees", "Small steps, stay low", "Toes forward"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [10, 15]
-    },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "wall_sit",
@@ -564,18 +564,18 @@
     "sessionTypes": ["lower_strength", "mobility"],
     "equipment": ["bodyweight"],
     "loads": ["knee", "hip"],
+    "pattern": "squat",
+    "loadType": "isometric",
+    "impact": "low",
     "avoidIf": ["knee"],
     "primaryMuscles": ["quads"],
     "cues": ["Back flat on the wall", "Thighs near parallel", "Breathe steadily"],
     "level": 1,
     "unit": "seconds",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [20, 45]
-    },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "tissue-capacity", "muscular-endurance"]
   },
   {
     "id": "pushup",
@@ -583,20 +583,20 @@
     "sessionTypes": ["upper_strength"],
     "equipment": ["bodyweight"],
     "loads": ["shoulder", "wrist", "elbow"],
+    "pattern": "push",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["wrist"],
     "primaryMuscles": ["chest"],
     "cues": ["Body in one line", "Elbows about 45 degrees", "Chest to just above the floor"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [8, 15]
-    },
     "regressionId": "incline_pushup",
     "progressionId": "feet_elevated_pushup",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "incline_pushup",
@@ -604,19 +604,19 @@
     "sessionTypes": ["upper_strength"],
     "equipment": ["bodyweight"],
     "loads": ["shoulder", "wrist", "elbow"],
+    "pattern": "push",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["wrist"],
     "primaryMuscles": ["chest"],
     "cues": ["Hands on a bench or counter", "Body in one line", "Lower the chest to the edge"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [8, 15]
-    },
     "progressionId": "pushup",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "feet_elevated_pushup",
@@ -624,19 +624,19 @@
     "sessionTypes": ["upper_strength"],
     "equipment": ["bodyweight"],
     "loads": ["shoulder", "wrist", "elbow"],
+    "pattern": "push",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["wrist", "shoulder"],
     "primaryMuscles": ["chest"],
     "cues": ["Feet on a step", "Brace the belly", "Press the floor away"],
     "level": 2,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [6, 12]
-    },
     "regressionId": "pushup",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "close_grip_pushup",
@@ -644,19 +644,19 @@
     "sessionTypes": ["upper_strength"],
     "equipment": ["bodyweight"],
     "loads": ["elbow", "wrist", "shoulder"],
+    "pattern": "push",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["wrist", "elbow"],
     "primaryMuscles": ["triceps"],
     "cues": ["Hands under the chest", "Elbows brush the ribs", "Full lockout"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [6, 12]
-    },
     "regressionId": "incline_pushup",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "dumbbell_bench_press",
@@ -664,19 +664,19 @@
     "sessionTypes": ["upper_strength"],
     "equipment": ["dumbbell", "gym"],
     "loads": ["shoulder", "elbow"],
+    "pattern": "push",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["shoulder"],
     "primaryMuscles": ["chest"],
     "cues": ["Shoulder blades pinched back", "Press up and slightly in", "Lower to chest level"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 4],
-      "amount": [6, 12]
-    },
     "regressionId": "pushup",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "dumbbell_fly",
@@ -684,19 +684,19 @@
     "sessionTypes": ["upper_strength"],
     "equipment": ["dumbbell", "gym"],
     "loads": ["shoulder", "elbow"],
+    "pattern": "isolation",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["shoulder"],
     "primaryMuscles": ["chest"],
     "cues": ["Slight bend in the elbows", "Open to chest height only", "Squeeze up in an arc"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [10, 15]
-    },
     "regressionId": "dumbbell_bench_press",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "dumbbell_shoulder_press",
@@ -704,19 +704,19 @@
     "sessionTypes": ["upper_strength"],
     "equipment": ["dumbbell", "gym"],
     "loads": ["shoulder", "elbow", "neck"],
+    "pattern": "push",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["shoulder"],
     "primaryMuscles": ["shoulders"],
     "cues": ["Ribs down, no leaning back", "Press straight overhead", "Lower to ear level"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [6, 12]
-    },
     "regressionId": "band_shoulder_press",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "band_shoulder_press",
@@ -724,19 +724,19 @@
     "sessionTypes": ["upper_strength"],
     "equipment": ["band"],
     "loads": ["shoulder", "elbow"],
+    "pattern": "push",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["shoulder"],
     "primaryMuscles": ["shoulders"],
     "cues": ["Stand on the band", "Press overhead without arching", "Control the return"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [10, 15]
-    },
     "progressionId": "dumbbell_shoulder_press",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "dumbbell_lateral_raise",
@@ -744,19 +744,19 @@
     "sessionTypes": ["upper_strength"],
     "equipment": ["dumbbell", "gym"],
     "loads": ["shoulder"],
+    "pattern": "isolation",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["shoulder"],
     "primaryMuscles": ["shoulders"],
     "cues": ["Lead with the elbows", "Raise to shoulder height", "Lower slowly"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [10, 15]
-    },
     "regressionId": "band_lateral_raise",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "band_lateral_raise",
@@ -764,19 +764,19 @@
     "sessionTypes": ["upper_strength"],
     "equipment": ["band"],
     "loads": ["shoulder"],
+    "pattern": "isolation",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["shoulder"],
     "primaryMuscles": ["shoulders"],
     "cues": ["Stand on the band", "Raise to shoulder height", "No shrugging"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [12, 20]
-    },
     "progressionId": "dumbbell_lateral_raise",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "dumbbell_reverse_fly",
@@ -784,19 +784,19 @@
     "sessionTypes": ["upper_strength"],
     "equipment": ["dumbbell", "gym"],
     "loads": ["shoulder", "upper_back", "lower_back"],
+    "pattern": "isolation",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["lower_back"],
     "primaryMuscles": ["shoulders"],
     "cues": ["Hinge with a flat back", "Open the arms wide", "Squeeze the shoulder blades"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [10, 15]
-    },
     "regressionId": "band_pull_apart",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "band_pull_apart",
@@ -804,6 +804,9 @@
     "sessionTypes": ["upper_strength", "warmup"],
     "equipment": ["band"],
     "loads": ["shoulder", "upper_back"],
+    "pattern": "pull",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["shoulders"],
     "cues": [
@@ -813,14 +816,11 @@
     ],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [12, 20]
-    },
     "progressionId": "dumbbell_reverse_fly",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "face_pull",
@@ -828,19 +828,19 @@
     "sessionTypes": ["upper_strength"],
     "equipment": ["gym"],
     "loads": ["shoulder", "upper_back"],
+    "pattern": "pull",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["shoulders"],
     "cues": ["Pull toward the face", "Elbows high and wide", "Pause with hands by the ears"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [12, 20]
-    },
     "regressionId": "band_pull_apart",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "pullup",
@@ -848,19 +848,19 @@
     "sessionTypes": ["upper_strength"],
     "equipment": ["gym"],
     "loads": ["shoulder", "elbow", "upper_back"],
+    "pattern": "pull",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["shoulder", "elbow"],
     "primaryMuscles": ["lats"],
     "cues": ["Start from a dead hang", "Pull the chest to the bar", "Lower fully under control"],
     "level": 2,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [4, 10]
-    },
     "regressionId": "lat_pulldown",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "lat_pulldown",
@@ -868,6 +868,9 @@
     "sessionTypes": ["upper_strength"],
     "equipment": ["gym"],
     "loads": ["shoulder", "elbow", "upper_back"],
+    "pattern": "pull",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["shoulder"],
     "primaryMuscles": ["lats"],
     "cues": [
@@ -877,14 +880,11 @@
     ],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [8, 12]
-    },
     "progressionId": "pullup",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "dumbbell_row",
@@ -892,18 +892,18 @@
     "sessionTypes": ["upper_strength", "back_core"],
     "equipment": ["dumbbell", "gym"],
     "loads": ["upper_back", "shoulder"],
+    "pattern": "pull",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["upper_back"],
     "cues": ["Hand and knee on a bench", "Pull the elbow to the hip", "Keep the back flat"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [8, 12]
-    },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "bent_over_dumbbell_row",
@@ -911,19 +911,19 @@
     "sessionTypes": ["upper_strength", "back_core"],
     "equipment": ["dumbbell", "gym"],
     "loads": ["upper_back", "lower_back", "shoulder"],
+    "pattern": "pull",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["lower_back"],
     "primaryMuscles": ["upper_back"],
     "cues": ["Hinge to a flat back", "Pull both elbows back", "Do not jerk the weight"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [8, 12]
-    },
     "regressionId": "dumbbell_row",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "barbell_row",
@@ -931,19 +931,19 @@
     "sessionTypes": ["upper_strength", "back_core"],
     "equipment": ["gym"],
     "loads": ["upper_back", "lower_back"],
+    "pattern": "pull",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["lower_back"],
     "primaryMuscles": ["upper_back"],
     "cues": ["Hinge and brace", "Pull the bar to the lower ribs", "Lower without losing posture"],
     "level": 2,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 4],
-      "amount": [6, 10]
-    },
     "regressionId": "bent_over_dumbbell_row",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "seated_cable_row",
@@ -951,6 +951,9 @@
     "sessionTypes": ["upper_strength", "back_core"],
     "equipment": ["gym"],
     "loads": ["upper_back"],
+    "pattern": "pull",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["upper_back"],
     "cues": [
@@ -960,14 +963,11 @@
     ],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [8, 12]
-    },
     "regressionId": "band_row",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "band_row",
@@ -975,6 +975,9 @@
     "sessionTypes": ["upper_strength", "back_core"],
     "equipment": ["band"],
     "loads": ["upper_back"],
+    "pattern": "pull",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["upper_back"],
     "cues": [
@@ -984,14 +987,11 @@
     ],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [10, 20]
-    },
     "progressionId": "seated_cable_row",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "inverted_row",
@@ -999,19 +999,19 @@
     "sessionTypes": ["upper_strength", "back_core"],
     "equipment": ["bodyweight"],
     "loads": ["upper_back", "shoulder", "elbow"],
+    "pattern": "pull",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["upper_back"],
     "cues": ["Body straight under a bar or table", "Pull the chest to the bar", "Lower fully"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [6, 12]
-    },
     "regressionId": "band_row",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "dumbbell_curl",
@@ -1019,18 +1019,18 @@
     "sessionTypes": ["upper_strength"],
     "equipment": ["dumbbell", "gym"],
     "loads": ["elbow"],
+    "pattern": "isolation",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["elbow"],
     "primaryMuscles": ["biceps"],
     "cues": ["Elbows pinned to the sides", "Curl without swinging", "Lower slowly"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [8, 15]
-    },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "hammer_curl",
@@ -1038,18 +1038,18 @@
     "sessionTypes": ["upper_strength"],
     "equipment": ["dumbbell", "gym"],
     "loads": ["elbow", "wrist"],
+    "pattern": "isolation",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["elbow"],
     "primaryMuscles": ["biceps"],
     "cues": ["Palms face each other", "Elbows still", "Control the lowering"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [8, 15]
-    },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "triceps_pushdown",
@@ -1057,19 +1057,19 @@
     "sessionTypes": ["upper_strength"],
     "equipment": ["gym"],
     "loads": ["elbow"],
+    "pattern": "isolation",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["elbow"],
     "primaryMuscles": ["triceps"],
     "cues": ["Elbows tight to the ribs", "Extend fully", "Return slowly"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [10, 15]
-    },
     "progressionId": "bench_dip",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "triceps_kickback",
@@ -1077,19 +1077,19 @@
     "sessionTypes": ["upper_strength"],
     "equipment": ["dumbbell", "gym"],
     "loads": ["elbow"],
+    "pattern": "isolation",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["elbow"],
     "primaryMuscles": ["triceps"],
     "cues": ["Upper arm parallel to the floor", "Straighten the elbow", "Do not swing"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [10, 15]
-    },
     "progressionId": "close_grip_pushup",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "bench_dip",
@@ -1097,6 +1097,9 @@
     "sessionTypes": ["upper_strength"],
     "equipment": ["bodyweight"],
     "loads": ["shoulder", "elbow", "wrist"],
+    "pattern": "push",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["shoulder", "elbow", "wrist"],
     "primaryMuscles": ["triceps"],
     "cues": [
@@ -1106,14 +1109,11 @@
     ],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [8, 12]
-    },
     "regressionId": "close_grip_pushup",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "dead_bug",
@@ -1121,18 +1121,18 @@
     "sessionTypes": ["back_core", "warmup"],
     "equipment": ["bodyweight"],
     "loads": ["lower_back"],
+    "pattern": "core",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["abdominals"],
     "cues": ["Low back stays on the floor", "Opposite arm and leg lower together", "Move slowly"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [8, 12]
-    },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "bird_dog",
@@ -1140,18 +1140,18 @@
     "sessionTypes": ["back_core", "warmup"],
     "equipment": ["bodyweight"],
     "loads": ["lower_back", "wrist"],
+    "pattern": "core",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["wrist"],
     "primaryMuscles": ["lower_back"],
     "cues": ["Hips and shoulders level", "Reach long, not high", "Pause for a second"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [8, 12]
-    },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "plank",
@@ -1159,19 +1159,19 @@
     "sessionTypes": ["back_core"],
     "equipment": ["bodyweight"],
     "loads": ["shoulder", "lower_back"],
+    "pattern": "core",
+    "loadType": "isometric",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["abdominals"],
     "cues": ["Elbows under the shoulders", "Body in one line", "Squeeze glutes and belly"],
     "level": 1,
     "unit": "seconds",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [20, 60]
-    },
     "progressionId": "side_plank",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "tissue-capacity", "muscular-endurance"]
   },
   {
     "id": "side_plank",
@@ -1179,19 +1179,19 @@
     "sessionTypes": ["back_core"],
     "equipment": ["bodyweight"],
     "loads": ["shoulder", "lower_back", "hip"],
+    "pattern": "core",
+    "loadType": "isometric",
+    "impact": "low",
     "avoidIf": ["shoulder"],
     "primaryMuscles": ["abdominals"],
     "cues": ["Elbow under the shoulder", "Hips lifted in line", "Breathe steadily"],
     "level": 2,
     "unit": "seconds",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [15, 45]
-    },
     "regressionId": "plank",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "tissue-capacity", "muscular-endurance"]
   },
   {
     "id": "hollow_hold",
@@ -1199,6 +1199,9 @@
     "sessionTypes": ["back_core"],
     "equipment": ["bodyweight"],
     "loads": ["lower_back"],
+    "pattern": "core",
+    "loadType": "isometric",
+    "impact": "low",
     "avoidIf": ["lower_back"],
     "primaryMuscles": ["abdominals"],
     "cues": [
@@ -1208,14 +1211,11 @@
     ],
     "level": 2,
     "unit": "seconds",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [15, 40]
-    },
     "regressionId": "dead_bug",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "tissue-capacity", "muscular-endurance"]
   },
   {
     "id": "superman",
@@ -1223,18 +1223,18 @@
     "sessionTypes": ["back_core"],
     "equipment": ["bodyweight"],
     "loads": ["lower_back"],
+    "pattern": "core",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["lower_back"],
     "primaryMuscles": ["lower_back"],
     "cues": ["Lie face down, reach long", "Lift arms and legs slightly", "Pause, then lower"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [8, 12]
-    },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "back_extension",
@@ -1242,19 +1242,19 @@
     "sessionTypes": ["back_core"],
     "equipment": ["bodyweight"],
     "loads": ["lower_back", "hip"],
+    "pattern": "hinge",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["lower_back"],
     "primaryMuscles": ["lower_back"],
     "cues": ["Move from the hips", "Rise to a straight line only", "Lower slowly"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [8, 12]
-    },
     "regressionId": "bird_dog",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "reverse_hyper",
@@ -1262,19 +1262,19 @@
     "sessionTypes": ["back_core"],
     "equipment": ["gym"],
     "loads": ["lower_back", "hip", "hamstring"],
+    "pattern": "hinge",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["lower_back"],
     "primaryMuscles": ["hamstrings"],
     "cues": ["Hold the bench firmly", "Swing legs up to body line", "Lower with control"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [10, 15]
-    },
     "regressionId": "superman",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "cable_pallof_press",
@@ -1282,19 +1282,19 @@
     "sessionTypes": ["back_core"],
     "equipment": ["gym"],
     "loads": ["lower_back"],
+    "pattern": "rotation",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["abdominals"],
     "cues": ["Stand side-on to the cable", "Press out and resist the twist", "Hold one second"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [8, 12]
-    },
     "regressionId": "band_pallof_press",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "band_pallof_press",
@@ -1302,6 +1302,9 @@
     "sessionTypes": ["back_core"],
     "equipment": ["band"],
     "loads": ["lower_back"],
+    "pattern": "rotation",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["abdominals"],
     "cues": [
@@ -1311,14 +1314,11 @@
     ],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [8, 12]
-    },
     "progressionId": "cable_pallof_press",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "mountain_climber",
@@ -1326,19 +1326,19 @@
     "sessionTypes": ["back_core"],
     "equipment": ["bodyweight"],
     "loads": ["shoulder", "wrist", "hip"],
+    "pattern": "core",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["wrist", "shoulder"],
     "primaryMuscles": ["abdominals"],
     "cues": ["Hands under the shoulders", "Drive knees alternately", "Hips stay low"],
     "level": 1,
     "unit": "seconds",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [20, 40]
-    },
     "regressionId": "plank",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "hanging_leg_raise",
@@ -1346,19 +1346,19 @@
     "sessionTypes": ["back_core"],
     "equipment": ["gym"],
     "loads": ["shoulder", "lower_back", "hip"],
+    "pattern": "core",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["shoulder", "lower_back"],
     "primaryMuscles": ["abdominals"],
     "cues": ["Hang without swinging", "Curl the pelvis up", "Lower slowly"],
     "level": 2,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [6, 12]
-    },
     "regressionId": "dead_bug",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "cable_crunch",
@@ -1366,18 +1366,18 @@
     "sessionTypes": ["back_core"],
     "equipment": ["gym"],
     "loads": ["lower_back", "neck"],
+    "pattern": "core",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["lower_back", "neck"],
     "primaryMuscles": ["abdominals"],
     "cues": ["Kneel under the cable", "Curl the ribs to the pelvis", "Hips stay still"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [10, 15]
-    },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "crunch",
@@ -1385,6 +1385,9 @@
     "sessionTypes": ["back_core"],
     "equipment": ["bodyweight"],
     "loads": ["lower_back", "neck"],
+    "pattern": "core",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["lower_back", "neck"],
     "primaryMuscles": ["abdominals"],
     "cues": [
@@ -1394,15 +1397,12 @@
     ],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [10, 20]
-    },
     "regressionId": "dead_bug",
     "progressionId": "cable_crunch",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "cat_cow",
@@ -1410,19 +1410,19 @@
     "sessionTypes": ["back_core", "warmup"],
     "equipment": ["bodyweight"],
     "loads": ["lower_back", "upper_back"],
+    "pattern": "core",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["lower_back"],
     "cues": ["On hands and knees", "Round then arch slowly", "Move with your breathing"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [8, 12]
-    },
     "progressionId": "bird_dog",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "farmer_carry",
@@ -1430,18 +1430,18 @@
     "sessionTypes": ["back_core"],
     "equipment": ["dumbbell", "gym"],
     "loads": ["lower_back", "shoulder"],
+    "pattern": "carry",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["lower_back"],
     "primaryMuscles": ["forearms"],
     "cues": ["Stand tall, shoulders back", "Short, even steps", "Do not lean to one side"],
     "level": 1,
     "unit": "meters",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [20, 40]
-    },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "tibialis_raise",
@@ -1449,19 +1449,19 @@
     "sessionTypes": ["mobility"],
     "equipment": ["bodyweight"],
     "loads": ["ankle"],
+    "pattern": "isolation",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["tibialis"],
     "cues": ["Heels about 30 cm from a wall", "Lift the toes toward the shins", "Lower slowly"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [12, 25]
-    },
     "progressionId": "banded_tibialis_raise",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "banded_tibialis_raise",
@@ -1469,19 +1469,19 @@
     "sessionTypes": ["mobility"],
     "equipment": ["band"],
     "loads": ["ankle"],
+    "pattern": "isolation",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["tibialis"],
     "cues": ["Seated, band over the foot", "Pull the toes up against the band", "Lower slowly"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [12, 20]
-    },
     "regressionId": "tibialis_raise",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "backward_walk",
@@ -1489,19 +1489,19 @@
     "sessionTypes": ["mobility", "warmup"],
     "equipment": ["bodyweight"],
     "loads": ["knee"],
+    "pattern": "gait",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["quads"],
     "cues": ["Short, relaxed steps", "Reach back with the toe first", "Stay on a safe, clear path"],
     "level": 1,
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [5, 10]
-    },
     "progressionId": "step_down",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["mobility"]
   },
   {
     "id": "terminal_knee_extension",
@@ -1509,19 +1509,19 @@
     "sessionTypes": ["mobility"],
     "equipment": ["band"],
     "loads": ["knee"],
+    "pattern": "isolation",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["quads"],
     "cues": ["Band behind the knee", "Straighten the knee fully", "Squeeze the thigh for a second"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [12, 20]
-    },
     "progressionId": "spanish_squat",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "spanish_squat",
@@ -1529,6 +1529,9 @@
     "sessionTypes": ["mobility"],
     "equipment": ["band"],
     "loads": ["knee"],
+    "pattern": "squat",
+    "loadType": "isometric",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["quads"],
     "cues": [
@@ -1538,14 +1541,11 @@
     ],
     "level": 2,
     "unit": "seconds",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [30, 45]
-    },
     "regressionId": "terminal_knee_extension",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "tissue-capacity", "muscular-endurance"]
   },
   {
     "id": "step_down",
@@ -1553,6 +1553,9 @@
     "sessionTypes": ["lower_strength", "mobility"],
     "equipment": ["bodyweight"],
     "loads": ["knee", "hip"],
+    "pattern": "lunge",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["knee"],
     "primaryMuscles": ["quads"],
     "cues": [
@@ -1562,14 +1565,11 @@
     ],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [6, 10]
-    },
     "regressionId": "wall_sit",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "single_leg_balance",
@@ -1577,19 +1577,19 @@
     "sessionTypes": ["mobility", "warmup"],
     "equipment": ["bodyweight"],
     "loads": ["ankle", "foot", "knee"],
+    "pattern": "mobility",
+    "loadType": "isometric",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["calves"],
     "cues": ["Soft knee, tall posture", "Eyes forward", "Switch legs"],
     "level": 1,
     "unit": "seconds",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [20, 45]
-    },
     "progressionId": "step_down",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["mobility"]
   },
   {
     "id": "straight_leg_raise",
@@ -1597,19 +1597,19 @@
     "sessionTypes": ["mobility"],
     "equipment": ["bodyweight"],
     "loads": ["hip", "knee"],
+    "pattern": "isolation",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["quads"],
     "cues": ["Lie with one knee bent", "Tighten the thigh, lift the straight leg", "Lower slowly"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [10, 15]
-    },
     "progressionId": "leg_extension",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "hamstring_stretch",
@@ -1617,19 +1617,19 @@
     "sessionTypes": ["mobility"],
     "equipment": ["bodyweight"],
     "loads": ["hamstring"],
+    "pattern": "mobility",
+    "loadType": "stretch",
+    "impact": "low",
     "avoidIf": ["hamstring"],
     "primaryMuscles": ["hamstrings"],
     "cues": ["Straight leg, hinge forward", "Stop at a mild stretch", "Never bounce"],
     "level": 1,
     "unit": "seconds",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [20, 40]
-    },
     "progressionId": "inchworm",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["mobility"]
   },
   {
     "id": "calf_stretch",
@@ -1637,19 +1637,19 @@
     "sessionTypes": ["mobility"],
     "equipment": ["bodyweight"],
     "loads": ["calf", "achilles"],
+    "pattern": "mobility",
+    "loadType": "stretch",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["calves"],
     "cues": ["Back heel flat", "Lean the hips toward the wall", "Stop at a mild stretch"],
     "level": 1,
     "unit": "seconds",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [20, 40]
-    },
     "progressionId": "knee_to_wall",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["mobility"]
   },
   {
     "id": "kneeling_hip_flexor_stretch",
@@ -1657,19 +1657,19 @@
     "sessionTypes": ["mobility", "warmup"],
     "equipment": ["bodyweight"],
     "loads": ["hip", "knee"],
+    "pattern": "mobility",
+    "loadType": "stretch",
+    "impact": "low",
     "avoidIf": ["knee"],
     "primaryMuscles": ["hip_flexors"],
     "cues": ["Pad under the knee", "Tuck the pelvis, tall chest", "Shift forward gently"],
     "level": 1,
     "unit": "seconds",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [20, 40]
-    },
     "progressionId": "worlds_greatest_stretch",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["mobility"]
   },
   {
     "id": "quad_stretch",
@@ -1677,19 +1677,19 @@
     "sessionTypes": ["mobility"],
     "equipment": ["bodyweight"],
     "loads": ["knee", "hip"],
+    "pattern": "mobility",
+    "loadType": "stretch",
+    "impact": "low",
     "avoidIf": ["knee"],
     "primaryMuscles": ["quads"],
     "cues": ["Hold the ankle, knees together", "Tuck the pelvis", "Stop at a mild stretch"],
     "level": 1,
     "unit": "seconds",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [20, 40]
-    },
     "progressionId": "kneeling_hip_flexor_stretch",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["mobility"]
   },
   {
     "id": "knee_to_wall",
@@ -1697,18 +1697,18 @@
     "sessionTypes": ["mobility", "warmup"],
     "equipment": ["bodyweight"],
     "loads": ["ankle", "calf"],
+    "pattern": "mobility",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["calves"],
     "cues": ["Toes a hand width from the wall", "Drive the knee over the toes", "Heel stays down"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [10, 15]
-    },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["mobility"]
   },
   {
     "id": "ankle_circles",
@@ -1716,19 +1716,19 @@
     "sessionTypes": ["mobility", "warmup"],
     "equipment": ["bodyweight"],
     "loads": ["ankle"],
+    "pattern": "mobility",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["calves"],
     "cues": ["Slow, big circles", "Move only the ankle", "Both directions"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [10, 15]
-    },
     "progressionId": "knee_to_wall",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["mobility"]
   },
   {
     "id": "arm_circles",
@@ -1736,18 +1736,18 @@
     "sessionTypes": ["warmup"],
     "equipment": ["bodyweight"],
     "loads": ["shoulder"],
+    "pattern": "mobility",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["shoulders"],
     "cues": ["Start small, grow the circles", "Keep the neck relaxed", "Both directions"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [10, 20]
-    },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["mobility"]
   },
   {
     "id": "leg_swing",
@@ -1755,18 +1755,18 @@
     "sessionTypes": ["warmup"],
     "equipment": ["bodyweight"],
     "loads": ["hip", "hamstring", "groin"],
+    "pattern": "mobility",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["hamstrings"],
     "cues": ["Hold a wall for balance", "Swing from the hip", "Keep the torso still"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [10, 15]
-    },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["mobility"]
   },
   {
     "id": "inchworm",
@@ -1774,18 +1774,18 @@
     "sessionTypes": ["warmup"],
     "equipment": ["bodyweight"],
     "loads": ["hamstring", "shoulder", "wrist", "lower_back"],
+    "pattern": "mobility",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["wrist"],
     "primaryMuscles": ["hamstrings"],
     "cues": ["Walk the hands out slowly", "Hold a short plank", "Walk the feet to the hands"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [6, 10]
-    },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["mobility"]
   },
   {
     "id": "hip_circles",
@@ -1793,19 +1793,19 @@
     "sessionTypes": ["warmup"],
     "equipment": ["bodyweight"],
     "loads": ["hip"],
+    "pattern": "mobility",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["abductors"],
     "cues": ["Lift the knee, open the hip", "Large slow circles", "Both directions"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [8, 12]
-    },
     "progressionId": "worlds_greatest_stretch",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["mobility"]
   },
   {
     "id": "worlds_greatest_stretch",
@@ -1813,18 +1813,18 @@
     "sessionTypes": ["warmup"],
     "equipment": ["bodyweight"],
     "loads": ["hip", "hamstring", "upper_back"],
+    "pattern": "mobility",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["knee", "wrist"],
     "primaryMuscles": ["hip_flexors"],
     "cues": ["Long lunge, hand inside the foot", "Rotate the chest to the ceiling", "Switch sides"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [4, 8]
-    },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["mobility"]
   },
   {
     "id": "high_knees",
@@ -1832,19 +1832,19 @@
     "sessionTypes": ["warmup"],
     "equipment": ["bodyweight"],
     "loads": ["hip", "knee", "ankle", "foot", "achilles", "calf"],
+    "pattern": "gait",
+    "loadType": "dynamic",
+    "impact": "moderate",
     "avoidIf": ["knee", "ankle", "foot", "achilles", "calf", "hip"],
     "primaryMuscles": ["hip_flexors"],
     "cues": ["Quick light steps", "Lift the knees to hip height", "Tall posture"],
     "level": 1,
     "unit": "seconds",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [20, 30]
-    },
     "progressionId": "a_skip",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["mobility"]
   },
   {
     "id": "butt_kicks",
@@ -1852,18 +1852,18 @@
     "sessionTypes": ["warmup"],
     "equipment": ["bodyweight"],
     "loads": ["hamstring", "knee"],
+    "pattern": "gait",
+    "loadType": "dynamic",
+    "impact": "moderate",
     "avoidIf": ["hamstring"],
     "primaryMuscles": ["hamstrings"],
     "cues": ["Light bouncing steps", "Heels toward the glutes", "Tall posture"],
     "level": 1,
     "unit": "seconds",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [20, 30]
-    },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["mobility"]
   },
   {
     "id": "jumping_jack",
@@ -1871,19 +1871,19 @@
     "sessionTypes": ["warmup"],
     "equipment": ["bodyweight"],
     "loads": ["knee", "ankle", "foot", "achilles"],
+    "pattern": "cardio",
+    "loadType": "cardio",
+    "impact": "moderate",
     "avoidIf": ["knee", "ankle", "achilles", "foot"],
     "primaryMuscles": ["cardio"],
     "cues": ["Soft landings", "Arms overhead", "Steady rhythm"],
     "level": 1,
     "unit": "seconds",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [20, 40]
-    },
     "progressionId": "jump_rope",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["aerobic"]
   },
   {
     "id": "glute_activation_walk",
@@ -1891,18 +1891,18 @@
     "sessionTypes": ["warmup"],
     "equipment": ["band"],
     "loads": ["hip"],
+    "pattern": "mobility",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["abductors"],
     "cues": ["Band above the knees", "Side steps with a soft knee", "Feel the outer hip work"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [10, 12]
-    },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["mobility"]
   },
   {
     "id": "pogo_hop",
@@ -1910,20 +1910,20 @@
     "sessionTypes": ["plyo"],
     "equipment": ["bodyweight"],
     "loads": ["knee", "ankle", "achilles", "foot"],
+    "pattern": "jump",
+    "loadType": "plyometric",
+    "impact": "moderate",
     "avoidIf": ["knee", "ankle", "achilles", "foot", "calf"],
     "primaryMuscles": ["calves"],
     "cues": ["Stiff ankles, quick bounces", "Land on the balls of the feet", "Short ground time"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [10, 20]
-    },
     "footContactsPerRep": 2,
     "progressionId": "single_leg_pogo",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "single_leg_pogo",
@@ -1931,20 +1931,20 @@
     "sessionTypes": ["plyo"],
     "equipment": ["bodyweight"],
     "loads": ["knee", "ankle", "achilles", "foot"],
+    "pattern": "jump",
+    "loadType": "plyometric",
+    "impact": "high",
     "avoidIf": ["knee", "ankle", "achilles", "foot", "calf"],
     "primaryMuscles": ["calves"],
     "cues": ["Stay tall on one leg", "Quick small bounces", "Hold the landing steady"],
     "level": 2,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [8, 15]
-    },
     "footContactsPerRep": 1,
     "regressionId": "pogo_hop",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "jump_rope",
@@ -1952,20 +1952,20 @@
     "sessionTypes": ["plyo"],
     "equipment": ["bodyweight"],
     "loads": ["knee", "ankle", "achilles", "foot", "calf"],
+    "pattern": "jump",
+    "loadType": "plyometric",
+    "impact": "moderate",
     "avoidIf": ["knee", "ankle", "achilles", "foot", "calf"],
     "primaryMuscles": ["calves"],
     "cues": ["Wrists turn the rope", "Small hops, quiet landings", "Stay on the balls of the feet"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [3, 3],
-      "amount": [20, 50]
-    },
     "footContactsPerRep": 2,
     "regressionId": "pogo_hop",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "a_skip",
@@ -1973,19 +1973,19 @@
     "sessionTypes": ["plyo", "warmup"],
     "equipment": ["bodyweight"],
     "loads": ["knee", "ankle", "foot", "achilles", "hip"],
+    "pattern": "jump",
+    "loadType": "plyometric",
+    "impact": "moderate",
     "avoidIf": ["foot", "achilles", "knee", "ankle", "hip"],
     "primaryMuscles": ["hip_flexors"],
     "cues": ["Knee drives up, opposite arm swings", "Rhythm: step, hop", "Light on the feet"],
     "level": 1,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [10, 20]
-    },
     "footContactsPerRep": 1,
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "squat_jump",
@@ -1993,6 +1993,9 @@
     "sessionTypes": ["plyo"],
     "equipment": ["bodyweight"],
     "loads": ["knee", "hip", "ankle", "achilles", "foot"],
+    "pattern": "jump",
+    "loadType": "plyometric",
+    "impact": "high",
     "avoidIf": ["knee", "ankle", "achilles", "foot", "hip"],
     "primaryMuscles": ["quads"],
     "cues": [
@@ -2002,16 +2005,13 @@
     ],
     "level": 2,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [5, 10]
-    },
     "footContactsPerRep": 2,
     "regressionId": "bodyweight_squat",
     "progressionId": "box_jump",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "box_jump",
@@ -2019,6 +2019,9 @@
     "sessionTypes": ["plyo"],
     "equipment": ["bodyweight"],
     "loads": ["knee", "hip", "ankle", "achilles", "foot"],
+    "pattern": "jump",
+    "loadType": "plyometric",
+    "impact": "high",
     "avoidIf": ["knee", "ankle", "achilles", "foot", "hip"],
     "primaryMuscles": ["quads"],
     "cues": [
@@ -2028,15 +2031,12 @@
     ],
     "level": 3,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [4, 8]
-    },
     "footContactsPerRep": 2,
     "regressionId": "squat_jump",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "broad_jump",
@@ -2044,6 +2044,9 @@
     "sessionTypes": ["plyo"],
     "equipment": ["bodyweight"],
     "loads": ["knee", "hip", "ankle", "achilles", "foot", "hamstring"],
+    "pattern": "jump",
+    "loadType": "plyometric",
+    "impact": "high",
     "avoidIf": ["knee", "ankle", "achilles", "foot", "hamstring", "hip"],
     "primaryMuscles": ["glutes"],
     "cues": [
@@ -2053,15 +2056,12 @@
     ],
     "level": 3,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [4, 6]
-    },
     "footContactsPerRep": 2,
     "regressionId": "squat_jump",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "lateral_bound",
@@ -2069,20 +2069,20 @@
     "sessionTypes": ["plyo"],
     "equipment": ["bodyweight"],
     "loads": ["knee", "hip", "ankle", "achilles", "foot", "groin"],
+    "pattern": "jump",
+    "loadType": "plyometric",
+    "impact": "high",
     "avoidIf": ["knee", "ankle", "achilles", "foot", "groin", "hip"],
     "primaryMuscles": ["glutes"],
     "cues": ["Push off the outside leg", "Land on one foot, hold it", "Hips and knees soft"],
     "level": 3,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [6, 10]
-    },
     "footContactsPerRep": 1,
     "regressionId": "squat_jump",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "split_jump",
@@ -2090,20 +2090,20 @@
     "sessionTypes": ["plyo"],
     "equipment": ["bodyweight"],
     "loads": ["knee", "hip", "ankle", "achilles", "foot"],
+    "pattern": "jump",
+    "loadType": "plyometric",
+    "impact": "high",
     "avoidIf": ["knee", "ankle", "achilles", "foot", "hip"],
     "primaryMuscles": ["quads"],
     "cues": ["Start in a short lunge", "Jump and switch legs", "Land softly, torso upright"],
     "level": 2,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [6, 10]
-    },
     "footContactsPerRep": 2,
     "regressionId": "split_squat",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "single_leg_hop",
@@ -2111,6 +2111,9 @@
     "sessionTypes": ["plyo"],
     "equipment": ["bodyweight"],
     "loads": ["knee", "hip", "ankle", "achilles", "foot"],
+    "pattern": "jump",
+    "loadType": "plyometric",
+    "impact": "high",
     "avoidIf": ["knee", "ankle", "achilles", "foot", "hip"],
     "primaryMuscles": ["quads"],
     "cues": [
@@ -2120,15 +2123,12 @@
     ],
     "level": 3,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 2],
-      "amount": [5, 8]
-    },
     "footContactsPerRep": 1,
     "regressionId": "squat_jump",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "depth_drop_landing",
@@ -2136,6 +2136,9 @@
     "sessionTypes": ["plyo"],
     "equipment": ["bodyweight"],
     "loads": ["knee", "hip", "ankle", "achilles", "foot"],
+    "pattern": "jump",
+    "loadType": "plyometric",
+    "impact": "high",
     "avoidIf": ["knee", "ankle", "achilles", "foot", "hip"],
     "primaryMuscles": ["quads"],
     "cues": [
@@ -2145,15 +2148,12 @@
     ],
     "level": 3,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [4, 6]
-    },
     "footContactsPerRep": 2,
     "regressionId": "step_down",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "skater_hop",
@@ -2161,20 +2161,20 @@
     "sessionTypes": ["plyo"],
     "equipment": ["bodyweight"],
     "loads": ["knee", "hip", "ankle", "achilles", "foot", "groin"],
+    "pattern": "jump",
+    "loadType": "plyometric",
+    "impact": "high",
     "avoidIf": ["knee", "ankle", "achilles", "foot", "groin", "hip"],
     "primaryMuscles": ["glutes"],
     "cues": ["Hop side to side on one leg", "Stick each landing", "Reach the other leg behind"],
     "level": 3,
     "unit": "reps",
-    "rx": {
-      "sets": [2, 3],
-      "amount": [8, 12]
-    },
     "footContactsPerRep": 1,
     "regressionId": "lateral_band_walk",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "run_easy",
@@ -2182,21 +2182,19 @@
     "sessionTypes": ["run"],
     "equipment": ["bodyweight"],
     "loads": ["knee", "ankle", "foot", "achilles", "calf", "hip"],
+    "pattern": "gait",
+    "loadType": "cardio",
+    "impact": "moderate",
     "avoidIf": ["knee", "ankle", "foot", "achilles", "calf", "hip"],
     "primaryMuscles": ["cardio"],
     "cues": ["Conversational pace", "Short quick steps", "Relax shoulders and hands"],
     "level": 1,
-    "role": "easy",
-    "intensity": "Easy: you can talk in full sentences",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [20, 45]
-    },
     "progressionId": "run_long",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["aerobic"]
   },
   {
     "id": "run_recovery",
@@ -2204,21 +2202,19 @@
     "sessionTypes": ["run"],
     "equipment": ["bodyweight"],
     "loads": ["knee", "ankle", "foot", "achilles", "calf"],
+    "pattern": "gait",
+    "loadType": "cardio",
+    "impact": "moderate",
     "avoidIf": ["knee", "ankle", "foot", "achilles", "calf"],
     "primaryMuscles": ["cardio"],
     "cues": ["Slower than easy", "Flat ground", "Stop if anything hurts"],
     "level": 1,
-    "role": "recovery",
-    "intensity": "Very easy recovery jog",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [15, 30]
-    },
     "progressionId": "run_easy",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["aerobic"]
   },
   {
     "id": "run_long",
@@ -2226,6 +2222,9 @@
     "sessionTypes": ["run"],
     "equipment": ["bodyweight"],
     "loads": ["knee", "ankle", "foot", "achilles", "calf", "hip", "hamstring"],
+    "pattern": "gait",
+    "loadType": "cardio",
+    "impact": "moderate",
     "avoidIf": ["knee", "ankle", "foot", "achilles", "calf", "hip", "hamstring"],
     "primaryMuscles": ["cardio"],
     "cues": [
@@ -2234,17 +2233,12 @@
       "Keep the effort easy"
     ],
     "level": 1,
-    "role": "long",
-    "intensity": "Easy and steady, conversational pace",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [50, 120]
-    },
     "regressionId": "run_easy",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["muscular-endurance"]
   },
   {
     "id": "run_strides",
@@ -2252,6 +2246,9 @@
     "sessionTypes": ["run"],
     "equipment": ["bodyweight"],
     "loads": ["knee", "ankle", "foot", "achilles", "calf", "hamstring"],
+    "pattern": "gait",
+    "loadType": "cardio",
+    "impact": "high",
     "avoidIf": ["knee", "ankle", "foot", "achilles", "calf", "hamstring"],
     "primaryMuscles": ["cardio"],
     "cues": [
@@ -2260,17 +2257,12 @@
       "Walk back to recover"
     ],
     "level": 1,
-    "role": "easy",
-    "intensity": "Easy jog with 6 relaxed 20 s strides",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [15, 30]
-    },
     "regressionId": "run_easy",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["aerobic"]
   },
   {
     "id": "run_fartlek",
@@ -2278,6 +2270,9 @@
     "sessionTypes": ["run"],
     "equipment": ["bodyweight"],
     "loads": ["knee", "ankle", "foot", "achilles", "calf", "hamstring"],
+    "pattern": "gait",
+    "loadType": "cardio",
+    "impact": "moderate",
     "avoidIf": ["knee", "ankle", "foot", "achilles", "calf", "hamstring"],
     "primaryMuscles": ["cardio"],
     "cues": [
@@ -2286,17 +2281,12 @@
       "Recover until breathing settles"
     ],
     "level": 1,
-    "role": "quality",
-    "intensity": "Easy with surges of 1 min hard whenever you like",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [25, 45]
-    },
     "regressionId": "run_easy",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "run_tempo",
@@ -2304,6 +2294,9 @@
     "sessionTypes": ["run"],
     "equipment": ["bodyweight"],
     "loads": ["knee", "ankle", "foot", "achilles", "calf", "hamstring", "hip"],
+    "pattern": "gait",
+    "loadType": "cardio",
+    "impact": "moderate",
     "avoidIf": ["knee", "ankle", "foot", "achilles", "calf", "hamstring", "hip"],
     "primaryMuscles": ["cardio"],
     "cues": [
@@ -2312,17 +2305,12 @@
       "Cool down easy"
     ],
     "level": 1,
-    "role": "quality",
-    "intensity": "Comfortably hard: short sentences only, after an easy warm-up and before a cool-down",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [20, 40]
-    },
     "regressionId": "run_fartlek",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "run_intervals",
@@ -2330,6 +2318,9 @@
     "sessionTypes": ["run"],
     "equipment": ["bodyweight"],
     "loads": ["knee", "ankle", "foot", "achilles", "calf", "hamstring", "hip"],
+    "pattern": "gait",
+    "loadType": "cardio",
+    "impact": "high",
     "avoidIf": ["knee", "ankle", "foot", "achilles", "calf", "hamstring", "hip"],
     "primaryMuscles": ["cardio"],
     "cues": [
@@ -2338,17 +2329,12 @@
       "Cool down easy"
     ],
     "level": 1,
-    "role": "quality",
-    "intensity": "After an easy warm-up: 3 min hard / 2 min easy repeats, then cool down",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [20, 35]
-    },
     "regressionId": "run_fartlek",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "run_hills",
@@ -2356,6 +2342,9 @@
     "sessionTypes": ["run"],
     "equipment": ["bodyweight"],
     "loads": ["knee", "ankle", "foot", "achilles", "calf", "hamstring", "hip"],
+    "pattern": "gait",
+    "loadType": "cardio",
+    "impact": "high",
     "avoidIf": ["knee", "ankle", "foot", "achilles", "calf", "hamstring", "hip"],
     "primaryMuscles": ["cardio"],
     "cues": [
@@ -2364,17 +2353,12 @@
       "Jog down to recover"
     ],
     "level": 1,
-    "role": "quality",
-    "intensity": "Easy jog with short uphill efforts, walk back down",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [25, 40]
-    },
     "regressionId": "run_strides",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "swim_easy",
@@ -2382,6 +2366,9 @@
     "sessionTypes": ["swim"],
     "equipment": ["pool"],
     "loads": ["shoulder", "neck"],
+    "pattern": "cardio",
+    "loadType": "cardio",
+    "impact": "low",
     "avoidIf": ["shoulder"],
     "primaryMuscles": ["cardio"],
     "cues": [
@@ -2390,16 +2377,12 @@
       "Rest briefly at the wall as needed"
     ],
     "level": 1,
-    "role": "endurance",
     "unit": "meters",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [400, 1200]
-    },
     "progressionId": "swim_endurance",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["aerobic"]
   },
   {
     "id": "swim_drills",
@@ -2407,6 +2390,9 @@
     "sessionTypes": ["swim"],
     "equipment": ["pool"],
     "loads": ["shoulder", "neck"],
+    "pattern": "cardio",
+    "loadType": "cardio",
+    "impact": "low",
     "avoidIf": ["shoulder"],
     "primaryMuscles": ["cardio"],
     "cues": [
@@ -2415,15 +2401,11 @@
       "Rest 15 seconds between lengths"
     ],
     "level": 1,
-    "role": "technique",
     "unit": "meters",
-    "rx": {
-      "sets": [4, 8],
-      "amount": [25, 50]
-    },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["aerobic"]
   },
   {
     "id": "swim_intervals",
@@ -2431,20 +2413,19 @@
     "sessionTypes": ["swim"],
     "equipment": ["pool"],
     "loads": ["shoulder", "neck"],
+    "pattern": "cardio",
+    "loadType": "cardio",
+    "impact": "low",
     "avoidIf": ["shoulder"],
     "primaryMuscles": ["cardio"],
     "cues": ["Hard but repeatable pace", "Fixed rest 15-30 seconds", "Hold form as you tire"],
     "level": 1,
-    "role": "quality",
     "unit": "meters",
-    "rx": {
-      "sets": [6, 12],
-      "amount": [50, 100]
-    },
     "regressionId": "swim_easy",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "swim_kick",
@@ -2452,6 +2433,9 @@
     "sessionTypes": ["swim"],
     "equipment": ["pool"],
     "loads": ["hip", "ankle"],
+    "pattern": "cardio",
+    "loadType": "cardio",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["cardio"],
     "cues": [
@@ -2460,15 +2444,11 @@
       "Small fast kick"
     ],
     "level": 1,
-    "role": "technique",
     "unit": "meters",
-    "rx": {
-      "sets": [4, 8],
-      "amount": [25, 50]
-    },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["aerobic"]
   },
   {
     "id": "swim_pull",
@@ -2476,6 +2456,9 @@
     "sessionTypes": ["swim"],
     "equipment": ["pool"],
     "loads": ["shoulder", "upper_back"],
+    "pattern": "cardio",
+    "loadType": "cardio",
+    "impact": "low",
     "avoidIf": ["shoulder"],
     "primaryMuscles": ["lats"],
     "cues": [
@@ -2484,16 +2467,12 @@
       "Rotate the body each stroke"
     ],
     "level": 1,
-    "role": "technique",
     "unit": "meters",
-    "rx": {
-      "sets": [4, 6],
-      "amount": [50, 100]
-    },
     "regressionId": "swim_drills",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["aerobic"]
   },
   {
     "id": "swim_endurance",
@@ -2501,6 +2480,9 @@
     "sessionTypes": ["swim"],
     "equipment": ["pool"],
     "loads": ["shoulder", "neck"],
+    "pattern": "cardio",
+    "loadType": "cardio",
+    "impact": "low",
     "avoidIf": ["shoulder"],
     "primaryMuscles": ["cardio"],
     "cues": [
@@ -2509,16 +2491,12 @@
       "Keep the effort easy-moderate"
     ],
     "level": 1,
-    "role": "endurance",
     "unit": "meters",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [1000, 2000]
-    },
     "regressionId": "swim_easy",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["aerobic"]
   },
   {
     "id": "swim_mixed",
@@ -2526,6 +2504,9 @@
     "sessionTypes": ["swim"],
     "equipment": ["pool"],
     "loads": ["shoulder", "neck"],
+    "pattern": "cardio",
+    "loadType": "cardio",
+    "impact": "low",
     "avoidIf": ["shoulder"],
     "primaryMuscles": ["cardio"],
     "cues": [
@@ -2534,16 +2515,12 @@
       "Keep each length clean"
     ],
     "level": 1,
-    "role": "technique",
     "unit": "meters",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [800, 1600]
-    },
     "regressionId": "swim_easy",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["aerobic"]
   },
   {
     "id": "stationary_bike_easy",
@@ -2551,19 +2528,18 @@
     "sessionTypes": ["conditioning"],
     "equipment": ["gym"],
     "loads": ["knee", "hip"],
+    "pattern": "cardio",
+    "loadType": "cardio",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["cardio"],
     "cues": ["Light resistance, smooth pedalling", "Saddle at hip height", "Stay conversational"],
     "level": 1,
-    "role": "easy",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [20, 60]
-    },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["aerobic"]
   },
   {
     "id": "stationary_bike_intervals",
@@ -2571,6 +2547,9 @@
     "sessionTypes": ["conditioning"],
     "equipment": ["gym"],
     "loads": ["knee", "hip"],
+    "pattern": "cardio",
+    "loadType": "cardio",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["cardio"],
     "cues": [
@@ -2579,15 +2558,11 @@
       "Cool down easy"
     ],
     "level": 1,
-    "role": "quality",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [20, 40]
-    },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "stationary_bike_long",
@@ -2595,19 +2570,18 @@
     "sessionTypes": ["conditioning"],
     "equipment": ["gym"],
     "loads": ["knee", "hip"],
+    "pattern": "cardio",
+    "loadType": "cardio",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["cardio"],
     "cues": ["Steady easy effort", "Sip water through the session", "Keep cadence smooth"],
     "level": 1,
-    "role": "long",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [45, 90]
-    },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["muscular-endurance"]
   },
   {
     "id": "elliptical_easy",
@@ -2615,19 +2589,18 @@
     "sessionTypes": ["conditioning"],
     "equipment": ["gym"],
     "loads": ["knee", "hip"],
+    "pattern": "cardio",
+    "loadType": "cardio",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["cardio"],
     "cues": ["Upright posture, light grip", "Smooth full strides", "Stay conversational"],
     "level": 1,
-    "role": "easy",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [20, 45]
-    },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["aerobic"]
   },
   {
     "id": "elliptical_intervals",
@@ -2635,19 +2608,18 @@
     "sessionTypes": ["conditioning"],
     "equipment": ["gym"],
     "loads": ["knee", "hip"],
+    "pattern": "cardio",
+    "loadType": "cardio",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["cardio"],
     "cues": ["Warm up easy first", "Hard efforts of 1-3 minutes, easy between", "Cool down easy"],
     "level": 1,
-    "role": "quality",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [20, 35]
-    },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "elliptical_long",
@@ -2655,6 +2627,9 @@
     "sessionTypes": ["conditioning"],
     "equipment": ["gym"],
     "loads": ["knee", "hip"],
+    "pattern": "cardio",
+    "loadType": "cardio",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["cardio"],
     "cues": [
@@ -2663,15 +2638,11 @@
       "Keep shoulders relaxed"
     ],
     "level": 1,
-    "role": "long",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [40, 75]
-    },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["muscular-endurance"]
   },
   {
     "id": "rower_easy",
@@ -2679,19 +2650,18 @@
     "sessionTypes": ["conditioning"],
     "equipment": ["gym"],
     "loads": ["hip", "lower_back", "shoulder"],
+    "pattern": "cardio",
+    "loadType": "cardio",
+    "impact": "low",
     "avoidIf": ["lower_back"],
     "primaryMuscles": ["cardio"],
     "cues": ["Legs, then body, then arms", "Keep the back long, not rounded", "Easy, even strokes"],
     "level": 1,
-    "role": "easy",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [15, 30]
-    },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["aerobic"]
   },
   {
     "id": "rower_intervals",
@@ -2699,6 +2669,9 @@
     "sessionTypes": ["conditioning"],
     "equipment": ["gym"],
     "loads": ["hip", "lower_back", "shoulder"],
+    "pattern": "cardio",
+    "loadType": "cardio",
+    "impact": "low",
     "avoidIf": ["lower_back"],
     "primaryMuscles": ["cardio"],
     "cues": [
@@ -2707,15 +2680,11 @@
       "Keep form as you tire"
     ],
     "level": 1,
-    "role": "quality",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [15, 30]
-    },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "aqua_jog_easy",
@@ -2723,6 +2692,9 @@
     "sessionTypes": ["conditioning"],
     "equipment": ["pool"],
     "loads": ["hip", "knee"],
+    "pattern": "cardio",
+    "loadType": "cardio",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["cardio"],
     "cues": [
@@ -2731,15 +2703,11 @@
       "Stay conversational"
     ],
     "level": 1,
-    "role": "easy",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [20, 40]
-    },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["aerobic"]
   },
   {
     "id": "aqua_jog_intervals",
@@ -2747,6 +2715,9 @@
     "sessionTypes": ["conditioning"],
     "equipment": ["pool"],
     "loads": ["hip", "knee"],
+    "pattern": "cardio",
+    "loadType": "cardio",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["cardio"],
     "cues": [
@@ -2755,15 +2726,11 @@
       "Keep the same upright form"
     ],
     "level": 1,
-    "role": "quality",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [20, 35]
-    },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["power"]
   },
   {
     "id": "aqua_jog_long",
@@ -2771,19 +2738,18 @@
     "sessionTypes": ["conditioning"],
     "equipment": ["pool"],
     "loads": ["hip", "knee"],
+    "pattern": "cardio",
+    "loadType": "cardio",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["cardio"],
     "cues": ["Steady easy effort", "Upright, tall posture", "Sip water at the wall"],
     "level": 1,
-    "role": "long",
     "unit": "minutes",
-    "rx": {
-      "sets": [1, 1],
-      "amount": [30, 60]
-    },
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["muscular-endurance"]
   },
   {
     "id": "band_curl",
@@ -2791,6 +2757,9 @@
     "sessionTypes": ["upper_strength"],
     "equipment": ["band"],
     "loads": ["elbow"],
+    "pattern": "isolation",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["elbow"],
     "primaryMuscles": ["biceps"],
     "cues": [
@@ -2810,7 +2779,8 @@
       "author": "Everkinetic",
       "attribution": "Exercise data: Everkinetic (everkinetic.com), CC BY-SA 4.0",
       "sourcePage": "https://github.com/everkinetic/data/blob/master/dist/md/quick-alternating-biceps-curls-with-band.md"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "concentration_curl",
@@ -2818,6 +2788,9 @@
     "sessionTypes": ["upper_strength"],
     "equipment": ["dumbbell", "gym"],
     "loads": ["elbow"],
+    "pattern": "isolation",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["elbow"],
     "primaryMuscles": ["biceps"],
     "cues": [
@@ -2837,7 +2810,8 @@
       "author": "Everkinetic",
       "attribution": "Exercise data: Everkinetic (everkinetic.com), CC BY-SA 4.0",
       "sourcePage": "https://github.com/everkinetic/data/blob/master/dist/md/concentration-curls-with-dumbbell.md"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "chin_up",
@@ -2845,6 +2819,9 @@
     "sessionTypes": ["upper_strength"],
     "equipment": ["gym"],
     "loads": ["shoulder", "elbow"],
+    "pattern": "pull",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["shoulder", "elbow"],
     "primaryMuscles": ["lats", "biceps"],
     "cues": [
@@ -2864,7 +2841,8 @@
       "author": "BFad07",
       "attribution": "Exercise data: BFad07 via wger (wger.de), CC0",
       "sourcePage": "https://wger.de/en/exercise/152/view-base"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "reverse_curl",
@@ -2872,6 +2850,9 @@
     "sessionTypes": ["upper_strength"],
     "equipment": ["dumbbell", "gym"],
     "loads": ["elbow", "wrist"],
+    "pattern": "isolation",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["elbow", "wrist"],
     "primaryMuscles": ["forearms", "biceps"],
     "cues": ["Palms face down, light weight", "Wrists stay straight", "Elbows still, lower slowly"],
@@ -2887,7 +2868,8 @@
       "author": "BFad07",
       "attribution": "Exercise data: BFad07 via wger (wger.de), CC0",
       "sourcePage": "https://wger.de/en/exercise/495/view-base"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "wrist_curl",
@@ -2895,6 +2877,9 @@
     "sessionTypes": ["upper_strength"],
     "equipment": ["dumbbell", "gym"],
     "loads": ["wrist", "elbow"],
+    "pattern": "isolation",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["wrist"],
     "primaryMuscles": ["forearms"],
     "cues": ["Forearm on your thigh, palm up", "Only the wrist moves", "Lower the weight slowly"],
@@ -2910,7 +2895,8 @@
       "author": "wakanda90",
       "attribution": "Exercise data: wakanda90 via wger (wger.de), CC BY-SA 4.0",
       "sourcePage": "https://wger.de/en/exercise/1205/view-base"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "wrist_extension",
@@ -2918,6 +2904,9 @@
     "sessionTypes": ["upper_strength"],
     "equipment": ["dumbbell", "band", "gym"],
     "loads": ["wrist", "elbow"],
+    "pattern": "isolation",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["wrist"],
     "primaryMuscles": ["forearms"],
     "cues": [
@@ -2937,7 +2926,8 @@
       "author": "Deflation",
       "attribution": "Exercise data: Deflation via wger (wger.de), CC BY-SA 4.0",
       "sourcePage": "https://wger.de/en/exercise/1881/view-base"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "adductor_squeeze",
@@ -2945,6 +2935,9 @@
     "sessionTypes": ["lower_strength", "mobility"],
     "equipment": ["bodyweight"],
     "loads": ["groin"],
+    "pattern": "isolation",
+    "loadType": "isometric",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["adductors"],
     "cues": [
@@ -2957,7 +2950,8 @@
     "progressionId": "side_lying_hip_adduction",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "tissue-capacity", "muscular-endurance"]
   },
   {
     "id": "side_lying_hip_adduction",
@@ -2965,6 +2959,9 @@
     "sessionTypes": ["lower_strength"],
     "equipment": ["bodyweight"],
     "loads": ["groin", "hip"],
+    "pattern": "isolation",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["groin"],
     "primaryMuscles": ["adductors"],
     "cues": [
@@ -2978,7 +2975,8 @@
     "progressionId": "copenhagen_plank",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "standing_hip_adduction",
@@ -2986,6 +2984,9 @@
     "sessionTypes": ["lower_strength"],
     "equipment": ["band", "gym"],
     "loads": ["groin", "hip"],
+    "pattern": "isolation",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["groin"],
     "primaryMuscles": ["adductors"],
     "cues": [
@@ -3005,7 +3006,8 @@
       "author": "barry",
       "attribution": "Exercise data: barry via wger (wger.de), CC BY-SA 4.0",
       "sourcePage": "https://wger.de/en/exercise/1724/view-base"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "sumo_squat",
@@ -3013,6 +3015,9 @@
     "sessionTypes": ["lower_strength"],
     "equipment": ["bodyweight", "dumbbell", "gym"],
     "loads": ["knee", "hip", "groin"],
+    "pattern": "squat",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": ["knee", "groin"],
     "primaryMuscles": ["adductors", "quads"],
     "cues": [
@@ -3032,7 +3037,8 @@
       "author": "sophialj",
       "attribution": "Exercise data: sophialj via wger (wger.de), CC BY-SA 4.0",
       "sourcePage": "https://wger.de/en/exercise/632/view-base"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   },
   {
     "id": "copenhagen_plank",
@@ -3040,6 +3046,9 @@
     "sessionTypes": ["lower_strength", "back_core"],
     "equipment": ["bodyweight"],
     "loads": ["groin", "hip", "knee", "shoulder"],
+    "pattern": "core",
+    "loadType": "isometric",
+    "impact": "low",
     "avoidIf": ["groin", "knee"],
     "primaryMuscles": ["adductors"],
     "cues": [
@@ -3059,7 +3068,8 @@
       "author": "RiccaBaro",
       "attribution": "Exercise data: RiccaBaro via wger (wger.de), CC BY-SA 4.0",
       "sourcePage": "https://wger.de/en/exercise/1605/view-base"
-    }
+    },
+    "qualities": ["strength", "tissue-capacity", "muscular-endurance"]
   },
   {
     "id": "heel_walk",
@@ -3067,6 +3077,9 @@
     "sessionTypes": ["mobility", "warmup"],
     "equipment": ["bodyweight"],
     "loads": ["ankle"],
+    "pattern": "gait",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["tibialis"],
     "cues": ["Walk on your heels, toes lifted", "Small steps, tall posture", "Keep the knees soft"],
@@ -3075,7 +3088,8 @@
     "regressionId": "tibialis_raise",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["mobility"]
   },
   {
     "id": "seated_dorsiflexion",
@@ -3083,6 +3097,9 @@
     "sessionTypes": ["mobility"],
     "equipment": ["dumbbell", "gym"],
     "loads": ["ankle"],
+    "pattern": "isolation",
+    "loadType": "dynamic",
+    "impact": "low",
     "avoidIf": [],
     "primaryMuscles": ["tibialis"],
     "cues": [
@@ -3095,6 +3112,7 @@
     "regressionId": "banded_tibialis_raise",
     "demo": {
       "status": "film-it"
-    }
+    },
+    "qualities": ["strength", "hypertrophy", "muscular-endurance"]
   }
 ]

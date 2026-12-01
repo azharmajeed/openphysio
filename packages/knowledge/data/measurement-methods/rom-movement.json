@@ -1,0 +1,81 @@
+[
+  {
+    "id": "method-camera-pose-angle",
+    "kind": "camera-pose-angle",
+    "unit": "degrees",
+    "errorBand": 15,
+    "weakAt": [
+      "ankle"
+    ],
+    "sourceIds": [
+      "src-yue-2026-blazepose-knee",
+      "src-sabo-2024-vision-goniometry",
+      "src-vandenhoorn-2025-shoulder-camera"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: error band about 15 degrees from the research (RMSE 15.5 at the knee); ankle weakest. A15 measures the real spread on Azhar and updates this. Screening level, not a goniometer."
+    }
+  },
+  {
+    "id": "method-phone-inclinometer",
+    "kind": "phone-inclinometer",
+    "unit": "degrees",
+    "errorBand": 5,
+    "weakAt": [],
+    "sourceIds": [
+      "src-konor-2012-dorsiflexion",
+      "src-powden-2015-wblt"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: band is the smallest real change for the ankle lunge (about 4 to 5 degrees). Other segments are not measured yet; A15 may change it."
+    }
+  },
+  {
+    "id": "method-tape",
+    "kind": "tape",
+    "unit": "centimeters",
+    "errorBand": 2,
+    "weakAt": [],
+    "sourceIds": [
+      "src-konor-2012-dorsiflexion",
+      "src-powden-2015-wblt"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: band is the smallest real change for toe-to-wall distance (about 1 to 2 cm), rounded up."
+    }
+  },
+  {
+    "id": "method-timer",
+    "kind": "timer",
+    "unit": "seconds",
+    "weakAt": [],
+    "sourceIds": [
+      "src-springer-2007-single-leg-stance"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: a stopwatch hold; the record names the longest time to run (the source stopped at a fixed cap)."
+    }
+  },
+  {
+    "id": "method-self-rating",
+    "kind": "self-rating",
+    "unit": "points",
+    "weakAt": [],
+    "sourceIds": [
+      "src-crossley-2011-single-leg-squat"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: pass, limited or painful against pictures; visual ratings of movement are used in the single-leg squat literature. Convention."
+    }
+  }
+]

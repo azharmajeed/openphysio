@@ -1,9 +1,11 @@
-import { goals } from "@openphysio/catalog";
+import { nutritionGoals } from "../lib/goals";
 import { adjustFromTrend, dailyTargets, newRow, resolveNutrition, weightEntry, type WeightPoint } from "@openphysio/core";
 import { useState } from "react";
-import { Pressable, Text, TextInput, View } from "react-native";
+import { View } from "react-native";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Text } from "@/components/ui/text";
 import { db } from "../db";
-import { input } from "../ui";
 import { ymd } from "../lib/plan";
 import { Card } from "./Charts";
 
@@ -25,7 +27,7 @@ const STATUS = {
 export function NutritionCard({ d, onAdded }: { d: NutritionData; onAdded: () => void }) {
   const [kg, setKg] = useState("");
   const now = new Date();
-  const n = resolveNutrition(goals, d.profile.goals);
+  const n = resolveNutrition(nutritionGoals, d.profile.goals);
   const ready = d.profile.birthYear && d.profile.sex && d.profile.heightCm && d.latestKg;
   const trend = adjustFromTrend(d.weights, now, n);
   const t = ready
@@ -45,20 +47,20 @@ export function NutritionCard({ d, onAdded }: { d: NutritionData; onAdded: () =>
     <Card title="Nutrition" sub={t ? `Today: ${t.kcal} kcal, protein ${t.proteinG.min}-${t.proteinG.max} g` : undefined}>
       {!t && <Text>Add height, birth year, sex and a weight (Profile) to see targets.</Text>}
       {t && (
-        <Text style={{ marginBottom: 4 }}>
+        <Text>
           Maintenance {t.maintenanceKcal} kcal{d.bandActiveKcal ? `, includes band active ${d.bandActiveKcal} kcal` : ""}. About {t.perMealG} g protein per meal.
         </Text>
       )}
-      <Text style={{ marginBottom: 4 }}>
+      <Text>
         {trend.status === "not_enough_data"
           ? "Trend: log weight on 4+ days across 10+ days to get an adjustment."
           : `${STATUS[trend.status]} (${trend.kgPerWeek} kg/week), ${trend.deltaKcal > 0 ? "+" : ""}${trend.deltaKcal} kcal. ${trend.label}`}
       </Text>
-      <View style={{ flexDirection: "row", gap: 8, alignItems: "center", marginTop: 8 }}>
-        <TextInput style={{ ...input, flex: 1, marginBottom: 0 }} value={kg} onChangeText={setKg} keyboardType="decimal-pad" placeholder="Weight today (kg)" />
-        <Pressable onPress={() => void add()} style={{ padding: 10, borderRadius: 8, backgroundColor: "#2563eb" }}>
-          <Text style={{ color: "#fff", fontWeight: "700" }}>Add weight</Text>
-        </Pressable>
+      <View className="mt-2 flex-row items-center gap-2">
+        <Input className="flex-1" value={kg} onChangeText={setKg} keyboardType="decimal-pad" placeholder="Weight today (kg)" />
+        <Button onPress={() => void add()}>
+          <Text>Add weight</Text>
+        </Button>
       </View>
     </Card>
   );

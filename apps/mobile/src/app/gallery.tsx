@@ -1,11 +1,18 @@
 import { useRouter } from "expo-router";
-import { Plus, RefreshCw } from "lucide-react-native";
+import { colors } from "@openphysio/ui-tokens";
+import { Uniwind, useUniwind } from "uniwind";
+import { Mic, Plus, RefreshCw } from "lucide-react-native";
 import { useState, type ReactNode } from "react";
 import { ScrollView, View } from "react-native";
 import { EmptyState, ErrorState } from "@/components/EmptyState";
+import { ConnectionBadge } from "@/components/ConnectionBadge";
+import { DosePill } from "@/components/DosePill";
 import { IconButton } from "@/components/IconButton";
+import { MediaFrame } from "@/components/MediaFrame";
 import { Ring } from "@/components/Ring";
+import { SourceChip } from "@/components/SourceChip";
 import { StatTile } from "@/components/StatTile";
+import { TapeMark } from "@/components/TapeMark";
 import { WeekStrip } from "@/components/WeekStrip";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -33,6 +40,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 /** Dev-only: every base component in its states (linked from Settings when __DEV__). */
 export default function Gallery() {
   const router = useRouter();
+  const { theme } = useUniwind();
   const [on, setOn] = useState(true);
   const [seg, setSeg] = useState("week");
   const [tab, setTab] = useState("a");
@@ -48,7 +56,27 @@ export default function Gallery() {
 
   return (
     <ScrollView className="bg-background" contentContainerClassName="gap-6 p-4 pb-12">
-      <Section title="Buttons (sm 32, md 40, lg 48)">
+      <Section title="Theme (gallery only)">
+        <Button variant="quiet" onPress={() => Uniwind.setTheme(theme === "dark" ? "light" : "dark")}>
+          <Text>Switch to {theme === "dark" ? "light" : "dark"}</Text>
+        </Button>
+      </Section>
+
+      <Section title="Type scale">
+        <View className="gap-2">
+          <Text variant="caption">Caption 13/18 - Source: Cochrane 2020</Text>
+          <Text variant="body">Body 15/22 - Keep the knee tracking over your toes.</Text>
+          <Text variant="body-large">Body large 17/24 - Goblet squat</Text>
+          <Text variant="title">Title 22/26 - Single-leg Romanian deadlift</Text>
+          <Text variant="screen-title">Screen title 30/32</Text>
+          <Text variant="metric">0123456789 44</Text>
+          <Text variant="counter">72</Text>
+        </View>
+      </Section>
+
+      <Section title="Buttons (primary and quiet 52, lg 48, md 40, sm 32)">
+        <Button variant="primary" size="xl"><Text>Start session</Text></Button>
+        <Button variant="quiet" size="xl"><Text>Add to routine</Text></Button>
         <View className="flex-row flex-wrap items-center gap-2">
           <Button size="sm"><Text>Small</Text></Button>
           <Button><Text>Medium</Text></Button>
@@ -98,6 +126,10 @@ export default function Gallery() {
       </Section>
 
       <Section title="Input / Switch">
+        <View className="justify-center">
+          <Input placeholder="Ask or search" />
+          <View className="absolute right-3"><Mic size={20} color={colors[theme].foreground} /></View>
+        </View>
         <Input placeholder="Server URL" />
         <Input placeholder="Disabled" editable={false} />
         <View className="flex-row items-center gap-3">
@@ -107,10 +139,10 @@ export default function Gallery() {
       </Section>
 
       <Section title="Segmented control (toggle group)">
-        <ToggleGroup type="single" value={seg} onValueChange={(v) => v && setSeg(v)} variant="outline">
-          <ToggleGroupItem value="week" isFirst><Text>Week</Text></ToggleGroupItem>
+        <ToggleGroup type="single" value={seg} onValueChange={(v) => v && setSeg(v)}>
+          <ToggleGroupItem value="week"><Text>Week</Text></ToggleGroupItem>
           <ToggleGroupItem value="month"><Text>Month</Text></ToggleGroupItem>
-          <ToggleGroupItem value="year" isLast><Text>Year</Text></ToggleGroupItem>
+          <ToggleGroupItem value="year"><Text>Year</Text></ToggleGroupItem>
         </ToggleGroup>
       </Section>
 
@@ -130,6 +162,8 @@ export default function Gallery() {
           <Badge><Text>Default</Text></Badge>
           <Badge variant="secondary"><Text>Secondary</Text></Badge>
           <Badge variant="outline"><Text>Outline</Text></Badge>
+          <Badge variant="rehab"><Text>Rehab</Text></Badge>
+          <Badge variant="source"><Text>Source: grade B</Text></Badge>
           <Avatar alt="Azhar"><AvatarFallback><Text>AM</Text></AvatarFallback></Avatar>
         </View>
         <Separator />
@@ -137,6 +171,51 @@ export default function Gallery() {
           <Skeleton className="h-4 w-3/4" />
           <Skeleton className="h-4 w-1/2" />
         </View>
+      </Section>
+
+      <Section title="TapeMark (bar, label; selected toggles carry it too)">
+        <TapeMark className="w-32" />
+        <View className="flex-row gap-2">
+          <TapeMark>Protected</TapeMark>
+          <TapeMark tone="skin">Rehab</TapeMark>
+        </View>
+      </Section>
+
+      <Section title="DosePill (tap to edit, or display only)">
+        <View className="flex-row flex-wrap items-center gap-2">
+          <DosePill sets={3} amount={10} unit="reps" onEdit={() => {}} />
+          <DosePill sets={3} amount={30} unit="seconds" onEdit={() => {}} />
+          <DosePill sets={1} amount={20} unit="minutes" />
+        </View>
+      </Section>
+
+      <Section title="SourceChip">
+        <View className="flex-row flex-wrap gap-2">
+          <SourceChip grade="B" citation="Cochrane 2020" review="source-checked" />
+          <SourceChip grade="C" citation="Coaching convention" review="clinician-reviewed" />
+          <SourceChip review="draft" />
+        </View>
+      </Section>
+
+      <Section title="ConnectionBadge">
+        <View className="gap-1">
+          <ConnectionBadge state="phone" />
+          <ConnectionBadge state="laptop" />
+          <ConnectionBadge state="ai" model="Gemini Flash" />
+        </View>
+      </Section>
+
+      <Section title="MediaFrame: image pair (dumbbell_lunge)">
+        <MediaFrame exerciseId="dumbbell_lunge" />
+      </Section>
+      <Section title="MediaFrame: GIF, close match (bodyweight_squat)">
+        <MediaFrame exerciseId="bodyweight_squat" />
+      </Section>
+      <Section title="MediaFrame: video URL">
+        <MediaFrame exerciseId="bodyweight_squat" videoUrl="https://wger.de/media/exercise-video/615/341081aa-218d-4011-8e71-fe3ffde3a20e.mp4" />
+      </Section>
+      <Section title="MediaFrame: no demo (hip_thrust)">
+        <MediaFrame exerciseId="hip_thrust" />
       </Section>
 
       <Section title="Dialog / Sheet">

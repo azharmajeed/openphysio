@@ -1,0 +1,2146 @@
+[
+  {
+    "id": "dose-quads-strength",
+    "scope": {
+      "quality": "strength",
+      "muscleGroupId": "quads"
+    },
+    "sets": {
+      "min": 2,
+      "max": 4
+    },
+    "work": {
+      "reps": {
+        "min": 4,
+        "max": 8
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 75,
+        "max": 85
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 120,
+      "max": 180,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-2021-continuum"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-quads-strength-beginner",
+    "scope": {
+      "quality": "strength",
+      "muscleGroupId": "quads",
+      "experience": "beginner"
+    },
+    "sets": {
+      "min": 1,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 8,
+        "max": 12
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 60,
+        "max": 70
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 120,
+      "max": 180,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-quads-hypertrophy",
+    "scope": {
+      "quality": "hypertrophy",
+      "muscleGroupId": "quads"
+    },
+    "sets": {
+      "min": 2,
+      "max": 4
+    },
+    "work": {
+      "reps": {
+        "min": 6,
+        "max": 20
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 7,
+        "max": 9
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 60,
+      "max": 120,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-schoenfeld-2021-continuum",
+      "src-schoenfeld-volume-2017",
+      "src-schoenfeld-frequency-2016"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-quads-hypertrophy-beginner",
+    "scope": {
+      "quality": "hypertrophy",
+      "muscleGroupId": "quads",
+      "experience": "beginner"
+    },
+    "sets": {
+      "min": 1,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 8,
+        "max": 12
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 70,
+        "max": 85
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 60,
+      "max": 120,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-quads-muscular-endurance",
+    "scope": {
+      "quality": "muscular-endurance",
+      "muscleGroupId": "quads"
+    },
+    "sets": {
+      "min": 2,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 15,
+        "max": 25
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 30,
+        "max": 50
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 30,
+      "max": 60,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-schoenfeld-2021-continuum",
+      "src-ratamess-2009"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-quads-muscular-endurance-beginner",
+    "scope": {
+      "quality": "muscular-endurance",
+      "muscleGroupId": "quads",
+      "experience": "beginner"
+    },
+    "sets": {
+      "min": 1,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 10,
+        "max": 15
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 40,
+        "max": 60
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 30,
+      "max": 90,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-hamstrings-strength",
+    "scope": {
+      "quality": "strength",
+      "muscleGroupId": "hamstrings"
+    },
+    "sets": {
+      "min": 2,
+      "max": 4
+    },
+    "work": {
+      "reps": {
+        "min": 4,
+        "max": 8
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 75,
+        "max": 85
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 120,
+      "max": 180,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-2021-continuum"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-hamstrings-strength-beginner",
+    "scope": {
+      "quality": "strength",
+      "muscleGroupId": "hamstrings",
+      "experience": "beginner"
+    },
+    "sets": {
+      "min": 1,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 8,
+        "max": 12
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 60,
+        "max": 70
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 120,
+      "max": 180,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-hamstrings-hypertrophy",
+    "scope": {
+      "quality": "hypertrophy",
+      "muscleGroupId": "hamstrings"
+    },
+    "sets": {
+      "min": 2,
+      "max": 4
+    },
+    "work": {
+      "reps": {
+        "min": 6,
+        "max": 20
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 7,
+        "max": 9
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 60,
+      "max": 120,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-schoenfeld-2021-continuum",
+      "src-schoenfeld-volume-2017",
+      "src-schoenfeld-frequency-2016"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-hamstrings-hypertrophy-beginner",
+    "scope": {
+      "quality": "hypertrophy",
+      "muscleGroupId": "hamstrings",
+      "experience": "beginner"
+    },
+    "sets": {
+      "min": 1,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 8,
+        "max": 12
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 70,
+        "max": 85
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 60,
+      "max": 120,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-hamstrings-muscular-endurance",
+    "scope": {
+      "quality": "muscular-endurance",
+      "muscleGroupId": "hamstrings"
+    },
+    "sets": {
+      "min": 2,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 15,
+        "max": 25
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 30,
+        "max": 50
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 30,
+      "max": 60,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-schoenfeld-2021-continuum",
+      "src-ratamess-2009"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-hamstrings-muscular-endurance-beginner",
+    "scope": {
+      "quality": "muscular-endurance",
+      "muscleGroupId": "hamstrings",
+      "experience": "beginner"
+    },
+    "sets": {
+      "min": 1,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 10,
+        "max": 15
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 40,
+        "max": 60
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 30,
+      "max": 90,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-glutes-strength",
+    "scope": {
+      "quality": "strength",
+      "muscleGroupId": "glutes"
+    },
+    "sets": {
+      "min": 2,
+      "max": 4
+    },
+    "work": {
+      "reps": {
+        "min": 4,
+        "max": 8
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 75,
+        "max": 85
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 120,
+      "max": 180,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-2021-continuum"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-glutes-strength-beginner",
+    "scope": {
+      "quality": "strength",
+      "muscleGroupId": "glutes",
+      "experience": "beginner"
+    },
+    "sets": {
+      "min": 1,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 8,
+        "max": 12
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 60,
+        "max": 70
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 120,
+      "max": 180,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-glutes-hypertrophy",
+    "scope": {
+      "quality": "hypertrophy",
+      "muscleGroupId": "glutes"
+    },
+    "sets": {
+      "min": 2,
+      "max": 4
+    },
+    "work": {
+      "reps": {
+        "min": 6,
+        "max": 20
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 7,
+        "max": 9
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 60,
+      "max": 120,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-schoenfeld-2021-continuum",
+      "src-schoenfeld-volume-2017",
+      "src-schoenfeld-frequency-2016"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-glutes-hypertrophy-beginner",
+    "scope": {
+      "quality": "hypertrophy",
+      "muscleGroupId": "glutes",
+      "experience": "beginner"
+    },
+    "sets": {
+      "min": 1,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 8,
+        "max": 12
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 70,
+        "max": 85
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 60,
+      "max": 120,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-glutes-muscular-endurance",
+    "scope": {
+      "quality": "muscular-endurance",
+      "muscleGroupId": "glutes"
+    },
+    "sets": {
+      "min": 2,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 15,
+        "max": 25
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 30,
+        "max": 50
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 30,
+      "max": 60,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-schoenfeld-2021-continuum",
+      "src-ratamess-2009"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-glutes-muscular-endurance-beginner",
+    "scope": {
+      "quality": "muscular-endurance",
+      "muscleGroupId": "glutes",
+      "experience": "beginner"
+    },
+    "sets": {
+      "min": 1,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 10,
+        "max": 15
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 40,
+        "max": 60
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 30,
+      "max": 90,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-calves-strength",
+    "scope": {
+      "quality": "strength",
+      "muscleGroupId": "calves"
+    },
+    "sets": {
+      "min": 2,
+      "max": 4
+    },
+    "work": {
+      "reps": {
+        "min": 4,
+        "max": 8
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 75,
+        "max": 85
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 120,
+      "max": 180,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-2021-continuum"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-calves-strength-beginner",
+    "scope": {
+      "quality": "strength",
+      "muscleGroupId": "calves",
+      "experience": "beginner"
+    },
+    "sets": {
+      "min": 1,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 8,
+        "max": 12
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 60,
+        "max": 70
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 120,
+      "max": 180,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-calves-hypertrophy",
+    "scope": {
+      "quality": "hypertrophy",
+      "muscleGroupId": "calves"
+    },
+    "sets": {
+      "min": 2,
+      "max": 4
+    },
+    "work": {
+      "reps": {
+        "min": 6,
+        "max": 20
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 7,
+        "max": 9
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 60,
+      "max": 120,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-schoenfeld-2021-continuum",
+      "src-schoenfeld-volume-2017",
+      "src-schoenfeld-frequency-2016"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-calves-hypertrophy-beginner",
+    "scope": {
+      "quality": "hypertrophy",
+      "muscleGroupId": "calves",
+      "experience": "beginner"
+    },
+    "sets": {
+      "min": 1,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 8,
+        "max": 12
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 70,
+        "max": 85
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 60,
+      "max": 120,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-calves-muscular-endurance",
+    "scope": {
+      "quality": "muscular-endurance",
+      "muscleGroupId": "calves"
+    },
+    "sets": {
+      "min": 2,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 15,
+        "max": 25
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 30,
+        "max": 50
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 30,
+      "max": 60,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-schoenfeld-2021-continuum",
+      "src-ratamess-2009"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-calves-muscular-endurance-beginner",
+    "scope": {
+      "quality": "muscular-endurance",
+      "muscleGroupId": "calves",
+      "experience": "beginner"
+    },
+    "sets": {
+      "min": 1,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 10,
+        "max": 15
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 40,
+        "max": 60
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 30,
+      "max": 90,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-hip-flexors-strength",
+    "scope": {
+      "quality": "strength",
+      "muscleGroupId": "hip_flexors"
+    },
+    "sets": {
+      "min": 2,
+      "max": 4
+    },
+    "work": {
+      "reps": {
+        "min": 4,
+        "max": 8
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 75,
+        "max": 85
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 120,
+      "max": 180,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-2021-continuum"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-hip-flexors-strength-beginner",
+    "scope": {
+      "quality": "strength",
+      "muscleGroupId": "hip_flexors",
+      "experience": "beginner"
+    },
+    "sets": {
+      "min": 1,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 8,
+        "max": 12
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 60,
+        "max": 70
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 120,
+      "max": 180,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-hip-flexors-hypertrophy",
+    "scope": {
+      "quality": "hypertrophy",
+      "muscleGroupId": "hip_flexors"
+    },
+    "sets": {
+      "min": 2,
+      "max": 4
+    },
+    "work": {
+      "reps": {
+        "min": 6,
+        "max": 20
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 7,
+        "max": 9
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 60,
+      "max": 120,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-schoenfeld-2021-continuum",
+      "src-schoenfeld-volume-2017",
+      "src-schoenfeld-frequency-2016"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-hip-flexors-hypertrophy-beginner",
+    "scope": {
+      "quality": "hypertrophy",
+      "muscleGroupId": "hip_flexors",
+      "experience": "beginner"
+    },
+    "sets": {
+      "min": 1,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 8,
+        "max": 12
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 70,
+        "max": 85
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 60,
+      "max": 120,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-hip-flexors-muscular-endurance",
+    "scope": {
+      "quality": "muscular-endurance",
+      "muscleGroupId": "hip_flexors"
+    },
+    "sets": {
+      "min": 2,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 15,
+        "max": 25
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 30,
+        "max": 50
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 30,
+      "max": 60,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-schoenfeld-2021-continuum",
+      "src-ratamess-2009"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-hip-flexors-muscular-endurance-beginner",
+    "scope": {
+      "quality": "muscular-endurance",
+      "muscleGroupId": "hip_flexors",
+      "experience": "beginner"
+    },
+    "sets": {
+      "min": 1,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 10,
+        "max": 15
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 40,
+        "max": 60
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 30,
+      "max": 90,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-adductors-strength",
+    "scope": {
+      "quality": "strength",
+      "muscleGroupId": "adductors"
+    },
+    "sets": {
+      "min": 2,
+      "max": 4
+    },
+    "work": {
+      "reps": {
+        "min": 4,
+        "max": 8
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 75,
+        "max": 85
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 120,
+      "max": 180,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-2021-continuum"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-adductors-strength-beginner",
+    "scope": {
+      "quality": "strength",
+      "muscleGroupId": "adductors",
+      "experience": "beginner"
+    },
+    "sets": {
+      "min": 1,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 8,
+        "max": 12
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 60,
+        "max": 70
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 120,
+      "max": 180,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-adductors-hypertrophy",
+    "scope": {
+      "quality": "hypertrophy",
+      "muscleGroupId": "adductors"
+    },
+    "sets": {
+      "min": 2,
+      "max": 4
+    },
+    "work": {
+      "reps": {
+        "min": 6,
+        "max": 20
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 7,
+        "max": 9
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 60,
+      "max": 120,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-schoenfeld-2021-continuum",
+      "src-schoenfeld-volume-2017",
+      "src-schoenfeld-frequency-2016"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-adductors-hypertrophy-beginner",
+    "scope": {
+      "quality": "hypertrophy",
+      "muscleGroupId": "adductors",
+      "experience": "beginner"
+    },
+    "sets": {
+      "min": 1,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 8,
+        "max": 12
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 70,
+        "max": 85
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 60,
+      "max": 120,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-adductors-muscular-endurance",
+    "scope": {
+      "quality": "muscular-endurance",
+      "muscleGroupId": "adductors"
+    },
+    "sets": {
+      "min": 2,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 15,
+        "max": 25
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 30,
+        "max": 50
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 30,
+      "max": 60,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-schoenfeld-2021-continuum",
+      "src-ratamess-2009"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-adductors-muscular-endurance-beginner",
+    "scope": {
+      "quality": "muscular-endurance",
+      "muscleGroupId": "adductors",
+      "experience": "beginner"
+    },
+    "sets": {
+      "min": 1,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 10,
+        "max": 15
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 40,
+        "max": 60
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 30,
+      "max": 90,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-abductors-strength",
+    "scope": {
+      "quality": "strength",
+      "muscleGroupId": "abductors"
+    },
+    "sets": {
+      "min": 2,
+      "max": 4
+    },
+    "work": {
+      "reps": {
+        "min": 4,
+        "max": 8
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 75,
+        "max": 85
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 120,
+      "max": 180,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-2021-continuum"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-abductors-strength-beginner",
+    "scope": {
+      "quality": "strength",
+      "muscleGroupId": "abductors",
+      "experience": "beginner"
+    },
+    "sets": {
+      "min": 1,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 8,
+        "max": 12
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 60,
+        "max": 70
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 120,
+      "max": 180,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-abductors-hypertrophy",
+    "scope": {
+      "quality": "hypertrophy",
+      "muscleGroupId": "abductors"
+    },
+    "sets": {
+      "min": 2,
+      "max": 4
+    },
+    "work": {
+      "reps": {
+        "min": 6,
+        "max": 20
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 7,
+        "max": 9
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 60,
+      "max": 120,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-schoenfeld-2021-continuum",
+      "src-schoenfeld-volume-2017",
+      "src-schoenfeld-frequency-2016"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-abductors-hypertrophy-beginner",
+    "scope": {
+      "quality": "hypertrophy",
+      "muscleGroupId": "abductors",
+      "experience": "beginner"
+    },
+    "sets": {
+      "min": 1,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 8,
+        "max": 12
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 70,
+        "max": 85
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 60,
+      "max": 120,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-abductors-muscular-endurance",
+    "scope": {
+      "quality": "muscular-endurance",
+      "muscleGroupId": "abductors"
+    },
+    "sets": {
+      "min": 2,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 15,
+        "max": 25
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 30,
+        "max": 50
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 30,
+      "max": 60,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-schoenfeld-2021-continuum",
+      "src-ratamess-2009"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-abductors-muscular-endurance-beginner",
+    "scope": {
+      "quality": "muscular-endurance",
+      "muscleGroupId": "abductors",
+      "experience": "beginner"
+    },
+    "sets": {
+      "min": 1,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 10,
+        "max": 15
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 40,
+        "max": 60
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 30,
+      "max": 90,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-tibialis-strength",
+    "scope": {
+      "quality": "strength",
+      "muscleGroupId": "tibialis"
+    },
+    "sets": {
+      "min": 2,
+      "max": 4
+    },
+    "work": {
+      "reps": {
+        "min": 4,
+        "max": 8
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 75,
+        "max": 85
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 120,
+      "max": 180,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-2021-continuum"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-tibialis-strength-beginner",
+    "scope": {
+      "quality": "strength",
+      "muscleGroupId": "tibialis",
+      "experience": "beginner"
+    },
+    "sets": {
+      "min": 1,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 8,
+        "max": 12
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 60,
+        "max": 70
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 120,
+      "max": 180,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-tibialis-hypertrophy",
+    "scope": {
+      "quality": "hypertrophy",
+      "muscleGroupId": "tibialis"
+    },
+    "sets": {
+      "min": 2,
+      "max": 4
+    },
+    "work": {
+      "reps": {
+        "min": 6,
+        "max": 20
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 7,
+        "max": 9
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 60,
+      "max": 120,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-schoenfeld-2021-continuum",
+      "src-schoenfeld-volume-2017",
+      "src-schoenfeld-frequency-2016"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-tibialis-hypertrophy-beginner",
+    "scope": {
+      "quality": "hypertrophy",
+      "muscleGroupId": "tibialis",
+      "experience": "beginner"
+    },
+    "sets": {
+      "min": 1,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 8,
+        "max": 12
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 70,
+        "max": 85
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 60,
+      "max": 120,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-tibialis-muscular-endurance",
+    "scope": {
+      "quality": "muscular-endurance",
+      "muscleGroupId": "tibialis"
+    },
+    "sets": {
+      "min": 2,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 15,
+        "max": 25
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 30,
+        "max": 50
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 30,
+      "max": 60,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-schoenfeld-2021-continuum",
+      "src-ratamess-2009"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-tibialis-muscular-endurance-beginner",
+    "scope": {
+      "quality": "muscular-endurance",
+      "muscleGroupId": "tibialis",
+      "experience": "beginner"
+    },
+    "sets": {
+      "min": 1,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 10,
+        "max": 15
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 40,
+        "max": 60
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 30,
+      "max": 90,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "dose-quads-tissue-capacity",
+    "scope": {
+      "quality": "tissue-capacity",
+      "muscleGroupId": "quads"
+    },
+    "sets": {
+      "min": 3,
+      "max": 4
+    },
+    "work": {
+      "reps": {
+        "min": 6,
+        "max": 15
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 7,
+        "max": 9
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "tempo": {
+      "downSeconds": 3,
+      "upSeconds": 3
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-kongsgaard-2009-hsr"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "Heavy slow resistance as used in the trials (slow reps, load raised as reps fall). Trial loads were set by repetition maximum; RPE band is our translation. Check against the full text at source review."
+    }
+  },
+  {
+    "id": "dose-calves-tissue-capacity",
+    "scope": {
+      "quality": "tissue-capacity",
+      "muscleGroupId": "calves"
+    },
+    "sets": {
+      "min": 3,
+      "max": 4
+    },
+    "work": {
+      "reps": {
+        "min": 6,
+        "max": 15
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 7,
+        "max": 9
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "tempo": {
+      "downSeconds": 3,
+      "upSeconds": 3
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-beyer-2015-hsr"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "Heavy slow resistance as used in the trials (slow reps, load raised as reps fall). Trial loads were set by repetition maximum; RPE band is our translation. Check against the full text at source review."
+    }
+  },
+  {
+    "id": "dose-hamstrings-tissue-capacity",
+    "scope": {
+      "quality": "tissue-capacity",
+      "muscleGroupId": "hamstrings"
+    },
+    "sets": {
+      "min": 2,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 5,
+        "max": 12
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 7,
+        "max": 9
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 1,
+      "max": 3
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-vandyk-2019-nordic",
+      "src-petersen-2011-nordic"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "Nordic lowering as the single exercise: build up slowly from one session a week. Set and rep ranges follow the trial build-up; check against the full text at source review."
+    }
+  }
+]

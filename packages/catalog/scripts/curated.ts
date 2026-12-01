@@ -1981,3 +1981,85 @@ export const rows: Row[] = base.map((r) => ({
     ...(LIBRARY_PROG[r.id] ? { prog: LIBRARY_PROG[r.id] } : {}),
   },
 }));
+
+// Movement facts (TP-005 4.2) that knowledge records key on. Later groups override earlier ones;
+// every exercise id must be listed (data test). Values: MOVEMENT_PATTERNS etc. in @openphysio/core.
+type Fact = { pattern: string; loadType: string; impact: string };
+const GROUPS: [pattern: string, loadType: string, impact: string, ids: string][] = [
+  ["squat", "dynamic", "low", "bodyweight_squat goblet_squat back_squat leg_press sumo_squat"],
+  ["squat", "isometric", "low", "wall_sit spanish_squat"],
+  [
+    "lunge",
+    "dynamic",
+    "low",
+    "dumbbell_lunge reverse_lunge walking_lunge split_squat dumbbell_split_squat step_up step_down",
+  ],
+  [
+    "hinge",
+    "dynamic",
+    "low",
+    "romanian_deadlift dumbbell_rdl deadlift glute_bridge single_leg_glute_bridge hip_thrust banded_hip_lift seated_leg_curl lying_leg_curl nordic_curl back_extension reverse_hyper",
+  ],
+  [
+    "push",
+    "dynamic",
+    "low",
+    "pushup incline_pushup feet_elevated_pushup close_grip_pushup dumbbell_bench_press dumbbell_shoulder_press band_shoulder_press bench_dip",
+  ],
+  [
+    "pull",
+    "dynamic",
+    "low",
+    "pullup chin_up lat_pulldown dumbbell_row bent_over_dumbbell_row barbell_row seated_cable_row band_row inverted_row face_pull band_pull_apart",
+  ],
+  ["carry", "dynamic", "low", "farmer_carry"],
+  ["rotation", "dynamic", "low", "cable_pallof_press band_pallof_press"],
+  [
+    "core",
+    "dynamic",
+    "low",
+    "dead_bug bird_dog superman mountain_climber hanging_leg_raise cable_crunch crunch cat_cow",
+  ],
+  ["core", "isometric", "low", "plank side_plank hollow_hold copenhagen_plank"],
+  [
+    "isolation",
+    "dynamic",
+    "low",
+    "leg_extension calf_raise dumbbell_calf_raise banded_calf_raise seated_calf_raise clam lateral_band_walk dumbbell_fly dumbbell_lateral_raise band_lateral_raise dumbbell_reverse_fly dumbbell_curl hammer_curl band_curl concentration_curl reverse_curl triceps_pushdown triceps_kickback tibialis_raise banded_tibialis_raise seated_dorsiflexion terminal_knee_extension straight_leg_raise side_lying_hip_adduction standing_hip_adduction wrist_curl wrist_extension",
+  ],
+  ["isolation", "isometric", "low", "adductor_squeeze"],
+  [
+    "mobility",
+    "dynamic",
+    "low",
+    "arm_circles leg_swing inchworm hip_circles worlds_greatest_stretch knee_to_wall ankle_circles glute_activation_walk",
+  ],
+  ["mobility", "isometric", "low", "single_leg_balance"],
+  [
+    "mobility",
+    "stretch",
+    "low",
+    "hamstring_stretch calf_stretch kneeling_hip_flexor_stretch quad_stretch",
+  ],
+  ["gait", "dynamic", "low", "backward_walk heel_walk"],
+  ["gait", "dynamic", "moderate", "high_knees butt_kicks"],
+  ["gait", "cardio", "moderate", "run_easy run_recovery run_long run_fartlek run_tempo"],
+  ["gait", "cardio", "high", "run_strides run_intervals run_hills"],
+  ["jump", "plyometric", "moderate", "pogo_hop jump_rope a_skip"],
+  [
+    "jump",
+    "plyometric",
+    "high",
+    "single_leg_pogo squat_jump box_jump broad_jump lateral_bound split_jump single_leg_hop depth_drop_landing skater_hop",
+  ],
+  ["cardio", "cardio", "moderate", "jumping_jack"],
+  [
+    "cardio",
+    "cardio",
+    "low",
+    "swim_easy swim_drills swim_intervals swim_kick swim_pull swim_endurance swim_mixed stationary_bike_easy stationary_bike_intervals stationary_bike_long elliptical_easy elliptical_intervals elliptical_long rower_easy rower_intervals aqua_jog_easy aqua_jog_intervals aqua_jog_long",
+  ],
+];
+export const FACTS: Record<string, Fact> = {};
+for (const [pattern, loadType, impact, ids] of GROUPS)
+  for (const id of ids.split(" ")) FACTS[id] = { pattern, loadType, impact };

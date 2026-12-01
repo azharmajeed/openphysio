@@ -1,7 +1,7 @@
 import { BODY_AREAS, INJURY_STATUSES, SEXES, SIDES } from "@openphysio/core";
 import { useState } from "react";
 import { Button, ScrollView, Text, TextInput, View } from "react-native";
-import { changeBodyArea, editAvoidAreas, equipmentOptions, goalOptions, humanizeId, NEEDS_AREA, newInjury, sportOptions, validate, weekdayOptions, type InjuryForm, type IntakeForm } from "./lib/intake";
+import { changeBodyArea, editAvoidAreas, equipmentOptions, goalOptions, humanizeId, NEEDS_AREA, newInjury, validate, weekdayOptions, type InjuryForm, type IntakeForm } from "./lib/intake";
 import { Chips, input, label } from "./ui";
 
 const opts = (xs: readonly string[]) => xs.map((id) => ({ id, label: humanizeId(id) }));
@@ -37,8 +37,6 @@ export function ProfileForm(p: { initial: IntakeForm; submitLabel: string; onSub
       <Chips options={goalOptions} value={f.goals} onChange={(v) => set("goals", v)} />
       <Text style={label}>Equipment</Text>
       <Chips options={equipmentOptions} value={f.equipment} onChange={(v) => set("equipment", v)} />
-      <Text style={label}>Sports</Text>
-      <Chips options={sportOptions} value={f.sports} onChange={(v) => set("sports", v)} />
       <Text style={label}>Pool days</Text>
       <Chips options={weekdayOptions} value={f.poolDays} onChange={(v) => set("poolDays", v)} />
 

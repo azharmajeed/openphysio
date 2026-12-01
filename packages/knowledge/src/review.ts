@@ -19,6 +19,23 @@ export const KINDS = {
   faults: "faults",
   claims: "claims",
   "video-segments": "videoSegments",
+  notes: "notes",
+  goals: "goals",
+  doses: "doseGuidelines",
+  "progression-rules": "progressionRules",
+  "session-rules": "sessionRules",
+  "load-limits": "loadLimits",
+  "nutrition-rules": "nutritionRules",
+  "rehab-stages": "rehabStages",
+  "pain-models": "painModels",
+  safety: "screeningItems",
+  negation: "negationLists",
+  suggestions: "suggestionRules",
+  "assessment-tests": "assessmentTests",
+  "measurement-methods": "measurementMethods",
+  "reference-values": "referenceValues",
+  "finding-rules": "findingRules",
+  "retest-rules": "retestRules",
 } as const satisfies Record<string, keyof KnowledgeData>;
 
 export type Rec = { id?: string; exerciseId?: string; muscleId?: string; review: Review };
@@ -34,11 +51,11 @@ export function loadFiles(dataDir = DATA_DIR): DataFile[] {
     const d = join(dataDir, dir);
     if (!existsSync(d)) continue;
     for (const f of readdirSync(d).filter((n) => n.endsWith(".json")).sort())
-      out.push({
-        file: `${dir}/${f}`,
-        kind,
-        records: JSON.parse(readFileSync(join(d, f), "utf8")) as Rec[],
-      });
+    {
+      // safety/red-flags.json is an object (K27 converts it to screening records): not a record list
+      const records: unknown = JSON.parse(readFileSync(join(d, f), "utf8"));
+      if (Array.isArray(records)) out.push({ file: `${dir}/${f}`, kind, records: records as Rec[] });
+    }
   }
   return out;
 }

@@ -1,11 +1,12 @@
-import { Link, useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Button, ScrollView, Text, View } from "react-native";
+import { ActivityIndicator, ScrollView, View } from "react-native";
+import { TextLink } from "@/components/TextLink";
+import { Button } from "@/components/ui/button";
+import { Text } from "@/components/ui/text";
 import { decide, getScan } from "../../scan/api";
 import { itemLabel, pendingIds, type Scan } from "../../scan/scan";
 import { syncNow } from "../../sync";
-
-const link = { color: "#2563eb", marginBottom: 8 } as const;
 
 export default function ReviewScan() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -29,52 +30,62 @@ export default function ReviewScan() {
     setBusy(false);
   }
 
-  if (!scan) return err ? <Text style={{ padding: 16, color: "#b91c1c" }}>{err}</Text> : <ActivityIndicator style={{ marginTop: 24 }} />;
+  if (!scan) return err ? <Text className="bg-background p-5 text-stop">{err}</Text> : <ActivityIndicator className="mt-6" />;
   const { items, unreadable, dropped } = scan.extracted;
   const pending = pendingIds(scan);
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 16 }}>
+    <ScrollView className="bg-background" contentContainerClassName="gap-3 px-5 pb-8 pt-4">
       {items.length === 0 && (
-        <Text style={{ marginBottom: 8 }}>
+        <Text>
           {unreadable ? "Could not read this." : "Nothing found in this scan."} Enter it manually:
         </Text>
       )}
-      {items.length === 0 && <Link href="/profile" style={link}>Add an injury in your profile</Link>}
-      {items.length === 0 && <Link href="/log" style={link}>Log a session</Link>}
+      {items.length === 0 && <TextLink href="/profile">Add an injury in your profile</TextLink>}
+      {items.length === 0 && <TextLink href="/log">Log a session</TextLink>}
       {items.length > 0 && (
-        <Text style={{ marginBottom: 8, color: "#6b7280" }}>
+        <Text variant="muted">
           Review each item. Fields can&apos;t be edited yet; reject an item that is wrong and add it by hand.
         </Text>
       )}
-      {dropped > 0 && <Text style={{ marginBottom: 8, color: "#6b7280" }}>{dropped} unclear item(s) were skipped.</Text>}
-      {items.map((i) => {
-        const { title, lines } = itemLabel(i);
-        return (
-          <View key={i.itemId} style={{ borderWidth: 1, borderColor: "#d1d5db", borderRadius: 8, padding: 12, marginBottom: 12 }}>
-            <Text style={{ fontWeight: "700" }}>{title}</Text>
-            {lines.map((l, n) => (
-              <Text key={n}>{l}</Text>
-            ))}
-            {i.decision ? (
-              <Text style={{ marginTop: 8, fontWeight: "600" }}>{i.decision === "approved" ? "Approved" : "Rejected"}</Text>
-            ) : (
-              <View style={{ flexDirection: "row", gap: 8, marginTop: 8 }}>
-                <Button title="Approve" onPress={() => void send([i.itemId], [])} disabled={busy} />
-                <Button title="Reject" color="#b91c1c" onPress={() => void send([], [i.itemId])} disabled={busy} />
-              </View>
-            )}
-          </View>
-        );
-      })}
+      {dropped > 0 && <Text variant="muted">{dropped} unclear item(s) were skipped.</Text>}
+      <View>
+        {items.map((i) => {
+          const { title, lines } = itemLabel(i);
+          return (
+            <View key={i.itemId} className="gap-1 border-t border-border py-3">
+              <Text className="font-body-bold">{title}</Text>
+              {lines.map((l, n) => (
+                <Text key={n}>{l}</Text>
+              ))}
+              {i.decision ? (
+                <Text className="mt-1 font-body-medium">{i.decision === "approved" ? "Approved" : "Rejected"}</Text>
+              ) : (
+                <View className="mt-2 flex-row gap-2">
+                  <Button className="flex-1" onPress={() => void send([i.itemId], [])} disabled={busy}>
+                    <Text>Approve</Text>
+                  </Button>
+                  <Button className="flex-1" variant="quiet" onPress={() => void send([], [i.itemId])} disabled={busy}>
+                    <Text className="text-stop">Reject</Text>
+                  </Button>
+                </View>
+              )}
+            </View>
+          );
+        })}
+      </View>
       {pending.length > 1 && (
-        <View style={{ flexDirection: "row", gap: 8 }}>
-          <Button title="Approve all" onPress={() => void send(pending, [])} disabled={busy} />
-          <Button title="Reject all" color="#b91c1c" onPress={() => void send([], pending)} disabled={busy} />
+        <View className="flex-row gap-2">
+          <Button className="flex-1" onPress={() => void send(pending, [])} disabled={busy}>
+            <Text>Approve all</Text>
+          </Button>
+          <Button className="flex-1" variant="quiet" onPress={() => void send([], pending)} disabled={busy}>
+            <Text className="text-stop">Reject all</Text>
+          </Button>
         </View>
       )}
-      {items.length > 0 && <Link href="/log" style={{ ...link, marginTop: 16 }}>Something missing? Enter it manually</Link>}
-      {err ? <Text style={{ marginTop: 12, color: "#b91c1c" }}>{err}</Text> : null}
+      {items.length > 0 && <TextLink href="/log">Something missing? Enter it manually</TextLink>}
+      {err ? <Text className="text-stop">{err}</Text> : null}
     </ScrollView>
   );
 }

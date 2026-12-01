@@ -1,4 +1,7 @@
 import "../../global.css";
+import { Archivo_400Regular, Archivo_500Medium, Archivo_700Bold } from "@expo-google-fonts/archivo";
+import { ArchivoNarrow_600SemiBold, ArchivoNarrow_700Bold } from "@expo-google-fonts/archivo-narrow";
+import { useFonts } from "expo-font";
 import { PortalHost } from "@rn-primitives/portal";
 import { Stack, useRouter } from "expo-router";
 import { DarkTheme, DefaultTheme, ThemeProvider } from "expo-router/react-navigation";
@@ -8,32 +11,32 @@ import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import { Uniwind, useCSSVariable, useUniwind } from "uniwind";
 import { db } from "../db";
 import { loadForm } from "../lib/store";
+import { loadTheme } from "../lib/theme";
 import migrations from "../migrations";
 import { useSyncOnForeground } from "../sync";
 import "../run/task";
 import { sheetOptions } from "../components/sheet";
-
-// Interim until UI2d: the v0.1 screens still hard-code dark text, so the app stays light.
-// UI2d moves every screen onto the kit and switches this back to "system".
-Uniwind.setTheme("light");
 
 export default function RootLayout() {
   const { success, error } = useMigrations(db, migrations);
   const router = useRouter();
   const navTheme = useNavTheme();
   const [ready, setReady] = useState(false);
+  const [fontsLoaded, fontError] = useFonts({ Archivo_400Regular, Archivo_500Medium, Archivo_700Bold, ArchivoNarrow_600SemiBold, ArchivoNarrow_700Bold });
   useSyncOnForeground(ready);
 
   useEffect(() => {
     if (!success) return;
-    void loadForm().then((r) => {
+    // Saved theme is applied before the first screen renders (the spinner shows until then), so no flash.
+    void Promise.all([loadForm(), loadTheme()]).then(([r, theme]) => {
+      Uniwind.setTheme(theme);
       setReady(true);
       if (!r.exists) router.replace("/intake");
     });
   }, [success, router]);
 
   if (error) return <Text style={{ padding: 16 }}>Database error: {error.message}</Text>;
-  if (!ready)
+  if (!ready || !(fontsLoaded || fontError))
     return (
       <View style={{ flex: 1, justifyContent: "center" }}>
         <ActivityIndicator />
@@ -88,6 +91,7 @@ function Screens() {
       <Stack.Screen name="health" options={{ title: "Band data" }} />
       <Stack.Screen name="checkin" options={{ title: "Next week" }} />
       <Stack.Screen name="session/[id]" options={{ title: "Session" }} />
+      <Stack.Screen name="session/pain" options={{ ...sheetOptions, sheetAllowedDetents: [0.8] }} />
       <Stack.Screen name="run/index" options={{ title: "Run" }} />
       <Stack.Screen name="run/[id]" options={{ title: "Run" }} />
       <Stack.Screen name="progress" options={{ title: "Progress" }} />

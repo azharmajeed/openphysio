@@ -1,0 +1,91 @@
+[
+  {
+    "id": "src-persinger-2004-talk-test",
+    "type": "study",
+    "citation": "Persinger et al. Consistency of the talk test for exercise prescription. Med Sci Sports Exerc, 2004.",
+    "pmid": "15354048",
+    "year": 2004,
+    "grade": "B",
+    "summary": "The point where speech first gets hard matches the ventilatory threshold on treadmill and bike, so comfortable talking marks easy to moderate effort.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K23: DOI and PMID checked on Crossref and PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-buchheit-laursen-2013-part1",
+    "type": "review",
+    "citation": "Buchheit, Laursen. High-intensity interval training, solutions to the programming puzzle. Part I: cardiopulmonary emphasis. Sports Med, 2013.",
+    "doi": "10.1007/s40279-013-0029-x",
+    "pmid": "23539308",
+    "year": 2013,
+    "grade": "B",
+    "summary": "Interval training is built from work and rest length, intensity, repeats and series; changing any of them changes the stress.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K23: DOI and PMID checked on Crossref and PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-rio-2015-isometric",
+    "type": "RCT",
+    "citation": "Rio et al. Isometric exercise induces analgesia and reduces inhibition in patellar tendinopathy. Br J Sports Med, 2015.",
+    "doi": "10.1136/bjsports-2014-094386",
+    "pmid": "25979840",
+    "year": 2015,
+    "grade": "B",
+    "summary": "In six players with patellar tendon pain, a bout of isometric knee extension cut pain on a decline squat straight away and for 45 minutes, more than a bout of lifting.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K23: DOI and PMID checked on Crossref and PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-pearson-2020-isometric",
+    "type": "study",
+    "citation": "Pearson et al. Immediate and short-term effects of short- and long-duration isometric contractions in patellar tendinopathy. Clin J Sport Med, 2020.",
+    "doi": "10.1097/JSM.0000000000000625",
+    "pmid": "30095504",
+    "year": 2020,
+    "grade": "B",
+    "summary": "In 16 men with patellar tendon pain, short and long isometric holds with the same total time under tension both eased pain over four weeks.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K23: DOI and PMID checked on Crossref and PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-oranchuk-2019-isometric",
+    "type": "review",
+    "citation": "Oranchuk et al. Isometric training and long-term adaptations: effects of muscle length, intensity, and intent. A systematic review. Scand J Med Sci Sports, 2019.",
+    "doi": "10.1111/sms.13375",
+    "pmid": "30580468",
+    "year": 2019,
+    "grade": "B",
+    "summary": "Isometric training grew muscle and strength at many intensities, more size at longer muscle lengths, and held efforts of about 70 percent or more were needed for tendon change.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K23: DOI and PMID checked on Crossref and PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-bandy-1997-stretch",
+    "type": "RCT",
+    "citation": "Bandy, Irion, Briggler. The effect of time and frequency of static stretching on flexibility of the hamstring muscles. Phys Ther, 1997.",
+    "doi": "10.1093/ptj/77.10.1090",
+    "pmid": "9327823",
+    "year": 1997,
+    "grade": "B",
+    "summary": "A 30-second hamstring stretch improved range as much as longer or more frequent stretching in 93 adults over six weeks.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K23: DOI and PMID checked on Crossref and PubMed; not yet source-checked by Azhar."
+    }
+  }
+]

@@ -1,0 +1,862 @@
+[
+  {
+    "id": "rehab-knee-1",
+    "scope": {
+      "bodyArea": "knee"
+    },
+    "order": 1,
+    "name": "Settle and keep moving",
+    "aim": "Let an irritated knee settle by cutting back the movements and impact that provoke it, keeping gentle activity going.",
+    "include": [
+      {
+        "quality": "tissue-capacity",
+        "loadType": "isometric",
+        "muscleGroupId": "quads",
+        "doseGuidelineIds": [
+          "dose-quads-tissue-capacity"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "muscular-endurance",
+        "pattern": "isolation",
+        "muscleGroupId": "abductors",
+        "doseGuidelineIds": [
+          "dose-abductors-muscular-endurance"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric",
+        "stretch"
+      ],
+      "impacts": [
+        "moderate",
+        "high"
+      ],
+      "patterns": [
+        "lunge"
+      ]
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 3
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-ardern-2016-rts",
+      "src-collins-2018-pfp-consensus",
+      "src-willy-2019-pfp-cpg"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline, and general stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-knee-2",
+    "scope": {
+      "bodyArea": "knee"
+    },
+    "order": 2,
+    "name": "Restore movement and basic strength",
+    "aim": "Restore comfortable bending and build strength in the thigh and hip muscles, using holds and shorter-range work first.",
+    "include": [
+      {
+        "quality": "strength",
+        "loadType": "isometric",
+        "muscleGroupId": "quads",
+        "doseGuidelineIds": [
+          "dose-quads-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "hinge",
+        "muscleGroupId": "glutes",
+        "doseGuidelineIds": [
+          "dose-glutes-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "loadType": "dynamic",
+        "pattern": "isolation",
+        "muscleGroupId": "quads",
+        "doseGuidelineIds": [
+          "dose-quads-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "moderate",
+        "high"
+      ],
+      "patterns": [
+        "lunge"
+      ]
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 7
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-ardern-2016-rts",
+      "src-collins-2018-pfp-consensus",
+      "src-willy-2019-pfp-cpg"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline, and general stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-knee-3",
+    "scope": {
+      "bodyArea": "knee"
+    },
+    "order": 3,
+    "name": "Build capacity",
+    "aim": "Raise load on the thigh and hip muscles through a wider range, with jumping still left out.",
+    "include": [
+      {
+        "quality": "strength",
+        "loadType": "dynamic",
+        "pattern": "isolation",
+        "muscleGroupId": "quads",
+        "doseGuidelineIds": [
+          "dose-quads-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "hinge",
+        "muscleGroupId": "glutes",
+        "doseGuidelineIds": [
+          "dose-glutes-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "lunge",
+        "muscleGroupId": "quads",
+        "doseGuidelineIds": [
+          "dose-quads-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-ardern-2016-rts",
+      "src-collins-2018-pfp-consensus",
+      "src-willy-2019-pfp-cpg"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline, and general stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-knee-4",
+    "scope": {
+      "bodyArea": "knee"
+    },
+    "order": 4,
+    "name": "Return to normal activity",
+    "aim": "Return to normal training with the strength work kept as part of the week.",
+    "include": [
+      {
+        "quality": "strength",
+        "loadType": "dynamic",
+        "pattern": "isolation",
+        "muscleGroupId": "quads",
+        "doseGuidelineIds": [
+          "dose-quads-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "hinge",
+        "muscleGroupId": "glutes",
+        "doseGuidelineIds": [
+          "dose-glutes-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "hinge",
+        "muscleGroupId": "hamstrings",
+        "doseGuidelineIds": [
+          "dose-hamstrings-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [],
+      "impacts": [],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 2,
+      "afterMax": 2
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 1
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-ardern-2016-rts",
+      "src-collins-2018-pfp-consensus",
+      "src-willy-2019-pfp-cpg"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline, and general stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-patellofemoral-pain-1",
+    "scope": {
+      "bodyArea": "knee",
+      "injuryType": "patellofemoral-pain"
+    },
+    "order": 1,
+    "name": "Settle and find a comfortable load",
+    "aim": "Cut back the movements and impact that provoke the front of the knee; keep gentle hip and thigh work going.",
+    "include": [
+      {
+        "quality": "tissue-capacity",
+        "loadType": "isometric",
+        "muscleGroupId": "quads",
+        "doseGuidelineIds": [
+          "dose-quads-tissue-capacity"
+        ],
+        "protected": false
+      },
+      {
+        "quality": "muscular-endurance",
+        "pattern": "isolation",
+        "muscleGroupId": "abductors",
+        "doseGuidelineIds": [
+          "dose-abductors-muscular-endurance"
+        ],
+        "protected": true
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric",
+        "stretch"
+      ],
+      "impacts": [
+        "moderate",
+        "high"
+      ],
+      "patterns": [
+        "lunge"
+      ]
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 7
+      }
+    ],
+    "sourceIds": [
+      "src-collins-2018-pfp-consensus",
+      "src-willy-2019-pfp-cpg",
+      "src-thomee-1997-pfps"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the sources do not fix this stage's content or numbers; ceilings and days are our own cautious choices. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-patellofemoral-pain-2",
+    "scope": {
+      "bodyArea": "knee",
+      "injuryType": "patellofemoral-pain"
+    },
+    "order": 2,
+    "name": "Build hip and thigh strength",
+    "aim": "Build strength in the hip and thigh muscles, which the consensus recommends, using holds and controlled work within comfort.",
+    "include": [
+      {
+        "quality": "strength",
+        "loadType": "isometric",
+        "muscleGroupId": "quads",
+        "doseGuidelineIds": [
+          "dose-quads-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "hinge",
+        "muscleGroupId": "glutes",
+        "doseGuidelineIds": [
+          "dose-glutes-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "isolation",
+        "muscleGroupId": "abductors",
+        "doseGuidelineIds": [
+          "dose-abductors-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "loadType": "dynamic",
+        "pattern": "isolation",
+        "muscleGroupId": "quads",
+        "doseGuidelineIds": [
+          "dose-quads-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "moderate",
+        "high"
+      ],
+      "patterns": [
+        "lunge"
+      ]
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-collins-2018-pfp-consensus",
+      "src-willy-2019-pfp-cpg",
+      "src-thomee-1997-pfps"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "What this stage includes and excludes follows the cited sources (grade B). The pain ceilings and minimum days are our convention (grade C), set more cautiously than the sources. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-patellofemoral-pain-3",
+    "scope": {
+      "bodyArea": "knee",
+      "injuryType": "patellofemoral-pain"
+    },
+    "order": 3,
+    "name": "Load the knee through range",
+    "aim": "Add heavier, controlled loading through a wider knee range and single-leg work, with jumping still left out.",
+    "include": [
+      {
+        "quality": "strength",
+        "loadType": "dynamic",
+        "pattern": "isolation",
+        "muscleGroupId": "quads",
+        "doseGuidelineIds": [
+          "dose-quads-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "hinge",
+        "muscleGroupId": "glutes",
+        "doseGuidelineIds": [
+          "dose-glutes-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "isolation",
+        "muscleGroupId": "abductors",
+        "doseGuidelineIds": [
+          "dose-abductors-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "lunge",
+        "muscleGroupId": "quads",
+        "doseGuidelineIds": [
+          "dose-quads-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 28
+      }
+    ],
+    "sourceIds": [
+      "src-collins-2018-pfp-consensus",
+      "src-willy-2019-pfp-cpg",
+      "src-thomee-1997-pfps"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "What this stage includes and excludes follows the cited sources (grade B). The pain ceilings and minimum days are our convention (grade C), set more cautiously than the sources. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-patellofemoral-pain-4",
+    "scope": {
+      "bodyArea": "knee",
+      "injuryType": "patellofemoral-pain"
+    },
+    "order": 4,
+    "name": "Return to running and sport",
+    "aim": "Step back to running and sport in stages, with hip and thigh strength work kept in the week.",
+    "include": [
+      {
+        "quality": "strength",
+        "loadType": "dynamic",
+        "pattern": "isolation",
+        "muscleGroupId": "quads",
+        "doseGuidelineIds": [
+          "dose-quads-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "hinge",
+        "muscleGroupId": "glutes",
+        "doseGuidelineIds": [
+          "dose-glutes-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "isolation",
+        "muscleGroupId": "abductors",
+        "doseGuidelineIds": [
+          "dose-abductors-strength"
+        ],
+        "protected": true
+      }
+    ],
+    "exclude": {
+      "loadTypes": [],
+      "impacts": [],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 2,
+      "afterMax": 2
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 1
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-collins-2018-pfp-consensus",
+      "src-willy-2019-pfp-cpg",
+      "src-thomee-1997-pfps"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the sources do not fix this stage's content or numbers; ceilings and days are our own cautious choices. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-patellar-tendinopathy-1",
+    "scope": {
+      "bodyArea": "knee",
+      "injuryType": "patellar-tendinopathy"
+    },
+    "order": 1,
+    "name": "Calm the tendon",
+    "aim": "Reduce the load that irritates the tendon, especially jumping, running and deep single-leg work, while keeping gentle thigh work going.",
+    "include": [
+      {
+        "quality": "tissue-capacity",
+        "loadType": "isometric",
+        "muscleGroupId": "quads",
+        "doseGuidelineIds": [
+          "dose-quads-tissue-capacity"
+        ],
+        "protected": true
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric",
+        "stretch"
+      ],
+      "impacts": [
+        "moderate",
+        "high"
+      ],
+      "patterns": [
+        "lunge"
+      ]
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 7
+      }
+    ],
+    "sourceIds": [
+      "src-malliaras-2015-patellar",
+      "src-kongsgaard-2009-patellar",
+      "src-cook-purdam-2009",
+      "src-rio-2015-isometric"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the sources do not fix this stage's content or numbers; ceilings and days are our own cautious choices. Not yet source-checked by Azhar. Whether isometric holds ease pain is mixed in the evidence; they are protected here only as the gentlest thigh loading so the plan never drops strength work (AC-6)."
+    }
+  },
+  {
+    "id": "rehab-patellar-tendinopathy-2",
+    "scope": {
+      "bodyArea": "knee",
+      "injuryType": "patellar-tendinopathy"
+    },
+    "order": 2,
+    "name": "Slow, heavy thigh strength",
+    "aim": "Build tendon capacity with slow, heavy thigh strength work, adding load only while the next-morning check stays settled.",
+    "include": [
+      {
+        "quality": "strength",
+        "loadType": "dynamic",
+        "pattern": "isolation",
+        "muscleGroupId": "quads",
+        "doseGuidelineIds": [
+          "dose-quads-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "loadType": "isometric",
+        "muscleGroupId": "quads",
+        "doseGuidelineIds": [
+          "dose-quads-strength"
+        ],
+        "protected": false
+      },
+      {
+        "quality": "strength",
+        "pattern": "hinge",
+        "muscleGroupId": "glutes",
+        "doseGuidelineIds": [
+          "dose-glutes-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "moderate",
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 4,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 21
+      }
+    ],
+    "sourceIds": [
+      "src-malliaras-2015-patellar",
+      "src-kongsgaard-2009-patellar",
+      "src-cook-purdam-2009"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "What this stage includes and excludes follows the cited sources (grade B). The pain ceilings and minimum days are our convention (grade C), set more cautiously than the sources. Not yet source-checked by Azhar. The sources support slow heavy loading; the number of weeks is a convention."
+    }
+  },
+  {
+    "id": "rehab-patellar-tendinopathy-3",
+    "scope": {
+      "bodyArea": "knee",
+      "injuryType": "patellar-tendinopathy"
+    },
+    "order": 3,
+    "name": "Heavier loading and single-leg work",
+    "aim": "Keep the heavy strength work and add single-leg work, preparing the tendon for fast loading, with jumping still left out.",
+    "include": [
+      {
+        "quality": "strength",
+        "loadType": "dynamic",
+        "pattern": "isolation",
+        "muscleGroupId": "quads",
+        "doseGuidelineIds": [
+          "dose-quads-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "lunge",
+        "muscleGroupId": "quads",
+        "doseGuidelineIds": [
+          "dose-quads-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "hinge",
+        "muscleGroupId": "glutes",
+        "doseGuidelineIds": [
+          "dose-glutes-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 4,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 42
+      }
+    ],
+    "sourceIds": [
+      "src-malliaras-2015-patellar",
+      "src-kongsgaard-2009-patellar",
+      "src-cook-purdam-2009"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "What this stage includes and excludes follows the cited sources (grade B). The pain ceilings and minimum days are our convention (grade C), set more cautiously than the sources. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-patellar-tendinopathy-4",
+    "scope": {
+      "bodyArea": "knee",
+      "injuryType": "patellar-tendinopathy"
+    },
+    "order": 4,
+    "name": "Return to running and jumping",
+    "aim": "Bring back running and low-level jumping in stages; high-impact jumping stays out until the stage is cleared.",
+    "include": [
+      {
+        "quality": "strength",
+        "loadType": "dynamic",
+        "pattern": "isolation",
+        "muscleGroupId": "quads",
+        "doseGuidelineIds": [
+          "dose-quads-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "lunge",
+        "muscleGroupId": "quads",
+        "doseGuidelineIds": [
+          "dose-quads-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [],
+      "impacts": [
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 2,
+      "afterMax": 2
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 1
+      },
+      {
+        "kind": "time",
+        "minDays": 28
+      }
+    ],
+    "sourceIds": [
+      "src-malliaras-2015-patellar",
+      "src-kongsgaard-2009-patellar",
+      "src-cook-purdam-2009"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the sources do not fix this stage's content or numbers; ceilings and days are our own cautious choices. Not yet source-checked by Azhar."
+    }
+  }
+]

@@ -1,9 +1,7 @@
-import type { BodyArea, PlayRules } from "@openphysio/core";
+import type { BodyArea, ExerciseFacts, Impact, LoadType, MovementPattern, PlayRules } from "@openphysio/core";
 import data from "./exercises.json" with { type: "json" };
 import playData from "./play.json" with { type: "json" };
 
-export * from "./evidence/index.ts";
-export * from "./goals.ts";
 export { default as exerciseMedia } from "./media.json" with { type: "json" };
 
 export const name = "@openphysio/catalog";
@@ -38,8 +36,6 @@ export const SESSION_TYPE_META: Record<SessionType, { countsTowardLoad: boolean 
 };
 
 export type Equipment = "bodyweight" | "band" | "dumbbell" | "gym" | "pool";
-export const ROLES = ["easy", "quality", "long", "recovery", "technique", "endurance"] as const;
-export type Role = (typeof ROLES)[number];
 export type Unit = "reps" | "seconds" | "meters" | "minutes";
 
 export type Exercise = {
@@ -50,19 +46,19 @@ export type Exercise = {
   equipment: Equipment[];
   /** Body areas this exercise stresses. */
   loads: BodyArea[];
+  /** Movement facts that knowledge records key on (TP-005 4.2). */
+  pattern: MovementPattern;
+  loadType: LoadType;
+  impact: Impact;
   /** If the user has an active injury in any of these areas, exclude the exercise. */
   avoidIf: BodyArea[];
   primaryMuscles: string[];
-  /** Staging: with no history for a pattern, level n waits until week n. */
+  /** Difficulty. The composer prefers the level that matches the person's experience. */
   level: 1 | 2 | 3;
-  /** Template role for run / swim / conditioning entries. */
-  role?: Role;
-  /** How hard a template should feel. */
-  intensity?: string;
+  /** Training qualities it serves (knowledge `Quality` ids); the composer matches goal needs to these. */
+  qualities: string[];
   cues: string[];
   unit: Unit;
-  /** Default prescription ranges: sets [min,max], amount [min,max] in `unit`. */
-  rx: { sets: [number, number]; amount: [number, number] };
   /** Ground contacts per rep (both feet = 2, single leg = 1), for plyo caps. */
   footContactsPerRep?: number;
   /** Easier variant, used as the pain swap. */
@@ -81,13 +77,11 @@ export type Exercise = {
   };
 };
 
-/** A library entry: library additions (v0.3) carry no default dose; doses come from knowledge records (D-23). */
-export type LibraryExercise = Omit<Exercise, "rx"> & { rx?: Exercise["rx"] };
+export type LibraryExercise = Exercise;
 
-/** Everything the exercise library shows (J11, AC-19). Run, swim and other templates have a `role`. */
+/** Everything the exercise library shows (J11, AC-19) and the composer may plan. Doses come from knowledge records (D-23). */
 export const libraryExercises = data as LibraryExercise[];
-/** What the plan engine and logging use: entries with a default dose. */
-export const exercises = libraryExercises.filter((e): e is Exercise => e.rx !== undefined);
+export const exercises = libraryExercises;
 const libraryById = new Map(libraryExercises.map((e) => [e.id, e]));
 export const getLibraryExercise = (id: string) => libraryById.get(id);
 
@@ -106,3 +100,23 @@ export const historyLookup = (id: string) => {
     }
   );
 };
+
+/** What core's validator and composer read about an exercise. Muscle groups are the catalogue's primary muscles. */
+export const exerciseFacts = (list: readonly LibraryExercise[] = libraryExercises): ExerciseFacts[] =>
+  list.map((e) => ({
+    id: e.id,
+    sessionTypes: e.sessionTypes,
+    equipment: e.equipment,
+    loads: e.loads,
+    avoidIf: e.avoidIf,
+    pattern: e.pattern,
+    loadType: e.loadType,
+    impact: e.impact,
+    muscleGroupIds: e.primaryMuscles.filter((m) => m !== "cardio"),
+    qualities: e.qualities,
+    level: e.level,
+    unit: e.unit,
+    footContactsPerRep: e.footContactsPerRep,
+    regressionId: e.regressionId,
+    countsTowardLoad: e.sessionTypes.some((t) => SESSION_TYPE_META[t].countsTowardLoad),
+  }));

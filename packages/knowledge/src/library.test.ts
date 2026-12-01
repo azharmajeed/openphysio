@@ -2,7 +2,7 @@
 // common mistakes. Checks the real content, all records included (drafts are labelled in the app).
 import { libraryExercises } from "@openphysio/catalog";
 import { expect, test } from "vitest";
-import { allRecords } from "./index.ts";
+import { allRecords, DOSE_WORDS } from "./index.ts";
 
 /** Minimum exercises per muscle group in the library, agreed with Azhar for D-24 (2026-11-28). */
 const MIN_PER_GROUP = 5;
@@ -14,8 +14,8 @@ const NO_SECONDARY: Record<string, string> = {
   wrist_extension: "isolation of the wrist extensors",
 };
 
-// Run, swim and other session templates carry a `role` and are not in the muscle library.
-const movements = libraryExercises.filter((e) => !e.role);
+// Cardio session templates (run, swim, machines) are not in the muscle library.
+const movements = libraryExercises.filter((e) => e.loadType !== "cardio");
 const { exerciseMuscles, muscleGroups, claims, faults } = allRecords;
 const groupsOf = (muscleId: string) =>
   muscleGroups.filter((g) => g.muscleIds.includes(muscleId)).map((g) => g.id);
@@ -62,7 +62,7 @@ test("every movement has one purpose claim and 2 to 4 common mistakes", () => {
 });
 
 test("library text carries no dose numbers (doses come from dose records, D-23)", () => {
-  const dose = /\b\d+\s*(x|sets?|reps?|seconds?|secs?|s|minutes?|mins?)\b/i;
+  const dose = DOSE_WORDS;
   const texts = [
     ...claims.filter((c) => c.id.startsWith("claim-purpose-")).map((c) => c.text),
     ...faults.map((f) => `${f.description} ${f.whyItMatters}`),

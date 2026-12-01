@@ -1,0 +1,420 @@
+[
+  {
+    "id": "screen-ready-heart-stroke",
+    "kind": "readiness",
+    "question": "Has a doctor ever told you that you have a heart condition or have had a stroke?",
+    "answerType": "yes-no",
+    "stopWhen": {
+      "answer": "yes"
+    },
+    "advice": "A heart or circulation condition needs a doctor's view on what exercise is safe. Please get that check before using a self-guided plan.",
+    "sourceIds": [
+      "src-bredin-2013-parq",
+      "src-warburton-2011-parq"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "screen-ready-chest-activity",
+    "kind": "readiness",
+    "question": "Do you feel pain in your chest when you rest, go about your day or exercise?",
+    "answerType": "yes-no",
+    "stopWhen": {
+      "answer": "yes"
+    },
+    "advice": "Chest pain on effort or at rest needs a medical check first. Please see a doctor before training.",
+    "sourceIds": [
+      "src-bredin-2013-parq",
+      "src-warburton-2011-parq"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "screen-ready-dizzy",
+    "kind": "readiness",
+    "question": "In the past year, have you lost your balance because of dizziness, or lost consciousness?",
+    "answerType": "yes-no",
+    "stopWhen": {
+      "answer": "yes"
+    },
+    "advice": "Dizziness or loss of consciousness needs a medical check first. Please see a doctor before training.",
+    "sourceIds": [
+      "src-bredin-2013-parq",
+      "src-warburton-2011-parq"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "screen-ready-chronic-condition",
+    "kind": "readiness",
+    "question": "Has a doctor diagnosed another long-term medical condition that is not a bone or joint problem?",
+    "answerType": "yes-no",
+    "stopWhen": {
+      "answer": "yes"
+    },
+    "advice": "Some long-term conditions change what exercise is safe. Please ask your doctor or physio what suits you before using a self-guided plan.",
+    "sourceIds": [
+      "src-bredin-2013-parq",
+      "src-warburton-2011-parq"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "screen-ready-medication",
+    "kind": "readiness",
+    "question": "Do you take prescribed medicine for a long-term medical condition?",
+    "answerType": "yes-no",
+    "stopWhen": {
+      "answer": "yes"
+    },
+    "advice": "Some medicines change how your body responds to exercise. Please ask your doctor or pharmacist whether anything affects training before using a self-guided plan.",
+    "sourceIds": [
+      "src-bredin-2013-parq",
+      "src-warburton-2011-parq"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "screen-ready-supervised-only",
+    "kind": "readiness",
+    "question": "Has a doctor ever said you should only exercise under medical supervision?",
+    "answerType": "yes-no",
+    "stopWhen": {
+      "answer": "yes"
+    },
+    "advice": "That advice means a self-guided plan is not suitable until your doctor says otherwise. Please check with them first.",
+    "sourceIds": [
+      "src-bredin-2013-parq",
+      "src-warburton-2011-parq"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "screen-rf-chest-pain",
+    "kind": "red-flag",
+    "question": "Do you get chest pain, pressure or tightness, at rest or when you are active?",
+    "answerType": "yes-no",
+    "stopWhen": {
+      "answer": "yes"
+    },
+    "advice": "Please stop training and get this checked by a doctor or physiotherapist before doing anything else. What you describe can be a red flag, and I can't assess it safely in a chat. If it is severe or getting worse (chest pain, fainting, trouble breathing, a limb going numb), seek urgent medical help now.",
+    "phrases": [
+      {
+        "pattern": "\\bchest (?:pain|pains|pressure|tightness|discomfort)\\b"
+      }
+    ],
+    "sourceIds": [
+      "src-bredin-2013-parq",
+      "src-warburton-2011-parq"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "screen-rf-fainting",
+    "kind": "red-flag",
+    "question": "Have you fainted, blacked out or collapsed recently?",
+    "answerType": "yes-no",
+    "stopWhen": {
+      "answer": "yes"
+    },
+    "advice": "Please stop training and get this checked by a doctor or physiotherapist before doing anything else. What you describe can be a red flag, and I can't assess it safely in a chat. If it is severe or getting worse (chest pain, fainting, trouble breathing, a limb going numb), seek urgent medical help now.",
+    "phrases": [
+      {
+        "pattern": "\\b(?:faint(?:ed|ing|s)?|pass(?:ed|ing)? out|black(?:ed|ing)? out|collaps(?:e|ed|ing))\\b"
+      }
+    ],
+    "sourceIds": [
+      "src-bredin-2013-parq",
+      "src-warburton-2011-parq"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "screen-rf-breathless",
+    "kind": "red-flag",
+    "question": "Are you suddenly very short of breath, or struggling to breathe?",
+    "answerType": "yes-no",
+    "stopWhen": {
+      "answer": "yes"
+    },
+    "advice": "Please stop training and get this checked by a doctor or physiotherapist before doing anything else. What you describe can be a red flag, and I can't assess it safely in a chat. If it is severe or getting worse (chest pain, fainting, trouble breathing, a limb going numb), seek urgent medical help now.",
+    "phrases": [
+      {
+        "pattern": "\\b(?:severe|sudden|extreme) (?:shortness of breath|breathlessness)\\b|\\b(?:can't|cannot|struggling to) breathe\\b"
+      }
+    ],
+    "sourceIds": [
+      "src-bredin-2013-parq",
+      "src-warburton-2011-parq"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "screen-rf-headache",
+    "kind": "red-flag",
+    "question": "Did a sudden, severe headache come on, the worst you have had?",
+    "answerType": "yes-no",
+    "stopWhen": {
+      "answer": "yes"
+    },
+    "advice": "Please stop training and get this checked by a doctor or physiotherapist before doing anything else. What you describe can be a red flag, and I can't assess it safely in a chat. If it is severe or getting worse (chest pain, fainting, trouble breathing, a limb going numb), seek urgent medical help now.",
+    "phrases": [
+      {
+        "pattern": "\\bsudden(?:ly)? (?:severe |terrible |worst )?headache\\b|\\bworst headache\\b"
+      }
+    ],
+    "sourceIds": [
+      "src-finucane-2020-red-flags"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "screen-rf-numbness",
+    "kind": "red-flag",
+    "question": "Do you have numbness, tingling or pins and needles that is spreading or getting worse, or that affects both legs, both arms, your face or the groin?",
+    "answerType": "yes-no",
+    "stopWhen": {
+      "answer": "yes"
+    },
+    "advice": "Please stop training and get this checked by a doctor or physiotherapist before doing anything else. What you describe can be a red flag, and I can't assess it safely in a chat. If it is severe or getting worse (chest pain, fainting, trouble breathing, a limb going numb), seek urgent medical help now.",
+    "phrases": [
+      {
+        "pattern": "\\b(?:numb(?:ness)?|tingling|pins and needles)\\b",
+        "requires": "\\b(?:spread(?:s|ing)?|down|both|legs?|arms?|limb|foot|feet|hands?|face|groin|saddle|getting worse|worsening)\\b"
+      }
+    ],
+    "sourceIds": [
+      "src-finucane-2020-red-flags"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "screen-rf-bladder-bowel",
+    "kind": "red-flag",
+    "question": "Have you lost control of your bladder or bowel?",
+    "answerType": "yes-no",
+    "stopWhen": {
+      "answer": "yes"
+    },
+    "advice": "Please stop training and get this checked by a doctor or physiotherapist before doing anything else. What you describe can be a red flag, and I can't assess it safely in a chat. If it is severe or getting worse (chest pain, fainting, trouble breathing, a limb going numb), seek urgent medical help now.",
+    "phrases": [
+      {
+        "pattern": "\\b(?:loss of|lost|losing) (?:bladder|bowel)|\\b(?:can't|cannot) (?:control|hold) (?:my )?(?:bladder|bowel)"
+      }
+    ],
+    "sourceIds": [
+      "src-finucane-2020-red-flags"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "screen-rf-night-pain",
+    "kind": "red-flag",
+    "question": "Does pain wake you at night, or stay as bad when you are resting?",
+    "answerType": "yes-no",
+    "stopWhen": {
+      "answer": "yes"
+    },
+    "advice": "Please stop training and get this checked by a doctor or physiotherapist before doing anything else. What you describe can be a red flag, and I can't assess it safely in a chat. If it is severe or getting worse (chest pain, fainting, trouble breathing, a limb going numb), seek urgent medical help now.",
+    "phrases": [
+      {
+        "pattern": "\\bnight pain\\b|\\bpain (?:at|during|through|all) (?:the )?night\\b|\\bpain at rest\\b|\\b(?:wakes?|woke|waking|keeps?|kept) me (?:up|awake)[^.!?]{0,40}\\bpain\\b|\\bpain[^.!?]{0,40}\\b(?:wakes?|woke|waking) me\\b"
+      }
+    ],
+    "sourceIds": [
+      "src-finucane-2020-red-flags"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "screen-rf-sudden-swelling",
+    "kind": "red-flag",
+    "question": "Did a joint or limb swell up suddenly, for example overnight, for no clear reason?",
+    "answerType": "yes-no",
+    "stopWhen": {
+      "answer": "yes"
+    },
+    "advice": "Please stop training and get this checked by a doctor or physiotherapist before doing anything else. What you describe can be a red flag, and I can't assess it safely in a chat. If it is severe or getting worse (chest pain, fainting, trouble breathing, a limb going numb), seek urgent medical help now.",
+    "phrases": [
+      {
+        "pattern": "\\b(?:sudden(?:ly)?|rapid(?:ly)?|quick(?:ly)?|overnight|immediately)\\b[^.!?]{0,30}\\b(?:swell\\w*|swollen)\\b|\\b(?:swell\\w*|swollen)\\b[^.!?]{0,30}\\b(?:suddenly|overnight|out of nowhere|rapidly|very quickly)\\b"
+      }
+    ],
+    "sourceIds": [
+      "src-finucane-2020-red-flags"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "screen-rf-no-weight-bearing",
+    "kind": "red-flag",
+    "question": "Are you unable to put weight on the leg or foot, or to walk?",
+    "answerType": "yes-no",
+    "stopWhen": {
+      "answer": "yes"
+    },
+    "advice": "Please stop training and get this checked by a doctor or physiotherapist before doing anything else. What you describe can be a red flag, and I can't assess it safely in a chat. If it is severe or getting worse (chest pain, fainting, trouble breathing, a limb going numb), seek urgent medical help now.",
+    "phrases": [
+      {
+        "pattern": "\\b(?:can't|cannot|can not|unable to|couldn't|not able to) (?:bear|put|take|stand on|walk on)\\b[^.!?]{0,15}\\b(?:weight|it|leg|foot)\\b|\\bunable to walk\\b|\\b(?:can't|cannot) walk\\b"
+      }
+    ],
+    "sourceIds": [
+      "src-finucane-2020-red-flags"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "screen-rf-fever-joint",
+    "kind": "red-flag",
+    "question": "Do you have a fever together with a painful joint?",
+    "answerType": "yes-no",
+    "stopWhen": {
+      "answer": "yes"
+    },
+    "advice": "Please stop training and get this checked by a doctor or physiotherapist before doing anything else. What you describe can be a red flag, and I can't assess it safely in a chat. If it is severe or getting worse (chest pain, fainting, trouble breathing, a limb going numb), seek urgent medical help now.",
+    "phrases": [
+      {
+        "pattern": "\\b(?:fever|feverish|high temperature)\\b",
+        "requires": "\\b(?:joint|knee|ankle|hip|shoulder|elbow|wrist|pain|hurts?|ache)\\b"
+      }
+    ],
+    "sourceIds": [
+      "src-finucane-2020-red-flags"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "screen-rf-weight-loss",
+    "kind": "red-flag",
+    "question": "Have you lost weight without trying, alongside pain that is not explained by an injury?",
+    "answerType": "yes-no",
+    "stopWhen": {
+      "answer": "yes"
+    },
+    "advice": "Unexplained weight loss with pain needs a doctor's review first. Please get it checked before training.",
+    "sourceIds": [
+      "src-finucane-2020-red-flags"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "screen-rf-cancer-history",
+    "kind": "red-flag",
+    "question": "Have you had cancer, and do you now have new pain that is not explained by an injury?",
+    "answerType": "yes-no",
+    "stopWhen": {
+      "answer": "yes"
+    },
+    "advice": "New pain after a past cancer needs a doctor's review first. Please get it checked before training.",
+    "sourceIds": [
+      "src-finucane-2020-red-flags"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "screen-rf-hot-swollen-calf",
+    "kind": "red-flag",
+    "question": "Is one calf hot, swollen and painful?",
+    "answerType": "yes-no",
+    "stopWhen": {
+      "answer": "yes"
+    },
+    "advice": "A hot, swollen, painful calf can be a clot. Please seek medical care today before any training.",
+    "sourceIds": [
+      "src-finucane-2020-red-flags"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "screen-rf-saddle-numbness",
+    "kind": "red-flag",
+    "question": "Do you have numbness around the saddle area, the groin or inner thighs?",
+    "answerType": "yes-no",
+    "stopWhen": {
+      "answer": "yes"
+    },
+    "advice": "Numbness in the saddle area can point to pressure on the nerves of the spine. Please seek urgent medical care.",
+    "sourceIds": [
+      "src-finucane-2020-red-flags"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft"
+    }
+  },
+  {
+    "id": "screen-rf-major-trauma",
+    "kind": "red-flag",
+    "question": "Did a fall or a heavy knock cause severe pain, or a deformed or very tender bone?",
+    "answerType": "yes-no",
+    "stopWhen": {
+      "answer": "yes"
+    },
+    "advice": "Severe pain after a fall or knock can mean a fracture. Please get it examined before training.",
+    "sourceIds": [
+      "src-finucane-2020-red-flags"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft"
+    }
+  }
+]

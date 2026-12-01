@@ -1,6 +1,6 @@
 # packages/catalog
 
-Exercise catalogue and evidence sources (C1, A1).
+Exercise catalogue (C1, A1). Evidence sources and coaching notes live in `packages/knowledge`.
 
 - `src/exercises.json` is the committed, curated catalogue (144 entries: 118 movements, 26 run/swim/conditioning templates). `src/index.ts` types it and exports `libraryExercises` and `getLibraryExercise` (everything, for the exercise library) and `exercises`, `getExercise`, `bySessionType` (entries with a default dose `rx`, for the plan engine and logging).
 - Library additions (v0.3, D-24) have no `rx`: doses come from knowledge dose records (D-23), so the plan engine does not use them until those exist. Each carries `credit` (wger or Everkinetic data source, licence, attribution).

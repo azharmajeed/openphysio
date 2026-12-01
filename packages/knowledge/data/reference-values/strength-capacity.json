@@ -1,0 +1,235 @@
+[
+  {
+    "id": "ref-calf-raise",
+    "scope": {
+      "testId": "test-single-leg-calf-raise"
+    },
+    "unit": "reps",
+    "direction": "higher-is-better",
+    "limitedBelow": 17,
+    "typical": {
+      "min": 17,
+      "max": 39
+    },
+    "asymmetryPercent": 20,
+    "sourceIds": [
+      "src-lunsford-1995-heel-rise",
+      "src-hebert-losier-2017-heel-rise"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: band is the average plus or minus one spread (about 28, spread about 11) from a flat-floor study of ages 20 to 59, rounded; it is our arithmetic. On a slight incline the medians were lower (about 24 and 21), so use the same set-up as the band. The side gap of 20 percent is about the day-to-day limit (about 6 reps on about 24). Review the numbers."
+    }
+  },
+  {
+    "id": "ref-single-leg-bridge",
+    "scope": {
+      "testId": "test-single-leg-bridge"
+    },
+    "unit": "reps",
+    "direction": "higher-is-better",
+    "asymmetryPercent": 15,
+    "sourceIds": [
+      "src-freckleton-2014-slhb"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: left and right comparison only. No defensible reference range was found: the source supports the method, not healthy values. The open band never flags; only the side gap is used. Review. Side gap of 15 percent is a convention for a noisy count. K20c: marked symmetry-only; the open band is removed."
+    },
+    "symmetryOnly": true
+  },
+  {
+    "id": "ref-side-plank",
+    "scope": {
+      "testId": "test-side-plank"
+    },
+    "unit": "seconds",
+    "direction": "higher-is-better",
+    "asymmetryPercent": 15,
+    "sourceIds": [
+      "src-mcgill-1999-endurance",
+      "src-evans-2007-trunk-endurance"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: left and right comparison only. No defensible reference range was found: the source supports the method, not healthy values. The open band never flags; only the side gap is used. Review. Side gap of 15 percent is a convention given the large error the source reports. K20c: marked symmetry-only; the open band is removed."
+    },
+    "symmetryOnly": true
+  },
+  {
+    "id": "ref-prone-bridge-adult",
+    "scope": {
+      "testId": "test-prone-bridge-hold"
+    },
+    "unit": "seconds",
+    "direction": "higher-is-better",
+    "limitedBelow": 40,
+    "typical": {
+      "min": 40,
+      "max": 105
+    },
+    "sourceIds": [
+      "src-schellenberg-2007-bridge"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: band is the average plus or minus one spread (about 73 and 33) from 43 adults without back pain, rounded; our arithmetic. People with chronic back pain averaged about 28. Review."
+    }
+  },
+  {
+    "id": "ref-prone-bridge-male-18-39",
+    "scope": {
+      "testId": "test-prone-bridge-hold",
+      "sex": "male",
+      "ageBand": "18-39"
+    },
+    "unit": "seconds",
+    "direction": "higher-is-better",
+    "limitedBelow": 52,
+    "typical": {
+      "min": 52,
+      "max": 196
+    },
+    "sourceIds": [
+      "src-strand-2014-plank"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: band is the average plus or minus one spread (about 124 and 72) for male college-aged adults on a forearm plank to failure, rounded; our arithmetic. Review."
+    }
+  },
+  {
+    "id": "ref-prone-bridge-female-18-39",
+    "scope": {
+      "testId": "test-prone-bridge-hold",
+      "sex": "female",
+      "ageBand": "18-39"
+    },
+    "unit": "seconds",
+    "direction": "higher-is-better",
+    "limitedBelow": 20,
+    "typical": {
+      "min": 20,
+      "max": 146
+    },
+    "sourceIds": [
+      "src-strand-2014-plank"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: band is the average plus or minus one spread (about 83 and 63) for female college-aged adults, rounded; our arithmetic. The lower end is wide because the spread is wide. Review."
+    }
+  },
+  {
+    "id": "ref-supine-bridge",
+    "scope": {
+      "testId": "test-supine-bridge-hold"
+    },
+    "unit": "seconds",
+    "direction": "higher-is-better",
+    "limitedBelow": 128,
+    "typical": {
+      "min": 128,
+      "max": 213
+    },
+    "sourceIds": [
+      "src-schellenberg-2007-bridge"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: band is the average plus or minus one spread (about 170 and 43) from 43 adults without back pain, rounded; our arithmetic. The study set-up differed from the floor version, so treat as rough. Review."
+    }
+  },
+  {
+    "id": "ref-pushup-male",
+    "scope": {
+      "testId": "test-pushup-max-reps",
+      "sex": "male"
+    },
+    "unit": "reps",
+    "direction": "higher-is-better",
+    "limitedBelow": 10,
+    "typical": {
+      "min": 10,
+      "max": 40
+    },
+    "sourceIds": [
+      "src-yang-2019-pushup"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: cut-offs are the two ends of the heart-risk groups in male firefighters (fewer than ten, more than forty), not injury norms; it is a rough guide to upper-body endurance in men. No band for women: Knowledge missing. Review."
+    }
+  },
+  {
+    "id": "ref-single-leg-hop-distance",
+    "scope": {
+      "testId": "test-single-leg-hop-distance"
+    },
+    "unit": "centimeters",
+    "direction": "higher-is-better",
+    "asymmetryPercent": 10,
+    "sourceIds": [
+      "src-gustavsson-2006-hop",
+      "src-grindem-2016-rts",
+      "src-noyes-1991-hop",
+      "src-reid-2007-hop"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: left and right comparison only. No defensible reference range was found: the source supports the method, not healthy values. The open band never flags; only the side gap is used. Review. The ten percent gap (ninety percent of the other leg) is the cut-off the sources use; real change in the side comparison needs about seven to thirteen percent. K20c: marked symmetry-only; the open band is removed."
+    },
+    "symmetryOnly": true
+  },
+  {
+    "id": "ref-six-meter-timed-hop",
+    "scope": {
+      "testId": "test-six-meter-timed-hop"
+    },
+    "unit": "seconds",
+    "direction": "lower-is-better",
+    "asymmetryPercent": 10,
+    "sourceIds": [
+      "src-reid-2007-hop",
+      "src-grindem-2016-rts",
+      "src-gustavsson-2006-hop"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: left and right comparison only. No defensible reference range was found: the source supports the method, not healthy values. The open band never flags; only the side gap is used. Review. The ten percent gap is the cut-off the sources use for hop symmetry. K20c: marked symmetry-only; the open band is removed."
+    },
+    "symmetryOnly": true
+  },
+  {
+    "id": "ref-walk-six-minute",
+    "scope": {
+      "testId": "test-walk-six-minute"
+    },
+    "unit": "seconds",
+    "direction": "higher-is-better",
+    "limitedBelow": 360,
+    "typical": {
+      "min": 360,
+      "max": 360
+    },
+    "sourceIds": [
+      "src-ats-2002-6mwt",
+      "src-casanova-2011-6mwd"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: convention: finishing the full six minutes without stopping is the typical result for healthy adults (the healthy average distance was about 571 metres); stopping early is limited. Distance cannot be stored. Review."
+    }
+  }
+]

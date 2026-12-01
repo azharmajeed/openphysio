@@ -1,6 +1,7 @@
 import { playRules } from "@openphysio/catalog";
 import { computeLedger, computeStreak, painEntry, plannedSession, setLog, workout, type LedgerEntry, type PlayInput, type StreakResult } from "@openphysio/core";
 import type { BaseSQLiteDatabase } from "drizzle-orm/sqlite-core";
+import { painModel } from "../lib/adaptrecords";
 
 // Takes the db as an argument so tests can pass better-sqlite3; the app passes the expo one.
 type Db = BaseSQLiteDatabase<"sync" | "async", unknown>;
@@ -16,6 +17,7 @@ export async function loadPlay(db: Db, today: string, checkIns: readonly string[
     pain: await db.select().from(painEntry),
     checkIns,
     rules: playRules,
+    painModel,
   };
   const streak = computeStreak({ ...input, today });
   return { streak, thisWeek: streak.thisWeek, ledgerToday: computeLedger(input).filter((e) => e.date === today) };

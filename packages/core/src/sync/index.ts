@@ -27,6 +27,17 @@ export const syncedTables = {
   health_hr_sample: s.healthHrSample,
   scan_import: s.scanImport,
   coach_note: s.coachNote,
+  screening_answer: s.screeningAnswer,
+  history_entry: s.historyEntry,
+  assessment: s.assessment,
+  test_result: s.testResult,
+  finding: s.finding,
+  plan_outline: s.planOutline,
+  routine: s.routine,
+  plan_proposal: s.planProposal,
+  plan_change: s.planChange,
+  morning_check: s.morningCheck,
+  app_setting: s.appSetting,
 } satisfies Record<string, SQLiteTable>;
 
 type Synced = (typeof syncedTables)[keyof typeof syncedTables];

@@ -1,0 +1,240 @@
+[
+  {
+    "id": "src-bennell-1998-wblt",
+    "type": "study",
+    "citation": "Bennell et al. Intra-rater and inter-rater reliability of a weight-bearing lunge measure of ankle dorsiflexion. Aust J Physiother, 1998.",
+    "doi": "10.1016/s0004-9514(14)60377-9",
+    "pmid": "11676731",
+    "year": 1998,
+    "grade": "B",
+    "summary": "Both the toe-to-wall distance and the shin angle from vertical were highly repeatable in the weight-bearing lunge.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: DOI or PMID checked on PubMed and Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-konor-2012-dorsiflexion",
+    "type": "study",
+    "citation": "Konor et al. Reliability of three measures of ankle dorsiflexion range of motion. Int J Sports Phys Ther, 2012.",
+    "pmid": "22666642",
+    "year": 2012,
+    "grade": "B",
+    "summary": "Tape distance-to-wall and inclinometer were repeatable even for a novice; the smallest real change was about 1 to 1.5 cm or about 4 degrees.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: DOI or PMID checked on PubMed and Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-powden-2015-wblt",
+    "type": "review",
+    "citation": "Powden, Hoch, Hoch. Reliability and minimal detectable change of the weight-bearing lunge test: a systematic review. Man Ther, 2015.",
+    "doi": "10.1016/j.math.2015.01.004",
+    "pmid": "25704110",
+    "year": 2015,
+    "grade": "B",
+    "summary": "Across 12 studies the weight-bearing lunge is reliable; the smallest real change averages about 4.6 degrees or 1.6 to 1.9 cm.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: DOI or PMID checked on PubMed and Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-hoch-2011-wblt-asymmetry",
+    "type": "study",
+    "citation": "Hoch, McKeon. Normative range of weight-bearing lunge test performance asymmetry in healthy adults. Man Ther, 2011.",
+    "doi": "10.1016/j.math.2011.02.012",
+    "pmid": "21429784",
+    "year": 2011,
+    "grade": "B",
+    "summary": "Healthy adults show some left-right difference in the weight-bearing lunge, which sets how big a gap is worth noticing.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: DOI or PMID checked on PubMed and Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-roach-miles-1991-hip-rom",
+    "type": "study",
+    "citation": "Roach, Miles. Normal hip and knee active range of motion: the relationship to age. Phys Ther, 1991.",
+    "doi": "10.1093/ptj/71.9.656",
+    "pmid": "1881956",
+    "year": 1991,
+    "grade": "B",
+    "summary": "Population-based hip and knee movement ranges by age; losses beyond a few degrees with age should not be put down to ageing.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: DOI or PMID checked on PubMed and Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-boone-azen-1979-rom",
+    "type": "study",
+    "citation": "Boone, Azen. Normal range of motion of joints in male subjects. J Bone Joint Surg Am, 1979.",
+    "pmid": "457719",
+    "year": 1979,
+    "grade": "B",
+    "summary": "Goniometer ranges for the main joints (hip, shoulder and others) in healthy men; a classic reference table.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: DOI or PMID checked on PubMed and Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-davis-2008-hamstring",
+    "type": "study",
+    "citation": "Davis et al. Concurrent validity of four clinical tests used to measure hamstring flexibility. J Strength Cond Res, 2008.",
+    "doi": "10.1519/JSC.0b013e31816359f2",
+    "pmid": "18550977",
+    "year": 2008,
+    "grade": "B",
+    "summary": "Compares straight-leg raise with other hamstring-length tests and shows they do not measure the same thing.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: DOI or PMID checked on PubMed and Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-eimiller-2024-thomas",
+    "type": "study",
+    "citation": "Eimiller et al. Reliability of goniometric techniques for measuring hip flexor length using the modified Thomas test. Int J Sports Phys Ther, 2024.",
+    "doi": "10.26603/001c.120899",
+    "pmid": "39100940",
+    "year": 2024,
+    "grade": "B",
+    "summary": "Reports how repeatable angle measures of the modified Thomas test are; it does not give a healthy reference range.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: DOI or PMID checked on PubMed and Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-johnson-2012-thoracic-rotation",
+    "type": "study",
+    "citation": "Johnson et al. Reliability of thoracic spine rotation range-of-motion measurements in healthy adults. J Athl Train, 2012.",
+    "doi": "10.4085/1062-6050-47.1.52",
+    "pmid": "22488230",
+    "year": 2012,
+    "grade": "B",
+    "summary": "Thoracic rotation can be measured repeatably in healthy adults with simple tools.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: DOI or PMID checked on PubMed and Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-ugalde-2015-single-leg-squat",
+    "type": "study",
+    "citation": "Ugalde et al. Single leg squat test and its relationship to dynamic knee valgus and injury risk screening. PM R, 2015.",
+    "doi": "10.1016/j.pmrj.2014.08.361",
+    "pmid": "25111946",
+    "year": 2015,
+    "grade": "C",
+    "summary": "A single-leg squat that shows abnormal posture goes with more knee valgus on a jump test; a screening tool.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: DOI or PMID checked on PubMed and Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-crossley-2011-single-leg-squat",
+    "type": "study",
+    "citation": "Crossley et al. Performance on the single-leg squat task indicates hip abductor muscle function. Am J Sports Med, 2011.",
+    "doi": "10.1177/0363546510395456",
+    "pmid": "21335344",
+    "year": 2011,
+    "grade": "B",
+    "summary": "Poor single-leg squat control on a visual rating went with weaker hip abductors.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: DOI or PMID checked on PubMed and Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-macrum-2012-squat-dorsiflexion",
+    "type": "study",
+    "citation": "Macrum et al. Effect of limiting ankle-dorsiflexion range of motion on lower extremity kinematics and muscle-activation patterns during a squat. J Sport Rehabil, 2012.",
+    "doi": "10.1123/jsr.21.2.144",
+    "pmid": "22100617",
+    "year": 2012,
+    "grade": "B",
+    "summary": "Restricting ankle movement changes how the knees and hips move in a squat, so a limited ankle can show up as a shallow or altered squat.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: DOI or PMID checked on PubMed and Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-springer-2007-single-leg-stance",
+    "type": "study",
+    "citation": "Springer et al. Normative values for the unipedal stance test with eyes open and closed. J Geriatr Phys Ther, 2007.",
+    "doi": "10.1519/00139143-200704000-00003",
+    "pmid": "19839175",
+    "year": 2007,
+    "grade": "B",
+    "summary": "Single-leg stance times from 549 healthy adults fall with age and do not differ by sex.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: DOI or PMID checked on PubMed and Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-yue-2026-blazepose-knee",
+    "type": "study",
+    "citation": "Yue et al. Validation of single-camera MediaPipe BlazePose for knee joint angle measurement across multiple functional tasks. JMIR Rehabil Assist Technol, 2026.",
+    "doi": "10.2196/102399",
+    "pmid": "42976294",
+    "year": 2026,
+    "grade": "B",
+    "summary": "Phone-camera knee angles agreed with a goniometer with an error of about 15 degrees and some lost frames, only usable behind a confidence gate.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: DOI or PMID checked on PubMed and Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-sabo-2024-vision-goniometry",
+    "type": "study",
+    "citation": "Sabo et al. Automated, vision-based goniometry and range of motion calculation in individuals with suspected Ehlers-Danlos syndromes. IEEE J Transl Eng Health Med, 2024.",
+    "doi": "10.1109/JTEHM.2023.3327691",
+    "pmid": "38088992",
+    "year": 2024,
+    "grade": "B",
+    "summary": "Five pose libraries tracked elbow, knee and shoulder angles moderately well against a goniometer; ankle did not reach significance.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: DOI or PMID checked on PubMed and Crossref; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-vandenhoorn-2025-shoulder-camera",
+    "type": "study",
+    "citation": "van den Hoorn et al. How do visual and smartphone camera-based shoulder ranges of motion compare? JSES Int, 2025.",
+    "doi": "10.1016/j.jseint.2025.05.026",
+    "pmid": "41049664",
+    "year": 2025,
+    "grade": "B",
+    "summary": "Phone 2D pose tracking matched a clinician's visual estimate well for shoulder flexion and abduction, less well for internal rotation.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K29a: DOI or PMID checked on PubMed and Crossref; not yet source-checked by Azhar."
+    }
+  }
+]

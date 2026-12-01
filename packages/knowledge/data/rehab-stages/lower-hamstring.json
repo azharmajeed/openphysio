@@ -1,0 +1,504 @@
+[
+  {
+    "id": "rehab-hamstring-1",
+    "scope": {
+      "bodyArea": "hamstring"
+    },
+    "order": 1,
+    "name": "Settle and keep moving",
+    "aim": "Protect a sore hamstring for a short time while keeping walking going; avoid loaded hamstring work and stretching.",
+    "include": [
+      {
+        "quality": "muscular-endurance",
+        "pattern": "hinge",
+        "muscleGroupId": "glutes",
+        "doseGuidelineIds": [
+          "dose-glutes-muscular-endurance"
+        ],
+        "protected": true
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric",
+        "stretch"
+      ],
+      "impacts": [
+        "moderate",
+        "high"
+      ],
+      "patterns": [
+        "hinge"
+      ]
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 3
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-ardern-2016-rts",
+      "src-askling-2014-hamstring",
+      "src-mendiguchia-2017-hamstring",
+      "src-sherry-2004-hamstring"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline, and general stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-hamstring-2",
+    "scope": {
+      "bodyArea": "hamstring"
+    },
+    "order": 2,
+    "name": "Restore movement and basic strength",
+    "aim": "Start controlled, comfortable hamstring loading with the hip muscles, with running, jumping and stretching still left out.",
+    "include": [
+      {
+        "quality": "strength",
+        "pattern": "hinge",
+        "muscleGroupId": "glutes",
+        "doseGuidelineIds": [
+          "dose-glutes-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "tissue-capacity",
+        "pattern": "hinge",
+        "muscleGroupId": "hamstrings",
+        "doseGuidelineIds": [
+          "dose-hamstrings-tissue-capacity"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric",
+        "stretch"
+      ],
+      "impacts": [
+        "moderate",
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 7
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-ardern-2016-rts",
+      "src-askling-2014-hamstring",
+      "src-mendiguchia-2017-hamstring",
+      "src-sherry-2004-hamstring"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline, and general stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-hamstring-3",
+    "scope": {
+      "bodyArea": "hamstring"
+    },
+    "order": 3,
+    "name": "Build capacity",
+    "aim": "Build hamstring strength through a longer range, with sprinting and jumping still left out.",
+    "include": [
+      {
+        "quality": "strength",
+        "pattern": "hinge",
+        "muscleGroupId": "hamstrings",
+        "doseGuidelineIds": [
+          "dose-hamstrings-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "hinge",
+        "muscleGroupId": "glutes",
+        "doseGuidelineIds": [
+          "dose-glutes-strength"
+        ],
+        "protected": true
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-ardern-2016-rts",
+      "src-askling-2014-hamstring",
+      "src-mendiguchia-2017-hamstring",
+      "src-sherry-2004-hamstring"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline, and general stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-hamstring-4",
+    "scope": {
+      "bodyArea": "hamstring"
+    },
+    "order": 4,
+    "name": "Return to normal activity",
+    "aim": "Return to running and normal training with hamstring strength work kept in the week.",
+    "include": [
+      {
+        "quality": "strength",
+        "pattern": "hinge",
+        "muscleGroupId": "hamstrings",
+        "doseGuidelineIds": [
+          "dose-hamstrings-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "hinge",
+        "muscleGroupId": "glutes",
+        "doseGuidelineIds": [
+          "dose-glutes-strength"
+        ],
+        "protected": true
+      }
+    ],
+    "exclude": {
+      "loadTypes": [],
+      "impacts": [],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 2,
+      "afterMax": 2
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 1
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-ardern-2016-rts",
+      "src-askling-2014-hamstring",
+      "src-mendiguchia-2017-hamstring",
+      "src-sherry-2004-hamstring"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline, and general stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-hamstring-strain-1",
+    "scope": {
+      "bodyArea": "hamstring",
+      "injuryType": "hamstring-strain"
+    },
+    "order": 1,
+    "name": "Protect and walk",
+    "aim": "Protect the hamstring for a short time; avoid loaded hamstring work and stretching, keep walking and use the hip muscles.",
+    "include": [
+      {
+        "quality": "muscular-endurance",
+        "pattern": "hinge",
+        "muscleGroupId": "glutes",
+        "doseGuidelineIds": [
+          "dose-glutes-muscular-endurance"
+        ],
+        "protected": true
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric",
+        "stretch"
+      ],
+      "impacts": [
+        "moderate",
+        "high"
+      ],
+      "patterns": [
+        "hinge"
+      ]
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 3
+      }
+    ],
+    "sourceIds": [
+      "src-askling-2014-hamstring",
+      "src-mendiguchia-2017-hamstring",
+      "src-sherry-2004-hamstring",
+      "src-peace-love-2020"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the sources do not fix this stage's content or numbers; ceilings and days are our own cautious choices. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-hamstring-strain-2",
+    "scope": {
+      "bodyArea": "hamstring",
+      "injuryType": "hamstring-strain"
+    },
+    "order": 2,
+    "name": "Controlled loading",
+    "aim": "Start controlled, comfortable hamstring loading alongside hip work, with running, jumping and stretching still left out.",
+    "include": [
+      {
+        "quality": "strength",
+        "pattern": "hinge",
+        "muscleGroupId": "glutes",
+        "doseGuidelineIds": [
+          "dose-glutes-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "tissue-capacity",
+        "pattern": "hinge",
+        "muscleGroupId": "hamstrings",
+        "doseGuidelineIds": [
+          "dose-hamstrings-tissue-capacity"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric",
+        "stretch"
+      ],
+      "impacts": [
+        "moderate",
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 7
+      }
+    ],
+    "sourceIds": [
+      "src-askling-2014-hamstring",
+      "src-mendiguchia-2017-hamstring",
+      "src-sherry-2004-hamstring",
+      "src-peace-love-2020"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "What this stage includes and excludes follows the cited sources (grade B). The pain ceilings and minimum days are our convention (grade C), set more cautiously than the sources. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-hamstring-strain-3",
+    "scope": {
+      "bodyArea": "hamstring",
+      "injuryType": "hamstring-strain"
+    },
+    "order": 3,
+    "name": "Strength through longer range",
+    "aim": "Build hamstring strength through a longer range and add easy running, with sprinting and jumping still left out.",
+    "include": [
+      {
+        "quality": "strength",
+        "pattern": "hinge",
+        "muscleGroupId": "hamstrings",
+        "doseGuidelineIds": [
+          "dose-hamstrings-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "hinge",
+        "muscleGroupId": "glutes",
+        "doseGuidelineIds": [
+          "dose-glutes-strength"
+        ],
+        "protected": true
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-askling-2014-hamstring",
+      "src-mendiguchia-2017-hamstring",
+      "src-sherry-2004-hamstring",
+      "src-peace-love-2020"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "What this stage includes and excludes follows the cited sources (grade B). The pain ceilings and minimum days are our convention (grade C), set more cautiously than the sources. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-hamstring-strain-4",
+    "scope": {
+      "bodyArea": "hamstring",
+      "injuryType": "hamstring-strain"
+    },
+    "order": 4,
+    "name": "Return to running and sport",
+    "aim": "Step back to faster running and sport in stages, with hamstring strength work kept in the week.",
+    "include": [
+      {
+        "quality": "strength",
+        "pattern": "hinge",
+        "muscleGroupId": "hamstrings",
+        "doseGuidelineIds": [
+          "dose-hamstrings-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "hinge",
+        "muscleGroupId": "glutes",
+        "doseGuidelineIds": [
+          "dose-glutes-strength"
+        ],
+        "protected": true
+      }
+    ],
+    "exclude": {
+      "loadTypes": [],
+      "impacts": [],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 2,
+      "afterMax": 2
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 1
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-askling-2014-hamstring",
+      "src-mendiguchia-2017-hamstring",
+      "src-sherry-2004-hamstring",
+      "src-peace-love-2020"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the sources do not fix this stage's content or numbers; ceilings and days are our own cautious choices. Not yet source-checked by Azhar."
+    }
+  }
+]

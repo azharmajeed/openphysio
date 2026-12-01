@@ -1,0 +1,557 @@
+[
+  {
+    "id": "rehab-ankle-1",
+    "scope": {
+      "bodyArea": "ankle"
+    },
+    "order": 1,
+    "name": "Settle and keep moving",
+    "aim": "Protect the ankle for a short time while keeping it moving and bearing weight as pain allows.",
+    "include": [
+      {
+        "quality": "muscular-endurance",
+        "pattern": "isolation",
+        "muscleGroupId": "tibialis",
+        "doseGuidelineIds": [
+          "dose-tibialis-muscular-endurance"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "tissue-capacity",
+        "pattern": "mobility",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-tissue-capacity"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "moderate",
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 3
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-ardern-2016-rts",
+      "src-jospt-ankle-2021",
+      "src-vuurberg-2018-ankle"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline, and general stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-ankle-2",
+    "scope": {
+      "bodyArea": "ankle"
+    },
+    "order": 2,
+    "name": "Restore movement and basic strength",
+    "aim": "Restore ankle movement and start calf, shin and single-leg balance work.",
+    "include": [
+      {
+        "quality": "strength",
+        "loadType": "isometric",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "muscular-endurance",
+        "pattern": "isolation",
+        "muscleGroupId": "tibialis",
+        "doseGuidelineIds": [
+          "dose-tibialis-muscular-endurance"
+        ],
+        "protected": false
+      },
+      {
+        "quality": "strength",
+        "loadType": "dynamic",
+        "pattern": "isolation",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "moderate",
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 7
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-ardern-2016-rts",
+      "src-jospt-ankle-2021",
+      "src-vuurberg-2018-ankle"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline, and general stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-ankle-3",
+    "scope": {
+      "bodyArea": "ankle"
+    },
+    "order": 3,
+    "name": "Build capacity",
+    "aim": "Build strength and control in the calf, shin and leg, adding harder balance work, with jumping still left out.",
+    "include": [
+      {
+        "quality": "strength",
+        "loadType": "dynamic",
+        "pattern": "isolation",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "loadType": "isometric",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "isolation",
+        "muscleGroupId": "tibialis",
+        "doseGuidelineIds": [
+          "dose-tibialis-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-ardern-2016-rts",
+      "src-jospt-ankle-2021",
+      "src-vuurberg-2018-ankle"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline, and general stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-ankle-4",
+    "scope": {
+      "bodyArea": "ankle"
+    },
+    "order": 4,
+    "name": "Return to normal activity",
+    "aim": "Return to normal running and training, keeping balance and calf work in the week.",
+    "include": [
+      {
+        "quality": "strength",
+        "loadType": "dynamic",
+        "pattern": "isolation",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "loadType": "isometric",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-strength"
+        ],
+        "protected": true
+      }
+    ],
+    "exclude": {
+      "loadTypes": [],
+      "impacts": [],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 2,
+      "afterMax": 2
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 1
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-peace-love-2020",
+      "src-smith-2017-painful-exercise",
+      "src-ardern-2016-rts",
+      "src-jospt-ankle-2021",
+      "src-vuurberg-2018-ankle"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline, and general stages are not specific to one injury. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-ankle-sprain-1",
+    "scope": {
+      "bodyArea": "ankle",
+      "injuryType": "ankle-sprain"
+    },
+    "order": 1,
+    "name": "Protect briefly, keep moving",
+    "aim": "Protect the ankle for a short time, then move it and put weight through it as pain allows; long rest is not the plan.",
+    "include": [
+      {
+        "quality": "muscular-endurance",
+        "pattern": "isolation",
+        "muscleGroupId": "tibialis",
+        "doseGuidelineIds": [
+          "dose-tibialis-muscular-endurance"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "tissue-capacity",
+        "pattern": "mobility",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-tissue-capacity"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "moderate",
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 3
+      }
+    ],
+    "sourceIds": [
+      "src-jospt-ankle-2021",
+      "src-vuurberg-2018-ankle",
+      "src-peace-love-2020"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the sources do not fix this stage's content or numbers; ceilings and days are our own cautious choices. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-ankle-sprain-2",
+    "scope": {
+      "bodyArea": "ankle",
+      "injuryType": "ankle-sprain"
+    },
+    "order": 2,
+    "name": "Restore movement, start balance and strength",
+    "aim": "Restore ankle range and start single-leg balance and calf work, which the guidelines favour over prolonged rest.",
+    "include": [
+      {
+        "quality": "strength",
+        "loadType": "isometric",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "loadType": "dynamic",
+        "pattern": "isolation",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "muscular-endurance",
+        "pattern": "isolation",
+        "muscleGroupId": "tibialis",
+        "doseGuidelineIds": [
+          "dose-tibialis-muscular-endurance"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "moderate",
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 7
+      }
+    ],
+    "sourceIds": [
+      "src-jospt-ankle-2021",
+      "src-vuurberg-2018-ankle",
+      "src-peace-love-2020"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "What this stage includes and excludes follows the cited sources (grade B). The pain ceilings and minimum days are our convention (grade C), set more cautiously than the sources. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-ankle-sprain-3",
+    "scope": {
+      "bodyArea": "ankle",
+      "injuryType": "ankle-sprain"
+    },
+    "order": 3,
+    "name": "Build strength and control",
+    "aim": "Build calf, shin and leg strength and harder single-leg balance, with jumping and cutting still left out.",
+    "include": [
+      {
+        "quality": "strength",
+        "loadType": "dynamic",
+        "pattern": "isolation",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "loadType": "isometric",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "pattern": "isolation",
+        "muscleGroupId": "tibialis",
+        "doseGuidelineIds": [
+          "dose-tibialis-strength"
+        ],
+        "protected": false
+      },
+      {
+        "quality": "strength",
+        "pattern": "squat",
+        "muscleGroupId": "quads",
+        "doseGuidelineIds": [
+          "dose-quads-strength"
+        ],
+        "protected": false
+      }
+    ],
+    "exclude": {
+      "loadTypes": [
+        "plyometric"
+      ],
+      "impacts": [
+        "high"
+      ],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 3,
+      "afterMax": 3
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 2
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-jospt-ankle-2021",
+      "src-vuurberg-2018-ankle",
+      "src-peace-love-2020"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "What this stage includes and excludes follows the cited sources (grade B). The pain ceilings and minimum days are our convention (grade C), set more cautiously than the sources. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "rehab-ankle-sprain-4",
+    "scope": {
+      "bodyArea": "ankle",
+      "injuryType": "ankle-sprain"
+    },
+    "order": 4,
+    "name": "Return to running, jumping and cutting",
+    "aim": "Step back to running, jumping and changes of direction in stages, keeping balance and calf work in the week.",
+    "include": [
+      {
+        "quality": "strength",
+        "loadType": "dynamic",
+        "pattern": "isolation",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-strength"
+        ],
+        "protected": true
+      },
+      {
+        "quality": "strength",
+        "loadType": "isometric",
+        "muscleGroupId": "calves",
+        "doseGuidelineIds": [
+          "dose-calves-strength"
+        ],
+        "protected": true
+      }
+    ],
+    "exclude": {
+      "loadTypes": [],
+      "impacts": [],
+      "patterns": []
+    },
+    "pain": {
+      "duringMax": 2,
+      "afterMax": 2
+    },
+    "progressCriteria": [
+      {
+        "kind": "pain",
+        "maxPain": 1
+      },
+      {
+        "kind": "time",
+        "minDays": 14
+      }
+    ],
+    "sourceIds": [
+      "src-jospt-ankle-2021",
+      "src-vuurberg-2018-ankle",
+      "src-peace-love-2020"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Convention (grade C): the sources do not fix this stage's content or numbers; ceilings and days are our own cautious choices. Not yet source-checked by Azhar."
+    }
+  }
+]

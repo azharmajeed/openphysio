@@ -1,11 +1,14 @@
 import { timingSafeEqual, createHash } from "node:crypto";
 import type { BetterSQLite3Database } from "drizzle-orm/better-sqlite3";
 import { Hono } from "hono";
+import { extractRoutes, suggestRoutes } from "./ai/assist.ts";
 import { aiRoutes, type AiProvider } from "./ai/index.ts";
+import { keyRoutes, routedProvider } from "./ai/keys.ts";
 import { mockProvider } from "./ai/mock.ts";
 import { coachRoutes } from "./coach/index.ts";
 import { knowledgeRoutes } from "./knowledge/index.ts";
 import { learnRoutes } from "./learn/index.ts";
+import { planRoutes } from "./plan/index.ts";
 import { scanRoutes } from "./scans/index.ts";
 import { syncRoutes } from "./sync.ts";
 
@@ -17,14 +20,22 @@ const digest = (s: string) => createHash("sha256").update(s).digest();
 export function createApp({
   token,
   db,
-  ai = mockProvider,
+  ai: baseAi = mockProvider,
   dataDir = "./data",
+  firstRunCapUsd,
+  providerKeySecret = process.env.PROVIDER_KEY_SECRET,
+  fetch: aiFetch,
 }: {
   token: string;
   db: BetterSQLite3Database;
   ai?: AiProvider;
   dataDir?: string;
+  firstRunCapUsd?: number;
+  providerKeySecret?: string;
+  /** Test seam: network calls made with users' own keys. */
+  fetch?: typeof fetch;
 }) {
+  const ai = routedProvider(baseAi, db, providerKeySecret, { firstRunCapUsd, fetch: aiFetch });
   const app = new Hono();
   const expected = digest(token);
 
@@ -41,8 +52,12 @@ export function createApp({
   app.get("/api/ping", (c) => c.json({ pong: true }));
 
   app.route("/api/sync", syncRoutes(db));
-  app.route("/api/ai", aiRoutes(ai));
+  app.route("/api/ai/keys", keyRoutes(db, providerKeySecret, { fetch: aiFetch }));
+  app.route("/api/ai", aiRoutes(ai, db, firstRunCapUsd));
+  app.route("/api/ai", extractRoutes(ai));
+  app.route("/api/ai", suggestRoutes(db, ai));
   app.route("/api/coach", coachRoutes(db, ai));
+  app.route("/api/plan", planRoutes(db, ai, firstRunCapUsd));
   app.route("/api/knowledge", knowledgeRoutes());
   app.route("/api/learn", learnRoutes(db));
   app.route("/api/scans", scanRoutes(db, ai, dataDir));

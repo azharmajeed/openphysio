@@ -10,6 +10,9 @@ import {
   SOURCE_TYPES,
 } from "./types.ts";
 import type { KnowledgeData } from "./types.ts";
+import { validateV2 } from "./validate-v2.ts";
+
+export { DOSE_WORDS } from "./validate-v2.ts";
 
 export const BODY_MAP_SLUGS: readonly string[] = bodyMap.slugs;
 const inSet = (set: readonly string[], v: unknown) => set.includes(v as string);
@@ -35,7 +38,8 @@ export function validate(d: KnowledgeData, ctx = catalogCtx): string[] {
   const mus = new Set(d.muscles.map((r) => r.id));
   const clm = new Set(d.claims.map((r) => r.id));
   const cues = new Map(d.cues.map((r) => [r.id, r]));
-  const subject = (s: string) => mus.has(s) || ctx.exerciseIds.has(s) || ctx.goalIds.has(s);
+  const goalIds = new Set([...ctx.goalIds, ...d.goals.map((g) => g.id)]);
+  const subject = (s: string) => mus.has(s) || ctx.exerciseIds.has(s) || goalIds.has(s);
   const everything = [
     d.sources,
     d.muscles,
@@ -45,6 +49,23 @@ export function validate(d: KnowledgeData, ctx = catalogCtx): string[] {
     d.faults,
     d.claims,
     d.videoSegments,
+    d.notes,
+    d.goals,
+    d.doseGuidelines,
+    d.progressionRules,
+    d.sessionRules,
+    d.loadLimits,
+    d.nutritionRules,
+    d.rehabStages,
+    d.painModels,
+    d.screeningItems,
+    d.negationLists,
+    d.assessmentTests,
+    d.measurementMethods,
+    d.referenceValues,
+    d.findingRules,
+    d.retestRules,
+    d.suggestionRules,
   ].flat();
   for (const r of everything)
     bad(inSet(REVIEW_STATES, r.review?.state), `bad review state: ${JSON.stringify(r)}`);
@@ -53,6 +74,7 @@ export function validate(d: KnowledgeData, ctx = catalogCtx): string[] {
     bad(inSet(SOURCE_TYPES, s.type), `${s.id}: bad type`);
     bad(Boolean(s.doi || s.pmid || s.url), `${s.id}: needs a DOI, PMID or URL`);
     bad(Boolean(s.licence), `${s.id}: needs a licence`);
+    bad(s.grade === undefined || inSet(GRADES, s.grade), `${s.id}: grade must be A, B or C`);
   }
   for (const m of d.muscles) {
     bad(inSet(REGIONS, m.region), `${m.id}: bad region`);
@@ -95,7 +117,7 @@ export function validate(d: KnowledgeData, ctx = catalogCtx): string[] {
     bad(v.endSec === undefined || v.endSec > v.startSec, `${v.id}: endSec must be after startSec`);
     for (const s of v.subjects) bad(subject(s), `${v.id}: subject ${s} unknown`);
   }
-  return errs;
+  return [...errs, ...validateV2(d, ctx)];
 }
 
 /** Reported, not failed (becomes strict later): exercises with no primary muscle, body-map areas with no muscle. */

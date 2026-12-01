@@ -1,0 +1,106 @@
+[
+  {
+    "id": "src-schoenfeld-load-2017",
+    "type": "review",
+    "citation": "Schoenfeld et al. Strength and hypertrophy adaptations between low- vs. high-load resistance training: a systematic review and meta-analysis. J Strength Cond Res, 2017.",
+    "doi": "10.1519/JSC.0000000000002200",
+    "pmid": "28834797",
+    "year": 2017,
+    "licence": "Link only; not reproduced",
+    "grade": "B",
+    "summary": "Heavier loads give bigger strength gains, while muscle growth is similar across a wide range of loads.",
+    "review": {
+      "state": "draft",
+      "notes": "K22: DOI and PMID checked on Crossref and PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-schoenfeld-freq-2016",
+    "type": "review",
+    "citation": "Schoenfeld et al. Effects of resistance training frequency on measures of muscle hypertrophy: a systematic review and meta-analysis. Sports Med, 2016.",
+    "doi": "10.1007/s40279-016-0543-8",
+    "pmid": "27102172",
+    "year": 2016,
+    "licence": "Link only; not reproduced",
+    "grade": "B",
+    "summary": "Training a muscle at least twice a week grew more muscle than once a week.",
+    "review": {
+      "state": "draft",
+      "notes": "K22: DOI and PMID checked on Crossref and PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-grgic-freq-2018",
+    "type": "review",
+    "citation": "Grgic et al. Effect of resistance training frequency on gains in muscular strength: a systematic review and meta-analysis. Sports Med, 2018.",
+    "doi": "10.1007/s40279-018-0872-x",
+    "pmid": "29470825",
+    "year": 2018,
+    "licence": "Link only; not reproduced",
+    "grade": "B",
+    "summary": "Higher training frequency did not add strength once total weekly volume was matched.",
+    "review": {
+      "state": "draft",
+      "notes": "K22: DOI and PMID checked on Crossref and PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-grgic-rest-2017",
+    "type": "review",
+    "citation": "Grgic et al. Effects of rest interval duration in resistance training on measures of muscular strength: a systematic review. Sports Med, 2018.",
+    "doi": "10.1007/s40279-017-0788-x",
+    "pmid": "28933024",
+    "year": 2018,
+    "licence": "Link only; not reproduced",
+    "grade": "B",
+    "summary": "Longer rests between sets, about two minutes or more, tend to support strength better than very short ones.",
+    "review": {
+      "state": "draft",
+      "notes": "K22: DOI and PMID checked on Crossref and PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-schoenfeld-rest-2016",
+    "type": "RCT",
+    "citation": "Schoenfeld et al. Longer interset rest periods enhance muscle strength and hypertrophy in resistance-trained men. J Strength Cond Res, 2016.",
+    "doi": "10.1519/JSC.0000000000001272",
+    "pmid": "26605807",
+    "year": 2016,
+    "licence": "Link only; not reproduced",
+    "grade": "B",
+    "summary": "Trained men resting longer between sets gained more strength and muscle than those resting briefly.",
+    "review": {
+      "state": "draft",
+      "notes": "K22: DOI and PMID checked on Crossref and PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-lopez-load-2021",
+    "type": "review",
+    "citation": "Lopez et al. Resistance training load effects on muscle hypertrophy and strength gain: systematic review and network meta-analysis. Med Sci Sports Exerc, 2021.",
+    "doi": "10.1249/MSS.0000000000002585",
+    "pmid": "33433148",
+    "year": 2021,
+    "licence": "Link only; not reproduced",
+    "grade": "B",
+    "summary": "Muscle growth was similar across loads; heavier loads gave a small edge for strength.",
+    "review": {
+      "state": "draft",
+      "notes": "K22: DOI and PMID checked on Crossref and PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-mcgill-core-2010",
+    "type": "review",
+    "citation": "McGill. Core training: evidence translating to better performance and injury prevention. Strength Cond J, 2010.",
+    "doi": "10.1519/SSC.0b013e3181df4521",
+    "year": 2010,
+    "licence": "Link only; not reproduced",
+    "grade": "C",
+    "summary": "An expert review favouring short, repeated trunk holds for endurance over long single holds; opinion-led, so treated as convention.",
+    "review": {
+      "state": "draft",
+      "notes": "K22: DOI checked on Crossref; not indexed in PubMed. Narrative review, so records citing it are grade C. Not yet source-checked by Azhar."
+    }
+  }
+]

@@ -1,5 +1,5 @@
 import { fileURLToPath } from "node:url";
-import { coachNote, injury, newRow, plannedSession, setLog, workout } from "@openphysio/core";
+import { coachNote, injury, newRow, plannedSession, profile, setLog, workout } from "@openphysio/core";
 import Database from "better-sqlite3";
 import { drizzle } from "drizzle-orm/better-sqlite3";
 import { migrate } from "drizzle-orm/better-sqlite3/migrator";
@@ -169,8 +169,9 @@ type Proposed = Reply & {
 const item = (exerciseId: string, sets: number, muscles = ["quads"]) => ({
   exerciseId, block: "main", sets, amount: 10, unit: "reps", restSec: 60, notes: "", muscles,
 });
+const day = (n: number) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
 function seed(db: ReturnType<typeof mem>) {
-  const row = { ...newRow(), date: "2099-01-05", type: "gym" as const, title: "Legs", warmup: [], items: [item("goblet_squat", 3)], status: "planned" as const };
+  const row = { ...newRow(), date: day(3), type: "gym" as const, title: "Legs", warmup: [], items: [item("goblet_squat", 3)], status: "planned" as const };
   db.insert(plannedSession).values(row).run();
   return row.id;
 }
@@ -191,6 +192,8 @@ const sessionItems = (db: ReturnType<typeof mem>) => db.select().from(plannedSes
 test("valid proposal is returned for confirmation and changes nothing on the server", async () => {
   const db = mem();
   const sessionId = seed(db);
+  // the swap needs a band: the validator checks the profile's equipment
+  db.insert(profile).values({ ...newRow(), id: "me", name: "t", equipment: ["band"] }).run();
   const r = await propose(db, { kind: "swap", sessionId, exerciseId: "goblet_squat", toExerciseId: "terminal_knee_extension" });
   expect(r.refusals).toEqual([]);
   expect(r.proposals).toHaveLength(1);
@@ -199,8 +202,8 @@ test("valid proposal is returned for confirmation and changes nothing on the ser
   expect(sessionItems(db)[0]!.exerciseId).toBe("goblet_squat");
   const v = await propose(db, { kind: "volume", sessionId, exerciseId: "goblet_squat", sets: 4 });
   expect(v.proposals[0]!.change).toMatchObject({ kind: "volume", from: "3 x 10 reps", to: "4 x 10 reps" });
-  const m = await propose(db, { kind: "move", sessionId, toDate: "2099-01-06" });
-  expect(m.proposals[0]!.change).toMatchObject({ kind: "move", from: "2099-01-05", to: "2099-01-06" });
+  const m = await propose(db, { kind: "move", sessionId, toDate: day(4) });
+  expect(m.proposals[0]!.change).toMatchObject({ kind: "move", from: day(3), to: day(4) });
 });
 
 test("injury-breaking proposal is refused with a reason", async () => {
@@ -209,13 +212,13 @@ test("injury-breaking proposal is refused with a reason", async () => {
   db.insert(injury).values({ ...newRow(), bodyArea: "knee", avoidAreas: ["knee"], status: "active" }).run();
   const r = await propose(db, { kind: "swap", sessionId, exerciseId: "goblet_squat", toExerciseId: "leg_press" });
   expect(r.proposals).toEqual([]);
-  expect(r.refusals[0]).toMatch(/^refused: leg press is not safe with your injury/);
+  expect(r.refusals[0]).toMatch(/^refused: leg_press conflicts with an active injury/);
   // easing the already-planned exercise is still allowed
   const down = await propose(db, { kind: "volume", sessionId, exerciseId: "goblet_squat", sets: 2 });
   expect(down.proposals).toHaveLength(1);
 });
 
-test("spike-breaking proposal is refused with the percentage over the 30-day max", async () => {
+test("spike-breaking proposal is refused with the validator's reason (cap from the load-limit record)", async () => {
   const db = mem();
   const sessionId = seed(db);
   const w = { ...newRow(), type: "gym" as const, startedAt: Date.now() - 2 * 864e5 };
@@ -224,7 +227,7 @@ test("spike-breaking proposal is refused with the percentage over the 30-day max
     db.insert(setLog).values({ ...newRow(), workoutId: w.id, exerciseId: "goblet_squat", setIndex: i, rpe: 8 }).run();
   const r = await propose(db, { kind: "volume", sessionId, exerciseId: "goblet_squat", sets: 6 });
   expect(r.proposals).toEqual([]);
-  expect(r.refusals[0]).toBe("refused: exceeds your 30-day max by 100% (quads sets; the limit is 10% above it)");
+  expect(r.refusals[0]).toMatch(/^refused: Reduced hard sets for quads on .* to at most 3/);
   expect(sessionItems(db)[0]!.sets).toBe(3);
 });
 

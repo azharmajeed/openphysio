@@ -1,8 +1,10 @@
 import { describe, expect, test } from "vitest";
 import type { BodyArea, InjuryStatus, PainKind } from "../types/index.ts";
 import { filterForInjuries } from "./injury-filter.ts";
-import { SPIKE_WINDOW_MS, spikeGuard } from "./spike-guard.ts";
-import { painAdvice } from "./pain-monitor.ts";
+import { spikeGuard } from "./spike-guard.ts";
+import { painModel } from "../checks/fixtures.ts";
+import realModels from "../../../knowledge/data/pain-models/all.json" with { type: "json" };
+import { morningOutcome, painAdvice, type PainModelRecord } from "./pain-monitor.ts";
 
 const ex = (id: string, avoidIf: BodyArea[]) => ({ id, avoidIf });
 const inj = (status: InjuryStatus, avoidAreas: BodyArea[], deletedAt: number | null = null) => ({
@@ -35,7 +37,8 @@ describe("filterForInjuries", () => {
 
 describe("spikeGuard", () => {
   const now = 100 * 86_400_000;
-  const base = { metric: "run_distance_m" as const, now, starter: 2000 };
+  const SPIKE_WINDOW_MS = 30 * 86_400_000;
+  const base = { metric: "run_distance_m" as const, now, starter: 2000, maxRatio: 1.1, windowDays: 30 };
   const h = (value: number, ageMs = 0) => [{ at: now - ageMs, value }];
 
   test("exactly 10% over is allowed", () => {
@@ -45,7 +48,7 @@ describe("spikeGuard", () => {
   test("just over 10% is capped", () => {
     const r = spikeGuard({ ...base, planned: 11001, history: h(10000) });
     expect(r).toMatchObject({ value: 11000, capped: true });
-    expect(r.reason).toContain("1.10 x 10000");
+    expect(r.reason).toContain("1.1 x 10000");
   });
   test("uses largest value, not latest", () => {
     const history = [...h(10000, 5 * 86_400_000), ...h(4000, 1)];
@@ -65,11 +68,11 @@ describe("spikeGuard", () => {
     expect(spikeGuard({ ...base, planned: 5000, history: h(0) }).value).toBe(2000);
   });
   test("foot contacts floor to whole numbers", () => {
-    const r = spikeGuard({ metric: "foot_contacts", now, starter: 20, planned: 100, history: h(25) });
+    const r = spikeGuard({ ...base, metric: "foot_contacts", starter: 20, planned: 100, history: h(25) });
     expect(r.value).toBe(27); // 27.5 -> 27
   });
   test("hard sets: 1.1 x 30 is exactly 33 despite float error", () => {
-    const r = spikeGuard({ metric: "hard_sets", now, starter: 4, planned: 33, history: h(30) });
+    const r = spikeGuard({ ...base, metric: "hard_sets", starter: 4, planned: 33, history: h(30) });
     expect(r).toMatchObject({ value: 33, capped: false });
   });
   test("cites sources", () => {
@@ -91,6 +94,43 @@ describe("painAdvice", () => {
     [{ score: 9, kind: "sharp", worsening: true }, "stop_see_physio"],
   ] as [{ score: number; kind: PainKind; settledNextMorning?: boolean; worsening?: boolean }, string][])(
     "%j -> %s",
-    (input, out) => expect(painAdvice(input)).toBe(out),
+    (input, out) => expect(painAdvice(input, painModel)).toBe(out),
   );
+
+  // The pre-C23 function with its constant, kept here only to prove the record gives the same answers.
+  const oldAdvice = (p: { score: number; kind: PainKind; settledNextMorning?: boolean; worsening?: boolean }) => {
+    if (p.kind !== "ache") return "stop_see_physio";
+    if (p.score > 5 || p.worsening || p.settledNextMorning === false) return "easier_variant";
+    return "continue";
+  };
+  const kinds: PainKind[] = ["ache", "sharp", "swelling", "giving_way"];
+  const cases = kinds.flatMap((kind) =>
+    Array.from({ length: 11 }, (_, score) =>
+      [undefined, true, false].flatMap((settledNextMorning) =>
+        [undefined, false, true].map((worsening) => ({ score, kind, settledNextMorning, worsening })),
+      ),
+    ).flat(),
+  );
+  test.each([
+    ["fixture", painModel],
+    ["shipped K27 record", realModels[0] as unknown as PainModelRecord],
+  ])("same advice as before for every kind, score 0-10 and flag combination (%s)", (_n, model) => {
+    expect(cases).toHaveLength(4 * 11 * 9);
+    for (const c of cases) expect(painAdvice(c, model), JSON.stringify(c)).toBe(oldAdvice(c));
+  });
+
+  test("a report no band covers stops the exercise", () => {
+    expect(painAdvice({ score: 11, kind: "ache" }, painModel)).toBe("stop_see_physio");
+  });
+});
+
+describe("morningOutcome", () => {
+  test.each([
+    [{ before: 2, now: 2 }, "settled"],
+    [{ before: 4, now: 2 }, "settled"],
+    [{ before: 4, now: 4 }, "same"],
+    [{ before: 1, now: 3 }, "worse"],
+    [{ before: 1, now: 4 }, "flare"],
+    [{ before: 5, now: 8 }, "flare"],
+  ] as const)("%j -> %s", (input, out) => expect(morningOutcome(input, painModel)).toBe(out));
 });

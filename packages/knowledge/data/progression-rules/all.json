@@ -1,0 +1,54 @@
+[
+  {
+    "id": "progression-general",
+    "scope": {},
+    "progress": {
+      "rpeMax": 8,
+      "completionMin": 0.75,
+      "minSessions": 2,
+      "minSets": 2
+    },
+    "regress": {
+      "rpeMin": 9
+    },
+    "steps": {
+      "addSets": 1,
+      "removeSets": 1,
+      "runTimeRatio": 1.05
+    },
+    "readinessWindow": {
+      "sleepDays": 3,
+      "hrDays": 3,
+      "hrBaselineMinDays": 5,
+      "lookbackDays": 28
+    },
+    "weeklyReview": {
+      "offerDaysLeft": 2
+    },
+    "readiness": [
+      {
+        "metric": "sleep-hours",
+        "direction": "below",
+        "threshold": 6,
+        "action": "regress"
+      },
+      {
+        "metric": "resting-hr-above-baseline-bpm",
+        "direction": "above",
+        "threshold": 5,
+        "action": "regress"
+      }
+    ],
+    "sourceIds": [
+      "src-ioc-load-2016",
+      "src-watson-sleep-2015",
+      "src-buchheit-hr-2014",
+      "src-ratamess-2009"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "Grade C: every threshold is a coaching convention (they were ADAPT_CONFIG and plan.adapt.* settings). Six hours is the not-recommended line in the AASM/SRS consensus. Old heart-rate rule was 8% over baseline; the schema takes bpm, so 5 bpm (about equal at 60 bpm). minSets, the readiness windows and offerDaysLeft are the old tuning defaults moved here. regress.completionMax and regress.painMin were removed (TP-005 5.6 has no completion-based regress rule, and pain advice is the pain model's)."
+    }
+  }
+]

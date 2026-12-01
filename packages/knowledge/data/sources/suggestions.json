@@ -1,0 +1,17 @@
+[
+  {
+    "id": "src-robbins-paired-sets-2010",
+    "type": "review",
+    "citation": "Robbins DW, Young WB, Behm DG, Payne WR. Agonist-antagonist paired set resistance training: a brief review. J Strength Cond Res, 2010.",
+    "doi": "10.1519/JSC.0b013e3181f00bfc",
+    "pmid": "20733520",
+    "year": 2010,
+    "grade": "B",
+    "summary": "Reviews pairing a muscle with its opposing muscle in the same session; it is time-efficient, with mixed findings on performance.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K28: DOI/PMID checked on Crossref and PubMed; not yet source-checked by Azhar."
+    }
+  }
+]
