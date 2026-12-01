@@ -8,7 +8,6 @@ import type {
   Hist,
   LoadLimitRecord,
   RangeLike,
-  RehabStageRecord,
   ValidationContext,
   ValidatorMode,
   ValidatorRecords,
