@@ -1,5 +1,5 @@
 // TP-005 13.2 scenario and property tests for the rule composer, on the real records and the real catalogue.
-import { applyMorningCheck, composeOutline, composeWeek, validate, type ComposeWeekResult } from "@openphysio/core";
+import { applyMorningCheck, composeOutline, composeWeek, selectDose, validate, type ComposeWeekResult } from "@openphysio/core";
 import { describe, expect, test } from "vitest";
 import { allRecords } from "./index.ts";
 import { MONDAY, ankle, back, compose, composeRecords, context, factsOf, itemsOf, knee, sessionsOf, type Person } from "./compose.fixtures.ts";
@@ -233,5 +233,32 @@ describe("next-morning answers (AC-22)", () => {
 
   test("a settled answer plans the same week as no answer", () => {
     expect(build(morning(2, 1)).r.proposal.changes).toEqual(build([]).r.proposal.changes);
+  });
+});
+
+describe("one dose selection (C25)", () => {
+  const recs = () => ({ ...composeRecords().validator, otherRecordIds: allRecords.goals.map((g) => g.id) });
+  const scenarios: [string, string[], Person][] = [
+    ["no injury", RUN_STRENGTH, {}],
+    ["knee early", RUN_STRENGTH, { injuries: [knee] }],
+    ["ankle recovering", ["run_faster_longer", "jump_higher"], { injuries: [ankle] }],
+    ["low back", ["stronger_back"], { injuries: [back] }],
+    ["two injuries", RUN_STRENGTH, { injuries: [knee, back] }],
+    ["2 days x 30", RUN_STRENGTH, { weekdays: [1, 4], minutes: 30 }],
+    ...allRecords.goals.map((g): [string, string[], Person] => [`goal ${g.id}`, [g.id], {}]),
+  ];
+  test.each(scenarios)("%s: the validator makes no dose repair to the composed week", (_n, goals, p) => {
+    const r = compose(goals, p);
+    const v = validate(r.proposal, context(p), recs(), "auto");
+    expect(v.repairs.filter((x) => /^Set \S+ .* to \d+ \(/.test(x.message))).toEqual([]);
+  });
+  test("an isometric hold: sets from the quality and group dose, hold time from the first time-based record, both cited", () => {
+    const hold = factsOf("hollow_hold");
+    const d = selectDose(hold, composeRecords().validator, { quality: "strength", groupId: "abdominals" })!;
+    const rep = allRecords.doseGuidelines.find((x) => x.id === "dose-abdominals-strength")!;
+    const timed = allRecords.doseGuidelines.find((x) => x.id === "dose-isometric-strength")!;
+    expect(d.ids).toEqual([rep.id, timed.id]);
+    expect(d.sets).toEqual(rep.sets);
+    expect(d.amount).toEqual(timed.work.time && { min: timed.work.time.min, max: timed.work.time.max });
   });
 });

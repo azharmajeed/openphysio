@@ -1,5 +1,5 @@
 import { exerciseFacts, getExercise } from "@openphysio/catalog";
-import { VOICE_SCHEMAS, isVoiceSchemaName, resolveDose, validate, type ProposalSession } from "@openphysio/core";
+import { VOICE_SCHEMAS, isVoiceSchemaName, selectDose, validate, type ProposalSession } from "@openphysio/core";
 import { allRecords, composeRecords } from "@openphysio/knowledge";
 import type { BetterSQLite3Database } from "drizzle-orm/better-sqlite3";
 import { Hono, type Context } from "hono";
@@ -119,7 +119,7 @@ export function suggestRoutes(db: BetterSQLite3Database, ai: AiProvider) {
         const f = ex && facts.find((x) => x.id === ex.id);
         if (!ex || !f || inRoutine.has(ex.id) || out.some((o) => o.exerciseId === ex.id) || typeof s.reason !== "string" || !s.reason.trim()) continue;
         // a starting dose from the dose records, then the routine-mode check: cautions with a safer swap, never a block
-        const d = resolveDose(f, records, [undefined, ...f.muscleGroupIds].map((g) => ({ injured: active.length > 0, ...(g ? { muscleGroupId: g } : {}) })));
+        const d = selectDose(f, records, { base: { injured: active.length > 0 } });
         const sets = d?.sets.min ?? 2;
         const amount = d?.amount.min ?? 10;
         const none = { text: "", recordIds: [], findingIds: [] };

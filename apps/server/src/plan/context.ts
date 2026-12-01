@@ -6,14 +6,17 @@ import {
   injury,
   morningCheck,
   morningContextFromOutcome,
+  normaliseExperience,
   painEntry,
   planningContext,
   plannedSession,
   planOutline,
   profile,
   screeningAnswer,
+  selectDose,
   sessionOfRow,
   setLog,
+  stageDoseOf,
   workout,
   type MorningContext,
   type MorningOutcome,
@@ -134,8 +137,6 @@ export async function buildPlanInput(db: BetterSQLite3Database, req: PlanRequest
     injured: live.length > 0,
     findingRuleIds: rules.map((r) => r.id),
   };
-  const selected = selectRecords(situation);
-
   // Exercises the person may use: owned equipment, none an active injury says to avoid.
   const avoid = new Set<string>(live.flatMap((i) => [i.bodyArea, ...i.avoidAreas]));
   const have = new Set(["bodyweight", ...ctx.profile.equipment]);
@@ -152,6 +153,16 @@ export async function buildPlanInput(db: BetterSQLite3Database, req: PlanRequest
       level: e.level,
       regressionId: e.regressionId,
     }));
+
+  // Dose records the composer would pick for these exercises and qualities, so the model sees (and may cite) them.
+  const exp = normaliseExperience(prof?.experience);
+  const byId = new Map(records.validator.doseGuidelines.map((r) => [r.id, r]));
+  const stageOfInjury = (i: { stageId: string | null }) => records.validator.rehabStages.find((r) => r.id === i.stageId);
+  const doseIds = new Set<string>();
+  for (const e of facts.filter((f) => exercises.some((x) => x.id === f.id)))
+    for (const quality of e.qualities?.filter((q) => situation.quality.has(q)) ?? [])
+      for (const id of selectDose(e, records.validator, { base: { injured: live.length > 0, ...(exp ? { experience: exp } : {}) }, quality, preferred: [stageDoseOf(e, live, stageOfInjury, byId)] })?.ids ?? []) doseIds.add(id);
+  const selected = selectRecords(situation, allRecords, doseIds);
 
   const recentSessions = workouts
     .filter((w) => w.startedAt >= recentSince)
