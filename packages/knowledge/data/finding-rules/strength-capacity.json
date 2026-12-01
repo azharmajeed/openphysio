@@ -1,1 +1,641 @@
-[]
+[
+  {
+    "id": "finding-calf-raise-below-band",
+    "scope": {
+      "testId": "test-single-leg-calf-raise"
+    },
+    "when": "below-band",
+    "label": "Low calf endurance",
+    "meaning": "Your calf could not repeat as many raises as most healthy adults. The calf takes a lot of load in walking, running and jumping, so building it is a sensible priority.",
+    "implies": [
+      {
+        "quality": "muscular-endurance",
+        "weight": 0.7,
+        "muscleGroupId": "calves"
+      },
+      {
+        "quality": "tissue-capacity",
+        "weight": 0.4,
+        "bodyArea": "calf"
+      }
+    ],
+    "park": [
+      "open-flare"
+    ],
+    "sourceIds": [
+      "src-lunsford-1995-heel-rise",
+      "src-hebert-losier-2017-heel-rise"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-calf-raise-asymmetric",
+    "scope": {
+      "testId": "test-single-leg-calf-raise"
+    },
+    "when": "asymmetric",
+    "label": "Calf endurance differs side to side",
+    "meaning": "One calf repeated clearly fewer raises than the other. The weaker side is a good place to start, with the stronger side kept ticking over.",
+    "implies": [
+      {
+        "quality": "muscular-endurance",
+        "weight": 0.6,
+        "muscleGroupId": "calves",
+        "rehabBodyArea": "calf"
+      }
+    ],
+    "park": [
+      "open-flare"
+    ],
+    "sourceIds": [
+      "src-lunsford-1995-heel-rise",
+      "src-hebert-losier-2017-heel-rise"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-calf-raise-painful",
+    "scope": {
+      "testId": "test-single-leg-calf-raise"
+    },
+    "when": "painful",
+    "label": "Pain during calf raises",
+    "meaning": "Calf raises brought on pain at the calf, Achilles or foot. Loaded calf work needs to be eased in under the injury stage rules before testing again.",
+    "implies": [
+      {
+        "quality": "tissue-capacity",
+        "weight": 0.8,
+        "muscleGroupId": "calves",
+        "rehabBodyArea": "calf"
+      }
+    ],
+    "park": [
+      "pain-on-test",
+      "open-flare"
+    ],
+    "sourceIds": [
+      "src-lunsford-1995-heel-rise",
+      "src-hebert-losier-2017-heel-rise"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-single-leg-bridge-asymmetric",
+    "scope": {
+      "testId": "test-single-leg-bridge"
+    },
+    "when": "asymmetric",
+    "label": "Hamstring and hip endurance differs side to side",
+    "meaning": "One side lifted fewer times than the other. A gap like this is a common thing to even out, and a low count on a side that has had a hamstring injury is worth taking seriously.",
+    "implies": [
+      {
+        "quality": "muscular-endurance",
+        "weight": 0.7,
+        "muscleGroupId": "hamstrings",
+        "rehabBodyArea": "hamstring"
+      },
+      {
+        "quality": "strength",
+        "weight": 0.4,
+        "muscleGroupId": "glutes"
+      }
+    ],
+    "park": [
+      "open-flare"
+    ],
+    "sourceIds": [
+      "src-freckleton-2014-slhb"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-single-leg-bridge-painful",
+    "scope": {
+      "testId": "test-single-leg-bridge"
+    },
+    "when": "painful",
+    "label": "Pain during the single-leg bridge",
+    "meaning": "The bridge brought on pain in the back of the thigh, hip or back. Hamstring loading should be built up gradually before testing again.",
+    "implies": [
+      {
+        "quality": "tissue-capacity",
+        "weight": 0.8,
+        "muscleGroupId": "hamstrings",
+        "rehabBodyArea": "hamstring"
+      }
+    ],
+    "park": [
+      "pain-on-test",
+      "open-flare"
+    ],
+    "sourceIds": [
+      "src-freckleton-2014-slhb"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-side-plank-asymmetric",
+    "scope": {
+      "testId": "test-side-plank"
+    },
+    "when": "asymmetric",
+    "label": "Side trunk endurance differs side to side",
+    "meaning": "You held one side plank clearly longer than the other. The shorter side is the one to build first.",
+    "implies": [
+      {
+        "quality": "muscular-endurance",
+        "weight": 0.6,
+        "muscleGroupId": "abdominals"
+      },
+      {
+        "quality": "muscular-endurance",
+        "weight": 0.4,
+        "muscleGroupId": "lower_back"
+      }
+    ],
+    "park": [
+      "open-flare"
+    ],
+    "sourceIds": [
+      "src-mcgill-1999-endurance",
+      "src-evans-2007-trunk-endurance"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-side-plank-painful",
+    "scope": {
+      "testId": "test-side-plank"
+    },
+    "when": "painful",
+    "label": "Pain during the side plank",
+    "meaning": "The plank brought on pain in the back, shoulder or elbow. Trunk work should be adjusted to a version that does not hurt before testing again.",
+    "implies": [
+      {
+        "quality": "tissue-capacity",
+        "weight": 0.7,
+        "muscleGroupId": "lower_back",
+        "rehabBodyArea": "lower_back"
+      }
+    ],
+    "park": [
+      "pain-on-test",
+      "open-flare"
+    ],
+    "sourceIds": [
+      "src-mcgill-1999-endurance",
+      "src-evans-2007-trunk-endurance"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-prone-bridge-below-band",
+    "scope": {
+      "testId": "test-prone-bridge-hold"
+    },
+    "when": "below-band",
+    "label": "Low front trunk endurance",
+    "meaning": "You held the front plank for less time than most people your age and sex in the studies. Trunk endurance helps keep the spine steady under load and is trainable.",
+    "implies": [
+      {
+        "quality": "muscular-endurance",
+        "weight": 0.6,
+        "muscleGroupId": "abdominals"
+      },
+      {
+        "quality": "muscular-endurance",
+        "weight": 0.3,
+        "muscleGroupId": "lower_back"
+      }
+    ],
+    "park": [
+      "open-flare"
+    ],
+    "sourceIds": [
+      "src-schellenberg-2007-bridge",
+      "src-strand-2014-plank"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-prone-bridge-painful",
+    "scope": {
+      "testId": "test-prone-bridge-hold"
+    },
+    "when": "painful",
+    "label": "Pain during the front plank",
+    "meaning": "The plank brought on pain in the back, shoulders or wrists. A lower-load trunk exercise is the better start.",
+    "implies": [
+      {
+        "quality": "tissue-capacity",
+        "weight": 0.7,
+        "muscleGroupId": "lower_back",
+        "rehabBodyArea": "lower_back"
+      }
+    ],
+    "park": [
+      "pain-on-test",
+      "open-flare"
+    ],
+    "sourceIds": [
+      "src-schellenberg-2007-bridge",
+      "src-strand-2014-plank"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-supine-bridge-below-band",
+    "scope": {
+      "testId": "test-supine-bridge-hold"
+    },
+    "when": "below-band",
+    "label": "Low back-of-trunk and hip endurance",
+    "meaning": "You held the back bridge for less time than most people without back pain in the study. The hips and back muscles carry a lot of everyday load.",
+    "implies": [
+      {
+        "quality": "muscular-endurance",
+        "weight": 0.6,
+        "muscleGroupId": "glutes"
+      },
+      {
+        "quality": "muscular-endurance",
+        "weight": 0.5,
+        "muscleGroupId": "lower_back"
+      }
+    ],
+    "park": [
+      "open-flare"
+    ],
+    "sourceIds": [
+      "src-schellenberg-2007-bridge",
+      "src-mcgill-1999-endurance"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-supine-bridge-painful",
+    "scope": {
+      "testId": "test-supine-bridge-hold"
+    },
+    "when": "painful",
+    "label": "Pain during the back bridge",
+    "meaning": "The bridge brought on pain in the back or the back of the thigh. Ease in with a smaller range first.",
+    "implies": [
+      {
+        "quality": "tissue-capacity",
+        "weight": 0.7,
+        "muscleGroupId": "lower_back",
+        "rehabBodyArea": "lower_back"
+      }
+    ],
+    "park": [
+      "pain-on-test",
+      "open-flare"
+    ],
+    "sourceIds": [
+      "src-schellenberg-2007-bridge"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-pushup-below-band",
+    "scope": {
+      "testId": "test-pushup-max-reps"
+    },
+    "when": "below-band",
+    "label": "Low push-up endurance",
+    "meaning": "You managed fewer push-ups than the lower marker in male adults in the study. Pressing strength helps in daily life and in most sport.",
+    "implies": [
+      {
+        "quality": "muscular-endurance",
+        "weight": 0.6,
+        "muscleGroupId": "chest"
+      },
+      {
+        "quality": "strength",
+        "weight": 0.4,
+        "muscleGroupId": "triceps"
+      },
+      {
+        "quality": "strength",
+        "weight": 0.3,
+        "muscleGroupId": "shoulders"
+      }
+    ],
+    "park": [
+      "open-flare"
+    ],
+    "sourceIds": [
+      "src-yang-2019-pushup"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: meaning in our own words; plan priorities and weights are a convention, not from a source. The band is for men only."
+    }
+  },
+  {
+    "id": "finding-pushup-painful",
+    "scope": {
+      "testId": "test-pushup-max-reps"
+    },
+    "when": "painful",
+    "label": "Pain during push-ups",
+    "meaning": "Push-ups brought on pain at the shoulder, elbow or wrist. A pain-free version should be used until it settles.",
+    "implies": [
+      {
+        "quality": "tissue-capacity",
+        "weight": 0.8,
+        "muscleGroupId": "shoulders",
+        "rehabBodyArea": "shoulder"
+      }
+    ],
+    "park": [
+      "pain-on-test",
+      "open-flare"
+    ],
+    "sourceIds": [
+      "src-yang-2019-pushup"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-wall-sit-painful",
+    "scope": {
+      "testId": "test-wall-sit"
+    },
+    "when": "painful",
+    "label": "Pain during the wall sit",
+    "meaning": "Holding the squat brought on pain at the knee, hip or ankle. Loaded knee work should follow the injury stage rules before testing again.",
+    "implies": [
+      {
+        "quality": "tissue-capacity",
+        "weight": 0.8,
+        "muscleGroupId": "quads",
+        "rehabBodyArea": "knee"
+      }
+    ],
+    "park": [
+      "pain-on-test",
+      "open-flare"
+    ],
+    "sourceIds": [
+      "src-coussens-2024-wall-sit"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-hop-distance-asymmetric",
+    "scope": {
+      "testId": "test-single-leg-hop-distance"
+    },
+    "when": "asymmetric",
+    "label": "Hop distance differs side to side",
+    "meaning": "One leg hopped noticeably shorter than the other. Strength and jumping-landing control on the shorter side should be built before running or sport is increased.",
+    "implies": [
+      {
+        "quality": "power",
+        "weight": 0.6,
+        "muscleGroupId": "quads",
+        "rehabBodyArea": "knee"
+      },
+      {
+        "quality": "tissue-capacity",
+        "weight": 0.6,
+        "bodyArea": "knee"
+      }
+    ],
+    "park": [
+      "open-flare",
+      "stage-not-cleared"
+    ],
+    "sourceIds": [
+      "src-gustavsson-2006-hop",
+      "src-grindem-2016-rts",
+      "src-noyes-1991-hop",
+      "src-reid-2007-hop"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: meaning in our own words; plan priorities and weights are a convention, not from a source. The ten percent threshold comes from the sources."
+    }
+  },
+  {
+    "id": "finding-hop-distance-painful",
+    "scope": {
+      "testId": "test-single-leg-hop-distance"
+    },
+    "when": "painful",
+    "label": "Pain during hopping",
+    "meaning": "Hopping brought on pain. The area is not ready for jumping or hard running yet; stay with the stage you are in and test again later.",
+    "implies": [
+      {
+        "quality": "tissue-capacity",
+        "weight": 0.9,
+        "bodyArea": "knee",
+        "rehabBodyArea": "knee"
+      }
+    ],
+    "park": [
+      "pain-on-test",
+      "open-flare",
+      "stage-not-cleared"
+    ],
+    "sourceIds": [
+      "src-gustavsson-2006-hop",
+      "src-grindem-2016-rts",
+      "src-noyes-1991-hop",
+      "src-reid-2007-hop"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-timed-hop-asymmetric",
+    "scope": {
+      "testId": "test-six-meter-timed-hop"
+    },
+    "when": "asymmetric",
+    "label": "Hop speed differs side to side",
+    "meaning": "One leg took clearly longer to cover the distance. Building power and control on the slower leg should come before more running or jumping.",
+    "implies": [
+      {
+        "quality": "power",
+        "weight": 0.6,
+        "muscleGroupId": "quads",
+        "rehabBodyArea": "knee"
+      },
+      {
+        "quality": "tissue-capacity",
+        "weight": 0.5,
+        "bodyArea": "knee"
+      }
+    ],
+    "park": [
+      "open-flare",
+      "stage-not-cleared"
+    ],
+    "sourceIds": [
+      "src-reid-2007-hop",
+      "src-grindem-2016-rts",
+      "src-gustavsson-2006-hop"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: meaning in our own words; plan priorities and weights are a convention, not from a source. The ten percent threshold comes from the sources."
+    }
+  },
+  {
+    "id": "finding-timed-hop-painful",
+    "scope": {
+      "testId": "test-six-meter-timed-hop"
+    },
+    "when": "painful",
+    "label": "Pain during timed hopping",
+    "meaning": "Timed hopping brought on pain. Stay with your current stage and test again later.",
+    "implies": [
+      {
+        "quality": "tissue-capacity",
+        "weight": 0.9,
+        "bodyArea": "knee",
+        "rehabBodyArea": "knee"
+      }
+    ],
+    "park": [
+      "pain-on-test",
+      "open-flare",
+      "stage-not-cleared"
+    ],
+    "sourceIds": [
+      "src-reid-2007-hop",
+      "src-grindem-2016-rts",
+      "src-gustavsson-2006-hop"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-walk-below-band",
+    "scope": {
+      "testId": "test-walk-six-minute"
+    },
+    "when": "below-band",
+    "label": "Could not finish the six-minute walk",
+    "meaning": "You stopped before six minutes, from pain or effort. Easy walking should build up before running intervals are tried.",
+    "implies": [
+      {
+        "quality": "aerobic",
+        "weight": 0.6
+      },
+      {
+        "quality": "tissue-capacity",
+        "weight": 0.5,
+        "bodyArea": "foot"
+      }
+    ],
+    "park": [
+      "open-flare",
+      "stage-not-cleared"
+    ],
+    "sourceIds": [
+      "src-ats-2002-6mwt",
+      "src-casanova-2011-6mwd"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: meaning in our own words; plan priorities and weights are a convention, not from a source."
+    }
+  },
+  {
+    "id": "finding-walk-painful",
+    "scope": {
+      "testId": "test-walk-six-minute"
+    },
+    "when": "painful",
+    "label": "Pain during the six-minute walk",
+    "meaning": "Brisk walking brought on pain. Running is not the next step; keep to the walking and strengthening in your stage.",
+    "implies": [
+      {
+        "quality": "tissue-capacity",
+        "weight": 0.9,
+        "bodyArea": "ankle",
+        "rehabBodyArea": "ankle"
+      }
+    ],
+    "park": [
+      "pain-on-test",
+      "open-flare",
+      "stage-not-cleared"
+    ],
+    "sourceIds": [
+      "src-ats-2002-6mwt",
+      "src-casanova-2011-6mwd"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K29b: meaning in our own words; plan priorities and weights are a convention, not from a source. Body area is a default; the app should use the injured area."
+    }
+  }
+]
