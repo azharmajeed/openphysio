@@ -220,6 +220,22 @@ describe("plan loop", () => {
     expect(f).toHaveBeenCalledTimes(2);
   });
 
+  test("a flare on the knee: an AI proposal that loads it is repaired like a composed one (AC-22)", async () => {
+    const now = Date.now();
+    db.insert(injury).values({ ...newRow(now), id: "inj-2", bodyArea: "knee", side: "left" }).run();
+    db.insert(morningCheck).values({ ...newRow(now), injuryId: "inj-2", dueAt: now - 3_600_000, answer: "flare", at: now - 1_800_000 }).run();
+    const p = await good();
+    const home = sessionsOf(p).find((s) => s.type === "home")!;
+    home.items.push({ ...home.items[0]!, exerciseId: "bodyweight_squat", unit: "reps", sets: 3, amount: 10 });
+    const f = stub(reply(p));
+    const b = await out(await propose(appWith(f)));
+    expect(b.ok).toBe(true);
+    expect(b.verdict.verdict).toBe("repaired");
+    expect(b.verdict.repairs.some((r: { message: string }) => /flare/.test(r.message))).toBe(true);
+    expect(JSON.stringify(b.proposal)).not.toContain("bodyweight_squat");
+    expect(f).toHaveBeenCalledTimes(1);
+  });
+
   test("fabricated citations are stripped and flagged", async () => {
     const p = await good();
     p.recordIds.push("record-made-up");
