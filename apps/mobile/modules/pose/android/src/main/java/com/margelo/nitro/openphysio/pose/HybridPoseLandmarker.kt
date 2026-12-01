@@ -46,6 +46,7 @@ class HybridPoseLandmarker(
   private var lastTimestamp = 0L
   private var imageWidth = 0
   private var imageHeight = 0
+  @Volatile private var rotation = 0
 
   override val delegate: PoseDelegate
     get() = activeDelegate
@@ -97,6 +98,7 @@ class HybridPoseLandmarker(
     lastTimestamp = ts
 
     val rotation = image.imageInfo.rotationDegrees
+    this.rotation = rotation
     val bitmap: Bitmap = image.toBitmap()
     if (rotation == 90 || rotation == 270) {
       imageWidth = bitmap.height
@@ -130,20 +132,24 @@ class HybridPoseLandmarker(
         tick(resultTimes, now)
         resultTimes.size.toDouble()
       }
+    val rot = rotation
     val pose = result.landmarks().firstOrNull()
     val world = result.worldLandmarks().firstOrNull()
     val lm = DoubleArray((pose?.size ?: 0) * STRIDE)
     pose?.forEachIndexed { i, p ->
-      lm[i * STRIDE] = p.x().toDouble()
-      lm[i * STRIDE + 1] = p.y().toDouble()
+      // MediaPipe returns points in the sensor's (unrotated) frame; turn them upright.
+      val (ux, uy) = upright(p.x().toDouble(), p.y().toDouble(), rot)
+      lm[i * STRIDE] = ux
+      lm[i * STRIDE + 1] = uy
       lm[i * STRIDE + 2] = p.z().toDouble()
       lm[i * STRIDE + 3] = p.visibility().orElse(0f).toDouble()
       lm[i * STRIDE + 4] = p.presence().orElse(0f).toDouble()
     }
     val wl = DoubleArray((world?.size ?: 0) * STRIDE)
     world?.forEachIndexed { i, p ->
-      wl[i * STRIDE] = p.x().toDouble()
-      wl[i * STRIDE + 1] = p.y().toDouble()
+      val (wx, wy) = uprightWorld(p.x().toDouble(), p.y().toDouble(), rot)
+      wl[i * STRIDE] = wx
+      wl[i * STRIDE + 1] = wy
       wl[i * STRIDE + 2] = p.z().toDouble()
       wl[i * STRIDE + 3] = p.visibility().orElse(0f).toDouble()
       wl[i * STRIDE + 4] = p.presence().orElse(0f).toDouble()
@@ -161,6 +167,24 @@ class HybridPoseLandmarker(
         error = lastError,
       )
   }
+
+  /** Normalised sensor point -> upright point, for a clockwise rotation in degrees. */
+  private fun upright(x: Double, y: Double, rot: Int): Pair<Double, Double> =
+    when (rot) {
+      90 -> Pair(1.0 - y, x)
+      180 -> Pair(1.0 - x, 1.0 - y)
+      270 -> Pair(y, 1.0 - x)
+      else -> Pair(x, y)
+    }
+
+  /** World point (metres, hip-centred) -> upright axes. */
+  private fun uprightWorld(x: Double, y: Double, rot: Int): Pair<Double, Double> =
+    when (rot) {
+      90 -> Pair(-y, x)
+      180 -> Pair(-x, -y)
+      270 -> Pair(y, -x)
+      else -> Pair(x, y)
+    }
 
   private fun onError(e: RuntimeException) {
     Log.e(TAG, "MediaPipe error (${activeDelegate.name})", e)
