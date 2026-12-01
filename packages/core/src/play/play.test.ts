@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+import { painModel } from "../checks/fixtures.ts";
 import { computeLedger, computeStreak, weekStart, type PlayInput, type PlayRules } from "./index.ts";
 
 const rules: PlayRules = {
@@ -14,7 +15,7 @@ const at = (date: string, h = 9, m = 0) => Date.parse(`${date}T${String(h).padSt
 const MON = "2026-11-16";
 const TUE = "2026-11-17";
 
-const base = (o: Partial<PlayInput> = {}): PlayInput => ({ planned: [], workouts: [], sets: [], pain: [], checkIns: [], rules, toDate, ...o });
+const base = (o: Partial<PlayInput> = {}): PlayInput => ({ planned: [], workouts: [], sets: [], pain: [], checkIns: [], rules, painModel, toDate, ...o });
 const plan = (id: string, date: string, sets = 3) => ({ id, date, items: [{ exerciseId: "squat", sets }] });
 const wo = (id: string, date: string, plannedSessionId: string | null = null, h = 9) => ({ id, startedAt: at(date, h), endedAt: at(date, h + 1), plannedSessionId });
 const set = (workoutId: string, exerciseId: string, setIndex: number, date: string, h = 9, m = 5) => ({ workoutId, exerciseId, setIndex, updatedAt: at(date, h, m) });

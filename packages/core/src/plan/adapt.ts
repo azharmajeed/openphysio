@@ -1,43 +1,33 @@
-import { painAdvice, spikeGuard, type SpikeMetric } from "../safety/index.ts";
+import type { ProgressionRuleRecord } from "../checks/types.ts";
+import { painAdvice, spikeGuard, type PainModelRecord, type SpikeMetric } from "../safety/index.ts";
+import { DAYS_PER_WEEK, MINUTES_PER_HOUR, MS_PER_DAY } from "../units.ts";
+import type { LoadLimitRecord } from "../validate/types.ts";
 import type { BodyArea, PainKind } from "../types/index.ts";
 import type { PlanExercise, PlanHistory, PlanItem, PlannedSessionRow } from "./types.ts";
 
-/** Spike guard numbers for growth steps. C23 replaces this with the load-limit record. */
-const GROWTH_SPIKE = { maxRatio: 1.1, windowDays: 30 } as const;
-
-/**
- * Every threshold the weekly adaptation uses. Tuning defaults, not clinical limits:
- * grade C coaching conventions, citing the load/recovery consensus the other safety rules use.
- */
-export const ADAPT_CONFIG = {
-  grade: "C",
-  sourceIds: ["src-ioc-load-2016"],
-  /** Regress an exercise when its logged sets this week average at least this RPE (needs minSets sets). */
-  rpeHigh: 9,
-  /** Progress only exercises whose logged sets average at or below this RPE. */
-  rpeProgressMax: 8,
-  minSets: 2,
-  /** Share of this week's due sessions that must be done before anything progresses. */
-  progressCompletion: 0.75,
-  minSessionsForCompletion: 2,
-  /** Sets added to an exercise when it progresses. */
-  progressSets: 1,
-  /** Run minutes grow by this ratio when a run progresses. */
-  progressRunRatio: 1.05,
-  /** Sets removed per exercise for one "notch" of lower intensity. */
-  lowerSets: 1,
-  /** Poor sleep: mean sleep of the last sleepDays days under this many minutes. */
-  sleepDays: 3,
-  sleepLowMin: 360,
-  /** Resting HR spike: mean of the last hrDays days this far above the earlier baseline. */
-  hrDays: 3,
-  hrSpikeRatio: 1.08,
-  hrBaselineMinDays: 5,
-  /** The Today check-in appears when this many days or fewer remain in the plan week. */
-  checkinDays: 2,
+/** Adaptation settings that are not clinical limits (D-25 `plan.adapt`): evidence counts and look-back windows. */
+export interface AdaptSettings {
+  /** Logged sets of an exercise needed before its average RPE counts. */
+  minSets: number;
+  /** Poor sleep: mean of the last sleepDays nights. */
+  sleepDays: number;
+  /** Resting HR: mean of the last hrDays days against the earlier baseline (needs hrBaselineMinDays of it). */
+  hrDays: number;
+  hrBaselineMinDays: number;
   /** How far back recovery rows count. */
-  recoveryWindowDays: 28,
-} as const;
+  recoveryWindowDays: number;
+  /** The Today check-in appears when this many days or fewer remain in the plan week. */
+  checkinDays: number;
+}
+
+/** The knowledge records adaptation reads; callers pick the ones that apply and pass them in. */
+export interface AdaptRules {
+  progression: ProgressionRuleRecord;
+  painModel: PainModelRecord;
+  /** For the spike guard on growth steps. */
+  loadLimits: readonly LoadLimitRecord[];
+  settings: AdaptSettings;
+}
 
 export type ChangeKind = "regress" | "progress" | "remove" | "lower_intensity" | "keep" | "swap" | "volume" | "move";
 
@@ -68,6 +58,7 @@ export interface AdaptInput {
   exercises: readonly AdaptExercise[];
   history: PlanHistory;
   now: number;
+  rules: AdaptRules;
 }
 
 export interface WeekWindow {
@@ -83,9 +74,9 @@ export interface AdaptResult {
   week: WeekWindow | null;
 }
 
-const DAY_MS = 86_400_000;
+const DAY_MS = MS_PER_DAY;
 const day = (d: string) => Date.parse(`${d}T12:00:00Z`);
-const iso = (ms: number) => new Date(ms).toISOString().slice(0, 10);
+const iso = (ms: number) => new Date(ms).toISOString().split("T")[0]!;
 const plus = (d: string, n: number) => iso(day(d) + n * DAY_MS);
 const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
 const words = (s: string) => s.replace(/[-_]/g, " ");
@@ -94,42 +85,55 @@ const words = (s: string) => s.replace(/[-_]/g, " ");
 export function weekWindow(block: readonly { date: string }[], today: string): WeekWindow | null {
   const dates = block.map((s) => s.date).sort();
   if (!dates.length) return null;
-  const n = Math.floor((day(today) - day(dates[0]!)) / (7 * DAY_MS));
+  const n = Math.floor((day(today) - day(dates[0]!)) / (DAYS_PER_WEEK * DAY_MS));
   if (n < 0) return null;
-  const start = plus(dates[0]!, n * 7);
-  const next = plus(start, 7);
+  const start = plus(dates[0]!, n * DAYS_PER_WEEK);
+  const next = plus(start, DAYS_PER_WEEK);
   if (next > dates.at(-1)!) return null;
-  return { current: { start, end: plus(start, 6) }, next: { start: next, end: plus(next, 6) } };
+  return { current: { start, end: plus(start, DAYS_PER_WEEK - 1) }, next: { start: next, end: plus(next, DAYS_PER_WEEK - 1) } };
 }
 
 /** Days left in the current plan week, today included. */
 export const daysLeftInWeek = (w: WeekWindow, today: string) => Math.round((day(w.current.end) - day(today)) / DAY_MS) + 1;
 
-function recoveryNote(recovery: AdaptInput["recovery"], today: string): string | null {
-  const c = ADAPT_CONFIG;
+type Tired = { note: string; action: "hold" | "regress" };
+
+/** First readiness rule of the record that fires on the recent recovery rows. */
+function recoveryNote(recovery: AdaptInput["recovery"], today: string, rules: AdaptRules): Tired | null {
+  const c = rules.settings;
   const rows = recovery
     .filter((r) => r.date <= today && day(today) - day(r.date) < c.recoveryWindowDays * DAY_MS)
     .sort((a, b) => b.date.localeCompare(a.date));
   const vals = (k: "sleepMin" | "restingHr", from: number, to?: number) =>
     rows.slice(from, to).map((r) => r[k]).filter((v): v is number => v != null);
-  const sleep = vals("sleepMin", 0, c.sleepDays);
-  if (sleep.length === c.sleepDays && mean(sleep) < c.sleepLowMin) return `you slept about ${(mean(sleep) / 60).toFixed(1)} h a night lately`;
-  const hr = vals("restingHr", 0, c.hrDays);
-  const base = vals("restingHr", c.hrDays);
-  if (hr.length === c.hrDays && base.length >= c.hrBaselineMinDays && mean(hr) > mean(base) * c.hrSpikeRatio)
-    return `your resting heart rate is up (${Math.round(mean(hr))} vs about ${Math.round(mean(base))})`;
+  for (const r of rules.progression.readiness) {
+    if (r.metric === "sleep-hours") {
+      const sleep = vals("sleepMin", 0, c.sleepDays);
+      const hours = mean(sleep) / MINUTES_PER_HOUR;
+      if (sleep.length === c.sleepDays && (r.direction === "below" ? hours < r.threshold : hours > r.threshold))
+        return { action: r.action, note: `you slept about ${hours.toFixed(1)} h a night lately` };
+    } else if (r.metric === "resting-hr-above-baseline-bpm") {
+      const hr = vals("restingHr", 0, c.hrDays);
+      const base = vals("restingHr", c.hrDays);
+      const gap = mean(hr) - mean(base);
+      if (hr.length === c.hrDays && base.length >= c.hrBaselineMinDays && (r.direction === "above" ? gap > r.threshold : gap < r.threshold))
+        return { action: r.action, note: `your resting heart rate is up (${Math.round(mean(hr))} vs about ${Math.round(mean(base))})` };
+    }
+  }
   return null;
 }
 
-const PAIN_RANK = { continue: 0, easier_variant: 1, stop_see_physio: 2 } as const;
+const PAIN_ORDER = ["continue", "easier_variant", "stop_see_physio"] as const;
+const PAIN_RANK = Object.fromEntries(PAIN_ORDER.map((a, i) => [a, i])) as Record<(typeof PAIN_ORDER)[number], number>;
 
 /** Adjusts next week's planned sessions from what this week actually looked like. Pure; never mutates the input. */
 export function adaptNextWeek(input: AdaptInput): AdaptResult {
-  const c = ADAPT_CONFIG;
+  const { progression: pr, painModel, settings: c } = input.rules;
+  const lower = pr.steps.removeSets ?? 0;
   const today = iso(input.now);
   const week = weekWindow(input.block, today);
   if (!week) return { changes: [], sessions: [], week };
-  const meta = { sourceIds: c.sourceIds, grade: c.grade };
+  const meta = { sourceIds: pr.sourceIds, grade: pr.grade };
   const ex = new Map(input.exercises.map((e) => [e.id, e]));
   const inWeek = (s: { date: string }, w: { start: string; end: string }) => s.date >= w.start && s.date <= w.end;
   const live = input.block.filter((s) => !s.deletedAt);
@@ -143,7 +147,7 @@ export function adaptNextWeek(input: AdaptInput): AdaptResult {
 
   const done = cur.filter((s) => s.status === "done").length;
   const due = cur.filter((s) => s.status === "done" || s.date <= today).length;
-  const goodWeek = due >= c.minSessionsForCompletion && done / due >= c.progressCompletion;
+  const goodWeek = due >= pr.progress.minSessions && done / due >= pr.progress.completionMin;
 
   const rpes = new Map<string, number[]>();
   for (const l of input.logs) if (l.rpe != null) rpes.set(l.exerciseId, [...(rpes.get(l.exerciseId) ?? []), l.rpe]);
@@ -155,7 +159,7 @@ export function adaptNextWeek(input: AdaptInput): AdaptResult {
   // Worst advice per body area, plus the exercises the pain was logged on.
   const areas = new Map<BodyArea, { level: keyof typeof PAIN_RANK; ids: Set<string> }>();
   for (const p of input.pain) {
-    const level = painAdvice({ score: p.score, kind: p.kind });
+    const level = painAdvice({ score: p.score, kind: p.kind }, painModel);
     const a = areas.get(p.bodyArea) ?? { level: "continue" as const, ids: new Set<string>() };
     if (PAIN_RANK[level] > PAIN_RANK[a.level]) a.level = level;
     if (p.exerciseId && level !== "continue") a.ids.add(p.exerciseId);
@@ -165,7 +169,7 @@ export function adaptNextWeek(input: AdaptInput): AdaptResult {
   const painFor = (id: string, level: "easier_variant" | "stop_see_physio") =>
     [...areas].find(([area, a]) => a.level === level && (a.ids.has(id) || ex.get(id)?.loads.includes(area)))?.[0];
 
-  const tired = recoveryNote(input.recovery, today);
+  const tired = recoveryNote(input.recovery, today, input.rules);
   const out: PlannedSessionRow[] = [];
 
   for (const s of next) {
@@ -179,34 +183,36 @@ export function adaptNextWeek(input: AdaptInput): AdaptResult {
       }
       const easier = painFor(i.exerciseId, "easier_variant");
       const hard = rpeAvg(i.exerciseId);
-      if (easier || (hard != null && hard >= c.rpeHigh)) {
-        const why = easier ? `You logged ${words(easier)} pain above the comfortable level` : `This felt like RPE ${hard!.toFixed(1)} on average (limit ${c.rpeHigh})`;
+      if (easier || (hard != null && hard >= pr.regress.rpeMin)) {
+        const why = easier ? `You logged ${words(easier)} pain above the comfortable level` : `This felt like RPE ${hard!.toFixed(1)} on average (limit ${pr.regress.rpeMin})`;
         const reg = ex.get(ex.get(i.exerciseId)?.regressionId ?? "");
         if (reg) {
           log({ kind: "regress", exerciseId: i.exerciseId, from: words(i.exerciseId), to: words(reg.id), reason: `${why}, so next week uses the easier version.` });
           items.push({ ...i, exerciseId: reg.id, unit: reg.unit, muscles: [...reg.primaryMuscles] });
           continue;
         }
-        if (i.sets > 1) {
-          log({ kind: "lower_intensity", exerciseId: i.exerciseId, from: `${i.sets} sets`, to: `${i.sets - c.lowerSets} sets`, reason: `${why} and there is no easier version, so one set fewer.` });
-          items.push({ ...i, sets: i.sets - c.lowerSets });
+        if (lower > 0 && i.sets > 1) {
+          log({ kind: "lower_intensity", exerciseId: i.exerciseId, from: `${i.sets} sets`, to: `${i.sets - lower} sets`, reason: `${why} and there is no easier version, so one set fewer.` });
+          items.push({ ...i, sets: i.sets - lower });
           continue;
         }
       }
       items.push({ ...i });
     }
 
-    if (tired) {
-      const n = items.filter((i) => i.sets > 1).length;
+    if (tired?.action === "regress") {
+      const n = lower > 0 ? items.filter((i) => i.sets > 1).length : 0;
       if (n) {
-        items = items.map((i) => (i.sets > 1 ? { ...i, sets: i.sets - c.lowerSets } : i));
-        log({ kind: "lower_intensity", from: "planned volume", to: `${c.lowerSets} set fewer on ${n} exercise(s)`, reason: `Recovery looks low: ${tired}. One notch easier this session (a coaching convention, grade ${c.grade}, not a medical rule).` });
+        items = items.map((i) => (i.sets > 1 ? { ...i, sets: i.sets - lower } : i));
+        log({ kind: "lower_intensity", from: "planned volume", to: `${lower} set fewer on ${n} exercise(s)`, reason: `Recovery looks low: ${tired.note}. One notch easier this session (a coaching convention, grade ${pr.grade}, not a medical rule).` });
       }
+    } else if (tired) {
+      log({ kind: "keep", from: "planned volume", to: "planned volume", reason: `Recovery looks low: ${tired.note}. Nothing is added this session (a coaching convention, grade ${pr.grade}, not a medical rule).` });
     } else if (goodWeek) {
       const orig = new Set(s.items.map((i) => i.exerciseId));
       items = items.map((i) => {
         const avg = rpeAvg(i.exerciseId);
-        if (!orig.has(i.exerciseId) || painFor(i.exerciseId, "easier_variant") || avg == null || avg > c.rpeProgressMax) return i;
+        if (!orig.has(i.exerciseId) || painFor(i.exerciseId, "easier_variant") || avg == null || avg > pr.progress.rpeMax) return i;
         const up = grow(i, items, input, s.date);
         if (!up) return i;
         log({ kind: "progress", exerciseId: i.exerciseId, from: describe(i), to: describe(up), reason: `You did ${done} of ${due} sessions and this felt manageable (RPE ${avg.toFixed(1)}), so a little more, within the safe weekly increase.` });
@@ -221,25 +227,32 @@ export function adaptNextWeek(input: AdaptInput): AdaptResult {
 
 const describe = (i: PlanItem) => (i.distanceM ? `${i.amount} min` : `${i.sets} sets`);
 
-/** One step up for an item, or null when the spike guard says no (no recent history also means no). */
+/** One step up for an item, or null when the spike guard says no (no recent history, no step size or no spike record also means no). */
 function grow(i: PlanItem, all: PlanItem[], input: AdaptInput, date: string): PlanItem | null {
-  const c = ADAPT_CONFIG;
+  const { steps } = input.rules.progression;
   const at = Date.parse(`${date}T12:00:00Z`);
-  const capped = (metric: SpikeMetric, planned: number, history: { at: number; value: number }[]) =>
-    spikeGuard({ metric, planned, history, now: at, starter: 0, ...GROWTH_SPIKE }).capped;
+  const capped = (metric: SpikeMetric, planned: number, history: { at: number; value: number }[]) => {
+    const spike = input.rules.loadLimits.find((l) => l.metric === LIMIT_OF[metric] && l.spike)?.spike;
+    return !spike || spikeGuard({ metric, planned, history, now: at, starter: 0, ...spike }).capped;
+  };
   if (i.distanceM) {
-    const amount = Math.round(i.amount * c.progressRunRatio);
+    const amount = Math.round(i.amount * (steps.runTimeRatio ?? 1));
     const m = (i.distanceM * amount) / i.amount;
     return amount > i.amount && !capped("run_distance_m", m, input.history.runs.map((r) => ({ at: r.at, value: r.distanceM }))) ? { ...i, amount, distanceM: m } : null;
   }
-  const sets = i.sets + c.progressSets;
+  const add = steps.addSets ?? 0;
+  if (add <= 0) return null;
+  const sets = i.sets + add;
   if (i.footContacts) {
     const fc = (i.footContacts / i.sets) * sets;
     return capped("foot_contacts", fc, input.history.plyoContacts.map((p) => ({ at: p.at, value: p.contacts }))) ? null : { ...i, sets, footContacts: fc };
   }
   for (const m of i.muscles) {
-    const total = all.reduce((n, x) => n + (x.muscles.includes(m) ? x.sets : 0), 0) + c.progressSets;
+    const total = all.reduce((n, x) => n + (x.muscles.includes(m) ? x.sets : 0), 0) + add;
     if (capped("hard_sets", total, (input.history.hardSetsByMuscle[m] ?? []).map((h) => ({ at: h.at, value: h.sets })))) return null;
   }
   return { ...i, sets };
 }
+
+/** Load-limit metric the spike guard's metric reads. */
+const LIMIT_OF: Record<SpikeMetric, LoadLimitRecord["metric"]> = { run_distance_m: "run-distance", foot_contacts: "foot-contacts", hard_sets: "hard-sets" };

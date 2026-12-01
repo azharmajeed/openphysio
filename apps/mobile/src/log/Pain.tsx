@@ -2,6 +2,7 @@ import type { Exercise } from "@openphysio/catalog";
 import { BODY_AREAS, PAIN_KINDS, painAdvice, type BodyArea, type PainAdvice, type PainKind } from "@openphysio/core";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
+import { painModel } from "../lib/adaptrecords";
 import { Chips } from "../ui";
 
 const ADVICE: Record<PainAdvice, string> = {
@@ -26,7 +27,7 @@ export function PainCheck(p: {
 
   const save = async () => {
     await p.onSave({ bodyArea: area, score, kind });
-    setAdvice(painAdvice({ score, kind }));
+    setAdvice(painAdvice({ score, kind }, painModel));
   };
 
   return (
