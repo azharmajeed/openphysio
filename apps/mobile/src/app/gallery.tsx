@@ -5,9 +5,14 @@ import { Mic, Plus, RefreshCw } from "lucide-react-native";
 import { useState, type ReactNode } from "react";
 import { ScrollView, View } from "react-native";
 import { EmptyState, ErrorState } from "@/components/EmptyState";
+import { ConnectionBadge } from "@/components/ConnectionBadge";
+import { DosePill } from "@/components/DosePill";
 import { IconButton } from "@/components/IconButton";
+import { MediaFrame } from "@/components/MediaFrame";
 import { Ring } from "@/components/Ring";
+import { SourceChip } from "@/components/SourceChip";
 import { StatTile } from "@/components/StatTile";
+import { TapeMark } from "@/components/TapeMark";
 import { WeekStrip } from "@/components/WeekStrip";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -166,6 +171,51 @@ export default function Gallery() {
           <Skeleton className="h-4 w-3/4" />
           <Skeleton className="h-4 w-1/2" />
         </View>
+      </Section>
+
+      <Section title="TapeMark (bar, label; selected toggles carry it too)">
+        <TapeMark className="w-32" />
+        <View className="flex-row gap-2">
+          <TapeMark>Protected</TapeMark>
+          <TapeMark tone="skin">Rehab</TapeMark>
+        </View>
+      </Section>
+
+      <Section title="DosePill (tap to edit, or display only)">
+        <View className="flex-row flex-wrap items-center gap-2">
+          <DosePill sets={3} amount={10} unit="reps" onEdit={() => {}} />
+          <DosePill sets={3} amount={30} unit="seconds" onEdit={() => {}} />
+          <DosePill sets={1} amount={20} unit="minutes" />
+        </View>
+      </Section>
+
+      <Section title="SourceChip">
+        <View className="flex-row flex-wrap gap-2">
+          <SourceChip grade="B" citation="Cochrane 2020" review="source-checked" />
+          <SourceChip grade="C" citation="Coaching convention" review="clinician-reviewed" />
+          <SourceChip review="draft" />
+        </View>
+      </Section>
+
+      <Section title="ConnectionBadge">
+        <View className="gap-1">
+          <ConnectionBadge state="phone" />
+          <ConnectionBadge state="laptop" />
+          <ConnectionBadge state="ai" model="Gemini Flash" />
+        </View>
+      </Section>
+
+      <Section title="MediaFrame: image pair (dumbbell_lunge)">
+        <MediaFrame exerciseId="dumbbell_lunge" />
+      </Section>
+      <Section title="MediaFrame: GIF, close match (bodyweight_squat)">
+        <MediaFrame exerciseId="bodyweight_squat" />
+      </Section>
+      <Section title="MediaFrame: video URL">
+        <MediaFrame exerciseId="bodyweight_squat" videoUrl="https://wger.de/media/exercise-video/615/341081aa-218d-4011-8e71-fe3ffde3a20e.mp4" />
+      </Section>
+      <Section title="MediaFrame: no demo (hip_thrust)">
+        <MediaFrame exerciseId="hip_thrust" />
       </Section>
 
       <Section title="Dialog / Sheet">
