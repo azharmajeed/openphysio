@@ -46,7 +46,7 @@ export type PainKind = (typeof PAIN_KINDS)[number];
 export const SCAN_STATUSES = ["pending", "approved", "rejected"] as const;
 export type ScanStatus = (typeof SCAN_STATUSES)[number];
 
-export const SCAN_KINDS = ["medical", "log"] as const;
+export const SCAN_KINDS = ["medical", "log", "physio-report"] as const;
 export type ScanKind = (typeof SCAN_KINDS)[number];
 
 // Catalogue movement facts that knowledge records key on (TP-005 4.2).

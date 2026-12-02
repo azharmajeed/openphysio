@@ -24,7 +24,7 @@ import {
   type ValidationContext,
 } from "@openphysio/core";
 import { allRecords, composeRecords, select } from "@openphysio/knowledge";
-import { and, desc, gte, inArray, isNull } from "drizzle-orm";
+import { and, desc, eq, gte, inArray, isNull } from "drizzle-orm";
 import type { BetterSQLite3Database } from "drizzle-orm/better-sqlite3";
 import { recordVersion, selectRecords, type Situation } from "./records.ts";
 
@@ -70,7 +70,7 @@ export async function buildPlanInput(db: BetterSQLite3Database, req: PlanRequest
   const prof = db.select().from(profile).all()[0];
   const injuries = db.select().from(injury).where(isNull(injury.deletedAt)).all();
   const planned = db.select().from(plannedSession).where(isNull(plannedSession.deletedAt)).all() as unknown as PlannedSessionRow[];
-  const findings = db.select().from(finding).where(isNull(finding.deletedAt)).all();
+  const findings = db.select().from(finding).where(and(isNull(finding.deletedAt), eq(finding.source, "app"))).all() // P10: clinician findings are never plan or progress inputs;
   const screening = db.select().from(screeningAnswer).where(isNull(screeningAnswer.deletedAt)).all();
   const outline = db.select().from(planOutline).where(isNull(planOutline.deletedAt)).orderBy(desc(planOutline.startDate)).all()[0];
 
