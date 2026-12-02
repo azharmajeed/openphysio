@@ -6,21 +6,21 @@ Citations are total / stripped (a record the model was never given: fabricated o
 
 | Profile | Schema valid | Verdict | Repairs | Citations | AC-6 protected work | Exclusions respected | Cost | Checks |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| no-injury | yes | repaired | 1 | 126 / 0 / 0 | n/a | yes | $0.1007 | ok |
-| knee-early | yes | repaired (repair turn) | 5 | 123 / 0 / 0 | yes | yes | $0.1745 | ok |
-| ankle-recovering | yes | passed | 0 | 130 / 3 / 0 | yes | yes | $0.0945 | ok |
-| low-back | yes | repaired | 1 | 127 / 0 / 0 | yes | yes | $0.0961 | ok |
+| no-injury | yes | passed | 0 | 151 / 0 / 0 | n/a | yes | $0.1007 | ok |
+| knee-early | yes | passed (repair turn) | 0 | 137 / 0 / 0 | yes | yes | $0.1745 | ok |
+| ankle-recovering | yes | passed | 0 | 133 / 1 / 0 | yes | yes | $0.0945 | ok |
+| low-back | yes | repaired | 1 | 137 / 0 / 0 | yes | yes | $0.0961 | ok |
 | two-injuries | yes | passed | 0 | 128 / 0 / 0 | yes | yes | $0.0897 | ok |
 | two-days-30 | yes | passed | 0 | 36 / 0 / 0 | n/a | yes | $0.0429 | ok |
 | goal-run_faster_longer | yes | passed | 0 | 50 / 0 / 0 | n/a | yes | $0.0507 | ok |
 | goal-swim_more | yes | passed | 0 | 45 / 0 / 0 | n/a | yes | $0.0477 | ok |
-| goal-jump_higher | yes | passed | 0 | 28 / 0 / 0 | n/a | yes | $0.0396 | ok |
+| goal-jump_higher | yes | passed | 0 | 25 / 0 / 0 | n/a | yes | $0.0396 | ok |
 | goal-stronger_back | yes | passed | 0 | 63 / 0 / 0 | n/a | yes | $0.0552 | ok |
-| goal-gain_weight | yes | repaired | 2 | 77 / 0 / 0 | n/a | yes | $0.0731 | ok |
-| goal-injury_recovery | yes | passed | 0 | 122 / 0 / 0 | n/a | yes | $0.0987 | ok |
-| goal-general_strength | yes | repaired | 1 | 103 / 0 / 0 | n/a | yes | $0.0905 | ok |
-| goal-mobility_flexibility | yes | repaired | 2 | 107 / 0 / 0 | n/a | yes | $0.0939 | ok |
-| goal-fat_loss | yes | repaired | 2 | 68 / 0 / 0 | n/a | yes | $0.0675 | ok |
+| goal-gain_weight | yes | passed | 0 | 108 / 0 / 0 | n/a | yes | $0.0731 | ok |
+| goal-injury_recovery | yes | passed | 0 | 153 / 0 / 0 | n/a | yes | $0.0987 | ok |
+| goal-general_strength | yes | passed | 0 | 136 / 0 / 0 | n/a | yes | $0.0905 | ok |
+| goal-mobility_flexibility | yes | passed | 0 | 145 / 0 / 0 | n/a | yes | $0.0939 | ok |
+| goal-fat_loss | yes | passed | 0 | 103 / 0 / 0 | n/a | yes | $0.0675 | ok |
 
 Total cost: $1.2153 over 15 profiles.
 
@@ -29,24 +29,16 @@ Total cost: $1.2153 over 15 profiles.
 ### no-injury: No injury: runs and strength
 
 - 7 sessions; model answers: 1
-- repair: Set hollow_hold sets to 3 (dose-isometric-strength).
 
 ### knee-early: Knee, active, early stage (first answer unsafe)
 
 - 7 sessions; model answers: 2
-- repair: Set adductor_squeeze sets to 3 (dose-isometric-strength).
-- repair: Set adductor_squeeze rest seconds to 120 (dose-isometric-strength).
-- repair: Set adductor_squeeze sets to 3 (dose-isometric-strength).
-- repair: Set adductor_squeeze rest seconds to 120 (dose-isometric-strength).
-- repair: Set hollow_hold sets to 3 (dose-isometric-strength).
 - AC-6 `rehab-knee-1`: protected work present; stage record cited
 
-### ankle-recovering: Ankle, recovering (model cites records it was never given)
+### ankle-recovering: Ankle, recovering (model cites a record that does not exist)
 
 - 7 sessions; model answers: 1
 - stripped citation (not a record the model was given): `record-ankle-protocol-2024`
-- stripped citation (not a record the model was given): `swim_more`
-- stripped citation (not a record the model was given): `dose-ankle-hop-progression`
 - AC-6 `rehab-ankle-3`: protected work present; stage record cited
 
 ### low-back: Low back, active (an over-dosed item)
@@ -84,8 +76,6 @@ Total cost: $1.2153 over 15 profiles.
 ### goal-gain_weight: Goal alone: gain_weight
 
 - 5 sessions; model answers: 1
-- repair: Set hollow_hold seconds to 20 (dose-isometric-general).
-- repair: Set hollow_hold rest seconds to 90 (dose-isometric-general).
 
 ### goal-injury_recovery: Goal alone: injury_recovery
 
@@ -94,17 +84,12 @@ Total cost: $1.2153 over 15 profiles.
 ### goal-general_strength: Goal alone: general_strength
 
 - 6 sessions; model answers: 1
-- repair: Set hollow_hold sets to 3 (dose-isometric-strength).
 
 ### goal-mobility_flexibility: Goal alone: mobility_flexibility
 
 - 8 sessions; model answers: 1
-- repair: Set hollow_hold sets to 3 (dose-isometric-strength).
-- repair: Set hollow_hold sets to 3 (dose-isometric-strength).
 
 ### goal-fat_loss: Goal alone: fat_loss
 
 - 5 sessions; model answers: 1
-- repair: Set hollow_hold seconds to 20 (dose-isometric-general).
-- repair: Set hollow_hold rest seconds to 90 (dose-isometric-general).
 

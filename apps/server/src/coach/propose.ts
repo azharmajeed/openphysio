@@ -8,10 +8,12 @@ import {
   planningContext,
   plannedSession,
   profile,
-  resolveDose,
+  includeMatches,
   rowsOfProposal,
+  selectDose,
   sessionOfRow,
   setLog,
+  stageDoseOf,
   validate,
   workout,
   type AdaptChange,
@@ -98,14 +100,11 @@ export async function chatValidate(db: BetterSQLite3Database, now: number, chang
   );
 }
 
-/** Dose records are scoped by quality, muscle group and experience (the composer's scope); most specific query first. */
-function doseQueries(db: BetterSQLite3Database, ex: { qualities?: readonly string[]; muscleGroupIds: readonly string[] }, injured: boolean) {
+/** What the dose records are scoped by for this person: injured or not, and experience (the composer's scope). */
+const doseBase = (db: BetterSQLite3Database, injured: boolean) => {
   const exp = normaliseExperience(db.select().from(profile).all()[0]?.experience);
-  const base = { injured, ...(exp ? { experience: exp } : {}) };
-  return [undefined, ...(ex.qualities ?? [])]
-    .flatMap((q) => [undefined, ...ex.muscleGroupIds].map((g) => ({ ...base, ...(q ? { quality: q } : {}), ...(g ? { muscleGroupId: g } : {}) })))
-    .sort((a, b) => Object.keys(b).length - Object.keys(a).length);
-}
+  return { injured, ...(exp ? { experience: exp } : {}) };
+};
 
 /**
  * Sources for one exercise (R9, AC-2): the dose records its dose came from, and the rehab stage when an active injury
@@ -115,24 +114,14 @@ function sourcesOf(db: BetterSQLite3Database, exerciseId: string): string[] {
   const ex = facts.find((f) => f.id === exerciseId);
   if (!ex) return [];
   const injuries = db.select().from(injury).where(isNull(injury.deletedAt)).all().filter((i) => i.status !== "resolved");
+  const stageOf = (i: { stageId: string | null }) => records.validator.rehabStages.find((s) => s.id === i.stageId);
   const stages = injuries.flatMap((inj) => {
-    const st = records.validator.rehabStages.find((s) => s.id === inj.stageId);
-    if (!st) return [];
-    const inc = st.include.filter(
-      (i) =>
-        (i.pattern !== undefined || i.loadType !== undefined || i.muscleGroupId !== undefined) &&
-        (i.pattern === undefined || i.pattern === ex.pattern) &&
-        (i.loadType === undefined || i.loadType === ex.loadType) &&
-        (i.muscleGroupId === undefined || ex.muscleGroupIds.includes(i.muscleGroupId)),
-    );
-    const touches = ex.loads.includes(inj.bodyArea) || ex.avoidIf.includes(inj.bodyArea);
-    return inc.length || touches ? [{ id: st.id, preferred: inc.flatMap((i) => i.doseGuidelineIds) }] : [];
+    const st = stageOf(inj);
+    return st && (st.include.some((i) => includeMatches(i, ex)) || ex.loads.includes(inj.bodyArea) || ex.avoidIf.includes(inj.bodyArea)) ? [st.id] : [];
   });
   const byId = new Map(records.validator.doseGuidelines.map((r) => [r.id, r]));
-  const preferred = stages.flatMap((s) => s.preferred).map((id) => byId.get(id));
-  const queries = doseQueries(db, ex, injuries.length > 0);
-  const dose = resolveDose(ex, records.validator, queries, preferred);
-  return [...new Set([...(dose?.ids ?? []), ...stages.map((s) => s.id)])];
+  const dose = selectDose(ex, records.validator, { base: doseBase(db, injuries.length > 0), quality: ex.qualities, preferred: [stageDoseOf(ex, injuries, stageOf, byId)] });
+  return [...new Set([...(dose?.ids ?? []), ...stages])];
 }
 
 /**
@@ -249,7 +238,7 @@ export async function validateProposal(db: BetterSQLite3Database, input: Record<
     // the new exercise starts inside the dose records' ranges (same unit: the planned amount, clamped)
     const t = facts.find((f) => f.id === target.id)!;
     const injured = db.select().from(injury).where(isNull(injury.deletedAt)).all().some((i) => i.status !== "resolved");
-    const d = resolveDose(t, records.validator, doseQueries(db, t, injured));
+    const d = selectDose(t, records.validator, { base: doseBase(db, injured), quality: t.qualities });
     if (d) {
       sets = Math.min(d.sets.max, Math.max(d.sets.min, sets));
       amount = old.unit === target.unit ? Math.min(d.amount.max, Math.max(d.amount.min, amount)) : d.amount.min;

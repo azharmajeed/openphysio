@@ -41,13 +41,14 @@ const compact = <T extends Rec>({ review: _r, sourceIds: _s, ...rest }: T) => re
 
 export type Selection = Record<string, Record<string, unknown>[]>;
 
-export function selectRecords(s: Situation, d: KnowledgeData = allRecords): { records: Selection; ids: string[] } {
+/** `doseIds`: dose records the composer's selection picks for the exercises in scope; sent even when their scope names more than the person's needs (a muscle group an exercise trains). */
+export function selectRecords(s: Situation, d: KnowledgeData = allRecords, doseIds: ReadonlySet<string> = new Set()): { records: Selection; ids: string[] } {
   const scoped = <T extends Rec & { scope: Scope }>(xs: T[]) => xs.filter((r) => matches(r.scope, s)).map(compact);
   const records: Selection = {
     goals: d.goals.filter((g) => s.goalIds.includes(g.id)).map(compact),
     findingRules: d.findingRules.filter((r) => s.findingRuleIds.includes(r.id)).map(compact),
     rehabStages: d.rehabStages.filter((r) => matches({ ...r.scope, stageId: r.id }, s)).map(compact),
-    doseGuidelines: scoped(d.doseGuidelines),
+    doseGuidelines: d.doseGuidelines.filter((r) => matches(r.scope, s) || doseIds.has(r.id)).map(compact),
     progressionRules: scoped(d.progressionRules),
     sessionRules: scoped(d.sessionRules),
     loadLimits: scoped(d.loadLimits),
