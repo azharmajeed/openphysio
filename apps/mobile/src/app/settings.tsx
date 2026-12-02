@@ -63,7 +63,7 @@ export default function Settings() {
       />
 
       <View className="mt-4">
-        <TextLink href="/profile">Edit profile</TextLink>
+        <TextLink href="/edit-profile">Edit profile</TextLink>
         <TextLink href="/health">Import band data</TextLink>
         <TextLink href="/scan">Import scan</TextLink>
         {__DEV__ && <TextLink href="/gallery">Component gallery (dev)</TextLink>}

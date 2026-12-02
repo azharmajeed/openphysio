@@ -9,9 +9,9 @@ import { Icon } from "@/components/ui/icon";
 const tabs = [
   { name: "index", title: "Today", icon: "today-outline" },
   { name: "plan", title: "Plan", icon: "calendar-outline" },
-  { name: "log", title: "Log", icon: "barbell-outline" },
-  { name: "learn", title: "Learn", icon: "book-outline" },
   { name: "coach", title: "Coach", icon: "chatbubble-ellipses-outline" },
+  { name: "learn", title: "Learn", icon: "book-outline" },
+  { name: "profile", title: "Profile", icon: "person-outline" },
 ] as const;
 
 // The colour is read here and passed down so the header options change with the theme (the header does not re-render on its own).
