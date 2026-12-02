@@ -216,7 +216,12 @@ export async function buildPlanInput(db: BetterSQLite3Database, req: PlanRequest
     })),
     findings: [
       ...findings.map((f) => ({ id: f.id, ruleId: f.ruleId, status: f.status, source: "app" })),
-      ...clinician,
+      // The clinician's name is a third person's data and the plan does not need it: source and date only.
+      ...clinician.map((c) => {
+        const rest: Record<string, unknown> = { ...c };
+        delete rest.who;
+        return rest;
+      }),
     ],
     recentSessions,
     painReports: pain.map((p) => ({ date: day(p.at), area: p.bodyArea, score: p.score, kind: p.kind, exerciseId: p.exerciseId })),

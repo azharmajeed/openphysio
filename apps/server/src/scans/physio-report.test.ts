@@ -123,7 +123,7 @@ test("confirming one by one stores clinician findings with who and when, never a
   expect(out[1]).toMatchObject({ kind: "clinician-restriction", text: "No deep squats or jumping for 4 weeks" });
 });
 
-test("plan context uses confirmed clinician items, labelled with source, who and when; restrictions bind as constraints", async () => {
+test("plan context uses confirmed clinician items, labelled with source and date, without the clinician name; restrictions bind as constraints", async () => {
   const s = setup();
   const row = await (await s.upload()).json();
   const ids = row.extracted.items.map((i: { itemId: string }) => i.itemId);
@@ -135,8 +135,9 @@ test("plan context uses confirmed clinician items, labelled with source, who and
   expect(sent.find((x) => x.id === "app-1")).toMatchObject({ source: "app" });
   const clin = sent.filter((x) => x.source === "clinician");
   expect(clin.map((x) => x.kind)).toEqual(["clinician-finding", "clinician-restriction", "clinician-stage-advice"]);
-  expect(clin[0]).toMatchObject({ testId: "test-ankle-dorsiflexion-wall", value: 8.5, who: "Dr A. Rao, physiotherapist", date: "2026-11-12" });
-  expect(clin[1]).toMatchObject({ text: "No deep squats or jumping for 4 weeks", bodyArea: "knee", who: "Dr A. Rao, physiotherapist" });
+  expect(clin[0]).toMatchObject({ testId: "test-ankle-dorsiflexion-wall", value: 8.5, date: "2026-11-12" });
+  expect(clin[0]).not.toHaveProperty("who"); // the clinician's name stays on the server and phone
+  expect(clin[1]).toMatchObject({ text: "No deep squats or jumping for 4 weeks", bodyArea: "knee" });
   expect(built.ctx.findingIds).toHaveLength(4); // citable by the planner
   expect(built.ctx.injuries).toEqual([expect.objectContaining({ id: expect.stringMatching(/^restriction:/), status: "active", bodyArea: "knee", avoidAreas: ["knee"] })]);
 });
