@@ -144,7 +144,7 @@ describe("plan loop", () => {
     expect(ctx.profile).not.toHaveProperty("birthYear");
     expect(ctx.injuries[0]).toMatchObject({ area: "lower_back", side: "both", irritability: "moderate", behaviour: ["worse after sitting"] });
     expect(ctx.injuries[0]).not.toHaveProperty("description");
-    expect(ctx.findings).toEqual([{ id: "finding-1", ruleId, status: "open" }]);
+    expect(ctx.findings).toEqual([{ id: "finding-1", ruleId, status: "open", source: "app" }]);
     expect(ctx.recentSessions[0]).toMatchObject({ type: "gym", sets: 1, avgRpe: 7 });
     expect(ctx.recentSessions[0]).not.toHaveProperty("notes");
     expect(ctx.painReports[0]).toMatchObject({ area: "knee", score: 3 });

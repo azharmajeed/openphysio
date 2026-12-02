@@ -15,13 +15,13 @@ import {
   workout,
   type ScanKind,
 } from "@openphysio/core";
-import { and, desc, eq, isNull } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
 import type { BetterSQLite3Database } from "drizzle-orm/better-sqlite3";
 import { Hono } from "hono";
 import { AiUnavailableError, type AiProvider } from "../ai/index.ts";
 import { RED_FLAG_REPLY, detectRedFlag } from "../coach/redflags.ts";
 import { ensureReceipts, recordReceipts } from "../sync.ts";
-import { PHYSIO_REPORT_SCHEMA, PHYSIO_REPORT_SYSTEM, cleanPhysioReport, itemText } from "./physio-report.ts";
+import { PHYSIO_REPORT_SCHEMA, PHYSIO_REPORT_SYSTEM, cleanPhysioReport, clinicianFindings, itemText } from "./physio-report.ts";
 
 const MAX_BYTES = 15 * 1024 * 1024;
 const MIN_TEXT = 20;
@@ -229,26 +229,7 @@ export function scanRoutes(db: BetterSQLite3Database, ai: AiProvider, dataDir: s
    * Findings a clinician reported, with their payload from the confirmed scan item (P10): shown next to the app's own
    * results, never merged into them. `comparable: false` is the contract for clients: never chart these as progress.
    */
-  app.get("/clinician-findings", (c) => {
-    const rows = db.select().from(finding).where(and(eq(finding.source, "clinician"), isNull(finding.deletedAt))).all();
-    const scans = new Map<string, Item[]>();
-    return c.json(
-      rows.flatMap((f) => {
-        const [, scanId, itemId] = f.ruleId.split(":");
-        if (!scanId) return [];
-        if (!scans.has(scanId)) {
-          const s = get(scanId);
-          scans.set(scanId, s ? (s.extracted as unknown as Extracted).items : []);
-        }
-        const it = scans.get(scanId)!.find((i) => i.itemId === itemId);
-        if (!it) return [];
-        const detail: Obj = { ...it };
-        delete detail.itemId;
-        delete detail.decision;
-        return [{ id: f.id, at: f.at, source: "clinician" as const, comparable: false as const, ...detail }];
-      }),
-    );
-  });
+  app.get("/clinician-findings", (c) => c.json(clinicianFindings(db)));
 
   app.get("/", (c) =>
     c.json(

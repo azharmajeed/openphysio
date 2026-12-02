@@ -123,15 +123,32 @@ test("confirming one by one stores clinician findings with who and when, never a
   expect(out[1]).toMatchObject({ kind: "clinician-restriction", text: "No deep squats or jumping for 4 weeks" });
 });
 
-test("P10: clinician findings never reach the plan loop, app findings still do", async () => {
+test("plan context uses confirmed clinician items, labelled with source, who and when; restrictions bind as constraints", async () => {
   const s = setup();
   const row = await (await s.upload()).json();
-  await s.decide(row.id, { approve: row.extracted.items.map((i: { itemId: string }) => i.itemId), reject: [] });
+  const ids = row.extracted.items.map((i: { itemId: string }) => i.itemId);
+  await s.decide(row.id, { approve: [ids[0], ids[3], ids[4]], reject: [ids[1], ids[2]] }); // finding, restriction, stage advice
   const now = Date.now();
   s.db.insert(finding).values({ id: "app-1", updatedAt: now, ruleId: "some-rule", status: "open", source: "app", at: now }).run();
   const built = await buildPlanInput(s.db, { scope: "week" }, now);
-  expect((built.payload as any).findings.map((x: { id: string }) => x.id)).toEqual(["app-1"]);
-  expect(built.ctx.findingIds).toEqual(["app-1"]);
+  const sent = (built.payload as any).findings as Record<string, any>[];
+  expect(sent.find((x) => x.id === "app-1")).toMatchObject({ source: "app" });
+  const clin = sent.filter((x) => x.source === "clinician");
+  expect(clin.map((x) => x.kind)).toEqual(["clinician-finding", "clinician-restriction", "clinician-stage-advice"]);
+  expect(clin[0]).toMatchObject({ testId: "test-ankle-dorsiflexion-wall", value: 8.5, who: "Dr A. Rao, physiotherapist", date: "2026-11-12" });
+  expect(clin[1]).toMatchObject({ text: "No deep squats or jumping for 4 weeks", bodyArea: "knee", who: "Dr A. Rao, physiotherapist" });
+  expect(built.ctx.findingIds).toHaveLength(4); // citable by the planner
+  expect(built.ctx.injuries).toEqual([expect.objectContaining({ id: expect.stringMatching(/^restriction:/), status: "active", bodyArea: "knee", avoidAreas: ["knee"] })]);
+});
+
+test("P10: progress ignores clinician items; they are never test results and are marked not comparable", async () => {
+  const s = setup();
+  const row = await (await s.upload()).json();
+  await s.decide(row.id, { approve: row.extracted.items.map((i: { itemId: string }) => i.itemId), reject: [] });
+  expect(await s.db.select().from(testResult)).toHaveLength(0); // app results (the baseline) are the only progress input
+  expect((await s.listed()).every((x) => x.comparable === false && x.source === "clinician")).toBe(true);
+  const built = await buildPlanInput(s.db, { scope: "week" }, Date.now());
+  expect(built.ctx.injuries.every((i) => i.id.startsWith("restriction:"))).toBe(true); // not injuries, no stage
 });
 
 test("red flag in the extracted text: nothing saved, stop reply returned", async () => {

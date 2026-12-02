@@ -1,6 +1,8 @@
 import { randomUUID } from "node:crypto";
-import { BODY_AREAS, SIDES } from "@openphysio/core";
+import { BODY_AREAS, SIDES, finding, scanImport } from "@openphysio/core";
 import { allRecords } from "@openphysio/knowledge";
+import { and, eq, isNull } from "drizzle-orm";
+import type { BetterSQLite3Database } from "drizzle-orm/better-sqlite3";
 import { z } from "zod";
 
 // What a physio or doctor wrote, copied as stated (journeys principle 14). The app adds no interpretation.
@@ -113,3 +115,29 @@ export const itemText = (items: Obj[]) =>
     .flatMap((i) => [i.label, i.description, i.text])
     .filter((s): s is string => typeof s === "string")
     .join(". ");
+
+/**
+ * Confirmed clinician findings, restrictions and stage advice, each with its payload from the confirmed scan item
+ * (the finding row holds only the link). Used by the findings endpoint and the plan loop. `comparable: false` is the
+ * P10 contract: never compared with the app's own results as progress.
+ */
+type Clinician = { id: string; at: number; status: string; source: "clinician"; comparable: false } & Obj;
+export function clinicianFindings(db: BetterSQLite3Database): Clinician[] {
+  const rows = db.select().from(finding).where(and(eq(finding.source, "clinician"), isNull(finding.deletedAt))).all();
+  const scans = new Map<string, Obj[]>();
+  return rows.flatMap((f) => {
+    const [, scanId, itemId] = f.ruleId.split(":");
+    if (!scanId) return [];
+    if (!scans.has(scanId)) {
+      const s = db.select().from(scanImport).where(eq(scanImport.id, scanId)).get();
+      const items = (s?.extracted as { items?: Obj[] } | null)?.items;
+      scans.set(scanId, Array.isArray(items) ? items : []);
+    }
+    const it = scans.get(scanId)!.find((i) => i.itemId === itemId);
+    if (!it) return [];
+    const detail: Obj = { ...it };
+    delete detail.itemId;
+    delete detail.decision;
+    return [{ ...detail, id: f.id, at: f.at, status: f.status, source: "clinician", comparable: false }];
+  });
+}
