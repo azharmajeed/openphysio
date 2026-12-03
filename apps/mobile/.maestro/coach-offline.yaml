@@ -1,0 +1,10 @@
+# Coach with no server configured shows its offline state when you ask something.
+appId: com.openphysio.app
+---
+- runFlow: shared/explore.yaml
+- tapOn: "Coach"
+- tapOn: "Ask the coach"
+- inputText: "How is my knee?"
+- pressKey: Enter
+- assertVisible: "Coach needs your server.*"
+- takeScreenshot: coach-offline

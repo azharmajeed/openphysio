@@ -1,0 +1,7 @@
+# Past the first-launch doors: fresh state, Explore, skip "Anything hurting?" -> Learn with the five tabs.
+appId: com.openphysio.app
+---
+- runFlow: launch.yaml
+- tapOn: "Explore on my own"
+- tapOn: "Nothing, skip"
+- assertVisible: "Learn"

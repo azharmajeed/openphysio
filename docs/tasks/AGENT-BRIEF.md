@@ -26,3 +26,22 @@ Finish:
 5. Do not merge.
 
 Final report (terse): PR URL, CI result, validation command results, deviations from the contract, open questions.
+
+## Emulator and Maestro flows (QA1)
+
+UI task PRs attach Maestro screenshots (one per changed screen, light and dark) and update the flows in `apps/mobile/.maestro/` when a screen changes.
+
+One-time install: download `maestro.zip` from the official release (https://github.com/mobile-dev-inc/maestro/releases, Apache-2.0), check it against `checksums_sha256.txt`, unzip to `%USERPROFILE%\maestro-cli`. It needs JDK 17 (`%LOCALAPPDATA%\Programs\jdk-17`); `scripts/maestro.ps1` sets it.
+
+Commands (from `apps/mobile`, PowerShell):
+- `powershell -File scripts\emu.ps1` starts or attaches to the `openphysio_pixel` emulator, restarts Metro on 8082 (warm cache; `-Clean` for a cold start), opens the dev client and waits for the first screen. `-Stop` stops Metro and our adb server, and the emulator only if the script started it.
+- `pnpm --filter @openphysio/mobile e2e` runs `emu.ps1`, then every flow in light and the first-launch flows again in dark. Screenshots land in `.maestro/screenshots/run/<timestamp>/<flow>/takeScreenshot/` (gitignored); copy the ones a PR needs into `docs/evidence/<ID>/`.
+- One flow: `powershell -File scripts\maestro.ps1 -Flows learn.yaml` (add `-Env THEME=dark` for the dark names).
+
+Lessons built into the scripts:
+- Use a private adb server: `ANDROID_ADB_SERVER_PORT=5038` and `adb -e`. The default server (5037) hangs during Gradle builds and is used for the phone. Never run the flows against the phone.
+- Launch the emulator minimized, not hidden: a hidden window under load left it frozen.
+- Kill any Metro on 8082 first; another worktree's stale Metro answers on the port and serves the wrong bundle.
+- The dev client opens `http://10.0.2.2:8082` (the host as the emulator sees it). Do not rely on `adb reverse`: Maestro's `launchApp` drops it and the app then fails with "Failed to connect to localhost".
+- After `clearState` the dev client shows its first-run developer-menu sheet and then opens the menu; `.maestro/shared/launch.yaml` taps Continue and presses Back.
+- No Gradle build is needed to run flows. If the installed dev client is too old for `v0.1`, ask the orchestrator for a rebuild.

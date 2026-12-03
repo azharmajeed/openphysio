@@ -1,0 +1,27 @@
+# Start a session, log a set, open the pain check, finish.
+appId: com.openphysio.app
+---
+- runFlow: shared/explore.yaml
+- tapOn: "Today"
+- tapOn: "Quick log"
+- tapOn: "home"
+- tapOn: "Start home session"
+- tapOn: "Add exercise"
+- tapOn: "Search exercises"
+- inputText: "Plank"
+- hideKeyboard
+- tapOn: "Copenhagen Plank"
+- assertVisible: "Log set"
+- tapOn: "Log set"
+- takeScreenshot: session-set-logged
+- tapOn: "Skip"
+- scrollUntilVisible:
+    element: "Pain"
+- tapOn: "Pain"
+- assertVisible: "Pain check: Copenhagen Plank"
+- takeScreenshot: session-pain
+- tapOn: "Cancel"
+- tapOn: "Finish session"
+- assertVisible: "Session done"
+- takeScreenshot: session-done
+- tapOn: "Done"

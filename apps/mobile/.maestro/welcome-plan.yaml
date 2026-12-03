@@ -1,7 +1,9 @@
-# First launch, door 1: Get a plan -> the intake. Needs a fresh install (clearState).
+# First launch, door 1: Get a plan -> the intake. Env: THEME (light|dark) only names the screenshots.
 appId: com.openphysio.app
 ---
-- launchApp:
-    clearState: true
+- runFlow: shared/launch.yaml
+- assertVisible: "Welcome to OpenPhysio"
+- takeScreenshot: welcome-doors-${THEME}
 - tapOn: "Get a plan"
-- assertVisible: "Save and start"
+- assertVisible: "Birth year"
+- takeScreenshot: welcome-plan-${THEME}

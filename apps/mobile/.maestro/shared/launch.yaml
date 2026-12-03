@@ -1,0 +1,24 @@
+# Fresh install state, then the dev client pointed at Metro. Env: MODE (optional) is unused; Metro port is 8082.
+appId: com.openphysio.app
+---
+- launchApp:
+    clearState: true
+- stopApp
+- openLink: "openphysio://expo-development-client/?url=http%3A%2F%2F10.0.2.2%3A8082"
+# The dev client shows its first-run developer-menu sheet after every clearState, then opens the menu itself.
+- extendedWaitUntil:
+    visible: "Continue|Go home|Welcome to OpenPhysio|Today"
+    timeout: 120000
+- runFlow:
+    when:
+      visible: "Continue"
+    commands:
+      - tapOn: "Continue"
+- runFlow:
+    when:
+      visible: "Go home"
+    commands:
+      - pressKey: back
+- extendedWaitUntil:
+    visible: "Welcome to OpenPhysio|Today"
+    timeout: 60000
