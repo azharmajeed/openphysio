@@ -1,9 +1,9 @@
-# First launch, door 1: Get a plan -> Profile. Env: THEME (light|dark) only names the screenshots.
+# First launch, door 1: Get a plan -> the Get a plan start screen (A13). Env: THEME (light|dark) only names the screenshots.
 appId: com.openphysio.app
 ---
 - runFlow: shared/launch.yaml
 - assertVisible: "Welcome to OpenPhysio"
 - takeScreenshot: welcome-doors-${THEME}
 - tapOn: "Get a plan"
-- assertVisible: "Goals"
+- assertVisible: "A few safety questions.*"
 - takeScreenshot: welcome-plan-${THEME}

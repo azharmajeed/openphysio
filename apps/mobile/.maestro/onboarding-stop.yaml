@@ -1,0 +1,44 @@
+# Get a plan (A13): a stop answer opens the full-screen safety stop, planning stays locked, logging stays open, then a clearance lifts it.
+# Env: THEME (light|dark) only names the screenshots.
+appId: com.openphysio.app
+---
+- runFlow: shared/launch.yaml
+- tapOn: "Get a plan"
+- assertVisible: "A few safety questions.*"
+- takeScreenshot: onboarding-start-${THEME}
+- tapOn: "Start"
+- assertVisible: "Your health data stays.*"
+- takeScreenshot: onboarding-privacy-${THEME}
+- tapOn: "Continue"
+- assertVisible: "Safety question 1 of .*"
+- takeScreenshot: onboarding-question-${THEME}
+- tapOn: "Yes"
+- assertVisible: "Please stop and get this checked first"
+- takeScreenshot: onboarding-stop-${THEME}
+- tapOn: "I'll check first"
+- assertVisible: "Planning is paused"
+- takeScreenshot: onboarding-today-paused-${THEME}
+- tapOn: "Plan"
+- assertVisible: "Planning is paused"
+- takeScreenshot: onboarding-plan-locked-${THEME}
+- tapOn: "Generate 4-week plan"
+- assertVisible: "Planning is paused until.*"
+- tapOn: "Today"
+- assertVisible: "Quick log"
+- tapOn: "Quick log"
+- assertVisible: "Start a session"
+- pressKey: back
+- tapOn: "Plan"
+- tapOn: "Review and record clearance"
+- assertVisible: "Please stop and get this checked first"
+- tapOn: "I have been cleared by a doctor or physio"
+- assertVisible: "Record your clearance"
+- tapOn: "Yes"
+- assertVisible: "Then the stop stays.*"
+- tapOn: "No"
+- tapOn: "Who cleared you"
+- inputText: "Dr Rao"
+- hideKeyboard
+- takeScreenshot: onboarding-clearance-${THEME}
+- tapOn: "Save clearance"
+- assertVisible: "Safety question 2 of .*"

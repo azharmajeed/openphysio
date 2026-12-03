@@ -86,6 +86,7 @@ function Screens() {
     <Stack>
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen name="settings" options={{ title: "Settings" }} />
+      <Stack.Screen name="onboarding" options={{ headerShown: false, gestureEnabled: false }} />
       <Stack.Screen name="welcome/index" options={{ headerShown: false, gestureEnabled: false }} />
       <Stack.Screen name="welcome/hurting" options={{ headerShown: false, gestureEnabled: false }} />
       <Stack.Screen name="log" options={{ title: "Log" }} />

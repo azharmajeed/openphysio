@@ -9,6 +9,6 @@ $env:ANDROID_ADB_SERVER_PORT = "5038"
 $fail = 0
 & "$PSScriptRoot\maestro.ps1"; $fail += $LASTEXITCODE
 & "$sdk\platform-tools\adb.exe" -e shell cmd uimode night yes
-& "$PSScriptRoot\maestro.ps1" -Env THEME=dark -Flows welcome-plan.yaml,welcome-explore.yaml,profile.yaml; $fail += $LASTEXITCODE
+& "$PSScriptRoot\maestro.ps1" -Env THEME=dark -Flows welcome-plan.yaml,welcome-explore.yaml,profile.yaml,onboarding-stop.yaml,onboarding-clean.yaml; $fail += $LASTEXITCODE
 & "$sdk\platform-tools\adb.exe" -e shell cmd uimode night no
 exit $fail

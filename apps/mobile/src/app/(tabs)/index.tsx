@@ -17,6 +17,7 @@ import { proposeNextWeek, reviewDue } from "../../lib/adaptdb";
 import { plural, ymd } from "../../lib/plan";
 import { allPlanned, type Planned } from "../../lib/plandb";
 import { usePlay } from "../../play/usePlay";
+import { PausedBanner, usePlanPaused } from "../../onboarding/PausedBanner";
 import { todaySummary } from "../../today/todaySummary";
 
 export default function Today() {
@@ -24,11 +25,13 @@ export default function Today() {
   const play = usePlay();
   const [all, setAll] = useState<Planned[] | null>(null);
   const [review, setReview] = useState(false);
+  const paused = usePlanPaused(); // an open safety stop: planned sessions are not offered; logging still works
   useFocusEffect(
     useCallback(() => {
       void allPlanned().then(setAll);
       void proposeNextWeek()
-        .then((r: AdaptResult) => setReview(reviewDue(r, ymd(new Date()))));
+        .then((r: AdaptResult) => setReview(reviewDue(r, ymd(new Date()))))
+        .catch(() => setReview(false)); // planning paused: no weekly review offer
     }, []),
   );
   if (!all || !play) return null;
@@ -40,6 +43,7 @@ export default function Today() {
     <ScrollView className="bg-background" contentContainerClassName="gap-3 p-4">
       <Text variant="muted">{new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })}</Text>
 
+      <PausedBanner />
       {review && (
         <Pressable onPress={() => router.push("/checkin")}>
           <Card className="flex-row items-center gap-3 px-4 py-2">
@@ -76,7 +80,12 @@ export default function Today() {
             <Text className="font-semibold" numberOfLines={1}>{s.title}</Text>
             <Text variant="muted" className="text-xs">{plural(s.items.length, "exercise")}</Text>
           </View>
-          {s.status === "planned" && (
+          {s.status === "planned" && paused && (
+            <Badge variant="outline">
+              <Text>Paused</Text>
+            </Badge>
+          )}
+          {s.status === "planned" && !paused && (
             <Button size="sm" onPress={() => router.push(`/session/${s.id}`)}>
               <Icon as={Play} className="text-primary-foreground size-4" />
               <Text>Start</Text>

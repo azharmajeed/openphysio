@@ -8,6 +8,9 @@ import { Input } from "@/components/ui/input";
 import { Text } from "@/components/ui/text";
 import { cn } from "@/lib/utils";
 import { applyProposal } from "../lib/adaptdb";
+import { PlanningPausedError } from "../lib/planlock";
+import { flagFromText } from "../onboarding/db";
+import { redFlagRecordOf } from "../onboarding/steps";
 import { loadConfig, syncNow } from "../sync";
 import { buildRequest, ERROR_TEXT, formatCitations, sendChat, type ChatError, type Proposal, type Reply } from "./chat";
 
@@ -73,6 +76,7 @@ export default function CoachScreen() {
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<ChatError>();
+  const [paused, setPaused] = useState<string>();
   const list = useRef<FlatList<Item>>(null);
 
   useEffect(() => {
@@ -89,7 +93,14 @@ export default function CoachScreen() {
     const p = items[i]?.reply?.proposals[k];
     if (!p || items[i]?.done?.[k]) return;
     if (s === "applied") {
-      await applyProposal(p);
+      try {
+        await applyProposal(p);
+      } catch (e) {
+        if (!(e instanceof PlanningPausedError)) throw e;
+        setPaused(e.message); // card stays as it was, nothing applied
+        return;
+      }
+      setPaused(undefined);
       void syncNow().catch(() => undefined); // saved locally already; sync retries later
     }
     const next = items.map((it, j) => (j === i ? { ...it, done: { ...it.done, [k]: s } } : it));
@@ -106,6 +117,9 @@ export default function CoachScreen() {
     if (cfg) await syncNow().catch(() => undefined); // coach sees recent logs; a failed sync never blocks the send
     const res = await sendChat(cfg, buildRequest(items, q).messages);
     if (res.ok) {
+      // The server says a red flag was raised but sends no record id, so match the record on the phone with the same phrases; planning locks as for a tapped answer.
+      const flagged = res.reply.redFlag ? redFlagRecordOf(q) : undefined;
+      if (flagged) await flagFromText(flagged.id);
       const next: Item[] = [...items, { role: "user", content: q }, { role: "assistant", content: res.reply.text, reply: res.reply }];
       setItems(next);
       setText("");
@@ -126,6 +140,11 @@ export default function CoachScreen() {
         onContentSizeChange={() => list.current?.scrollToEnd()}
         ListEmptyComponent={<Text variant="muted">Ask about training, recovery or your plan. The coach reads your synced logs and cites its sources.</Text>}
       />
+      {paused && (
+        <View className="border-t border-stop bg-card px-5 py-3">
+          <Text className="text-stop">{paused}</Text>
+        </View>
+      )}
       {error && (
         <View className="border-t border-watch bg-card px-5 py-3">
           <Text className="text-watch">{ERROR_TEXT[error]}</Text>
