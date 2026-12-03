@@ -171,6 +171,8 @@ export function composeWeek(input: ComposeInput): ComposeWeekResult {
   // ---- 2. choose exercises and doses ----
   const works: Work[] = [];
   const used = new Set<string>();
+  /** Protected includes no exercise the person can use serves at all (their kit, their injuries): parked, and the checks do not demand them (C26). */
+  const unservable = new Set<Include>();
   const familyOf = (e: ExerciseFacts): Work["family"] =>
     e.loadType === "cardio" ? (e.sessionTypes.includes("swim") ? "swim" : e.sessionTypes.includes("run") ? "run" : "cardio")
     : e.qualities?.includes("mobility") && !e.qualities.includes("strength") ? "mobility"
@@ -215,7 +217,10 @@ export function composeWeek(input: ComposeInput): ComposeWeekResult {
       .sort((a, b) => b.cover - a.cover || levelGap(a.e) - levelGap(b.e) || byId(a.e, b.e));
     const best = cands[0];
     if (best) add(best.e, best.d!, [s]);
-    else place(s, `No exercise you can use fits this stage work, or records give it no dose (${s.include ? "stage include" : "need"}).`);
+    else {
+      place(s, "No exercise you can use fits this stage work, or records give it no dose (stage include). It may need equipment you have not listed.");
+      if (s.prot && !usable.some((e) => fitsSlot(s, e) && !!doseFor(e, [s]))) unservable.add(s.include!);
+    }
   }
 
   // group needs: the exercise that serves the most pending weight, repeatedly (compound lifts first)
@@ -447,7 +452,8 @@ export function composeWeek(input: ComposeInput): ComposeWeekResult {
     ...[pr?.id, per?.id, records.lightSession?.id, records.retestRuleId].filter((x): x is string => !!x),
     ...(input.findings ?? []).flatMap((f) => (f.ruleId ? [f.ruleId] : [])),
   ];
-  const checked = validate(draftProposal, ctx, { ...v, otherRecordIds: cite([...(v.otherRecordIds ?? []), ...known]) }, "auto");
+  const asked = unservable.size ? v.rehabStages.map((st) => ({ ...st, include: st.include.map((inc) => (unservable.has(inc) ? { ...inc, protected: false } : inc)) })) : v.rehabStages;
+  const checked = validate(draftProposal, ctx, { ...v, rehabStages: asked, otherRecordIds: cite([...(v.otherRecordIds ?? []), ...known]) }, "auto");
   const kept = new Set(checked.proposal.changes.flatMap((c) => c.after?.items.map((i) => `${c.after!.date}|${i.exerciseId}`) ?? []));
   for (const s of sessions)
     for (const i of s.items) {
