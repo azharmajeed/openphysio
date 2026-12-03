@@ -1680,8 +1680,8 @@
       "muscleGroupId": "chest"
     },
     "sets": {
-      "min": 2,
-      "max": 3
+      "min": 3,
+      "max": 5
     },
     "work": {
       "reps": {
@@ -1712,7 +1712,7 @@
     "grade": "A",
     "review": {
       "state": "draft",
-      "notes": "ACSM power recommendation for the upper body: light to moderate load moved fast, few reps, long rests so every rep stays quick."
+      "notes": "Sets corrected to 3-5 to match ACSM 2009 (was 2-3, a data bug; K30 review). ACSM power recommendation for the upper body: light to moderate load moved fast, few reps, long rests so every rep stays quick."
     }
   },
   {
@@ -1722,8 +1722,8 @@
       "muscleGroupId": "shoulders"
     },
     "sets": {
-      "min": 2,
-      "max": 3
+      "min": 3,
+      "max": 5
     },
     "work": {
       "reps": {
@@ -1754,7 +1754,7 @@
     "grade": "A",
     "review": {
       "state": "draft",
-      "notes": "ACSM power recommendation for the upper body: light to moderate load moved fast, few reps, long rests so every rep stays quick."
+      "notes": "Sets corrected to 3-5 to match ACSM 2009 (was 2-3, a data bug; K30 review). ACSM power recommendation for the upper body: light to moderate load moved fast, few reps, long rests so every rep stays quick."
     }
   },
   {
