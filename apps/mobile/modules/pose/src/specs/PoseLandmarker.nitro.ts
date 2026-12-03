@@ -21,6 +21,11 @@ export interface PoseResult {
   /** Width and height of the upright image the landmarks refer to (after rotation). */
   imageWidth: number;
   imageHeight: number;
+  /**
+   * When the source frame was handed to detect(): `SystemClock.uptimeMillis()`, the clock of
+   * `RecordingFiles.uptimeMs()`. Recordings use it to put each result on the video's timeline.
+   */
+  frameTimeMs: number;
   /** Time from detectAsync() to the result callback, in ms. */
   inferenceMs: number;
   /** Camera frames handed to detect() per second (rolling 1 s window). */

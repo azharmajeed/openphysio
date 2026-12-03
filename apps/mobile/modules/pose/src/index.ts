@@ -1,9 +1,9 @@
 import { NitroModules } from "react-native-nitro-modules";
 import type { PoseLandmarker, PoseLandmarkerFactory, PoseModel } from "./specs/PoseLandmarker.nitro";
-import type { ScreenRecorder } from "./specs/ScreenRecorder.nitro";
+import type { RecordingFiles } from "./specs/RecordingFiles.nitro";
 
 export type { PoseDelegate, PoseLandmarker, PoseModel, PoseResult } from "./specs/PoseLandmarker.nitro";
-export type { ScreenRecorder } from "./specs/ScreenRecorder.nitro";
+export type { RecordingFiles } from "./specs/RecordingFiles.nitro";
 export * from "./landmarks";
 export * from "./metrics";
 export * from "./recording";
@@ -22,7 +22,7 @@ export function createPoseLandmarker(model: PoseModel = DEFAULT_POSE_MODEL, pref
   return factory.create(model, preferGpu);
 }
 
-/** Dev-only screen recorder (Android 10+). */
-export function createScreenRecorder(): ScreenRecorder {
-  return NitroModules.createHybridObject<ScreenRecorder>("ScreenRecorder");
+/** Dev-only file helpers for camera session recordings (Android 10+). */
+export function createRecordingFiles(): RecordingFiles {
+  return NitroModules.createHybridObject<RecordingFiles>("RecordingFiles");
 }

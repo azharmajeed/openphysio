@@ -1,14 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { STRIDE } from "./metrics";
-import { LOG_STRIDE, logEntry, recordingName } from "./recording";
+import { LOG_STRIDE, MAX_LOG_ENTRIES, appendEntry, logEntry, recordingName, sessionLog } from "./recording";
 import type { PoseResult } from "./specs/PoseLandmarker.nitro";
 
-function result(landmarks: number[]): PoseResult {
+function result(landmarks: number[], frameTimeMs = 0): PoseResult {
   return {
     landmarks,
     worldLandmarks: [],
     imageWidth: 480,
     imageHeight: 640,
+    frameTimeMs,
     inferenceMs: 21,
     frameFps: 30,
     resultFps: 28,
@@ -37,5 +38,36 @@ describe("pose recording log", () => {
     expect(recordingName(new Date("2026-12-01T09:15:30.123Z"), "full", "back")).toBe(
       "pose-2026-12-01T09-15-30-full-back",
     );
+  });
+
+  it("puts results on the video's clock and skips frames from before the video started", () => {
+    const entries: ReturnType<typeof logEntry>[] = [];
+    expect(appendEntry(entries, 10_000, result([], 9_990), undefined)).toBe(false);
+    expect(appendEntry(entries, 10_000, result([], 10_000), undefined)).toBe(true);
+    expect(appendEntry(entries, 10_000, result([], 10_033.4), 90)).toBe(true);
+    expect(entries.map((e) => e.t_ms)).toEqual([0, 33]);
+  });
+
+  it("stops logging at MAX_LOG_ENTRIES and marks the log truncated", () => {
+    const entries = Array.from({ length: MAX_LOG_ENTRIES - 1 }, (_, i) => logEntry(i, result([]), undefined));
+    expect(appendEntry(entries, 0, result([], 99_999), undefined)).toBe(true);
+    expect(appendEntry(entries, 0, result([], 100_000), undefined)).toBe(false);
+    expect(sessionLog({}, entries, 0).header.truncated).toBe(true);
+  });
+
+  it("builds the session JSON with totals and the first and last frame times", () => {
+    const entries = [logEntry(12, result([]), undefined), logEntry(4980, result([]), undefined)];
+    const log = sessionLog({ name: "pose-x", model: "lite" }, entries, 5012.4);
+    expect(log.header).toEqual({
+      name: "pose-x",
+      model: "lite",
+      durationMs: 5012,
+      entries: 2,
+      truncated: false,
+      firstFrameMs: 12,
+      lastFrameMs: 4980,
+    });
+    expect(log.entries).toBe(entries);
+    expect(sessionLog({}, [], 0).header).toMatchObject({ entries: 0, firstFrameMs: null, lastFrameMs: null });
   });
 });

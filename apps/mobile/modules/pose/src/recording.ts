@@ -8,7 +8,7 @@ export const LOG_STRIDE = 4;
 export const MAX_LOG_ENTRIES = 30 * 60 * 5;
 
 export interface PoseLogEntry {
-  /** ms since the recording started. */
+  /** ms on the video's timeline: the source frame's time minus the video start (see appendEntry). */
   t_ms: number;
   /** 33 landmarks x (x, y, z, visibility), rounded to 4 decimals; empty when no person was found. */
   lm: number[];
@@ -35,6 +35,38 @@ export function logEntry(tMs: number, result: PoseResult, leftKnee: number | und
     resultFps: result.resultFps,
     inferenceMs: result.inferenceMs,
     delegate: result.delegate,
+  };
+}
+
+/**
+ * Logs a pose result on the video's clock: `t_ms = result.frameTimeMs - videoStartMs`, both
+ * `SystemClock.uptimeMillis()`. Results from frames before the video started, and any beyond
+ * MAX_LOG_ENTRIES, are not logged. Returns whether the result was logged.
+ */
+export function appendEntry(
+  entries: PoseLogEntry[],
+  videoStartMs: number,
+  result: PoseResult,
+  leftKnee: number | undefined,
+): boolean {
+  const t = result.frameTimeMs - videoStartMs;
+  if (t < 0 || entries.length >= MAX_LOG_ENTRIES) return false;
+  entries.push(logEntry(t, result, leftKnee));
+  return true;
+}
+
+/** The session JSON written next to the video: the header plus totals, then one entry per pose result. */
+export function sessionLog(header: Record<string, unknown>, entries: PoseLogEntry[], durationMs: number) {
+  return {
+    header: {
+      ...header,
+      durationMs: Math.round(durationMs),
+      entries: entries.length,
+      truncated: entries.length >= MAX_LOG_ENTRIES,
+      firstFrameMs: entries[0]?.t_ms ?? null,
+      lastFrameMs: entries[entries.length - 1]?.t_ms ?? null,
+    },
+    entries,
   };
 }
 

@@ -46,6 +46,7 @@ namespace margelo::nitro::openphysio::pose {
     std::vector<double> worldLandmarks     SWIFT_PRIVATE;
     double imageWidth     SWIFT_PRIVATE;
     double imageHeight     SWIFT_PRIVATE;
+    double frameTimeMs     SWIFT_PRIVATE;
     double inferenceMs     SWIFT_PRIVATE;
     double frameFps     SWIFT_PRIVATE;
     double resultFps     SWIFT_PRIVATE;
@@ -54,7 +55,7 @@ namespace margelo::nitro::openphysio::pose {
 
   public:
     PoseResult() = default;
-    explicit PoseResult(std::vector<double> landmarks, std::vector<double> worldLandmarks, double imageWidth, double imageHeight, double inferenceMs, double frameFps, double resultFps, PoseDelegate delegate, std::string error): landmarks(landmarks), worldLandmarks(worldLandmarks), imageWidth(imageWidth), imageHeight(imageHeight), inferenceMs(inferenceMs), frameFps(frameFps), resultFps(resultFps), delegate(delegate), error(error) {}
+    explicit PoseResult(std::vector<double> landmarks, std::vector<double> worldLandmarks, double imageWidth, double imageHeight, double frameTimeMs, double inferenceMs, double frameFps, double resultFps, PoseDelegate delegate, std::string error): landmarks(landmarks), worldLandmarks(worldLandmarks), imageWidth(imageWidth), imageHeight(imageHeight), frameTimeMs(frameTimeMs), inferenceMs(inferenceMs), frameFps(frameFps), resultFps(resultFps), delegate(delegate), error(error) {}
 
   public:
     friend bool operator==(const PoseResult& lhs, const PoseResult& rhs) = default;
@@ -74,6 +75,7 @@ namespace margelo::nitro {
         JSIConverter<std::vector<double>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "worldLandmarks"))),
         JSIConverter<double>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "imageWidth"))),
         JSIConverter<double>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "imageHeight"))),
+        JSIConverter<double>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "frameTimeMs"))),
         JSIConverter<double>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "inferenceMs"))),
         JSIConverter<double>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "frameFps"))),
         JSIConverter<double>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "resultFps"))),
@@ -87,6 +89,7 @@ namespace margelo::nitro {
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "worldLandmarks"), JSIConverter<std::vector<double>>::toJSI(runtime, arg.worldLandmarks));
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "imageWidth"), JSIConverter<double>::toJSI(runtime, arg.imageWidth));
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "imageHeight"), JSIConverter<double>::toJSI(runtime, arg.imageHeight));
+      obj.setProperty(runtime, PropNameIDCache::get(runtime, "frameTimeMs"), JSIConverter<double>::toJSI(runtime, arg.frameTimeMs));
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "inferenceMs"), JSIConverter<double>::toJSI(runtime, arg.inferenceMs));
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "frameFps"), JSIConverter<double>::toJSI(runtime, arg.frameFps));
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "resultFps"), JSIConverter<double>::toJSI(runtime, arg.resultFps));
@@ -106,6 +109,7 @@ namespace margelo::nitro {
       if (!JSIConverter<std::vector<double>>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "worldLandmarks")))) return false;
       if (!JSIConverter<double>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "imageWidth")))) return false;
       if (!JSIConverter<double>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "imageHeight")))) return false;
+      if (!JSIConverter<double>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "frameTimeMs")))) return false;
       if (!JSIConverter<double>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "inferenceMs")))) return false;
       if (!JSIConverter<double>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "frameFps")))) return false;
       if (!JSIConverter<double>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "resultFps")))) return false;
