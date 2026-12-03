@@ -1,0 +1,16 @@
+{
+  "name": "@openphysio/pose",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A10 spike: vision-camera v5 frame-processor plugin wrapping MediaPipe PoseLandmarker (Android).",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "react-native": "src/index.ts",
+  "scripts": {
+    "specs": "npx -y nitrogen@0.37.2 --logLevel=warning"
+  },
+  "peerDependencies": {
+    "react-native-nitro-modules": "*",
+    "react-native-vision-camera": "*"
+  }
+}

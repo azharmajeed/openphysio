@@ -1,0 +1,26 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["openphysio", "pose"],
+  "ios": {
+    "iosModuleName": "OpenPhysioPose"
+  },
+  "android": {
+    "androidNamespace": ["openphysio", "pose"],
+    "androidCxxLibName": "OpenPhysioPose"
+  },
+  "autolinking": {
+    "PoseLandmarkerFactory": {
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridPoseLandmarkerFactory"
+      }
+    },
+    "ScreenRecorder": {
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridScreenRecorder"
+      }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

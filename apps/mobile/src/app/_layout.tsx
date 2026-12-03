@@ -7,7 +7,7 @@ import { Stack, useRouter } from "expo-router";
 import { DarkTheme, DefaultTheme, ThemeProvider } from "expo-router/react-navigation";
 import { useMigrations } from "drizzle-orm/expo-sqlite/migrator";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Text, View } from "react-native";
+import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import { Uniwind, useCSSVariable, useUniwind } from "uniwind";
 import { db } from "../db";
 import { loadForm } from "../lib/store";
@@ -45,6 +45,7 @@ export default function RootLayout() {
   return (
     <ThemeProvider value={navTheme}>
       <Screens />
+      {POSE_SPIKE ? <PoseSpikeEntry /> : null}
       <PortalHost />
     </ThemeProvider>
   );
@@ -63,6 +64,21 @@ function useNavTheme() {
   ]) as string[];
   const base = theme === "dark" ? DarkTheme : DefaultTheme;
   return { ...base, colors: { ...base.colors, background, card, text, border, primary, notification } } as typeof base;
+}
+
+// A10 spike builds only (EXPO_PUBLIC_POSE_SPIKE=1 at bundle time): a floating entry to the pose test.
+const POSE_SPIKE = process.env.EXPO_PUBLIC_POSE_SPIKE === "1";
+
+function PoseSpikeEntry() {
+  const router = useRouter();
+  return (
+    <Pressable
+      onPress={() => router.push("/dev/pose")}
+      className="absolute bottom-24 right-4 rounded-full bg-primary px-4 py-3"
+    >
+      <Text className="font-semibold text-primary-foreground">Pose test</Text>
+    </Pressable>
+  );
 }
 
 function Screens() {
