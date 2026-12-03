@@ -28,7 +28,8 @@ export default function Today() {
     useCallback(() => {
       void allPlanned().then(setAll);
       void proposeNextWeek()
-        .then((r: AdaptResult) => setReview(reviewDue(r, ymd(new Date()))));
+        .then((r: AdaptResult) => setReview(reviewDue(r, ymd(new Date()))))
+        .catch(() => setReview(false)); // planning paused: no weekly review offer
     }, []),
   );
   if (!all || !play) return null;

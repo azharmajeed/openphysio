@@ -13,6 +13,7 @@ import { allPlanned, generatePlan, savedWarnings, type Planned } from "../../lib
 import { PlanWeek } from "../../plan/PlanWeek";
 import { changesLabel, dayHeading } from "../../plan/planView";
 import { SessionCard } from "../../plan/SessionCard";
+import { PausedBanner } from "../../onboarding/PausedBanner";
 import { AssessmentOffer } from "../welcome/AssessmentOffer";
 
 export default function Plan() {
@@ -56,6 +57,7 @@ export default function Plan() {
 
   return (
     <ScrollView className="bg-background" contentContainerClassName="gap-3 p-4">
+      <PausedBanner />
       {all.length > 0 && (
         <View className="flex-row items-center justify-between">
           <Text variant="muted">{busy ? "Planning..." : "Your 4-week plan"}</Text>

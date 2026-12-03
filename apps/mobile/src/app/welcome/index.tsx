@@ -29,7 +29,7 @@ export default function Welcome() {
         icon={ClipboardList}
         title="Get a plan"
         body="Answer a few questions about you and any injury, and get a plan that fits."
-        onPress={() => void setPath("plan").then(() => router.replace("/(tabs)/profile"))}
+        onPress={() => void setPath("plan").then(() => router.replace("/onboarding"))}
       />
       <Door
         icon={Dumbbell}

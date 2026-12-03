@@ -8,7 +8,9 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Text } from "@/components/ui/text";
+import { PlanningPausedError } from "../lib/planlock";
 import { previewPlan } from "../lib/plandb";
+import { PausedBanner } from "../onboarding/PausedBanner";
 import { AssessmentOffer } from "../app/welcome/AssessmentOffer";
 import { loadProfile, saveProfile, saveWeight } from "./db";
 import { Field } from "./Field";
@@ -39,7 +41,7 @@ const lines = (d: PlanDiff) => [
 ];
 
 /** What the saved changes would do to the open sessions. TODO(M32): open the proposal review (before/after, validator, Apply) instead of this text. */
-function Changes({ saved }: { saved: number }) {
+export function Changes({ saved }: { saved: number }) {
   const [out, setOut] = useState<string[] | null>(null);
   const [busy, setBusy] = useState(false);
   const show = async () => {
@@ -49,7 +51,7 @@ function Changes({ saved }: { saved: number }) {
       const d = diffPlans(before, after);
       setOut(noChange(d) ? ["Your plan stays the same."] : lines(d));
     } catch (e) {
-      setOut(["The plan checks could not build a week from this profile yet.", e instanceof Error ? e.message : String(e)]);
+      setOut(e instanceof PlanningPausedError ? [e.message] : ["The plan checks could not build a week from this profile yet.", e instanceof Error ? e.message : String(e)]);
     }
     setBusy(false);
   };
@@ -108,6 +110,7 @@ export function ProfileScreen() {
   };
   return (
     <ScrollView ref={scroll} className="bg-background" contentContainerClassName="gap-5 p-4 pb-10" keyboardShouldPersistTaps="handled">
+      <PausedBanner />
       {saved > 0 && <Changes saved={saved} />}
 
       <GoalsSection ranked={pr.goals} onChange={(goals) => change({ goals })} />

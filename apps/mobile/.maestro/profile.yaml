@@ -1,9 +1,14 @@
-# Profile (M31): Get a plan lands on Profile; re-rank goals, add an injury with a stage, see the changes summary.
+# Profile (M31): reached by the Profile tab after the Explore door; re-rank goals, add an injury with a stage, see the changes summary.
 # Env: THEME (light|dark) only names the screenshots.
 appId: com.openphysio.app
 ---
 - runFlow: shared/launch.yaml
-- tapOn: "Get a plan"
+- tapOn: "Explore on my own"
+- tapOn: "Nothing, skip"
+- tapOn: "Profile"
+- extendedWaitUntil:
+    visible: "Goals"
+    timeout: 20000
 - assertVisible: "Goals"
 - takeScreenshot: profile-top-${THEME}
 - tapOn: "Add a goal"
