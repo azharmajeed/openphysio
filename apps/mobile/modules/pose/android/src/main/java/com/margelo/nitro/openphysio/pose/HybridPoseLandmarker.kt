@@ -2,8 +2,10 @@ package com.margelo.nitro.openphysio.pose
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.PixelFormat
 import android.os.SystemClock
 import android.util.Log
+import androidx.camera.core.ImageProxy
 import com.google.mediapipe.framework.image.BitmapImageBuilder
 import com.google.mediapipe.framework.image.MPImage
 import com.google.mediapipe.tasks.core.BaseOptions
@@ -19,13 +21,15 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.ArrayDeque
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicReference
 
 /**
  * MediaPipe PoseLandmarker in LIVE_STREAM mode behind a vision-camera v5 frame-processor call.
  *
- * detect(frame) copies the frame to a Bitmap, hands it to detectAsync() and returns the newest
- * result that arrived since the previous call. MediaPipe drops frames itself while busy, so the
- * camera thread never waits for inference. Frames are processed in memory only; nothing is saved.
+ * detect(frame) copies the frame into a reused Bitmap, hands it to detectAsync() and returns the
+ * newest result that arrived since the previous call. MediaPipe drops frames itself while busy, so
+ * the camera thread never waits for inference. Frames are processed in memory only; nothing is
+ * saved (A12: saving clips is a separate, opt-in feature and never happens here).
  */
 class HybridPoseLandmarker(
   override val model: PoseModel,
@@ -37,15 +41,20 @@ class HybridPoseLandmarker(
 
   @Volatile private var activeDelegate: PoseDelegate = if (preferGpu) PoseDelegate.GPU else PoseDelegate.CPU
   @Volatile private var landmarker: PoseLandmarker? = null
-  @Volatile private var latest: PoseResult? = null
+  // Written on MediaPipe's result thread, taken on the camera thread: one atomic hand-off.
+  private val latest = AtomicReference<PoseResult?>(null)
   @Volatile private var lastError: String = ""
 
   private val sentAt = ConcurrentHashMap<Long, Long>()
   private val frameTimes = ArrayDeque<Long>()
   private val resultTimes = ArrayDeque<Long>()
   private var lastTimestamp = 0L
-  private var imageWidth = 0
-  private var imageHeight = 0
+  @Volatile private var imageWidth = 0
+  @Volatile private var imageHeight = 0
+
+  // Reused across frames (camera thread only). detectAsync copies the pixels into its own packet
+  // before returning, so the next frame may overwrite it.
+  private var reusable: Bitmap? = null
   @Volatile private var rotation = 0
 
   override val delegate: PoseDelegate
@@ -99,7 +108,7 @@ class HybridPoseLandmarker(
 
     val rotation = image.imageInfo.rotationDegrees
     this.rotation = rotation
-    val bitmap: Bitmap = image.toBitmap()
+    val bitmap: Bitmap = toBitmap(image)
     if (rotation == 90 || rotation == 270) {
       imageWidth = bitmap.height
       imageHeight = bitmap.width
@@ -117,9 +126,31 @@ class HybridPoseLandmarker(
       lastError = e.message ?: e.toString()
     }
 
-    val out = latest
-    latest = null
-    return out
+    return latest.getAndSet(null)
+  }
+
+  /**
+   * RGBA frames whose rows have no padding are copied straight into the reused Bitmap (no
+   * allocation per frame). Anything else falls back to CameraX's toBitmap().
+   */
+  private fun toBitmap(image: ImageProxy): Bitmap {
+    val plane = image.planes.singleOrNull()
+    val bytesPerPixel = 4 // RGBA_8888
+    if (image.format != PixelFormat.RGBA_8888 || plane == null || plane.pixelStride != bytesPerPixel ||
+      plane.rowStride != image.width * bytesPerPixel
+    ) {
+      return image.toBitmap()
+    }
+    val bitmap =
+      reusable?.takeIf { it.width == image.width && it.height == image.height }
+        ?: Bitmap.createBitmap(image.width, image.height, Bitmap.Config.ARGB_8888).also {
+          reusable?.recycle()
+          reusable = it
+        }
+    val buffer = plane.buffer
+    buffer.rewind()
+    bitmap.copyPixelsFromBuffer(buffer)
+    return bitmap
   }
 
   private fun onResult(result: PoseLandmarkerResult) {
@@ -154,7 +185,7 @@ class HybridPoseLandmarker(
       wl[i * STRIDE + 3] = p.visibility().orElse(0f).toDouble()
       wl[i * STRIDE + 4] = p.presence().orElse(0f).toDouble()
     }
-    latest =
+    latest.set(
       PoseResult(
         landmarks = lm,
         worldLandmarks = wl,
@@ -165,7 +196,8 @@ class HybridPoseLandmarker(
         resultFps = fps,
         delegate = activeDelegate,
         error = lastError,
-      )
+      ),
+    )
   }
 
   /** Normalised sensor point -> upright point, for a clockwise rotation in degrees. */
@@ -208,6 +240,10 @@ class HybridPoseLandmarker(
     super.dispose()
     landmarker?.close()
     landmarker = null
+    latest.set(null)
+    sentAt.clear()
+    // reusable is not recycled here: a detect() already running on the camera thread may still
+    // hold it. The GC frees it with this object.
   }
 
   companion object {
