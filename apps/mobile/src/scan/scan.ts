@@ -1,4 +1,4 @@
-import { humanizeId } from "../lib/intake";
+import { humanizeId } from "../profile/model";
 
 export type ScanKind = "medical" | "log";
 export const SCAN_KINDS: { id: ScanKind; label: string }[] = [

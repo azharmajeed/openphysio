@@ -10,7 +10,7 @@ import { useEffect, useState } from "react";
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import { Uniwind, useCSSVariable, useUniwind } from "uniwind";
 import { db } from "../db";
-import { loadForm } from "../lib/store";
+import { profileExists } from "../profile/db";
 import { loadTheme } from "../lib/theme";
 import migrations from "../migrations";
 import { useSyncOnForeground } from "../sync";
@@ -28,10 +28,10 @@ export default function RootLayout() {
   useEffect(() => {
     if (!success) return;
     // Saved theme is applied before the first screen renders (the spinner shows until then), so no flash.
-    void Promise.all([loadForm(), loadTheme()]).then(([r, theme]) => {
+    void Promise.all([profileExists(), loadTheme()]).then(([exists, theme]) => {
       Uniwind.setTheme(theme);
       setReady(true);
-      if (!r.exists) router.replace("/welcome");
+      if (!exists) router.replace("/welcome");
     });
   }, [success, router]);
 
@@ -86,10 +86,8 @@ function Screens() {
     <Stack>
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen name="settings" options={{ title: "Settings" }} />
-      <Stack.Screen name="intake" options={{ title: "Welcome", headerBackVisible: false, gestureEnabled: false }} />
       <Stack.Screen name="welcome/index" options={{ headerShown: false, gestureEnabled: false }} />
       <Stack.Screen name="welcome/hurting" options={{ headerShown: false, gestureEnabled: false }} />
-      <Stack.Screen name="edit-profile" options={{ title: "Profile" }} />
       <Stack.Screen name="log" options={{ title: "Log" }} />
       <Stack.Screen name="health" options={{ title: "Band data" }} />
       <Stack.Screen name="checkin" options={{ title: "Next week" }} />

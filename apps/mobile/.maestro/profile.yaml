@@ -1,0 +1,26 @@
+# Profile (M31): Get a plan lands on Profile; re-rank goals, add an injury with a stage, see the changes summary.
+# Env: THEME (light|dark) only names the screenshots.
+appId: com.openphysio.app
+---
+- runFlow: shared/launch.yaml
+- tapOn: "Get a plan"
+- assertVisible: "Goals"
+- takeScreenshot: profile-top-${THEME}
+- tapOn: "Add a goal"
+- tapOn: "Add Swim more"
+- tapOn: "Add a goal"
+- tapOn: "Add Jump higher"
+- tapOn: "Move Jump higher up"
+- takeScreenshot: profile-goals-ranked-${THEME}
+- tapOn: "Add an injury"
+- assertVisible: "Save injury"
+- tapOn: "Left"
+- scrollUntilVisible:
+    element: "Stage 2.*"
+- takeScreenshot: profile-injury-stages-${THEME}
+- tapOn: "Stage 2.*"
+- tapOn: "Save injury"
+- assertVisible: "Stage 2.*"
+- tapOn: "See what changes"
+- assertVisible: "What changes"
+- takeScreenshot: profile-changes-${THEME}

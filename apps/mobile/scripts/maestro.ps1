@@ -14,10 +14,10 @@ $extra = if ($Env) { @("-e", $Env) } else { @() }
 $maestro = "$env:USERPROFILE\maestro-cli\maestro\bin\maestro.bat"
 $fail = 0
 foreach ($f in $Flows) {
-  foreach ($try in 1, 2) {  # Maestro sometimes exits silently while typing: one retry
+  foreach ($try in 1, 2, 3) {  # Maestro sometimes exits silently (typing, swipes, taps after a long list): two retries
     & $maestro --device emulator-5554 test --test-output-dir "$shots\run" @extra $f
     if ($LASTEXITCODE -eq 0) { break }
-    if ($try -eq 2) { $fail++ }
+    if ($try -eq 3) { $fail++ }
   }
 }
 exit $fail

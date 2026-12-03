@@ -23,13 +23,13 @@ export default function Welcome() {
   const router = useRouter();
   return (
     <ScrollView className="bg-background" contentContainerClassName="gap-4 px-5 pb-8 pt-16">
-      <Text variant="screen-title">Welcome to OpenPhysio</Text>
-      <Text variant="muted">Pick a start. You can switch any time and nothing is locked.</Text>
+      <Text variant="screen-title" className="pr-14">Welcome to OpenPhysio</Text>
+      <Text variant="muted" className="pr-14">Pick a start. You can switch any time and nothing is locked.</Text>
       <Door
         icon={ClipboardList}
         title="Get a plan"
         body="Answer a few questions about you and any injury, and get a plan that fits."
-        onPress={() => router.replace("/intake")}
+        onPress={() => void setPath("plan").then(() => router.replace("/(tabs)/profile"))}
       />
       <Door
         icon={Dumbbell}
