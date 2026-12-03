@@ -1,9 +1,10 @@
-// A10 spike: dev-only pose screen (not in the tab bar). Open with openphysio://dev/pose,
+// A10 spike, kept by A12 for diagnostics: dev-only pose screen (not in the tab bar). Open with openphysio://dev/pose,
 // or the "Pose test" button in builds bundled with EXPO_PUBLIC_POSE_SPIKE=1.
 // Frames stay in memory. "Record" (Android 10+) saves a screen recording with the skeleton to
 // Movies/OpenPhysio and a per-result pose log (JSON) to Download/OpenPhysio, both named alike.
 import {
   BONES,
+  DEFAULT_POSE_MODEL,
   LM,
   MAX_LOG_ENTRIES,
   STRIDE,
@@ -18,7 +19,7 @@ import {
   type PoseResult,
 } from "@openphysio/pose";
 import Constants from "expo-constants";
-import { Redirect, Stack } from "expo-router";
+import { Redirect, Stack, useRouter } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Dimensions, type LayoutChangeEvent, Platform, StyleSheet, View } from "react-native";
 import Svg, { Circle, Line } from "react-native-svg";
@@ -55,7 +56,8 @@ export default function PoseDevScreen() {
 
 function PoseDev() {
   const { hasPermission, canRequestPermission, requestPermission } = useCameraPermission();
-  const [model, setModel] = useState<PoseModel>("lite");
+  const router = useRouter();
+  const [model, setModel] = useState<PoseModel>(DEFAULT_POSE_MODEL);
   const [preferGpu, setPreferGpu] = useState(true);
   const [facing, setFacing] = useState<Facing>("back");
   const [result, setResult] = useState<PoseResult>();
@@ -278,6 +280,9 @@ function PoseDev() {
             onPress={() => setFacing(facing === "back" ? "front" : "back")}
           >
             <Text>Camera: {facing}</Text>
+          </Button>
+          <Button size="sm" variant="outline" disabled={recording} onPress={() => router.push("/dev/measure")}>
+            <Text>Measure (A12)</Text>
           </Button>
           {recorder ? (
             <Button
