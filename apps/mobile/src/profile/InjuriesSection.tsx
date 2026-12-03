@@ -1,4 +1,4 @@
-import { BODY_AREAS, IRRITABILITY, SIDES, type BodyArea, type Irritability, type Side } from "@openphysio/core";
+import { BODY_AREAS, IRRITABILITY, SIDES, VOICE_SCHEMAS, type BodyArea, type Irritability, type Side } from "@openphysio/core";
 import { INJURY_TYPES } from "@openphysio/knowledge";
 import { useState } from "react";
 import { Modal, ScrollView, View } from "react-native";
@@ -8,11 +8,17 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Text } from "@/components/ui/text";
+import { injuryParser, MicButton, MicSheet, type FieldSpec } from "../voice";
 import { removeInjury, saveInjury, type Injury, type InjuryDraft } from "./db";
 import { Field } from "./Field";
 import { criterionText, humanizeId, stagesFor } from "./model";
 
 const opts = <T extends string>(xs: readonly T[]) => xs.map((id) => ({ id, label: humanizeId(id) }));
+const INJURY_FIELDS: FieldSpec[] = [
+  { key: "bodyArea", label: "Area", kind: "choice", options: opts(BODY_AREAS) },
+  { key: "side", label: "Side", kind: "choice", options: opts(SIDES) },
+  { key: "note", label: "What it does", kind: "text" },
+];
 const STATUS = opts(["active", "recovering", "resolved"]);
 
 const draftOf = (i: Injury): InjuryDraft => ({
@@ -48,6 +54,7 @@ function StagePicker({ d, set }: { d: InjuryDraft; set: (p: Partial<InjuryDraft>
 function InjuryEditor({ initial, onDone }: { initial: InjuryDraft; onDone: (saved: boolean) => void }) {
   const [d, setD] = useState(initial);
   const [behaviour, setBehaviour] = useState(initial.behaviour.join(", "));
+  const [mic, setMic] = useState(false);
   const insets = useSafeAreaInsets();
   const set = (p: Partial<InjuryDraft>) => setD((s) => ({ ...s, ...p }));
   const isNew = !initial.id;
@@ -55,7 +62,10 @@ function InjuryEditor({ initial, onDone }: { initial: InjuryDraft; onDone: (save
     <Modal animationType="slide" onRequestClose={() => onDone(false)}>
       <View className="flex-1 bg-background" style={{ paddingTop: insets.top }}>
         <ScrollView contentContainerClassName="gap-4 p-4">
-          <Text variant="title">{isNew ? "Add an injury" : `${humanizeId(d.bodyArea)} injury`}</Text>
+          <View className="flex-row items-center justify-between">
+            <Text variant="title">{isNew ? "Add an injury" : `${humanizeId(d.bodyArea)} injury`}</Text>
+            <MicButton label="Tell the injury story" onPress={() => setMic(true)} />
+          </View>
           {isNew && (
             <Field label="Area">
               <Choice options={opts(BODY_AREAS)} value={d.bodyArea} onChange={(a: BodyArea) => set({ bodyArea: a, stageId: null })} label="Body area" />
@@ -80,6 +90,19 @@ function InjuryEditor({ initial, onDone }: { initial: InjuryDraft; onDone: (save
             <Choice options={STATUS} value={d.status} onChange={(status) => set({ status: status as InjuryDraft["status"] })} label="Status" />
           </Field>
         </ScrollView>
+        <MicSheet
+          open={mic}
+          onClose={() => setMic(false)}
+          title="Tell me about it"
+          fields={isNew ? INJURY_FIELDS : INJURY_FIELDS.slice(1)}
+          schema={VOICE_SCHEMAS.injury}
+          parse={injuryParser}
+          onConfirm={(v) => {
+            // Fills the form; the injury is saved by the form's own Save injury.
+            set({ ...(isNew && v.bodyArea ? { bodyArea: v.bodyArea as BodyArea, stageId: null } : {}), ...(v.side ? { side: v.side } : {}) });
+            if (v.note) setBehaviour((b) => (b ? `${b}, ${v.note}` : v.note!));
+          }}
+        />
         <View className="flex-row gap-2 border-t border-border bg-card p-4" style={{ paddingBottom: insets.bottom + 16 }}>
           <Button
             size="lg"
