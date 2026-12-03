@@ -98,7 +98,7 @@ export function timingFromRecords(records: Pick<ValidatorRecords, "loadLimits" |
 }
 
 export interface ResolvedDose {
-  /** Sets and rest come from the first record (the stage dose when there is one: the validator clamps to it). */
+  /** Sets and rest come from the first record, the amount from the first record in the exercise's unit. */
   sets: RangeLike;
   amount: RangeLike;
   restSec?: RangeLike;
@@ -106,8 +106,10 @@ export interface ResolvedDose {
   perWeek?: RangeLike;
   /** The first record's effort guide, as text for the item's note. */
   intensity?: string;
-  /** Records the numbers came from, first is the one that sets the sets. */
+  /** Records the numbers came from, the sets' record first. */
   ids: string[];
+  /** The record that gives the amount. */
+  record: DoseRecord;
 }
 
 const effort = (i: DoseRecord["intensity"]): string | undefined =>
@@ -119,10 +121,13 @@ const effort = (i: DoseRecord["intensity"]): string | undefined =>
 
 /**
  * A dose for an exercise from records. `preferred` doses (a protected stage dose first: the validator clamps to it)
- * come before the records matching `queries`. The first record sets sets and rest; the amount comes from the first
- * that has work in the exercise's own unit (a stage dose written in reps cannot time a hold in seconds; a dose in
- * foot contacts gives reps through the exercise's contacts per rep). Queries read `modality` from the exercise
- * unless they name one (undefined excludes modality-scoped records). Undefined when no record gives a usable amount.
+ * come before the records matching `queries`. The combination rule, defined here once: sets and rest come from the
+ * first record (the most specific match; the stage dose when there is one), and the amount (reps, hold time,
+ * distance or minutes) from the first record with work in the exercise's own unit (a dose in foot contacts gives
+ * reps through the exercise's contacts per rep). So an isometric hold takes its sets from the quality and muscle
+ * group dose (a rep-based record when that is the best match) and its hold time from the first time-based record.
+ * Both records are returned and cited, and the validator checks the item against this same result. Queries read `modality` from the exercise unless they name one (undefined excludes modality-scoped
+ * records). Undefined when no record gives a usable amount. Build queries with `doseQueries`; `selectDose` does both.
  */
 export function resolveDose(
   ex: ExerciseFacts,
@@ -141,17 +146,46 @@ export function resolveDose(
     const range = { min: Math.ceil(r.work.contacts.min / ex.footContactsPerRep), max: Math.floor(r.work.contacts.max / ex.footContactsPerRep) };
     return range.min <= range.max ? range : undefined;
   };
-  const first = ordered[0];
-  const withAmount = ordered.find((r) => amountOf(r));
-  const amount = withAmount && amountOf(withAmount);
-  if (!first || !withAmount || !amount) return undefined;
-  const restOf = first.restBetweenSets ?? withAmount.restBetweenSets;
+  const timed = ordered.find((r) => amountOf(r));
+  const amount = timed && amountOf(timed);
+  const sets = ordered[0];
+  if (!sets || !timed || !amount) return undefined;
+  const restOf = sets.restBetweenSets ?? timed.restBetweenSets;
   return {
-    sets: first.sets,
+    sets: sets.sets,
     amount,
     restSec: restOf && secondsRange(restOf),
-    perWeek: first.sessionsPerWeek,
-    intensity: effort(first.intensity),
-    ids: [...new Set([first.id, withAmount.id])],
+    perWeek: sets.sessionsPerWeek,
+    intensity: effort(sets.intensity),
+    ids: [...new Set([sets.id, timed.id])],
+    record: timed,
   };
 }
+
+export interface DoseOptions {
+  /** Qualities the dose serves (strength, aerobic...); none means records without a quality. */
+  quality?: string | readonly string[];
+  /** The muscle group being trained; none means any of the exercise's groups, then none. */
+  groupId?: string;
+  /** What is true of the person: `injured`, `experience` (normalised), `ageBand`. */
+  base?: ScopeLike;
+  /** Extra scope keys, such as the warm-up record's session type. */
+  scope?: ScopeLike;
+  /** Doses that come first, a protected stage dose first. */
+  preferred?: readonly (DoseRecord | undefined)[];
+}
+
+/** The queries for an exercise's dose, most specific first. The one place dose queries are built. */
+export function doseQueries(ex: ExerciseFacts, o: DoseOptions = {}): ScopeLike[] {
+  const qualities = o.quality === undefined ? [undefined] : typeof o.quality === "string" ? [o.quality] : o.quality;
+  const groups = o.groupId ? [o.groupId] : [undefined, ...ex.muscleGroupIds];
+  // a machine or pool session has no modality of its own: only the session type scopes it
+  const machine: ScopeLike = ex.loadType === "cardio" && !ex.sessionTypes.includes("run") && !ex.sessionTypes.includes("swim") ? { modality: undefined, sessionType: ex.sessionTypes[0] } : {};
+  return qualities
+    .flatMap((quality) => groups.map((g) => ({ ...o.base, ...machine, ...o.scope, ...(quality ? { quality } : {}), ...(g ? { muscleGroupId: g } : {}) })))
+    .sort((a, b) => Object.keys(b).length - Object.keys(a).length);
+}
+
+/** The dose for an exercise, from records: the one selection the composer, validator, chat tools and AI retrieval share. */
+export const selectDose = (ex: ExerciseFacts, records: Pick<ValidatorRecords, "doseGuidelines">, o: DoseOptions = {}) =>
+  resolveDose(ex, records, doseQueries(ex, o), o.preferred);

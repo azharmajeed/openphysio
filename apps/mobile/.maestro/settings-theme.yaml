@@ -1,0 +1,19 @@
+# Settings: switch the theme to dark and back to light; Today in both.
+appId: com.openphysio.app
+---
+- runFlow: shared/explore.yaml
+- openLink: "openphysio://settings"
+- assertVisible: "Appearance"
+- tapOn: "Dark"
+- takeScreenshot: settings-dark
+- back
+- tapOn: "Today"
+- assertVisible: "Quick log"
+- takeScreenshot: today-dark
+- openLink: "openphysio://settings"
+- tapOn: "Light"
+- takeScreenshot: settings-light
+- back
+- tapOn: "Today"
+- assertVisible: "Quick log"
+- takeScreenshot: today-light

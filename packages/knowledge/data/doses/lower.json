@@ -2142,5 +2142,47 @@
       "state": "draft",
       "notes": "Nordic lowering as the single exercise: build up slowly from one session a week. Set and rep ranges follow the trial build-up; check against the full text at source review."
     }
+  },
+  {
+    "id": "dose-adductors-tissue-capacity",
+    "scope": {
+      "quality": "tissue-capacity",
+      "muscleGroupId": "adductors"
+    },
+    "sets": {
+      "min": 2,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 6,
+        "max": 10
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 1,
+        "max": 6
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "tempo": {
+      "downSeconds": 3,
+      "upSeconds": 3
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-haroy-2019-asp",
+      "src-polglass-2019-mpca"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "K30: Copenhagen adduction build-up: sets per side and reps follow the eight-week progression table of Polglass (early weeks are isometric holds, so the 3 s tempo applies to the full exercise), sessions per week span Polglass (two) and Haroy (three in preseason). The RPE range is the range their players reported (Borg CR10, mean 2.6), not a target. Check against the full texts at source review."
+    }
   }
 ]

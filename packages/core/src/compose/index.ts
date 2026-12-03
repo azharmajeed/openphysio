@@ -1,7 +1,7 @@
 import type { PlanProposal, ProposalItem, ProposalSession } from "../proposal/index.ts";
 import { DAYS_PER_WEEK, HOURS_PER_DAY, TITLE_TARGETS } from "../units.ts";
 import { dateOf, dayNum, hoursOf, normaliseExperience, pick, stageOf, weekdayOf, weekIndex } from "../validate/scope.ts";
-import { appliesTo, includeMatches, injuryConflict, itemMinutes, resolveDose, stageDoseOf, type ResolvedDose } from "../validate/shared.ts";
+import { appliesTo, includeMatches, injuryConflict, itemMinutes, doseQueries, resolveDose, stageDoseOf, type ResolvedDose } from "../validate/shared.ts";
 import { validate } from "../validate/index.ts";
 import type { DoseRecord, ExerciseFacts, RehabStageRecord, ScopeLike, ValidationContext } from "../validate/types.ts";
 import { composeOutline } from "./outline.ts";
@@ -181,12 +181,9 @@ export function composeWeek(input: ComposeInput): ComposeWeekResult {
     : s.kind === "cardio" ? e.loadType === "cardio" && !!e.qualities?.includes(s.quality)
     : !!e.qualities?.includes(s.quality) && e.loadType !== "cardio" && !!s.bodyArea && e.loads.includes(s.bodyArea);
   const queriesFor = (e: ExerciseFacts, covered: Slot[], warm = false): ScopeLike[] => {
-    const cardio = e.loadType === "cardio";
-    // a machine or pool session has no modality of its own: only the session type scopes it
-    const own: ScopeLike = cardio && !e.sessionTypes.includes("run") && !e.sessionTypes.includes("swim") ? { modality: undefined, sessionType: e.sessionTypes[0] } : {};
-    const q = (s: Slot, extra: ScopeLike = {}) => ({ ...base, ...own, ...extra, ...(s.quality ? { quality: s.quality } : {}), ...(s.groupId ? { muscleGroupId: s.groupId } : {}) });
     // warm-up drills are dosed by the warm-up record
-    return covered.flatMap((s) => warm ? [q(s, { sessionType: "warmup", modality: "mobility" })] : [q(s)]);
+    const scope = warm ? { sessionType: "warmup", modality: "mobility" } : undefined;
+    return covered.flatMap((s) => doseQueries(e, { base, scope, quality: s.quality, groupId: s.groupId }));
   };
   const doseFor = (e: ExerciseFacts, covered: Slot[]) =>
     resolveDose(e, v, queriesFor(e, covered), [stageDoseOf(e, injured, stageOfInjury, doseById), ...covered.flatMap((s) => stageDoses.get(s) ?? [])]);

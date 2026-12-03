@@ -1,0 +1,7 @@
+# Learn opens.
+appId: com.openphysio.app
+---
+- runFlow: shared/explore.yaml
+- tapOn: "Learn"
+- assertVisible: "Channels"
+- takeScreenshot: learn

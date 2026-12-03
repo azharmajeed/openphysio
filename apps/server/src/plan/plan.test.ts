@@ -7,6 +7,7 @@ import {
   injury,
   morningCheck,
   newRow,
+  scanImport,
   painEntry,
   profile,
   setLog,
@@ -133,9 +134,12 @@ describe("plan loop", () => {
 
   test("privacy: the request body has none of the excluded data, and the allowed data is there", async () => {
     const f = stub(reply(await good()));
+    const at = Date.now();
+    db.insert(scanImport).values({ ...newRow(at), id: "scan-1", kind: "physio-report", fileRef: "x.pdf", status: "approved", extracted: { items: [{ itemId: "i1", kind: "clinician-restriction", text: "No jumping", bodyArea: "knee", who: "Dr Slartibartfast", date: "2026-11-12", decision: "approve" }] } }).run();
+    db.insert(finding).values({ ...newRow(at), id: "cf-1", ruleId: "clinician:scan-1:i1", source: "clinician", at }).run();
     await propose(appWith(f), { ...REQ, ask: "keep it short" });
     const raw = f.mock.calls[0]![1]!.body as string;
-    for (const secret of ["Zaphod", "Beeblebrox", "1987", "SECRET-DESCRIPTION", "SECRET-TRANSCRIPT", "SECRET-NOTE", "strava", "Strava", "scan"])
+    for (const secret of ["Zaphod", "Beeblebrox", "Slartibartfast", "1987", "SECRET-DESCRIPTION", "SECRET-TRANSCRIPT", "SECRET-NOTE", "strava", "Strava", "scan"])
       expect(raw).not.toContain(secret);
     const user = bodyOf(f).messages.find((m: { role: string }) => m.role === "user").content as string;
     const ctx = JSON.parse(user.slice(user.indexOf("{")));
@@ -144,7 +148,9 @@ describe("plan loop", () => {
     expect(ctx.profile).not.toHaveProperty("birthYear");
     expect(ctx.injuries[0]).toMatchObject({ area: "lower_back", side: "both", irritability: "moderate", behaviour: ["worse after sitting"] });
     expect(ctx.injuries[0]).not.toHaveProperty("description");
-    expect(ctx.findings).toEqual([{ id: "finding-1", ruleId, status: "open" }]);
+    expect(ctx.findings[0]).toEqual({ id: "finding-1", ruleId, status: "open", source: "app" });
+    expect(ctx.findings[1]).toMatchObject({ id: "cf-1", source: "clinician", text: "No jumping", date: "2026-11-12" });
+    expect(ctx.findings[1]).not.toHaveProperty("who");
     expect(ctx.recentSessions[0]).toMatchObject({ type: "gym", sets: 1, avgRpe: 7 });
     expect(ctx.recentSessions[0]).not.toHaveProperty("notes");
     expect(ctx.painReports[0]).toMatchObject({ area: "knee", score: 3 });

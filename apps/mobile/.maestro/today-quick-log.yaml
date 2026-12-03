@@ -1,0 +1,9 @@
+# Today -> Quick log opens the session starter.
+appId: com.openphysio.app
+---
+- runFlow: shared/explore.yaml
+- tapOn: "Today"
+- assertVisible: "Quick log"
+- tapOn: "Quick log"
+- assertVisible: "Start a session"
+- takeScreenshot: today-quick-log

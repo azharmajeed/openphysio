@@ -6,14 +6,17 @@ import {
   injury,
   morningCheck,
   morningContextFromOutcome,
+  normaliseExperience,
   painEntry,
   planningContext,
   plannedSession,
   planOutline,
   profile,
   screeningAnswer,
+  selectDose,
   sessionOfRow,
   setLog,
+  stageDoseOf,
   workout,
   type MorningContext,
   type MorningOutcome,
@@ -21,7 +24,8 @@ import {
   type ValidationContext,
 } from "@openphysio/core";
 import { allRecords, composeRecords, select } from "@openphysio/knowledge";
-import { and, desc, gte, inArray, isNull } from "drizzle-orm";
+import { clinicianFindings } from "../scans/physio-report.ts";
+import { and, desc, eq, gte, inArray, isNull } from "drizzle-orm";
 import type { BetterSQLite3Database } from "drizzle-orm/better-sqlite3";
 import { recordVersion, selectRecords, type Situation } from "./records.ts";
 
@@ -67,7 +71,10 @@ export async function buildPlanInput(db: BetterSQLite3Database, req: PlanRequest
   const prof = db.select().from(profile).all()[0];
   const injuries = db.select().from(injury).where(isNull(injury.deletedAt)).all();
   const planned = db.select().from(plannedSession).where(isNull(plannedSession.deletedAt)).all() as unknown as PlannedSessionRow[];
-  const findings = db.select().from(finding).where(isNull(finding.deletedAt)).all();
+  const findings = db.select().from(finding).where(and(isNull(finding.deletedAt), eq(finding.source, "app"))).all();
+  // Confirmed physio-report items are used (journeys principle 14) but stay apart from the app's own findings: they
+  // are never test results or progress (P10), and each carries source, who and when.
+  const clinician = clinicianFindings(db);
   const screening = db.select().from(screeningAnswer).where(isNull(screeningAnswer.deletedAt)).all();
   const outline = db.select().from(planOutline).where(isNull(planOutline.deletedAt)).orderBy(desc(planOutline.startDate)).all()[0];
 
@@ -109,8 +116,12 @@ export async function buildPlanInput(db: BetterSQLite3Database, req: PlanRequest
     ),
     openRedFlagIds: openRedFlags(screening),
     morning: latestMorning(),
-    findingIds: findings.map((f) => f.id),
+    findingIds: [...findings, ...clinician].map((f) => f.id),
   };
+  // A clinician restriction on a body area binds like an active injury's avoid area (exercises avoiding it are blocked).
+  for (const r of clinician)
+    if (r.kind === "clinician-restriction" && typeof r.bodyArea === "string")
+      ctx.injuries = [...ctx.injuries, { id: `restriction:${r.id}`, status: "active", bodyArea: r.bodyArea, avoidAreas: [r.bodyArea], stageId: null }];
 
   // What is true of the person, for record selection.
   const live = injuries.filter((i) => i.status !== "resolved");
@@ -126,7 +137,7 @@ export async function buildPlanInput(db: BetterSQLite3Database, req: PlanRequest
     quality: set(needs.map((n) => n.quality)),
     muscleGroupId: set(needs.map((n) => n.muscleGroupId)),
     modality: set(["mobility", ...goals.flatMap((g) => g.modalities)]),
-    bodyArea: set([...live.flatMap((i) => [i.bodyArea, ...i.avoidAreas]), ...needs.map((n) => ("bodyArea" in n ? n.bodyArea : undefined))]),
+    bodyArea: set([...live.flatMap((i) => [i.bodyArea, ...i.avoidAreas]), ...clinician.map((c) => (typeof c.bodyArea === "string" ? c.bodyArea : null)), ...needs.map((n) => ("bodyArea" in n ? n.bodyArea : undefined))]),
     injuryType: set(live.map((i) => i.injuryType)),
     stageId: set(live.map((i) => i.stageId)),
     ageBand: band,
@@ -134,10 +145,8 @@ export async function buildPlanInput(db: BetterSQLite3Database, req: PlanRequest
     injured: live.length > 0,
     findingRuleIds: rules.map((r) => r.id),
   };
-  const selected = selectRecords(situation);
-
   // Exercises the person may use: owned equipment, none an active injury says to avoid.
-  const avoid = new Set<string>(live.flatMap((i) => [i.bodyArea, ...i.avoidAreas]));
+  const avoid = new Set<string>([...live.flatMap((i) => [i.bodyArea, ...i.avoidAreas]), ...ctx.injuries.filter((i) => i.id.startsWith("restriction:")).flatMap((i) => i.avoidAreas)]);
   const have = new Set(["bodyweight", ...ctx.profile.equipment]);
   const exercises = facts
     .filter((e) => e.equipment.some((q) => have.has(q)) && !e.avoidIf.some((a) => avoid.has(a)))
@@ -152,6 +161,16 @@ export async function buildPlanInput(db: BetterSQLite3Database, req: PlanRequest
       level: e.level,
       regressionId: e.regressionId,
     }));
+
+  // Dose records the composer would pick for these exercises and qualities, so the model sees (and may cite) them.
+  const exp = normaliseExperience(prof?.experience);
+  const byId = new Map(records.validator.doseGuidelines.map((r) => [r.id, r]));
+  const stageOfInjury = (i: { stageId: string | null }) => records.validator.rehabStages.find((r) => r.id === i.stageId);
+  const doseIds = new Set<string>();
+  for (const e of facts.filter((f) => exercises.some((x) => x.id === f.id)))
+    for (const quality of e.qualities?.filter((q) => situation.quality.has(q)) ?? [])
+      for (const id of selectDose(e, records.validator, { base: { injured: live.length > 0, ...(exp ? { experience: exp } : {}) }, quality, preferred: [stageDoseOf(e, live, stageOfInjury, byId)] })?.ids ?? []) doseIds.add(id);
+  const selected = selectRecords(situation, allRecords, doseIds);
 
   const recentSessions = workouts
     .filter((w) => w.startedAt >= recentSince)
@@ -195,7 +214,15 @@ export async function buildPlanInput(db: BetterSQLite3Database, req: PlanRequest
       irritability: i.irritability,
       behaviour: i.behaviour,
     })),
-    findings: findings.map((f) => ({ id: f.id, ruleId: f.ruleId, status: f.status })),
+    findings: [
+      ...findings.map((f) => ({ id: f.id, ruleId: f.ruleId, status: f.status, source: "app" })),
+      // The clinician's name is a third person's data and the plan does not need it: source and date only.
+      ...clinician.map((c) => {
+        const rest: Record<string, unknown> = { ...c };
+        delete rest.who;
+        return rest;
+      }),
+    ],
     recentSessions,
     painReports: pain.map((p) => ({ date: day(p.at), area: p.bodyArea, score: p.score, kind: p.kind, exerciseId: p.exerciseId })),
     morningChecks: mornings.flatMap((m) => (m.answer === null ? [] : [{ injuryId: m.injuryId, outcome: m.answer, date: day(m.at ?? m.dueAt) }])),

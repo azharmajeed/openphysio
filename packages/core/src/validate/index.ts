@@ -1,8 +1,8 @@
 import { spikeGuard, type SpikeMetric } from "../safety/spike-guard.ts";
 import type { PlanProposal, ProposalItem, ProposalSession, ValidatorVerdict } from "../proposal/index.ts";
 import { DAYS_PER_WEEK, FLOAT_EPSILON, HOURS_PER_DAY, METERS_PER_KM } from "../units.ts";
-import { baseRange, dateOf, dayNum, hoursOf, modalityOf, normaliseExperience, pick, secondsRange, stageOf, weekdayOf, weekIndex } from "./scope.ts";
-import { amountRange, appliesTo, includeMatches, injuryConflict, itemMinutes, resolveDose, stageDoseOf } from "./shared.ts";
+import { baseRange, dateOf, dayNum, hoursOf, normaliseExperience, pick, stageOf, weekdayOf, weekIndex } from "./scope.ts";
+import { amountRange, appliesTo, includeMatches, injuryConflict, itemMinutes, selectDose, stageDoseOf, type ResolvedDose } from "./shared.ts";
 import type {
   ExerciseFacts,
   Hist,
@@ -15,7 +15,7 @@ import type {
 
 export * from "./types.ts";
 export { normaliseExperience, pick } from "./scope.ts";
-export { resolveDose, timingFromRecords } from "./shared.ts";
+export { doseQueries, includeMatches, resolveDose, selectDose, stageDoseOf, timingFromRecords } from "./shared.ts";
 
 export type ValidatorResult = ValidatorVerdict & { proposal: PlanProposal };
 
@@ -191,20 +191,17 @@ function once(
   // ---- shared lookups: the dose that governs an exercise (stage dose first, then the record the item cites, then a match) ----
   const matches = includeMatches;
   const stageDose = (ex: ExerciseFacts) => stageDoseOf(ex, injured, stageOfInjury, doseById);
-  const guidelineFor = (ex: ExerciseFacts, i: ProposalItem) => {
-    const cited = i.reason.recordIds.map((id) => doseById.get(id)).find(Boolean);
-    const q = (g?: string) => ({ ...base, modality: modalityOf(ex), ...(g ? { muscleGroupId: g } : {}) });
-    const cands = [undefined, ...ex.muscleGroupIds].map((g) => pick(records.doseGuidelines, q(g)));
-    return stageDose(ex) ?? cited ?? cands.filter(Boolean).sort((a, b) => Object.keys(b!.scope).length - Object.keys(a!.scope).length || a!.id.localeCompare(b!.id))[0];
+  /** The scope (quality, muscle group) of the dose record an item cites, so the same dose is selected as when it was drafted. */
+  const citedScope = (i: ProposalItem) => i.reason.recordIds.map((id) => doseById.get(id)).find(Boolean)?.scope;
+  /** The dose that governs an exercise: the stage dose first, then the selection for the quality the item cites (or `quality`). */
+  const doseFor = (ex: ExerciseFacts, quality?: string, groupId?: string) =>
+    selectDose(ex, records, { base, quality, groupId, preferred: [stageDose(ex)] });
+  /** The item's amount range: the dose's amount in the exercise's unit, else the governing record's work in the item's own unit. */
+  const amountIn = (g: ResolvedDose, i: ProposalItem) => (exOf(i)?.unit === i.unit ? g.amount : amountRange(g.record.work, i.unit));
+  const doseOf = (ex: ExerciseFacts, i: ProposalItem) => {
+    const sc = citedScope(i);
+    return doseFor(ex, typeof sc?.quality === "string" ? sc.quality : undefined, typeof sc?.muscleGroupId === "string" ? sc.muscleGroupId : undefined);
   };
-  /** A dose for an exercise that is not in a proposal item yet (a swap target, added work). `quality` narrows the match. */
-  const doseFor = (ex: ExerciseFacts, quality?: string) =>
-    resolveDose(
-      ex,
-      records,
-      [undefined, ...ex.muscleGroupIds].map((g) => ({ ...base, ...(quality ? { quality } : {}), ...(g ? { muscleGroupId: g } : {}) })),
-      [stageDose(ex)],
-    );
 
   // ---- 2. Injury exclusions ----
   const conflict = (ex: ExerciseFacts) => injuryConflict(ex, injured, stageOfInjury);
@@ -220,7 +217,7 @@ function once(
   };
   /** Quality of the dose the item cites: narrows the dose lookup for a swap target. */
   const qualityOf = (i: ProposalItem) => {
-    const q = i.reason.recordIds.map((id) => doseById.get(id)?.scope.quality).find((x) => typeof x === "string");
+    const q = citedScope(i)?.quality;
     return typeof q === "string" ? q : undefined;
   };
   /** The swap takes its dose from records (the stage dose or a matching guideline); a target with none is not offered. */
@@ -318,7 +315,7 @@ function once(
           continue;
         }
         const prev = before(i.exerciseId);
-        const planned = prev ?? { sets: guidelineFor(ex, i)?.sets.max ?? i.sets, amount: i.amount };
+        const planned = prev ?? { sets: doseOf(ex, i)?.sets.max ?? i.sets, amount: i.amount };
         const maxSets = Math.max(1, Math.floor(planned.sets * m.loadFactor + FLOAT_EPSILON));
         const cap = m.loadFactor < 1 ? { sets: maxSets, amount: prev?.amount ?? i.amount } : prev;
         if (cap && (i.sets > cap.sets || i.amount > cap.amount + FLOAT_EPSILON))
@@ -416,23 +413,23 @@ function once(
   for (const s of own())
     for (const i of s.items) {
       const ex = exOf(i);
-      const g = ex && guidelineFor(ex, i);
+      const g = ex && doseOf(ex, i);
       if (!ex || !g) continue;
       const fields: [string, number, RangeLike | undefined, (n: number) => void][] = [
         ["sets", i.sets, reducedByFlare(ex) ? { ...g.sets, min: Math.min(g.sets.min, 1) } : g.sets, (n) => (i.sets = n)],
-        [i.unit, i.amount, amountRange(g.work, i.unit), (n) => (i.amount = n)],
-        ["rest seconds", i.restSec, g.restBetweenSets && secondsRange(g.restBetweenSets), (n) => (i.restSec = n)],
+        [i.unit, i.amount, amountIn(g, i), (n) => (i.amount = n)],
+        ["rest seconds", i.restSec, g.restSec, (n) => (i.restSec = n)],
       ];
       for (const [name, value, range, set] of fields) {
         if (!range || (value >= range.min && value <= range.max)) continue;
         const to = clamp(value, range);
         raise({
-          recordId: g.id,
-          text: `${ex.id} ${name} ${value} is outside ${range.min} to ${range.max} (${g.id}).`,
+          recordId: g.ids[0]!,
+          text: `${ex.id} ${name} ${value} is outside ${range.min} to ${range.max} (${g.ids.join(", ")}).`,
           kind: "other",
           fix: () => {
             set(to);
-            return `Set ${ex.id} ${name} to ${to} (${g.id}).`;
+            return `Set ${ex.id} ${name} to ${to} (${g.ids.join(", ")}).`;
           },
         });
       }
@@ -475,8 +472,8 @@ function once(
     const limit = Math.max(0, allowed) + FLOAT_EPSILON;
     const floor = (i: ProposalItem) => {
       const ex = exOf(i);
-      const g = ex && guidelineFor(ex, i);
-      return { sets: g?.sets.min ?? 1, amount: (g && amountRange(g.work, i.unit)?.min) ?? 1 };
+      const g = ex && doseOf(ex, i);
+      return { sets: g?.sets.min ?? 1, amount: (g && amountIn(g, i)?.min) ?? 1 };
     };
     const protectedItem = (i: ProposalItem) => {
       const ex = exOf(i);
@@ -633,7 +630,7 @@ function once(
         kind: "other",
         fix: () => {
           const ex = warm.map((id) => exById.get(id)).find((e) => e && !conflict(e) && usable(e, s.date));
-          const d = ex && resolveDose(ex, records, [{ ...base, quality: "mobility", sessionType: "warmup", modality: "mobility" }, { ...base, quality: "mobility", modality: "mobility" }]);
+          const d = ex && selectDose(ex, records, { base, quality: "mobility", scope: { sessionType: "warmup", modality: "mobility" } });
           if (!ex || !d) return null;
           s.items.unshift({
             exerciseId: ex.id,

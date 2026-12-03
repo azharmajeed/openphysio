@@ -1,7 +1,7 @@
 # QA1: Maestro flows for the main journeys, screenshots for PRs
 Project / milestone / feature: OpenPhysio / v0.2 / PRD-002
 Lane: UI
-Status: Ready
+Status: In review
 Approved scope reference: docs/tasks/v0.2/README.md, docs/tasks/EXECUTION.md
 Approved product specification ID/version: PRD-002 0.2-draft, v0.2 slice (D-18)
 Approved technical plan ID/version: TP-003 v1 section 7 (D-19)
@@ -34,3 +34,17 @@ QA1 runs in v0.3 slice 0 (`docs/tasks/v0.3/README.md`) after UI1d. Changes to th
 - Flow (a) goes through the current intake; it will be rewritten by M30 and A13 when the intake is replaced. Flow (f) checks both themes once UI2d has merged (until then, light only).
 - Merge authority: Azhar (AGENTS.md).
 - Agent: Claude Sonnet 5.5 subagent, ponytail lite.
+
+## Checkpoint
+# QA1 / run 1
+Agent/runtime/model, if reported: Claude Sonnet 5.5 subagent, ponytail lite
+Execution host and checkout: laptop, C:\w\QA1
+Base commit / current branch / latest commit: origin/v0.1 (M30 and C25 merged in) / feat/qa1-maestro / see PR
+Work completed: Maestro 2.13.0 flows in `apps/mobile/.maestro/` (welcome-plan, welcome-explore, today-quick-log, session, learn, coach-offline, settings-theme, `shared/launch.yaml`, `shared/explore.yaml`); `scripts/emu.ps1` (emulator + Metro + dev client, warm cache, adb 5038), `scripts/maestro.ps1`, `scripts/e2e.ps1`; `pnpm --filter @openphysio/mobile e2e`; AGENT-BRIEF section; screenshots in docs/evidence/QA1 (light and dark).
+Deviations: no testIDs were needed (selectors are visible text); Metro config unchanged (see below); the dev client URL uses 10.0.2.2 instead of adb reverse; one retry per flow in `maestro.ps1`; "Plan: generate and open a day" and the intake-with-profile flows are not included (the plan loop needs the server and the intake is being replaced by A13).
+Validation performed and results: pnpm lint, typecheck, test (672) pass; `pnpm e2e` exit 0 (7 flows light, welcome flows again in dark).
+Failures and attempts already made: Metro cold start measured at about 2.5 min (68 s bundle) with nothing else running, not 10 min; the earlier long start came from contention with Gradle builds. Warm start: bundle 42 s, first screen about 96 s. Maestro sometimes exits silently while typing; the retry covers it. adb 5037 still gets cleanup calls from Maestro at exit (harmless "device not found").
+Open decisions/blockers: none
+Next action: review by orchestrator; Azhar merges v0.1 to main
+Task state and reason: In review, PR open
+Usage/cost, or unavailable: unavailable
