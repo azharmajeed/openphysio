@@ -1,14 +1,3 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
   <uses-feature android:name="android.hardware.camera" android:required="false" />
-
-  <!-- Dev-only pose screen recording (MediaProjection needs a foreground service on Android 14+). -->
-  <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
-
-  <application>
-    <service
-      android:name="com.margelo.nitro.openphysio.pose.ScreenRecordService"
-      android:exported="false"
-      android:foregroundServiceType="mediaProjection" />
-  </application>
 </manifest>

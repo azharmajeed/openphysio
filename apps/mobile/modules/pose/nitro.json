@@ -15,10 +15,10 @@
         "implementationClassName": "HybridPoseLandmarkerFactory"
       }
     },
-    "ScreenRecorder": {
+    "RecordingFiles": {
       "android": {
         "language": "kotlin",
-        "implementationClassName": "HybridScreenRecorder"
+        "implementationClassName": "HybridRecordingFiles"
       }
     }
   },

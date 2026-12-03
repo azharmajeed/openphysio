@@ -42,6 +42,8 @@ namespace margelo::nitro::openphysio::pose {
       double imageWidth = this->getFieldValue(fieldImageWidth);
       static const auto fieldImageHeight = clazz->getField<double>("imageHeight");
       double imageHeight = this->getFieldValue(fieldImageHeight);
+      static const auto fieldFrameTimeMs = clazz->getField<double>("frameTimeMs");
+      double frameTimeMs = this->getFieldValue(fieldFrameTimeMs);
       static const auto fieldInferenceMs = clazz->getField<double>("inferenceMs");
       double inferenceMs = this->getFieldValue(fieldInferenceMs);
       static const auto fieldFrameFps = clazz->getField<double>("frameFps");
@@ -67,6 +69,7 @@ namespace margelo::nitro::openphysio::pose {
         }(),
         imageWidth,
         imageHeight,
+        frameTimeMs,
         inferenceMs,
         frameFps,
         resultFps,
@@ -81,7 +84,7 @@ namespace margelo::nitro::openphysio::pose {
      */
     [[maybe_unused]]
     static jni::local_ref<JPoseResult::javaobject> fromCpp(const PoseResult& value) {
-      using JSignature = JPoseResult(jni::alias_ref<jni::JArrayDouble>, jni::alias_ref<jni::JArrayDouble>, double, double, double, double, double, jni::alias_ref<JPoseDelegate>, jni::alias_ref<jni::JString>);
+      using JSignature = JPoseResult(jni::alias_ref<jni::JArrayDouble>, jni::alias_ref<jni::JArrayDouble>, double, double, double, double, double, double, jni::alias_ref<JPoseDelegate>, jni::alias_ref<jni::JString>);
       static const auto clazz = javaClassStatic();
       static const auto create = clazz->getStaticMethod<JSignature>("fromCpp");
       return create(
@@ -100,6 +103,7 @@ namespace margelo::nitro::openphysio::pose {
         }(),
         value.imageWidth,
         value.imageHeight,
+        value.frameTimeMs,
         value.inferenceMs,
         value.frameFps,
         value.resultFps,

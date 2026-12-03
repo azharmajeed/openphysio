@@ -26,21 +26,28 @@ const frameOutput = useFrameOutput({
   (atomic hand-off). MediaPipe drops frames while busy.
 - GPU delegate first, CPU fallback on init or run-time error. The delegate in use is in every result.
 - Each result: 33 landmarks x (x, y, z, visibility, presence), the same for world landmarks (metres),
-  the upright image size, inference ms (detectAsync to result), camera fps and pose fps.
-- Frames are processed in memory only. Nothing is saved. Saving clips is the opt-in setting `assessment.saveClips`
+  the upright image size, the source frame time (uptime ms), inference ms (detectAsync to result), camera fps and
+  pose fps.
+- Frames are processed in memory only; production screens save nothing (the dev Record button below is the
+  exception). Saving clips is the opt-in setting `assessment.saveClips`
   (default off); nothing implements saving yet.
 - Dev screens: `apps/mobile/src/app/dev/pose.tsx` (`openphysio://dev/pose`) for diagnostics and
   `apps/mobile/src/app/dev/measure.tsx` (`openphysio://dev/measure`) for CameraTest and the Inclinometer; debug
   builds, or builds bundled with `EXPO_PUBLIC_POSE_SPIKE=1`.
 
-## Screen recorder (dev only, Android 10+)
+## Session recording (dev only, Android 10+)
 
-`createScreenRecorder()` (spec `src/specs/ScreenRecorder.nitro.ts`, Kotlin `HybridScreenRecorder.kt`) records
-the screen with MediaProjection + MediaRecorder (H.264 MP4, 720 px wide, 30 fps, no audio) to
-`Movies/OpenPhysio/<name>.mp4`, and `saveText()` writes `Download/OpenPhysio/<name>`, both through MediaStore
-(no storage permission). `ScreenRecordService` is the `mediaProjection` foreground service Android 14+ requires.
-The pose screen's Record button saves the video plus `<name>.json`: a header (time, model, camera, delegate,
-device, app version, screen and image size) and one entry per pose result (`recording.ts`).
+The pose screen's Record button (A10b) records the camera feed with vision-camera's own video output
+(`useVideoOutput`, CameraX `VideoCapture`, H.264 MP4, 4:3 like the frame output, no audio, no skeleton) bound next to
+the frame output (`ImageAnalysis`), so there is no screen-capture consent. If the camera fails with both bound, the
+screen drops the video output, says so and keeps pose detection running.
+
+`createRecordingFiles()` (spec `src/specs/RecordingFiles.nitro.ts`, Kotlin `HybridRecordingFiles.kt`) moves the
+finished video to `Movies/OpenPhysio/<name>.mp4`, writes text to `Download/OpenPhysio/<name>` (both through
+MediaStore, no storage permission), shares both, and exposes `uptimeMs()`, the clock of `PoseResult.frameTimeMs`.
+`<name>.json` holds a header (device, model, delegate, start time, image and video size, duration, clock notes) and
+one entry per pose result (`recording.ts`: `appendEntry`, `sessionLog`, capped at `MAX_LOG_ENTRIES`), with `t_ms` on
+the video's timeline so the skeleton can be redrawn offline.
 
 ## Regenerating the bindings
 

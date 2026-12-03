@@ -32,6 +32,9 @@ data class PoseResult(
   val imageHeight: Double,
   @DoNotStrip
   @Keep
+  val frameTimeMs: Double,
+  @DoNotStrip
+  @Keep
   val inferenceMs: Double,
   @DoNotStrip
   @Keep
@@ -55,6 +58,7 @@ data class PoseResult(
       && Objects.deepEquals(this.worldLandmarks, other.worldLandmarks)
       && Objects.deepEquals(this.imageWidth, other.imageWidth)
       && Objects.deepEquals(this.imageHeight, other.imageHeight)
+      && Objects.deepEquals(this.frameTimeMs, other.frameTimeMs)
       && Objects.deepEquals(this.inferenceMs, other.inferenceMs)
       && Objects.deepEquals(this.frameFps, other.frameFps)
       && Objects.deepEquals(this.resultFps, other.resultFps)
@@ -68,6 +72,7 @@ data class PoseResult(
       worldLandmarks,
       imageWidth,
       imageHeight,
+      frameTimeMs,
       inferenceMs,
       frameFps,
       resultFps,
@@ -84,8 +89,8 @@ data class PoseResult(
     @Keep
     @Suppress("unused")
     @JvmStatic
-    private fun fromCpp(landmarks: DoubleArray, worldLandmarks: DoubleArray, imageWidth: Double, imageHeight: Double, inferenceMs: Double, frameFps: Double, resultFps: Double, delegate: PoseDelegate, error: String): PoseResult {
-      return PoseResult(landmarks, worldLandmarks, imageWidth, imageHeight, inferenceMs, frameFps, resultFps, delegate, error)
+    private fun fromCpp(landmarks: DoubleArray, worldLandmarks: DoubleArray, imageWidth: Double, imageHeight: Double, frameTimeMs: Double, inferenceMs: Double, frameFps: Double, resultFps: Double, delegate: PoseDelegate, error: String): PoseResult {
+      return PoseResult(landmarks, worldLandmarks, imageWidth, imageHeight, frameTimeMs, inferenceMs, frameFps, resultFps, delegate, error)
     }
   }
 }

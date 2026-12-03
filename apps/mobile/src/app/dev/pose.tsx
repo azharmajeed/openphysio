@@ -1,19 +1,20 @@
 // A10 spike, kept by A12 for diagnostics: dev-only pose screen (not in the tab bar). Open with openphysio://dev/pose,
 // or the "Pose test" button in builds bundled with EXPO_PUBLIC_POSE_SPIKE=1.
-// Frames stay in memory. "Record" (Android 10+) saves a screen recording with the skeleton to
-// Movies/OpenPhysio and a per-result pose log (JSON) to Download/OpenPhysio, both named alike.
+// Frames stay in memory. "Record" (A10b, Android 10+) records the camera feed with vision-camera's video output
+// (no screen-capture consent, no skeleton in the video) to Movies/OpenPhysio and a session log (JSON, pose results
+// on the video's clock) to Download/OpenPhysio, both named alike.
 import {
   BONES,
   DEFAULT_POSE_MODEL,
   LM,
-  MAX_LOG_ENTRIES,
   STRIDE,
+  appendEntry,
   createPoseLandmarker,
-  createScreenRecorder,
+  createRecordingFiles,
   leftKneeAngle,
-  logEntry,
   lowerBodyVisibility,
   recordingName,
+  sessionLog,
   type PoseLogEntry,
   type PoseModel,
   type PoseResult,
@@ -23,7 +24,15 @@ import { Redirect, Stack, useRouter } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Dimensions, type LayoutChangeEvent, Platform, StyleSheet, View } from "react-native";
 import Svg, { Circle, Line } from "react-native-svg";
-import { Camera, CommonResolutions, useCameraPermission, useFrameOutput, type Frame } from "react-native-vision-camera";
+import {
+  Camera,
+  CommonResolutions,
+  useCameraPermission,
+  useFrameOutput,
+  useVideoOutput,
+  type Frame,
+  type Recorder,
+} from "react-native-vision-camera";
 import { scheduleOnRN } from "react-native-worklets";
 import { useCSSVariable } from "uniwind";
 import { Button } from "@/components/ui/button";
@@ -31,12 +40,16 @@ import { Text } from "@/components/ui/text";
 
 type Facing = "front" | "back";
 
-/** A recording in progress: the log is built here and written on Stop. */
+/** A recording in progress: the log is built here and written with the video when the recorder finishes. */
 interface Recording {
   name: string;
-  startMs: number;
+  recorder: Recorder;
   header: Record<string, unknown>;
   entries: PoseLogEntry[];
+  /** uptime ms when the recorder reported the start; results are logged only once it is set. */
+  videoStartMs?: number;
+  /** Video length, set on Stop; results after Stop are not logged. */
+  durationMs?: number;
   imageWidth: number;
   imageHeight: number;
 }
@@ -67,9 +80,11 @@ function PoseDev() {
   const [elapsed, setElapsed] = useState(0);
   const [saved, setSaved] = useState<Saved>();
   const [recError, setRecError] = useState("");
-  const recorder = useMemo(() => {
+  // False once the camera failed with the video output bound next to the frame output: pose only from then on.
+  const [videoOk, setVideoOk] = useState(true);
+  const files = useMemo(() => {
     try {
-      return createScreenRecorder();
+      return createRecordingFiles();
     } catch {
       return undefined;
     }
@@ -91,11 +106,12 @@ function PoseDev() {
   const onResult = useCallback((r: PoseResult) => {
     setResult(r);
     const rec = recRef.current;
-    if (!rec || rec.entries.length >= MAX_LOG_ENTRIES) return;
+    if (rec?.videoStartMs === undefined || rec.durationMs !== undefined) return;
     const aspect = r.imageHeight > 0 ? r.imageWidth / r.imageHeight : 1;
-    rec.imageWidth = r.imageWidth;
-    rec.imageHeight = r.imageHeight;
-    rec.entries.push(logEntry(Date.now() - rec.startMs, r, leftKneeAngle(r.landmarks, aspect)));
+    if (appendEntry(rec.entries, rec.videoStartMs, r, leftKneeAngle(r.landmarks, aspect))) {
+      rec.imageWidth = r.imageWidth;
+      rec.imageHeight = r.imageHeight;
+    }
   }, []);
 
   const onFrame = useCallback(
@@ -108,32 +124,68 @@ function PoseDev() {
     [landmarker, onResult],
   );
 
+  // Same 4:3 aspect as the frame output, so the logged landmarks map onto the video without a crop.
+  const videoOutput = useVideoOutput({ targetResolution: CommonResolutions.HD_4_3 });
+
+  /** Ends a recording (Stop, recorder error or leaving the screen): saves the video and the session JSON. */
+  const finish = useCallback(
+    async (rec: Recording, path: string, error: string) => {
+      if (recRef.current !== rec || !files) return;
+      recRef.current = undefined;
+      setRecStart(undefined);
+      rec.durationMs ??= files.uptimeMs() - (rec.videoStartMs ?? files.uptimeMs());
+      const errors = error ? [error] : [];
+      let videoUri = "";
+      let jsonUri = "";
+      try {
+        videoUri = await files.saveVideo(path, `${rec.name}.mp4`);
+      } catch (e) {
+        errors.push(`Video not saved: ${String(e)}`);
+      }
+      const video = videoOutput.currentResolution;
+      const log = sessionLog(
+        {
+          ...rec.header,
+          imageWidth: rec.imageWidth,
+          imageHeight: rec.imageHeight,
+          video: { file: videoUri ? `${rec.name}.mp4` : null, width: video?.width ?? null, height: video?.height ?? null },
+          errors: [...errors],
+        },
+        rec.entries,
+        rec.durationMs,
+      );
+      try {
+        jsonUri = await files.saveText(`${rec.name}.json`, "application/json", JSON.stringify(log));
+      } catch (e) {
+        errors.push(`Log not saved: ${String(e)}`);
+      }
+      setSaved({ name: rec.name, videoUri, jsonUri, error: errors.join(" ") });
+    },
+    [files, videoOutput],
+  );
+
   const startRecording = async () => {
-    if (!recorder) return;
+    if (!files || !videoOk || recRef.current) return;
     setSaved(undefined);
     setRecError("");
     const name = recordingName(new Date(), model, facing);
+    let recorder: Recorder;
     try {
-      if (!(await recorder.start(name))) {
-        setRecError("Screen capture was declined.");
-        return;
-      }
+      recorder = await videoOutput.createRecorder({});
     } catch (e) {
-      setRecError(String(e));
+      setRecError(`Video recorder could not be prepared: ${String(e)}`);
       return;
     }
-    const startMs = Date.now();
     const pc = Platform.constants as { Manufacturer?: string; Model?: string; Release?: string };
     const screen = Dimensions.get("screen");
-    recRef.current = {
+    const rec: Recording = {
       name,
-      startMs,
+      recorder,
       entries: [],
       imageWidth: 0,
       imageHeight: 0,
       header: {
         name,
-        startedAt: new Date(startMs).toISOString(),
         model,
         camera: facing,
         preferGpu,
@@ -147,62 +199,71 @@ function PoseDev() {
           dev: __DEV__,
         },
         screen: { width: screen.width, height: screen.height, scale: screen.scale },
-        landmarkFormat: "lm: 33 x [x, y, z, visibility]; x, y normalised to the upright image; t_ms from video start",
+        landmarkFormat:
+          "lm: 33 x [x, y, z, visibility]; x, y normalised to the upright pose image (imageWidth x imageHeight)",
+        clock:
+          "t_ms = source frame time - video start, both SystemClock.uptimeMillis(); the video start is when the " +
+          "recorder reported it had started, so it lies between startRequestUptimeMs and videoStartUptimeMs",
       },
     };
+    recRef.current = rec;
+    const requestedMs = files.uptimeMs();
+    try {
+      await recorder.startRecording(
+        (path) => void finish(rec, path, ""),
+        (e) => void finish(rec, recorder.filePath, `Recording error: ${e.message}`),
+      );
+    } catch (e) {
+      recRef.current = undefined;
+      setRecError(`Video recording did not start: ${String(e)}`);
+      return;
+    }
+    rec.videoStartMs = files.uptimeMs();
+    rec.header.startedAt = new Date().toISOString();
+    rec.header.startRequestUptimeMs = requestedMs;
+    rec.header.videoStartUptimeMs = rec.videoStartMs;
     setElapsed(0);
-    setRecStart(startMs);
+    setRecStart(Date.now());
   };
 
   const stopRecording = useCallback(async () => {
     const rec = recRef.current;
-    if (!rec || !recorder) return;
-    recRef.current = undefined;
-    setRecStart(undefined);
-    const errors: string[] = [];
-    let videoUri = "";
-    let jsonUri = "";
+    if (!rec || rec.durationMs !== undefined || !files) return;
+    // The recorder's own duration resets on stop, so read it first.
+    const fromRecorder = rec.recorder.recordedDuration * 1000;
+    rec.durationMs = fromRecorder > 0 ? fromRecorder : files.uptimeMs() - (rec.videoStartMs ?? files.uptimeMs());
     try {
-      videoUri = await recorder.stop();
-      if (!videoUri) errors.push("Video was empty and was dropped.");
+      await rec.recorder.stopRecording();
     } catch (e) {
-      errors.push(String(e));
+      setRecError(`Stop failed: ${String(e)}`);
     }
-    const log = {
-      header: {
-        ...rec.header,
-        imageWidth: rec.imageWidth,
-        imageHeight: rec.imageHeight,
-        durationMs: Date.now() - rec.startMs,
-        entries: rec.entries.length,
-        truncated: rec.entries.length >= MAX_LOG_ENTRIES,
-      },
-      entries: rec.entries,
-    };
-    try {
-      jsonUri = await recorder.saveText(`${rec.name}.json`, "application/json", JSON.stringify(log));
-    } catch (e) {
-      errors.push(String(e));
-    }
-    setSaved({ name: rec.name, videoUri, jsonUri, error: errors.join(" ") });
-  }, [recorder]);
+  }, [files]);
 
-  // REC timer; also notices when the recording was ended from the system UI.
+  // REC timer.
   useEffect(() => {
     if (recStart === undefined) return;
-    const id = setInterval(() => {
-      setElapsed(Date.now() - recStart);
-      if (recorder && !recorder.isRecording) void stopRecording();
-    }, 500);
+    const id = setInterval(() => setElapsed(Date.now() - recStart), 500);
     return () => clearInterval(id);
-  }, [recStart, recorder, stopRecording]);
+  }, [recStart]);
 
-  // Leaving the screen mid-recording still finalises the video (the log is not written).
-  useEffect(
-    () => () => {
-      if (recRef.current) void recorder?.stop();
+  // Leaving the screen mid-recording stops it; the video and the log are still saved.
+  useEffect(() => () => void stopRecording(), [stopRecording]);
+
+  const onCameraError = useCallback(
+    (e: Error) => {
+      if (!videoOk) {
+        setRecError(`Camera error: ${e.message}`);
+        return;
+      }
+      // Never fail silently: drop the video output and keep pose detection running.
+      void stopRecording();
+      setVideoOk(false);
+      setRecError(
+        `Camera error with video recording and pose detection bound together: ${e.message}. ` +
+          "Recording is off on this screen (pose only); reopen the screen to try again.",
+      );
     },
-    [recorder],
+    [videoOk, stopRecording],
   );
 
   const frameOutput = useFrameOutput({
@@ -238,7 +299,8 @@ function PoseDev() {
           style={StyleSheet.absoluteFill}
           device={facing}
           isActive={landmarker !== undefined}
-          outputs={[frameOutput]}
+          outputs={videoOk ? [frameOutput, videoOutput] : [frameOutput]}
+          onError={onCameraError}
           resizeMode="cover"
         />
         <Skeleton result={result} view={size} mirrored={facing === "front"} />
@@ -284,7 +346,7 @@ function PoseDev() {
           <Button size="sm" variant="outline" disabled={recording} onPress={() => router.push("/dev/measure")}>
             <Text>Measure (A12)</Text>
           </Button>
-          {recorder ? (
+          {files && videoOk ? (
             <Button
               size="sm"
               variant={recording ? "destructive" : "outline"}
@@ -298,10 +360,11 @@ function PoseDev() {
         {saved ? (
           <View className="gap-1">
             <Text variant="small">
-              Saved {saved.name}.mp4 (Photos, Movies/OpenPhysio) and {saved.name}.json (Download/OpenPhysio)
+              Saved {saved.videoUri ? `${saved.name}.mp4 (Photos, Movies/OpenPhysio)` : "no video"} and{" "}
+              {saved.jsonUri ? `${saved.name}.json (Download/OpenPhysio)` : "no log"}
             </Text>
             {saved.error ? <Text variant="muted">{saved.error}</Text> : null}
-            <Button size="sm" variant="outline" onPress={() => recorder?.share([saved.videoUri, saved.jsonUri])}>
+            <Button size="sm" variant="outline" onPress={() => files?.share([saved.videoUri, saved.jsonUri])}>
               <Text>Share</Text>
             </Button>
           </View>

@@ -191,6 +191,7 @@ class HybridPoseLandmarker(
         worldLandmarks = wl,
         imageWidth = imageWidth.toDouble(),
         imageHeight = imageHeight.toDouble(),
+        frameTimeMs = result.timestampMs().toDouble(),
         inferenceMs = (now - started).toDouble(),
         frameFps = synchronized(frameTimes) { frameTimes.size.toDouble() },
         resultFps = fps,
