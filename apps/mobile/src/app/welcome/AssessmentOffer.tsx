@@ -19,7 +19,7 @@ export function AssessmentOffer() {
     <Card className="items-start gap-2 px-4 py-4">
       <Text className="font-body-bold">Want a plan too?</Text>
       <Text variant="muted">Answer a few questions about you and any injury, and get a plan from an assessment.</Text>
-      <Button variant="outline" size="sm" onPress={() => void setPath("plan").then(() => router.push("/edit-profile"))}>
+      <Button variant="outline" size="sm" onPress={() => void setPath("plan").then(() => router.push("/(tabs)/profile"))}>
         <Text>Get a plan from an assessment</Text>
       </Button>
     </Card>

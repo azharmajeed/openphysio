@@ -47,11 +47,8 @@ export const savedWarnings = (): Parked[] => {
   }
 };
 
-/**
- * Composes the next block (the periodisation record's weeks) from profile, injuries, records and logged history with the
- * rule composer (TP-005 5.3), each week through the validator, then replaces the open planned sessions from the start date on.
- */
-export async function generatePlan(now = new Date()): Promise<{ count: number; warnings: Parked[] }> {
+/** The next block (the periodisation record's weeks) from profile, injuries, records and logged history with the rule composer (TP-005 5.3), each week through the validator. Writes nothing. */
+async function composeBlock(now: Date): Promise<{ startDate: string; sessions: PlannedSessionRow[]; warnings: Parked[] }> {
   const [p] = await db.select().from(profile).limit(1);
   if (!p) throw new Error("Complete your profile first");
   const injuries = await db.select().from(injury).where(isNull(injury.deletedAt));
@@ -78,6 +75,19 @@ export async function generatePlan(now = new Date()): Promise<{ count: number; w
     sessions.push(...rowsOfProposal(r.proposal, facts, { minutesPerKm, warmupIds, now: now.getTime() }));
     warnings.push(...r.parked);
   }
+  return { startDate, sessions, warnings };
+}
+
+/** What a new block would do to the open sessions from its start date on; nothing is saved (Profile's "See what changes", M32 shows the proposal). */
+export async function previewPlan(now = new Date()) {
+  const { startDate, sessions, warnings } = await composeBlock(now);
+  const before = (await allPlanned()).filter((s) => s.status === "planned" && s.date >= startDate);
+  return { before, after: sessions, warnings };
+}
+
+/** Composes the next block, then replaces the open planned sessions from the start date on. */
+export async function generatePlan(now = new Date()): Promise<{ count: number; warnings: Parked[] }> {
+  const { startDate, sessions, warnings } = await composeBlock(now);
   if (!sessions.length) return { count: 0, warnings };
 
   await db.transaction(async (tx) => {

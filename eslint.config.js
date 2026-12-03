@@ -17,12 +17,9 @@ export const colourSelectors = [
 export const screenFiles = ["apps/mobile/src/**/*.tsx"];
 export const screenIgnores = ["apps/mobile/src/components/ui/**", "**/*.test.tsx"];
 
-// Legacy files that still break the rule. UI2d emptied the list except the screens v0.3 replaces (M30 intake and onboarding,
-// M31 profile, A13). ui.tsx is only used by ProfileForm. scripts/colour-lint.test.mjs fails if a listed file has no violations left.
-export const legacyColourAllowlist = [
-  "apps/mobile/src/ProfileForm.tsx", // replaced by M30/M31/A13
-  "apps/mobile/src/ui.tsx", // helpers of ProfileForm, goes with it
-];
+// Legacy files that still break the rule. Empty since M31 removed the old profile form. scripts/colour-lint.test.mjs fails if a listed file has no violations left.
+/** @type {string[]} */
+export const legacyColourAllowlist = [];
 
 // D-23 guard (TP-005 1.4): limits live in knowledge records or settings, not in these folders. Plain numbers other than
 // 0, 1 and -1 fail, and so do named numeric constants (no-magic-numbers allows `const X = 5`, so a selector adds that).
@@ -61,9 +58,14 @@ export default tseslint.config(
     ignores: [...magicNumberIgnores, ...legacyMagicNumberFiles],
     rules: magicNumberRules,
   },
-  {
-    // escape glob characters in route paths like (tabs) and [id]
-    files: legacyColourAllowlist.map((p) => p.replace(/[()[\]]/g, "\\$&")),
-    rules: { "no-restricted-syntax": "off" },
-  },
+  // An empty `files` is an error in flat config, so this entry exists only while the list does.
+  ...(legacyColourAllowlist.length
+    ? [
+        {
+          // escape glob characters in route paths like (tabs) and [id]
+          files: legacyColourAllowlist.map((p) => p.replace(/[()[\]]/g, "\\$&")),
+          rules: { "no-restricted-syntax": "off" },
+        },
+      ]
+    : []),
 );

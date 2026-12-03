@@ -7,7 +7,7 @@ import { Choice } from "@/components/Choice";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Text } from "@/components/ui/text";
-import { humanizeId } from "../../lib/intake";
+import { humanizeId } from "../../profile/model";
 import { saveHurting } from "./db";
 
 const AREAS = BODY_AREAS.map((a) => ({ id: a, label: humanizeId(a) }));
@@ -25,8 +25,8 @@ export default function Hurting() {
   const go = () => router.replace("/(tabs)/learn");
   return (
     <ScrollView className="bg-background" contentContainerClassName="gap-3 px-5 pb-8 pt-16">
-      <Text variant="screen-title">Anything hurting?</Text>
-      <Text variant="muted">Optional. It lets exercises that load a sore area carry a caution.</Text>
+      <Text variant="screen-title" className="pr-14">Anything hurting?</Text>
+      <Text variant="muted" className="pr-14">Optional. It lets exercises that load a sore area carry a caution.</Text>
       <Text className="font-body-bold">Where</Text>
       <Choice options={AREAS} value={area} onChange={setArea} label="Body area" />
       {area && (
@@ -48,7 +48,7 @@ export default function Hurting() {
         </Button>
       </View>
       <Card className="mt-3 gap-2 px-4 py-4">
-        <Text className="font-body-bold">Stop and see a professional if you have</Text>
+        <Text className="font-body-bold">Stop and see a professional if any of these is true</Text>
         {REDFLAGS.map((r) => (
           <Text key={r.id} variant="muted">{`• ${r.question}`}</Text>
         ))}
