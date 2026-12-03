@@ -48,6 +48,7 @@
       "match": "close",
       "differs": "barbell on the back",
       "type": "video",
+      "vetted": false,
       "urls": [
         "https://wger.de/media/exercise-video/615/341081aa-218d-4011-8e71-fe3ffde3a20e.mp4",
         "https://wger.de/media/exercise-video/615/4a49b327-60a9-4e14-838f-42146a0f8c47.mp4"
@@ -90,6 +91,7 @@
       "exerciseId": "back_squat",
       "match": "exact",
       "type": "video",
+      "vetted": false,
       "urls": [
         "https://wger.de/media/exercise-video/615/341081aa-218d-4011-8e71-fe3ffde3a20e.mp4",
         "https://wger.de/media/exercise-video/615/4a49b327-60a9-4e14-838f-42146a0f8c47.mp4"
@@ -119,6 +121,7 @@
       "exerciseId": "leg_press",
       "match": "exact",
       "type": "video",
+      "vetted": false,
       "urls": [
         "https://wger.de/media/exercise-video/371/bbc36231-27d3-4038-97eb-29c8c28b4c42.mp4",
         "https://wger.de/media/exercise-video/371/01bbfa4a-634b-483c-a111-9e5cd904832a.mp4"
@@ -148,6 +151,7 @@
       "exerciseId": "dumbbell_lunge",
       "match": "exact",
       "type": "video",
+      "vetted": false,
       "urls": [
         "https://wger.de/media/exercise-video/205/8b5acf7e-0e22-46d8-b5a9-6f7b4b94cfc5.mp4",
         "https://wger.de/media/exercise-video/205/93b5f6bd-bddc-4a47-9a7c-f1be45c52b1c.mp4"
@@ -190,6 +194,7 @@
       "exerciseId": "walking_lunge",
       "match": "exact",
       "type": "video",
+      "vetted": false,
       "urls": ["https://wger.de/media/exercise-video/206/bbf28534-6771-4bb3-934a-e8a7cb7961b8.mp4"],
       "source": "wger",
       "licence": "CC-BY-SA-4.0",
@@ -204,6 +209,7 @@
       "match": "close",
       "differs": "Smith machine bar instead of bodyweight",
       "type": "video",
+      "vetted": false,
       "urls": [
         "https://wger.de/media/exercise-video/1593/96717c9e-b249-48dd-a344-68752dffcce4.mp4",
         "https://wger.de/media/exercise-video/1593/efb89736-06d2-4e92-8b81-c059a460af29.mp4"
@@ -221,6 +227,7 @@
       "match": "close",
       "differs": "rear foot raised on a bench (Bulgarian)",
       "type": "video",
+      "vetted": false,
       "urls": [
         "https://wger.de/media/exercise-video/1706/b49070e3-e460-4ad5-be17-fbcaa13ba6e9.mp4"
       ],
@@ -277,6 +284,7 @@
       "exerciseId": "romanian_deadlift",
       "match": "exact",
       "type": "video",
+      "vetted": false,
       "urls": [
         "https://wger.de/media/exercise-video/507/b683ff23-5eb7-4631-bd82-12ca7cd61165.mp4",
         "https://wger.de/media/exercise-video/507/7dbdf3ed-cd14-4a1a-8906-3f8bde7b87f1.mp4"
@@ -320,6 +328,7 @@
       "exerciseId": "deadlift",
       "match": "exact",
       "type": "video",
+      "vetted": false,
       "urls": ["https://wger.de/media/exercise-video/184/264851ae-0fa3-4ff8-9f55-4208c7fe1f2d.mp4"],
       "source": "wger",
       "licence": "CC-BY-SA-4.0",
@@ -373,6 +382,7 @@
       "exerciseId": "hip_thrust",
       "match": "exact",
       "type": "video",
+      "vetted": false,
       "urls": [
         "https://wger.de/media/exercise-video/294/77b99a16-da82-4236-8f1c-54d51e8b9d57.mp4",
         "https://wger.de/media/exercise-video/294/c6cf78b8-25b8-4afe-854b-6d29af10fcc9.mp4"
@@ -416,6 +426,7 @@
       "exerciseId": "seated_leg_curl",
       "match": "exact",
       "type": "video",
+      "vetted": false,
       "urls": ["https://wger.de/media/exercise-video/366/b230ec0b-1c08-4578-9d27-7e7fd5ff6392.mp4"],
       "source": "wger",
       "licence": "CC-BY-SA-4.0",
@@ -442,6 +453,7 @@
       "exerciseId": "lying_leg_curl",
       "match": "exact",
       "type": "video",
+      "vetted": false,
       "urls": [
         "https://wger.de/media/exercise-video/365/61c8c988-2a61-4254-b992-52f68b822eff.mp4",
         "https://wger.de/media/exercise-video/365/38db5fc0-9bbc-4747-bb97-aed6d9d9e999.mp4"
@@ -485,6 +497,7 @@
       "match": "close",
       "differs": "on a calf machine with load",
       "type": "video",
+      "vetted": false,
       "urls": [
         "https://wger.de/media/exercise-video/622/53776e4d-a2f3-4042-b3c1-b0f2be2d99af.mp4",
         "https://wger.de/media/exercise-video/622/1eb8afcb-4c81-49d1-87be-bccec261473e.mp4"
@@ -541,6 +554,7 @@
       "exerciseId": "seated_calf_raise",
       "match": "exact",
       "type": "video",
+      "vetted": false,
       "urls": ["https://wger.de/media/exercise-video/590/aced4d22-1d08-49a0-90e8-09b2c07b7f00.mp4"],
       "source": "wger",
       "licence": "CC-BY-SA-4.0",
@@ -659,6 +673,7 @@
       "exerciseId": "dumbbell_fly",
       "match": "exact",
       "type": "video",
+      "vetted": false,
       "urls": ["https://wger.de/media/exercise-video/238/8b5935a2-0cfb-4579-9e8f-40b6218d1d25.MP4"],
       "source": "wger",
       "licence": "CC-BY-SA-4.0",
@@ -687,6 +702,7 @@
       "match": "close",
       "differs": "seated on a bench, not standing",
       "type": "video",
+      "vetted": false,
       "urls": [
         "https://wger.de/media/exercise-video/567/ba7c85db-40f6-4dde-87f2-c44bc4ff2616.mp4",
         "https://wger.de/media/exercise-video/567/73530bff-ee9d-4334-b62a-c91ba8357f0e.mp4"
@@ -704,6 +720,7 @@
       "match": "close",
       "differs": "seated with dumbbells instead of standing with a band",
       "type": "video",
+      "vetted": false,
       "urls": [
         "https://wger.de/media/exercise-video/567/ba7c85db-40f6-4dde-87f2-c44bc4ff2616.mp4",
         "https://wger.de/media/exercise-video/567/73530bff-ee9d-4334-b62a-c91ba8357f0e.mp4"
@@ -733,6 +750,7 @@
       "exerciseId": "dumbbell_lateral_raise",
       "match": "exact",
       "type": "video",
+      "vetted": false,
       "urls": ["https://wger.de/media/exercise-video/348/db747ec0-6f38-4735-a0e4-5e5048a7536c.mp4"],
       "source": "wger",
       "licence": "CC-BY-SA-4.0",
@@ -747,6 +765,7 @@
       "match": "close",
       "differs": "dumbbells instead of a band",
       "type": "video",
+      "vetted": false,
       "urls": ["https://wger.de/media/exercise-video/348/db747ec0-6f38-4735-a0e4-5e5048a7536c.mp4"],
       "source": "wger",
       "licence": "CC-BY-SA-4.0",
@@ -787,6 +806,7 @@
       "exerciseId": "face_pull",
       "match": "exact",
       "type": "video",
+      "vetted": false,
       "urls": [
         "https://wger.de/media/exercise-video/222/8cce1853-e034-4953-8c41-0ba52b4442e7.mp4",
         "https://wger.de/media/exercise-video/222/4b173df5-6e30-4175-b3f7-5c70d254d9af.mp4"
@@ -830,6 +850,7 @@
       "exerciseId": "pullup",
       "match": "exact",
       "type": "video",
+      "vetted": false,
       "urls": ["https://wger.de/media/exercise-video/475/11ab2a25-ca6b-481f-9161-1043c17e2534.mp4"],
       "source": "wger",
       "licence": "CC-BY-SA-4.0",
@@ -844,6 +865,7 @@
       "match": "close",
       "differs": "plate-loaded machine instead of a cable stack",
       "type": "video",
+      "vetted": false,
       "urls": [
         "https://wger.de/media/exercise-video/2623/a04b82ad-1c7f-4d11-92d1-45984f343f39.mp4",
         "https://wger.de/media/exercise-video/2623/4a324639-a1fa-4ef7-b6a3-9c15826412b7.mp4"
@@ -873,6 +895,7 @@
       "exerciseId": "dumbbell_row",
       "match": "exact",
       "type": "video",
+      "vetted": false,
       "urls": ["https://wger.de/media/exercise-video/81/e77555c7-8165-44c9-904d-2007471d8232.mp4"],
       "source": "wger",
       "licence": "CC-BY-SA-4.0",
@@ -886,6 +909,7 @@
       "exerciseId": "bent_over_dumbbell_row",
       "match": "exact",
       "type": "video",
+      "vetted": false,
       "urls": [
         "https://wger.de/media/exercise-video/2669/812acc12-bc73-4fed-b00f-732c43dcf369.mp4"
       ],
@@ -901,6 +925,7 @@
       "exerciseId": "barbell_row",
       "match": "exact",
       "type": "video",
+      "vetted": false,
       "urls": [
         "https://wger.de/media/exercise-video/83/3719fa1a-33f3-44f8-a521-44f26731f7cf.mp4",
         "https://wger.de/media/exercise-video/83/12124ca7-a180-47df-b7a8-98a5f0b6dd3d.mp4"
@@ -930,6 +955,7 @@
       "exerciseId": "seated_cable_row",
       "match": "exact",
       "type": "video",
+      "vetted": false,
       "urls": [
         "https://wger.de/media/exercise-video/1117/164a6d0d-dacf-44f3-81f1-8e74a35b0300.mp4",
         "https://wger.de/media/exercise-video/1117/b81d062c-e1ce-461d-8c1e-c7761e97a14d.mp4"
@@ -961,6 +987,7 @@
       "match": "close",
       "differs": "cable machine instead of a band",
       "type": "video",
+      "vetted": false,
       "urls": [
         "https://wger.de/media/exercise-video/1117/164a6d0d-dacf-44f3-81f1-8e74a35b0300.mp4",
         "https://wger.de/media/exercise-video/1117/b81d062c-e1ce-461d-8c1e-c7761e97a14d.mp4"
@@ -1003,6 +1030,7 @@
       "exerciseId": "dumbbell_curl",
       "match": "exact",
       "type": "video",
+      "vetted": false,
       "urls": ["https://wger.de/media/exercise-video/92/4b2bd6aa-6104-48c1-a7db-4a333dc2aff0.mp4"],
       "source": "wger",
       "licence": "CC-BY-SA-4.0",
@@ -1029,6 +1057,7 @@
       "exerciseId": "hammer_curl",
       "match": "exact",
       "type": "video",
+      "vetted": false,
       "urls": ["https://wger.de/media/exercise-video/272/90caa959-13da-4620-94cb-d99212158bb8.mp4"],
       "source": "wger",
       "licence": "CC-BY-SA-4.0",
@@ -1068,6 +1097,7 @@
       "exerciseId": "triceps_kickback",
       "match": "exact",
       "type": "video",
+      "vetted": false,
       "urls": [
         "https://wger.de/media/exercise-video/655/e5cf126f-aec4-46af-9dc7-045a60c22def.mp4",
         "https://wger.de/media/exercise-video/655/da2fafdb-4925-4d70-87f4-55b9161e7423.mp4"

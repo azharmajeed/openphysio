@@ -1,5 +1,6 @@
 FROM node:22-slim
 ENV CI=true
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg && rm -rf /var/lib/apt/lists/*
 RUN corepack enable
 WORKDIR /app
 COPY . .
