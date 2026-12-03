@@ -1,8 +1,8 @@
 // TP-005 13.2 scenario and property tests for the rule composer, on the real records and the real catalogue.
-import { applyMorningCheck, composeOutline, composeWeek, selectDose, validate, type ComposeWeekResult } from "@openphysio/core";
+import { applyMorningCheck, composeOutline, composeWeek, includeMatches, selectDose, validate, type ComposeWeekResult } from "@openphysio/core";
 import { describe, expect, test } from "vitest";
 import { allRecords } from "./index.ts";
-import { MONDAY, ankle, back, compose, composeRecords, context, factsOf, itemsOf, knee, sessionsOf, type Person } from "./compose.fixtures.ts";
+import { MONDAY, ankle, back, compose, composeRecords, context, exercises as exercisesOf0, factsOf, itemsOf, knee, sessionsOf, type Person } from "./compose.fixtures.ts";
 
 const RUN_STRENGTH = ["run_faster_longer", "general_strength"];
 const have = (r: ComposeWeekResult, f: (e: ReturnType<typeof factsOf>) => boolean) => itemsOf(r).some(({ e }) => f(e));
@@ -40,7 +40,9 @@ function respects(r: ComposeWeekResult, injuries: NonNullable<Person["injuries"]
         expect(stage.exclude.impacts).not.toContain(e.impact);
         expect(stage.exclude.patterns).not.toContain(e.pattern);
       }
-      expect(e.avoidIf.some((a) => inj.avoidAreas.includes(a))).toBe(false);
+      // the catalogue's avoid flag on the injured area gives way only to work the stage itself names (C26)
+      const named = stage.include.some((inc) => includeMatches(inc, e));
+      expect(e.avoidIf.some((a) => inj.avoidAreas.includes(a) && !(named && a === inj.bodyArea))).toBe(false);
     }
   }
 }
@@ -168,7 +170,7 @@ describe("the week follows the records", () => {
   });
   test("a protected stage dose bounds the planned sets", () => {
     const r = compose(RUN_STRENGTH, { injuries: [knee] });
-    const spanish = itemsOf(r).find(({ e }) => e.id === "spanish_squat")!;
+    const spanish = itemsOf(r).find(({ e }) => e.loadType === "isometric" && e.muscleGroupIds.includes("quads"))!;
     const dose = allRecords.doseGuidelines.find((d) => d.id === "dose-quads-tissue-capacity")!;
     expect(spanish.i.sets).toBeGreaterThanOrEqual(dose.sets.min);
     expect(spanish.i.sets).toBeLessThanOrEqual(dose.sets.max);
@@ -260,5 +262,44 @@ describe("one dose selection (C25)", () => {
     expect(d.ids).toEqual([rep.id, timed.id]);
     expect(d.sets).toEqual(rep.sets);
     expect(d.amount).toEqual(timed.work.time && { min: timed.work.time.min, max: timed.work.time.max });
+  });
+});
+
+// C26: the composed week is never blocked by its own validator, for any rehab stage and any goal.
+describe("every rehab stage x every goal (C26)", () => {
+  const stages = allRecords.rehabStages;
+  const goalSets = [...allRecords.goals.map((g) => [g.id]), RUN_STRENGTH];
+  const fullKit = [...new Set(exercisesOf0.flatMap((e) => e.equipment))];
+  const injuryOf = (stageId: string) => {
+    const bodyArea = stages.find((s) => s.id === stageId)!.scope.bodyArea as string;
+    return { id: "inj", status: "active", bodyArea, avoidAreas: [bodyArea], stageId };
+  };
+  const protectedMissing = (r: ComposeWeekResult, stageId: string) =>
+    stages
+      .find((s) => s.id === stageId)!
+      .include.filter((inc) => inc.protected)
+      .filter((inc) => !have(r, (e) => includeMatches(inc, e)));
+
+  // a block's weeks ramp differently (weeks 1 and 4), so both ends are composed
+  test.each(stages.map((s) => s.id))("%s: never blocked, protected work present (full kit)", (id) => {
+    const p: Person = { equipment: fullKit, injuries: [injuryOf(id)] };
+    for (const goals of goalSets)
+      for (const week of goals.length > 1 ? [0, 3] : [0]) {
+        const r = compose(goals, p, week);
+        const at = `${id} ${goals.join("+")} week ${week + 1}`;
+        expect(r.verdict, `${at}: ${r.issues.map((i) => i.message).join(" | ")}`).not.toBe("blocked");
+        expect(protectedMissing(r, id), at).toEqual([]);
+        expect(cites(r, id), at).toBe(true);
+      }
+  }, 60_000);
+
+  // the app's default profile has no equipment: protected work the kit cannot serve is parked with its reason, not a blocked plan
+  test.each(stages.map((s) => s.id))("%s: never blocked with bodyweight only", (id) => {
+    const p: Person = { equipment: [], pool: [], minutes: Infinity, experience: null, injuries: [injuryOf(id)] };
+    for (const goals of [RUN_STRENGTH, ["stronger_back"], ["jump_higher"]]) {
+      const r = compose(goals, p);
+      expect(r.verdict, `${id} ${goals.join("+")}: ${r.issues.map((i) => i.message).join(" | ")}`).not.toBe("blocked");
+      if (protectedMissing(r, id).length) expect(r.parked.some((x) => x.label.startsWith("protected")), `${id} ${goals.join("+")}`).toBe(true);
+    }
   });
 });
