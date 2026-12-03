@@ -1756,5 +1756,482 @@
       "state": "draft",
       "notes": "ACSM power recommendation for the upper body: light to moderate load moved fast, few reps, long rests so every rep stays quick."
     }
+  },
+  {
+    "id": "dose-shoulders-tissue-capacity",
+    "scope": {
+      "quality": "tissue-capacity",
+      "muscleGroupId": "shoulders"
+    },
+    "sets": {
+      "min": 3,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 15,
+        "max": 15
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 6,
+        "max": 8
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 7,
+      "max": 14
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-holmgren-2012-shoulder"
+    ],
+    "grade": "B",
+    "review": {
+      "state": "draft",
+      "notes": "K30: Rotator cuff and shoulder blade strengthening as in the trial: three sets of 15, twice daily to week 8, then once daily to week 12, load raised every two weeks, pain kept at or under 5 of 10 (the pain limit belongs to the pain model). The trial gives no load figure; the RPE band is our translation. Check against the full text at source review."
+    }
+  },
+  {
+    "id": "dose-forearms-tissue-capacity",
+    "scope": {
+      "quality": "tissue-capacity",
+      "muscleGroupId": "forearms"
+    },
+    "sets": {
+      "min": 3,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 15,
+        "max": 15
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 6,
+        "max": 8
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 14,
+      "max": 14
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-tyler-2014-elbow"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K30: Eccentric wrist flexor work for medial elbow tendon pain, as in a small uncontrolled series of 20: three sets of 15, twice daily. Weak evidence; the RPE band is our translation, the series gives no load. Not shown for lateral elbow pain, where the trial protocol is not checked."
+    }
+  },
+  {
+    "id": "dose-upper-back-power",
+    "scope": {
+      "quality": "power",
+      "muscleGroupId": "upper_back"
+    },
+    "sets": {
+      "min": 3,
+      "max": 5
+    },
+    "work": {
+      "reps": {
+        "min": 3,
+        "max": 6
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 30,
+        "max": 60
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 180,
+      "max": 300,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft",
+      "notes": "K30: ACSM gives one upper-body power rule (30 to 60 percent of 1RM, fast, three to five sets, 3 to 5 minutes rest), applied here to pulling. The abstract gives no rep count; reps follow the existing chest and shoulder power records. Those two say 2 to 3 sets; the abstract says three to five. Check at source review."
+    }
+  },
+  {
+    "id": "dose-lats-power",
+    "scope": {
+      "quality": "power",
+      "muscleGroupId": "lats"
+    },
+    "sets": {
+      "min": 3,
+      "max": 5
+    },
+    "work": {
+      "reps": {
+        "min": 3,
+        "max": 6
+      }
+    },
+    "intensity": {
+      "kind": "percent-1rm",
+      "range": {
+        "min": 30,
+        "max": 60
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 180,
+      "max": 300,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft",
+      "notes": "K30: ACSM gives one upper-body power rule (30 to 60 percent of 1RM, fast, three to five sets, 3 to 5 minutes rest), applied here to pulling. The abstract gives no rep count; reps follow the existing chest and shoulder power records. Those two say 2 to 3 sets; the abstract says three to five. Check at source review."
+    }
+  },
+  {
+    "id": "dose-chest-strength-advanced",
+    "scope": {
+      "quality": "strength",
+      "muscleGroupId": "chest",
+      "experience": "advanced"
+    },
+    "sets": {
+      "min": 3,
+      "max": 4
+    },
+    "work": {
+      "reps": {
+        "min": 1,
+        "max": 6
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 8,
+        "max": 10
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 180,
+      "max": 300,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-load-2017",
+      "src-grgic-rest-2017",
+      "src-grgic-freq-2018"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft",
+      "notes": "K30: ACSM: advanced lifters work in a wider 1 to 12 RM range, periodised, with heavy 1 to 6 RM emphasis and 3 to 5 minutes rest. Sets and sessions per week copy the general record (ACSM gives no per-group figure; its 4 to 5 days is for the whole programme). The RPE band is our translation of 1 to 6 RM."
+    }
+  },
+  {
+    "id": "dose-shoulders-strength-advanced",
+    "scope": {
+      "quality": "strength",
+      "muscleGroupId": "shoulders",
+      "experience": "advanced"
+    },
+    "sets": {
+      "min": 3,
+      "max": 4
+    },
+    "work": {
+      "reps": {
+        "min": 1,
+        "max": 6
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 8,
+        "max": 10
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 180,
+      "max": 300,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-load-2017",
+      "src-grgic-rest-2017",
+      "src-grgic-freq-2018"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft",
+      "notes": "K30: ACSM: advanced lifters work in a wider 1 to 12 RM range, periodised, with heavy 1 to 6 RM emphasis and 3 to 5 minutes rest. Sets and sessions per week copy the general record (ACSM gives no per-group figure; its 4 to 5 days is for the whole programme). The RPE band is our translation of 1 to 6 RM."
+    }
+  },
+  {
+    "id": "dose-upper-back-strength-advanced",
+    "scope": {
+      "quality": "strength",
+      "muscleGroupId": "upper_back",
+      "experience": "advanced"
+    },
+    "sets": {
+      "min": 3,
+      "max": 4
+    },
+    "work": {
+      "reps": {
+        "min": 1,
+        "max": 6
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 8,
+        "max": 10
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 180,
+      "max": 300,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-load-2017",
+      "src-grgic-rest-2017",
+      "src-grgic-freq-2018"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft",
+      "notes": "K30: ACSM: advanced lifters work in a wider 1 to 12 RM range, periodised, with heavy 1 to 6 RM emphasis and 3 to 5 minutes rest. Sets and sessions per week copy the general record (ACSM gives no per-group figure; its 4 to 5 days is for the whole programme). The RPE band is our translation of 1 to 6 RM."
+    }
+  },
+  {
+    "id": "dose-lats-strength-advanced",
+    "scope": {
+      "quality": "strength",
+      "muscleGroupId": "lats",
+      "experience": "advanced"
+    },
+    "sets": {
+      "min": 3,
+      "max": 4
+    },
+    "work": {
+      "reps": {
+        "min": 1,
+        "max": 6
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 8,
+        "max": 10
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 180,
+      "max": 300,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-load-2017",
+      "src-grgic-rest-2017",
+      "src-grgic-freq-2018"
+    ],
+    "grade": "A",
+    "review": {
+      "state": "draft",
+      "notes": "K30: ACSM: advanced lifters work in a wider 1 to 12 RM range, periodised, with heavy 1 to 6 RM emphasis and 3 to 5 minutes rest. Sets and sessions per week copy the general record (ACSM gives no per-group figure; its 4 to 5 days is for the whole programme). The RPE band is our translation of 1 to 6 RM."
+    }
+  },
+  {
+    "id": "dose-biceps-strength-advanced",
+    "scope": {
+      "quality": "strength",
+      "muscleGroupId": "biceps",
+      "experience": "advanced"
+    },
+    "sets": {
+      "min": 2,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 1,
+        "max": 6
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 8,
+        "max": 10
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 180,
+      "max": 300,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-load-2017",
+      "src-grgic-rest-2017"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K30: ACSM: advanced lifters work in a wider 1 to 12 RM range, periodised, with heavy 1 to 6 RM emphasis and 3 to 5 minutes rest. Sets and sessions per week copy the general record (ACSM gives no per-group figure; its 4 to 5 days is for the whole programme). The RPE band is our translation of 1 to 6 RM."
+    }
+  },
+  {
+    "id": "dose-triceps-strength-advanced",
+    "scope": {
+      "quality": "strength",
+      "muscleGroupId": "triceps",
+      "experience": "advanced"
+    },
+    "sets": {
+      "min": 2,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 1,
+        "max": 6
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 8,
+        "max": 10
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 180,
+      "max": 300,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-load-2017",
+      "src-grgic-rest-2017"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K30: ACSM: advanced lifters work in a wider 1 to 12 RM range, periodised, with heavy 1 to 6 RM emphasis and 3 to 5 minutes rest. Sets and sessions per week copy the general record (ACSM gives no per-group figure; its 4 to 5 days is for the whole programme). The RPE band is our translation of 1 to 6 RM."
+    }
+  },
+  {
+    "id": "dose-forearms-strength-advanced",
+    "scope": {
+      "quality": "strength",
+      "muscleGroupId": "forearms",
+      "experience": "advanced"
+    },
+    "sets": {
+      "min": 2,
+      "max": 3
+    },
+    "work": {
+      "reps": {
+        "min": 1,
+        "max": 6
+      }
+    },
+    "intensity": {
+      "kind": "rpe",
+      "range": {
+        "min": 8,
+        "max": 10
+      }
+    },
+    "sessionsPerWeek": {
+      "min": 2,
+      "max": 3
+    },
+    "restBetweenSets": {
+      "min": 180,
+      "max": 300,
+      "unit": "seconds"
+    },
+    "progressionRuleId": "progression-general",
+    "sourceIds": [
+      "src-ratamess-2009",
+      "src-schoenfeld-load-2017",
+      "src-grgic-rest-2017"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K30: ACSM: advanced lifters work in a wider 1 to 12 RM range, periodised, with heavy 1 to 6 RM emphasis and 3 to 5 minutes rest. Sets and sessions per week copy the general record (ACSM gives no per-group figure; its 4 to 5 days is for the whole programme). The RPE band is our translation of 1 to 6 RM."
+    }
   }
 ]

@@ -1,0 +1,61 @@
+[
+  {
+    "id": "src-haroy-2019-asp",
+    "type": "RCT",
+    "citation": "Haroy et al. The Adductor Strengthening Programme prevents groin problems among male football players: a cluster-randomised controlled trial. Br J Sports Med, 2019.",
+    "doi": "10.1136/bjsports-2017-098937",
+    "pmid": "29891614",
+    "year": 2019,
+    "grade": "B",
+    "summary": "A single Copenhagen-adduction exercise, trained three times a week in preseason, cut self-reported groin problems in football players.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K30: DOI and PMID checked on Crossref and PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-polglass-2019-mpca",
+    "type": "study",
+    "citation": "Polglass, Burrows, Willett. Impact of a modified progressive Copenhagen adduction exercise programme on hip adduction strength and postexercise muscle soreness in professional footballers. BMJ Open Sport Exerc Med, 2019.",
+    "doi": "10.1136/bmjsem-2019-000570",
+    "pmid": "31673404",
+    "year": 2019,
+    "grade": "C",
+    "summary": "A gradual eight-week Copenhagen adduction build-up raised hip adduction strength with low soreness and low effort ratings.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K30: DOI and PMID checked on Crossref and PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-holmgren-2012-shoulder",
+    "type": "RCT",
+    "citation": "Holmgren et al. Effect of specific exercise strategy on need for surgery in patients with subacromial impingement syndrome: randomised controlled study. BMJ, 2012.",
+    "doi": "10.1136/bmj.e787",
+    "pmid": "22349588",
+    "year": 2012,
+    "grade": "B",
+    "summary": "Slow rotator cuff and shoulder blade strengthening at home cut the need for surgery more than general movement exercises.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K30: DOI and PMID checked on Crossref and PubMed; not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-tyler-2014-elbow",
+    "type": "study",
+    "citation": "Tyler et al. Clinical outcomes of the addition of eccentrics for rehabilitation of previously failed treatments of golfers elbow. Int J Sports Phys Ther, 2014.",
+    "pmid": "24944855",
+    "year": 2014,
+    "grade": "C",
+    "summary": "Adding a daily eccentric wrist flexor exercise to usual care improved arm function in 20 people whose golfers elbow had not settled.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K30: DOI and PMID checked on Crossref and PubMed; not yet source-checked by Azhar."
+    }
+  }
+]
