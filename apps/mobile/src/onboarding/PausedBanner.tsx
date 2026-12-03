@@ -5,12 +5,17 @@ import { Card } from "@/components/ui/card";
 import { Text } from "@/components/ui/text";
 import { lockedNow } from "../lib/planlockdb";
 
-/** Shown on screens that make plans while a stop is open; nothing shows otherwise. */
-export function PausedBanner() {
-  const router = useRouter();
+/** True while a safety stop is open (app-made planning is closed and planned sessions are not offered). */
+export function usePlanPaused() {
   const [paused, setPaused] = useState(false);
   useFocusEffect(useCallback(() => void lockedNow().then((l) => setPaused(l.length > 0)), []));
-  if (!paused) return null;
+  return paused;
+}
+
+/** Shown on screens that make or run plans while a stop is open; nothing shows otherwise. */
+export function PausedBanner() {
+  const router = useRouter();
+  if (!usePlanPaused()) return null;
   return (
     <Card className="items-start gap-2 border-stop px-4 py-4">
       <Text className="font-body-bold text-stop">Planning is paused</Text>

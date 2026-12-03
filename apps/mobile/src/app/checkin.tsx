@@ -4,7 +4,6 @@ import { ScrollView, View } from "react-native";
 import type { AdaptResult } from "@openphysio/core";
 import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
-import { PLANNING_PAUSED } from "../lib/planlock";
 import { applyNextWeek, markReviewed, proposeNextWeek, recordCheckIn } from "../lib/adaptdb";
 import { ymd } from "../lib/plan";
 
@@ -13,9 +12,9 @@ const LABEL = { regress: "Easier", progress: "Step up", remove: "Removed", lower
 export default function CheckIn() {
   const router = useRouter();
   const [r, setR] = useState<AdaptResult | null>(null);
-  const [paused, setPaused] = useState(false);
-  useEffect(() => void proposeNextWeek().then(setR, () => setPaused(true)), []);
-  if (paused) return <Text className="p-5">{PLANNING_PAUSED}</Text>;
+  const [paused, setPaused] = useState<string>();
+  useEffect(() => void proposeNextWeek().then(setR, (e: unknown) => setPaused(e instanceof Error ? e.message : String(e))), []);
+  if (paused) return <Text className="p-5">{paused}</Text>;
   if (!r) return null;
   const done = async (apply: boolean) => {
     if (apply) await applyNextWeek(r);

@@ -13,7 +13,7 @@ import { allPlanned, generatePlan, savedWarnings, type Planned } from "../../lib
 import { PlanWeek } from "../../plan/PlanWeek";
 import { changesLabel, dayHeading } from "../../plan/planView";
 import { SessionCard } from "../../plan/SessionCard";
-import { PausedBanner } from "../../onboarding/PausedBanner";
+import { PausedBanner, usePlanPaused } from "../../onboarding/PausedBanner";
 import { AssessmentOffer } from "../welcome/AssessmentOffer";
 
 export default function Plan() {
@@ -23,6 +23,7 @@ export default function Plan() {
   const [showWarnings, setShowWarnings] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const [sel, setSel] = useState<string | null>(null);
+  const paused = usePlanPaused();
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
   const load = useCallback(() => allPlanned().then(setAll), []);
@@ -108,7 +109,7 @@ export default function Plan() {
                 <Text className="font-semibold">{dayHeading(day.date)}</Text>
                 {day.sessions.length === 0 && <Text variant="muted">Rest day.</Text>}
                 {day.sessions.map((s) => (
-                  <SessionCard key={s.id} s={s} color={colorOf(s.type)} collapsible onStart={() => router.push(`/session/${s.id}`)} />
+                  <SessionCard key={s.id} s={s} color={colorOf(s.type)} collapsible onStart={paused ? undefined : () => router.push(`/session/${s.id}`)} />
                 ))}
               </View>
             )}

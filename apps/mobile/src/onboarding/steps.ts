@@ -17,9 +17,6 @@ export function resumeAt(s: { lockedIds: readonly string[]; answered: ReadonlySe
   return { to: "summary" };
 }
 
-/** Emergency line shown with these stops: every red-flag record, and the two readiness records about chest pain and fainting. */
-export const needsEmergencyLine = (q: ScreeningItem) => q.kind === "red-flag" || q.id === "screen-ready-chest-activity" || q.id === "screen-ready-dizzy";
-
 const negation = allRecords.negationLists.flatMap((n) => n.words);
 /**
  * The red-flag record a typed note matches, if any (journey J1 step 8: stop before saving). The check is knowledge's own; the record is found with

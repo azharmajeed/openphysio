@@ -16,6 +16,8 @@ appId: com.openphysio.app
 - assertVisible: "Please stop and get this checked first"
 - takeScreenshot: onboarding-stop-${THEME}
 - tapOn: "I'll check first"
+- assertVisible: "Planning is paused"
+- takeScreenshot: onboarding-today-paused-${THEME}
 - tapOn: "Plan"
 - assertVisible: "Planning is paused"
 - takeScreenshot: onboarding-plan-locked-${THEME}

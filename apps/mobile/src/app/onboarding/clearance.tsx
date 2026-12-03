@@ -4,8 +4,8 @@ import { ScrollView, View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Text } from "@/components/ui/text";
-import { clearanceProblem } from "../../lib/planlock";
-import { lockedNow } from "../../lib/planlockdb";
+import { clearanceProblem, latestStopAt } from "../../lib/planlock";
+import { lockedNow, screeningAnswers } from "../../lib/planlockdb";
 import { saveAnswer, saveClearance } from "../../onboarding/db";
 import { goNext } from "../../onboarding/nav";
 import { QUESTIONS } from "../../onboarding/steps";
@@ -22,10 +22,14 @@ export default function Clearance() {
   const [by, setBy] = useState("");
   const [note, setNote] = useState("");
   const [problem, setProblem] = useState<string | null>(null);
+  const [stopAt, setStopAt] = useState<number>();
   useEffect(() => {
     if (!id) void lockedNow().then((l) => (l[0] ? setId(l[0].id) : router.replace("/onboarding")));
   }, [id, router]);
   const q = QUESTIONS.find((r) => r.id === id);
+  useEffect(() => {
+    if (q) void screeningAnswers().then((a) => setStopAt(latestStopAt(q, a)));
+  }, [q]);
   if (!q) return null;
   return (
     <ScrollView className="bg-background" contentContainerClassName="gap-4 px-5 pb-8 pt-16" keyboardShouldPersistTaps="handled">
@@ -56,7 +60,7 @@ export default function Clearance() {
           <Button
             size="xl"
             onPress={() => {
-              const p = clearanceProblem(date, by);
+              const p = clearanceProblem(date, by, Date.now(), stopAt);
               setProblem(p);
               if (!p) void saveClearance(q.id, "no", by, date, note).then(() => goNext(router));
             }}>

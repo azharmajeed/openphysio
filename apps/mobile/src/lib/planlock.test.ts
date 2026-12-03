@@ -1,6 +1,6 @@
 import { allRecords } from "@openphysio/knowledge";
 import { expect, test } from "vitest";
-import { clearanceProblem, isStop, lockedItems } from "./planlock.ts";
+import { clearanceProblem, isStop, latestStopAt, lockedItems, textLockedIds } from "./planlock.ts";
 
 const items = allRecords.screeningItems;
 const stopAnswer = (i: (typeof items)[number]) => ("answer" in i.stopWhen ? i.stopWhen.answer : i.stopWhen.atLeast);
@@ -35,4 +35,26 @@ test("clearance needs a real past date and who", () => {
   expect(clearanceProblem("2026-02-30", "Dr Rao", now)).toMatch(/YYYY/);
   expect(clearanceProblem("3 Dec", "Dr Rao", now)).toMatch(/YYYY/);
   expect(clearanceProblem("2026-12-03", "  ", now)).toMatch(/who/i);
+});
+
+test("clearance date can't be before the stop answer", () => {
+  const now = Date.parse("2026-12-03T12:00:00Z");
+  const stopAt = Date.parse("2026-12-02T10:00:00Z");
+  expect(clearanceProblem("2026-12-01", "Dr Rao", now, stopAt)).toMatch(/before/);
+  expect(clearanceProblem("2026-12-02", "Dr Rao", now, stopAt)).toBeNull();
+  expect(clearanceProblem("2026-12-03", "Dr Rao", now, stopAt)).toBeNull();
+  const i = items[0]!;
+  expect(latestStopAt(i, [{ itemId: i.id, answer: stopAnswer(i), at: 5 }, { itemId: i.id, answer: stopAnswer(i), at: 9 }, { itemId: i.id, answer: other(stopAnswer(i)), at: 12 }])).toBe(9);
+});
+
+test("a stop raised from typed text is lifted by a later 'no'; a tapped stop is not", () => {
+  const i = items.find((x) => x.kind === "red-flag")!;
+  const text = { itemId: i.id, answer: { answer: "yes", from: "text" }, at: 10 };
+  const no = { itemId: i.id, answer: "no", at: 20 };
+  expect(lockedItems(items, [text], []).map((x) => x.id)).toEqual([i.id]);
+  expect([...textLockedIds(items, [text])]).toEqual([i.id]);
+  expect(lockedItems(items, [text, no], [])).toEqual([]);
+  expect(lockedItems(items, [text, { ...no, answer: "yes" }], [])).toHaveLength(1); // answering yes keeps it
+  const tapped = { itemId: i.id, answer: "yes", at: 5 };
+  expect(lockedItems(items, [tapped, text, no], [])).toHaveLength(1); // the earlier tapped stop still needs a clearance
 });
