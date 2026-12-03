@@ -1,0 +1,20 @@
+# Gallery: body map front and back, tap a region to toggle it, light and dark.
+appId: com.openphysio.app
+---
+- runFlow: shared/explore.yaml
+- openLink: "openphysio://gallery"
+- scrollUntilVisible:
+    element: "Selected: quads"
+- assertVisible: "Quads, right side, primary"
+- takeScreenshot: body-map-light
+- tapOn: "Chest, left side"
+- assertVisible: "Selected: quads, chest"
+- tapOn: "Quads, right side, primary"
+- assertVisible: "Selected: chest"
+- scrollUntilVisible:
+    element: "Switch to dark"
+    direction: UP
+- tapOn: "Switch to dark"
+- scrollUntilVisible:
+    element: "Selected: chest"
+- takeScreenshot: body-map-dark
