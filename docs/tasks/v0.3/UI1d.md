@@ -1,7 +1,7 @@
 # UI1d: Visual direction on the kit (palette, type, radii, component variants)
 Project / milestone / feature: OpenPhysio / v0.3 slice 0 / PRD-003
 Lane: Mobile
-Status: Ready
+Status: Done (merged into v0.1)
 Approved scope reference: docs/tasks/v0.3/README.md (slice 0)
 Approved product specification ID/version: PRD-003 0.3.2 (D-23, D-24, D-25)
 Approved technical plan ID/version: TP-005 v1 section 12 (D-25); kit D-16
