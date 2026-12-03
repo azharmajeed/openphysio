@@ -1,15 +1,20 @@
-# First launch, door 2: Explore on my own -> Anything hurting? -> Learn, then the tab bar.
+# First launch, door 2: Explore on my own -> Anything hurting? -> Learn, then the five tabs.
 appId: com.openphysio.app
 ---
-- launchApp:
-    clearState: true
+- runFlow: shared/launch.yaml
 - tapOn: "Explore on my own"
 - assertVisible: "Anything hurting?"
 - assertVisible: "Stop and see a professional if you have"
+- takeScreenshot: anything-hurting-${THEME}
 - tapOn: "Nothing, skip"
 - assertVisible: "Learn"
-- assertVisible: "Today"
-- assertVisible: "Plan"
-- assertVisible: "Coach"
-- assertVisible: "Profile"
 - assertNotVisible: "Log"
+- takeScreenshot: tab-learn-${THEME}
+- tapOn: "Today"
+- takeScreenshot: tab-today-${THEME}
+- tapOn: "Plan"
+- takeScreenshot: tab-plan-${THEME}
+- tapOn: "Coach"
+- takeScreenshot: tab-coach-${THEME}
+- tapOn: "Profile"
+- takeScreenshot: tab-profile-${THEME}
