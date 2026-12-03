@@ -1,7 +1,7 @@
 # BM1: Body map component (front and back, keyed by catalogue muscle ids)
 Project / milestone / feature: OpenPhysio / v0.3 slice 2 / PRD-003
 Lane: Mobile
-Status: Ready
+Status: In review (screenshots pending, emulator run 2)
 Approved scope reference: docs/tasks/v0.3/README.md (slice 2)
 Approved product specification ID/version: PRD-003 0.3.2 (D-23, D-24, D-25)
 Approved technical plan ID/version: TP-005 v1 section 12 (item 6), D-25 q8 (D-25)
@@ -26,3 +26,18 @@ Execution budget and retry limit: one implementation run + one repair after revi
 When to request a product or consequential technical decision: a muscle group that cannot be drawn without groin detail: stop and report
 Completion condition: validated result + PR -> In review
 Merge authority: orchestrator into v0.1 after review and green CI (D-26); Azhar for v0.1 -> main
+
+## Checkpoint: BM1 / run 1 (code only)
+Agent/runtime/model, if reported: Claude Sonnet 5.5 subagent, ponytail lite
+Execution host and checkout: C:\w\BM1
+Base commit / current branch / latest commit: origin/v0.1 / feat/bm1-body-map / see PR
+Task/spec version: PRD-003 0.3.2, TP-005 v1 section 12 item 6, D-25 q8
+Work completed: BodyMap component (front/back, mirrored halves, off/primary/secondary/injured ring, 200 ms fill from the region centre via clip circle, ReduceMotion.System, per-region accessible buttons), regions.ts geometry (wireframe paths, no new art), data + geometry test, gallery entry, Maestro flow `.maestro/body-map.yaml` (not run)
+Uncommitted changes and where they are preserved: none after commit
+Validation performed and results: pnpm lint, typecheck, test, `npx expo export -p android` all green; emulator not used (run 2)
+Artifacts, preview, and PR links: PR into v0.1; screenshots pending (emulator run 2)
+Failures and attempts already made: none outstanding
+Open decisions/blockers: none. All 17 knowledge muscle groups drawn; none needs groin detail
+Next action: run 2 with the emulator: run body-map.yaml, check the animated clip fill renders on device, capture front/back x light/dark x each state into docs/evidence/BM1/
+Task state and reason: In review, awaiting screenshots
+Usage/cost, or unavailable: unavailable

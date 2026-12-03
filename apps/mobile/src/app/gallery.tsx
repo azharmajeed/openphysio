@@ -5,6 +5,7 @@ import { Mic, Plus, RefreshCw } from "lucide-react-native";
 import { useState, type ReactNode } from "react";
 import { ScrollView, View } from "react-native";
 import { EmptyState, ErrorState } from "@/components/EmptyState";
+import { BodyMap } from "@/components/BodyMap";
 import { ConnectionBadge } from "@/components/ConnectionBadge";
 import { DosePill } from "@/components/DosePill";
 import { IconButton } from "@/components/IconButton";
@@ -44,6 +45,8 @@ export default function Gallery() {
   const [on, setOn] = useState(true);
   const [seg, setSeg] = useState("week");
   const [tab, setTab] = useState("a");
+  const [picked, setPicked] = useState(["quads"]);
+  const toggle = (m: string) => setPicked((p) => (p.includes(m) ? p.filter((x) => x !== m) : [...p, m]));
   const today = ymd(new Date());
   const start = addDays(today, -2);
   const sessions = [
@@ -216,6 +219,14 @@ export default function Gallery() {
       </Section>
       <Section title="MediaFrame: no demo (hip_thrust)">
         <MediaFrame exerciseId="hip_thrust" />
+      </Section>
+
+      <Section title="BodyMap: front and back, off / primary (tape) / secondary (skin) / injured ring (knee), tap to toggle">
+        <View className="flex-row justify-around">
+          <BodyMap view="front" primary={picked} secondary={["calves"]} injured={[{ area: "knee", side: "left" }]} onPress={toggle} height={240} />
+          <BodyMap view="back" primary={["glutes"]} secondary={["hamstrings", "lower_back"]} injured={[{ area: "knee", side: "left" }]} height={240} />
+        </View>
+        <Text variant="caption">Selected: {picked.join(", ") || "none"}</Text>
       </Section>
 
       <Section title="Dialog / Sheet">
