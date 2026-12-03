@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Text } from "@/components/ui/text";
 import { db } from "../db";
+import { chooseOffDevice, loadOffDevice } from "../voice";
 import { chooseTheme, loadTheme, type ThemeChoice } from "../lib/theme";
 import { lastResult, SERVER_KEYS, syncNow, type SyncResult } from "../sync";
 
@@ -26,6 +27,7 @@ export default function Settings() {
   const [last, setLast] = useState<SyncResult>();
   const [busy, setBusy] = useState(false);
   const [theme, setTheme] = useState<ThemeChoice>("system");
+  const [offDevice, setOffDevice] = useState(false);
 
   useEffect(() => {
     void (async () => {
@@ -33,6 +35,7 @@ export default function Settings() {
       setToken((await SecureStore.getItemAsync(SERVER_KEYS.token)) ?? "");
       setLast(await lastResult(db));
       setTheme(await loadTheme());
+      setOffDevice(await loadOffDevice());
     })();
   }, []);
 
@@ -61,6 +64,21 @@ export default function Settings() {
           void chooseTheme(t);
         }}
       />
+
+      <Text variant="title" className="mt-4">Voice</Text>
+      <Choice
+        options={[
+          { id: "phone", label: "On this phone only" },
+          { id: "cloud", label: "Allow Google speech service" },
+        ]}
+        value={offDevice ? "cloud" : "phone"}
+        label="Speech recognition"
+        onChange={(c) => {
+          setOffDevice(c === "cloud");
+          void chooseOffDevice(c === "cloud");
+        }}
+      />
+      <Text variant="muted">Speech is recognised on this phone by default. The second option lets the phone send audio to Google when it has no on-device model.</Text>
 
       <View className="mt-4">
         <TextLink href="/health">Import band data</TextLink>

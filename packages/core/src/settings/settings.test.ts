@@ -18,6 +18,11 @@ test("getSetting falls back to the default, then follows the user's value", asyn
   expect(await getSetting(db, "video.cacheMb")).toBe(200);
 });
 
+test("voice recognition stays on the phone unless switched on (TP-005 8.1)", async () => {
+  expect(defaults["voice.offDeviceRecognition"]).toBe(false);
+  expect(await getSetting(db, "voice.offDeviceRecognition")).toBe(false);
+});
+
 test("defaults match D-25", () => {
   expect(defaults).toMatchObject({
     "ai.monthlyCapUsd": 30,
