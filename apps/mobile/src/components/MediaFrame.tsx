@@ -6,7 +6,10 @@ import { AccessibilityInfo, AppState, Dimensions, Pressable, View } from "react-
 import { Icon } from "@/components/ui/icon";
 import { Text } from "@/components/ui/text";
 import { cn } from "@/lib/utils";
-import { closeNote, credit, demoFor, primaryMuscles, type Demo } from "./media";
+import { cachedLoop } from "@/media/store";
+import { pickDemo, vettedVideoEntry } from "@/media/pick";
+import { exerciseMedia } from "@openphysio/catalog";
+import { closeNote, credit, demoFor, primaryMuscles, type Demo, type MediaEntry } from "./media";
 import { mediaFiles } from "./mediaMap.gen";
 
 const FRAME_MS = 600;
@@ -86,15 +89,32 @@ function Fallback({ muscles }: { muscles: string[] }) {
   );
 }
 
+/** Local URI of this exercise's cached server loop; undefined until it is cached (offline, cellular and unvetted stay undefined). */
+function useLoop(exerciseId: string, enabled: boolean) {
+  const [uri, setUri] = useState<string>();
+  useEffect(() => {
+    setUri(undefined);
+    if (!enabled) return;
+    let live = true;
+    cachedLoop(exerciseId).then((u) => live && setUri(u), () => {});
+    return () => {
+      live = false;
+    };
+  }, [exerciseId, enabled]);
+  return uri;
+}
+
 type Props = { exerciseId: string; videoUrl?: string; className?: string };
 
 /**
- * Demo for an exercise: image pair loop (600 ms a frame), GIF, a video URL, or a muscle-name fallback.
+ * Demo for an exercise: a cached server video loop (vetted, Wi-Fi fetch), else the image pair (600 ms a frame) or GIF, else a muscle-name fallback; or a given video URL.
  * Pauses off-screen and in the background; with reduced motion it shows a still frame and a play button.
  * The panel stays light in both themes (the images are drawn for a light ground).
  */
 export function MediaFrame({ exerciseId, videoUrl, className }: Props) {
-  const demo: Demo = demoFor(exerciseId, videoUrl);
+  const videoEntry = videoUrl ? undefined : vettedVideoEntry(exerciseMedia.entries as (MediaEntry & { vetted?: boolean })[], exerciseId);
+  const loop = useLoop(exerciseId, !!videoEntry);
+  const demo: Demo = videoUrl ? demoFor(exerciseId, videoUrl) : pickDemo(demoFor(exerciseId), loop, videoEntry);
   const { ref, visible } = useVisible();
   const reduced = useReducedMotion();
   const [userPlay, setUserPlay] = useState(false);
@@ -102,6 +122,7 @@ export function MediaFrame({ exerciseId, videoUrl, className }: Props) {
   const playing = visible && !still;
   const entry = demo.kind === "none" ? undefined : demo.entry;
   const note = closeNote(entry);
+  const resized = !videoUrl && demo.kind === "video";
   return (
     <View ref={ref} collapsable={false} className={cn("overflow-hidden rounded-media border border-border bg-[#FFFFFF] dark:bg-[#E9EEEA]", className)}>
       <View className="aspect-[4/3]" accessibilityLabel={`Demo for ${exerciseId.replaceAll("_", " ")}`}>
@@ -125,7 +146,7 @@ export function MediaFrame({ exerciseId, videoUrl, className }: Props) {
       {entry ? (
         <View className="gap-0.5 px-3 pb-2 pt-1">
           {note ? <Text className="text-[12px] leading-[16px] text-[#1D2B33] font-body-medium">{note}</Text> : null}
-          <Text className="text-[11px] leading-[14px] text-[#4A5A62]">{credit(entry)}</Text>
+          <Text className="text-[11px] leading-[14px] text-[#4A5A62]">{credit(entry)}{resized ? " (resized)" : ""}</Text>
         </View>
       ) : null}
     </View>

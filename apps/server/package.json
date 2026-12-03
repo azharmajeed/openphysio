@@ -10,6 +10,7 @@
     "start": "tsx src/main.ts",
     "dev": "tsx watch src/main.ts",
     "eval": "tsx eval/recorded.ts",
+    "media:sheet": "tsx src/media/sheet-cli.ts",
     "eval:live": "tsx eval/live.ts",
     "typecheck": "tsc --noEmit"
   },
