@@ -23,10 +23,12 @@ import {
   PAIN_ADVICE,
   PARK_CONDITIONS,
   PHASES,
+  PHONE_ORIENTATIONS,
   QUALITIES,
   READINESS_ACTIONS,
   READINESS_DIRECTIONS,
   READINESS_METRICS,
+  REP_SIDES,
   REFERENCE_DIRECTIONS,
   REFERENCE_SEXES,
   SCREENING_KINDS,
@@ -148,6 +150,7 @@ export function validateV2(d: KnowledgeData, ctx: Ctx): string[] {
     referenceValues: d.referenceValues,
     findingRules: d.findingRules,
     retestRules: d.retestRules,
+    repDetections: d.repDetections,
     suggestionRules: d.suggestionRules,
   };
   for (const [name, list] of Object.entries(lists)) {
@@ -511,6 +514,49 @@ export function validateV2(d: KnowledgeData, ctx: Ctx): string[] {
     bad(typeof r.onNewInjury === "boolean", `${r.id}: onNewInjury must be true or false`);
     bad(r.testIds.length > 0, `${r.id}: needs at least one test`);
     for (const t of r.testIds) bad(tests.has(t), `${r.id}: test ${t} unknown`);
+  }
+
+  const targetedIds = new Map<string, string>();
+  const targetedPatterns = new Map<string, string>();
+  for (const r of d.repDetections) {
+    nonEmpty(r.id, "label", r.label);
+    const t = r.target ?? {};
+    bad(!!t.pattern || (t.exerciseIds?.length ?? 0) > 0, `${r.id}: target needs exercise ids or a pattern`);
+    if (t.pattern) {
+      bad(has(MOVEMENT_PATTERNS, t.pattern), `${r.id}: unknown movement pattern`);
+      bad(!targetedPatterns.has(t.pattern), `${r.id}: pattern ${t.pattern} is also the target of ${targetedPatterns.get(t.pattern)}`);
+      targetedPatterns.set(t.pattern, r.id);
+    }
+    for (const e of t.exerciseIds ?? []) {
+      bad(ctx.exerciseIds.has(e), `${r.id}: exercise ${e} not in catalogue`);
+      bad(!targetedIds.has(e), `${r.id}: exercise ${e} is also the target of ${targetedIds.get(e)}`);
+      targetedIds.set(e, r.id);
+    }
+    bad(!t.excludeExerciseIds || !!t.pattern, `${r.id}: excludeExerciseIds only goes with a pattern`);
+    for (const e of t.excludeExerciseIds ?? []) bad(ctx.exerciseIds.has(e), `${r.id}: excluded exercise ${e} not in catalogue`);
+    bad(has(CAMERA_VIEWS, r.view), `${r.id}: unknown camera view`);
+    bad(has(CAMERA_PLANES, r.plane), `${r.id}: plane must be sagittal or frontal (a camera cannot read rotation)`);
+    bad(Array.isArray(r.angle) && r.angle.length === 3 && r.angle.every((l) => has(LANDMARKS, l)), `${r.id}: angle needs three known landmarks`);
+    bad(r.angle?.[1] !== "vertical-up" && r.angle?.[1] !== "horizontal-forward", `${r.id}: the middle landmark must be a body landmark`);
+    if (r.signed) {
+      bad(has(SIGN_DIRECTIONS, r.signed.positiveToward), `${r.id}: unknown sign direction`);
+      bad(r.angle?.[2] !== "vertical-up" && r.angle?.[2] !== "horizontal-forward", `${r.id}: a signed angle needs a body landmark last`);
+    }
+    const lo = r.signed ? -180 : 0;
+    const th = r.thresholds;
+    within(r.id, "top threshold", th?.top, lo, 180);
+    within(r.id, "bottom threshold", th?.bottom, lo, 180);
+    within(r.id, "hysteresis", th?.hysteresis, 0, 90);
+    if (num(th?.top) && num(th?.bottom) && num(th?.hysteresis))
+      bad(Math.abs(th.top - th.bottom) > 2 * th.hysteresis, `${r.id}: top and bottom must be more than twice the hysteresis apart`);
+    range(r.id, "rep seconds", r.repSeconds, 0.2, 60);
+    within(r.id, "minConfidence", r.minConfidence, 0, 1);
+    bad(has(REP_SIDES, r.sides), `${r.id}: sides must be bilateral or unilateral`);
+    range(r.id, "phone height (cm)", r.phone?.heightCm, 0, 250);
+    range(r.id, "phone distance (m)", r.phone?.distanceM, 0.3, 8);
+    bad(has(PHONE_ORIENTATIONS, r.phone?.orientation), `${r.id}: phone orientation must be portrait or landscape`);
+    nonEmpty(r.id, "placement hint", r.phone?.hint);
+    prose(r.id, "placement hint", r.phone?.hint);
   }
 
   for (const r of d.suggestionRules) {

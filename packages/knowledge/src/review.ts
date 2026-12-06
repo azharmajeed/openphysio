@@ -36,6 +36,7 @@ export const KINDS = {
   "reference-values": "referenceValues",
   "finding-rules": "findingRules",
   "retest-rules": "retestRules",
+  "rep-detection": "repDetections",
 } as const satisfies Record<string, keyof KnowledgeData>;
 
 export type Rec = { id?: string; exerciseId?: string; muscleId?: string; review: Review };

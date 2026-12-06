@@ -32,6 +32,7 @@ const CHECK: Record<string, string> = {
   referenceValues: "Do the bands and asymmetry threshold match the source for this population?",
   findingRules: "Does this finding mean what it says, and do the implied priorities follow from it?",
   retestRules: "Is the cadence and the short re-test supported?",
+  repDetections: "Do the view, angle, thresholds and timing count one rep of this movement reliably, and is each number a published range or labelled grade C?",
   suggestionRules: "Is the suggestion sensible, sourced or labelled grade C?",
 };
 

@@ -1,0 +1,458 @@
+[
+  {
+    "id": "rep-squat",
+    "label": "Squat and sit-to-stand: knee angle",
+    "target": {
+      "pattern": "squat",
+      "excludeExerciseIds": [
+        "wall_sit",
+        "spanish_squat",
+        "leg_press"
+      ]
+    },
+    "view": "side-on",
+    "phone": {
+      "heightCm": {
+        "min": 70,
+        "max": 100
+      },
+      "distanceM": {
+        "min": 2,
+        "max": 3
+      },
+      "orientation": "portrait",
+      "hint": "Prop the phone side-on at hip height so your whole body shows from head to feet."
+    },
+    "angle": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "plane": "sagittal",
+    "thresholds": {
+      "top": 165,
+      "bottom": 100,
+      "hysteresis": 10
+    },
+    "repSeconds": {
+      "min": 1,
+      "max": 10
+    },
+    "minConfidence": 0.6,
+    "sides": "bilateral",
+    "sourceIds": [
+      "src-escamilla-2001-squat-knee",
+      "src-schoenfeld-2010",
+      "src-roach-miles-1991-hip-rom",
+      "src-yue-2026-blazepose-knee"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K34: Bottom of about 100 degrees is just above parallel, in line with the parallel depth Escamilla 2001 recommends for healthy knees (it gives no angle for parallel). A sit-to-stand has no catalogue exercise yet; the pattern record applies when one is added. Thresholds are counting conventions placed well inside the normal active range, so grade C; A15/A17 tune them on Azhar."
+    }
+  },
+  {
+    "id": "rep-hinge",
+    "label": "Hip hinge (Romanian deadlift): hip angle",
+    "target": {
+      "exerciseIds": [
+        "romanian_deadlift",
+        "dumbbell_rdl"
+      ]
+    },
+    "view": "side-on",
+    "phone": {
+      "heightCm": {
+        "min": 60,
+        "max": 90
+      },
+      "distanceM": {
+        "min": 2,
+        "max": 3
+      },
+      "orientation": "portrait",
+      "hint": "Prop the phone side-on at about hip height so you see shoulder, hip, knee and ankle."
+    },
+    "angle": [
+      "shoulder",
+      "hip",
+      "knee"
+    ],
+    "plane": "sagittal",
+    "thresholds": {
+      "top": 165,
+      "bottom": 115,
+      "hysteresis": 10
+    },
+    "repSeconds": {
+      "min": 1.5,
+      "max": 10
+    },
+    "minConfidence": 0.6,
+    "sides": "bilateral",
+    "sourceIds": [
+      "src-roach-miles-1991-hip-rom",
+      "src-sabo-2024-vision-goniometry"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K34: No published hinge-depth angle found. The torso line from shoulder to hip is used as a proxy for the trunk; a rounded back is not detected here. Thresholds are counting conventions placed well inside the normal active range, so grade C; A15/A17 tune them on Azhar."
+    }
+  },
+  {
+    "id": "rep-lunge",
+    "label": "Lunge and split squat: front knee angle",
+    "target": {
+      "pattern": "lunge",
+      "excludeExerciseIds": [
+        "walking_lunge"
+      ]
+    },
+    "view": "side-on",
+    "phone": {
+      "heightCm": {
+        "min": 60,
+        "max": 90
+      },
+      "distanceM": {
+        "min": 2,
+        "max": 3
+      },
+      "orientation": "portrait",
+      "hint": "Prop the phone side-on to the working leg at hip height. Stay in one spot in the frame."
+    },
+    "angle": [
+      "hip",
+      "knee",
+      "ankle"
+    ],
+    "plane": "sagittal",
+    "thresholds": {
+      "top": 160,
+      "bottom": 105,
+      "hysteresis": 10
+    },
+    "repSeconds": {
+      "min": 1.5,
+      "max": 10
+    },
+    "minConfidence": 0.6,
+    "sides": "unilateral",
+    "sourceIds": [
+      "src-roach-miles-1991-hip-rom",
+      "src-yue-2026-blazepose-knee"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K34: No published lunge angle used. Reads the working (front) leg, so the camera must face that side. Walking lunges leave the frame and are excluded. Thresholds are counting conventions placed well inside the normal active range, so grade C; A15/A17 tune them on Azhar."
+    }
+  },
+  {
+    "id": "rep-pushup",
+    "label": "Push-up: elbow angle",
+    "target": {
+      "exerciseIds": [
+        "pushup",
+        "incline_pushup",
+        "feet_elevated_pushup",
+        "close_grip_pushup"
+      ]
+    },
+    "view": "side-on",
+    "phone": {
+      "heightCm": {
+        "min": 15,
+        "max": 40
+      },
+      "distanceM": {
+        "min": 1.5,
+        "max": 2.5
+      },
+      "orientation": "landscape",
+      "hint": "Put the phone on the floor side-on to your body, far enough away to see head to feet."
+    },
+    "angle": [
+      "shoulder",
+      "elbow",
+      "wrist"
+    ],
+    "plane": "sagittal",
+    "thresholds": {
+      "top": 160,
+      "bottom": 100,
+      "hysteresis": 10
+    },
+    "repSeconds": {
+      "min": 0.8,
+      "max": 8
+    },
+    "minConfidence": 0.6,
+    "sides": "bilateral",
+    "sourceIds": [
+      "src-yang-2019-pushup",
+      "src-boone-azen-1979-rom",
+      "src-sabo-2024-vision-goniometry"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K34: Yang 2019 supports the push-up count as a meaningful measure, not an angle. Bottom of about 100 degrees counts a shallower push-up than chest to floor so it still registers. Thresholds are counting conventions placed well inside the normal active range, so grade C; A15/A17 tune them on Azhar."
+    }
+  },
+  {
+    "id": "rep-calf-raise",
+    "label": "Calf raise: foot angle at the toes",
+    "target": {
+      "exerciseIds": [
+        "calf_raise",
+        "dumbbell_calf_raise",
+        "banded_calf_raise",
+        "seated_calf_raise"
+      ]
+    },
+    "view": "side-on",
+    "phone": {
+      "heightCm": {
+        "min": 20,
+        "max": 50
+      },
+      "distanceM": {
+        "min": 1.5,
+        "max": 2.5
+      },
+      "orientation": "portrait",
+      "hint": "Prop the phone side-on, low, so your foot shows clearly, bare or in thin shoes."
+    },
+    "angle": [
+      "ankle",
+      "foot-index",
+      "horizontal-forward"
+    ],
+    "plane": "sagittal",
+    "thresholds": {
+      "top": 138,
+      "bottom": 150,
+      "hysteresis": 4
+    },
+    "repSeconds": {
+      "min": 0.8,
+      "max": 6
+    },
+    "minConfidence": 0.7,
+    "sides": "bilateral",
+    "sourceIds": [
+      "src-lunsford-1995-heel-rise",
+      "src-hebert-losier-2009-calf-raise",
+      "src-boone-azen-1979-rom",
+      "src-sabo-2024-vision-goniometry"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K34: Weakest record: Sabo 2024 found the ankle did not track reliably and the heel-rise range is small against the camera error. Reads the angle between the foot (toe to ankle) and the floor direction, which changes more than the ankle angle. Expect missed reps; manual logging is the fallback. Thresholds are counting conventions placed well inside the normal active range, so grade C; A15/A17 tune them on Azhar."
+    }
+  },
+  {
+    "id": "rep-glute-bridge",
+    "label": "Glute bridge and hip thrust: hip angle",
+    "target": {
+      "exerciseIds": [
+        "glute_bridge",
+        "hip_thrust",
+        "banded_hip_lift"
+      ]
+    },
+    "view": "side-on",
+    "phone": {
+      "heightCm": {
+        "min": 15,
+        "max": 40
+      },
+      "distanceM": {
+        "min": 2,
+        "max": 3
+      },
+      "orientation": "landscape",
+      "hint": "Put the phone on the floor side-on to your hips so shoulder, hip and knee show."
+    },
+    "angle": [
+      "shoulder",
+      "hip",
+      "knee"
+    ],
+    "plane": "sagittal",
+    "thresholds": {
+      "top": 165,
+      "bottom": 140,
+      "hysteresis": 8
+    },
+    "repSeconds": {
+      "min": 1,
+      "max": 10
+    },
+    "minConfidence": 0.6,
+    "sides": "bilateral",
+    "sourceIds": [
+      "src-schellenberg-2007-bridge",
+      "src-roach-miles-1991-hip-rom",
+      "src-sabo-2024-vision-goniometry"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K34: Schellenberg 2007 supports the bridge as a trunk and hip test, not an angle. Single-leg bridge has no record yet and falls back to manual logging. Thresholds are counting conventions placed well inside the normal active range, so grade C; A15/A17 tune them on Azhar."
+    }
+  },
+  {
+    "id": "rep-overhead-press",
+    "label": "Overhead press: elbow angle",
+    "target": {
+      "exerciseIds": [
+        "dumbbell_shoulder_press",
+        "band_shoulder_press"
+      ]
+    },
+    "view": "side-on",
+    "phone": {
+      "heightCm": {
+        "min": 90,
+        "max": 130
+      },
+      "distanceM": {
+        "min": 2,
+        "max": 3
+      },
+      "orientation": "portrait",
+      "hint": "Prop the phone side-on at about chest height so your arm and the weights stay in frame at the top."
+    },
+    "angle": [
+      "shoulder",
+      "elbow",
+      "wrist"
+    ],
+    "plane": "sagittal",
+    "thresholds": {
+      "top": 160,
+      "bottom": 100,
+      "hysteresis": 10
+    },
+    "repSeconds": {
+      "min": 1,
+      "max": 8
+    },
+    "minConfidence": 0.6,
+    "sides": "bilateral",
+    "sourceIds": [
+      "src-boone-azen-1979-rom",
+      "src-sabo-2024-vision-goniometry"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K34: Reads the arm nearer the camera; both arms move together. No published press-lockout angle used. Thresholds are counting conventions placed well inside the normal active range, so grade C; A15/A17 tune them on Azhar."
+    }
+  },
+  {
+    "id": "rep-row",
+    "label": "Row (both arms): elbow angle",
+    "target": {
+      "exerciseIds": [
+        "bent_over_dumbbell_row",
+        "barbell_row",
+        "seated_cable_row",
+        "band_row",
+        "inverted_row"
+      ]
+    },
+    "view": "side-on",
+    "phone": {
+      "heightCm": {
+        "min": 60,
+        "max": 100
+      },
+      "distanceM": {
+        "min": 2,
+        "max": 3
+      },
+      "orientation": "landscape",
+      "hint": "Prop the phone side-on so your arm, shoulder and the whole pull stay in frame."
+    },
+    "angle": [
+      "shoulder",
+      "elbow",
+      "wrist"
+    ],
+    "plane": "sagittal",
+    "thresholds": {
+      "top": 155,
+      "bottom": 100,
+      "hysteresis": 10
+    },
+    "repSeconds": {
+      "min": 1,
+      "max": 8
+    },
+    "minConfidence": 0.6,
+    "sides": "bilateral",
+    "sourceIds": [
+      "src-boone-azen-1979-rom",
+      "src-sabo-2024-vision-goniometry"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K34: Reads the arm nearer the camera. The far arm is hidden, so a one-arm pull-short on the far side is not seen. Thresholds are counting conventions placed well inside the normal active range, so grade C; A15/A17 tune them on Azhar."
+    }
+  },
+  {
+    "id": "rep-single-arm-row",
+    "label": "One-arm dumbbell row: elbow angle",
+    "target": {
+      "exerciseIds": [
+        "dumbbell_row"
+      ]
+    },
+    "view": "side-on",
+    "phone": {
+      "heightCm": {
+        "min": 40,
+        "max": 80
+      },
+      "distanceM": {
+        "min": 2,
+        "max": 3
+      },
+      "orientation": "landscape",
+      "hint": "Prop the phone side-on with the working arm toward the camera."
+    },
+    "angle": [
+      "shoulder",
+      "elbow",
+      "wrist"
+    ],
+    "plane": "sagittal",
+    "thresholds": {
+      "top": 155,
+      "bottom": 100,
+      "hysteresis": 10
+    },
+    "repSeconds": {
+      "min": 1,
+      "max": 8
+    },
+    "minConfidence": 0.6,
+    "sides": "unilateral",
+    "sourceIds": [
+      "src-boone-azen-1979-rom",
+      "src-sabo-2024-vision-goniometry"
+    ],
+    "grade": "C",
+    "review": {
+      "state": "draft",
+      "notes": "K34: Reads the working arm, so it must be the arm toward the camera. Thresholds are counting conventions placed well inside the normal active range, so grade C; A15/A17 tune them on Azhar."
+    }
+  }
+]

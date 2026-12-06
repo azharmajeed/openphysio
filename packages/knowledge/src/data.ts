@@ -107,11 +107,14 @@ import findingRulesRomMovement from "../data/finding-rules/rom-movement.json" wi
 import findingRulesStrengthCapacity from "../data/finding-rules/strength-capacity.json" with { type: "json" };
 // retest-rules: K29b
 import retestRulesStrengthCapacity from "../data/retest-rules/strength-capacity.json" with { type: "json" };
+// rep-detection: K34
+import repDetectionAll from "../data/rep-detection/all.json" with { type: "json" };
+import sourcesRepDetection from "../data/sources/rep-detection.json" with { type: "json" };
 import notesAll from "../data/notes/all.json" with { type: "json" };
 import redFlagsData from "../data/safety/red-flags.json" with { type: "json" };
 
 export const all = {
-  sources: [...sourcesGeneral, ...sourcesAnatomyLower, ...sourcesAnatomyUpper, ...sourcesTechniqueLower, ...sourcesTechniqueUpper, ...sourcesTechniqueTrunk, ...sourcesVideos, ...sourcesLibrary, ...sourcesLibraryLower, ...sourcesLibraryUpper, ...sourcesLibraryTrunk, ...sourcesEvidence, ...sourcesRules, ...sourcesSafety, ...sourcesDosesLower, ...sourcesDosesUpperTrunk, ...sourcesDosesModalities, ...sourcesDosesGaps, ...sourcesRehabLower, ...sourcesAssessmentRom, ...sourcesRehabTrunkUpper, ...sourcesSuggestions, ...sourcesAssessmentStrength],
+  sources: [...sourcesGeneral, ...sourcesAnatomyLower, ...sourcesAnatomyUpper, ...sourcesTechniqueLower, ...sourcesTechniqueUpper, ...sourcesTechniqueTrunk, ...sourcesVideos, ...sourcesLibrary, ...sourcesLibraryLower, ...sourcesLibraryUpper, ...sourcesLibraryTrunk, ...sourcesEvidence, ...sourcesRules, ...sourcesSafety, ...sourcesDosesLower, ...sourcesDosesUpperTrunk, ...sourcesDosesModalities, ...sourcesDosesGaps, ...sourcesRehabLower, ...sourcesAssessmentRom, ...sourcesRehabTrunkUpper, ...sourcesSuggestions, ...sourcesAssessmentStrength, ...sourcesRepDetection],
   muscles: [...musclesHipTrunk, ...musclesLowerLimb, ...musclesUpperLimb, ...musclesNeckShoulder, ...musclesLibrary],
   muscleGroups: [...muscleGroupsAll, ...muscleGroupsLower, ...muscleGroupsUpper],
   exerciseMuscles: [...exerciseMusclesLowerBody, ...exerciseMusclesLibrary],
@@ -135,6 +138,7 @@ export const all = {
   referenceValues: [...referenceValuesRomMovement, ...referenceValuesStrengthCapacity],
   findingRules: [...findingRulesRomMovement, ...findingRulesStrengthCapacity],
   retestRules: [...retestRulesStrengthCapacity],
+  repDetections: [...repDetectionAll],
   notes: [...notesAll],
 } as KnowledgeData;
 

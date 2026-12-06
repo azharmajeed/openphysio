@@ -510,6 +510,8 @@ export type MeasureKind = (typeof MEASURE_KINDS)[number];
 /** What a measurement is expressed in (a subset of UNITS). */
 export const MEASURE_UNITS = ["degrees", "centimeters", "meters", "reps", "seconds", "points"] as const;
 export type MeasureUnit = (typeof MEASURE_UNITS)[number];
+export const PHONE_ORIENTATIONS = ["portrait", "landscape"] as const;
+export const REP_SIDES = ["bilateral", "unilateral"] as const;
 export const TEST_STAGES = ["non-loaded", "loaded", "provoking"] as const;
 
 /**
@@ -580,6 +582,32 @@ export type AssessmentTest = Cited & {
   stopAtPain: number;
   /** Set when a camera cannot read what the test measures (rotation): no camera method, so the app does not offer one. */
   cameraUnsupported?: "rotation";
+};
+
+/**
+ * How a live camera counts reps for an exercise or a movement pattern (D-29, AC-23). Data only: the counting is A17.
+ * The angle is read like an assessment camera measure (A11's landmark triplet: `{ view, angle, plane, signed }` plus
+ * minConfidence is a core `CameraSpec`). The two end positions are `top` and `bottom` in degrees; either may be the
+ * larger angle. A Schmitt trigger counts them: the state becomes bottom when the angle reaches `bottom` and leaves it
+ * once the angle has moved `hysteresis` back toward `top`; likewise for top. One rep is one visit to each end and back
+ * inside `repSeconds`. `grade` is the weakest part: C when a threshold is a counting convention, not a published range.
+ */
+export type RepDetection = Cited & {
+  label: string;
+  /** Exact exercise ids first, then the pattern (minus `excludeExerciseIds`). At least one of ids or pattern. */
+  target: { exerciseIds?: string[]; pattern?: MovementPattern; excludeExerciseIds?: string[] };
+  view: (typeof CAMERA_VIEWS)[number];
+  phone: { heightCm: Range; distanceM: Range; orientation: (typeof PHONE_ORIENTATIONS)[number]; hint: string };
+  angle: [Landmark, Landmark, Landmark];
+  plane: (typeof CAMERA_PLANES)[number];
+  signed?: { positiveToward: (typeof SIGN_DIRECTIONS)[number] };
+  thresholds: { top: number; bottom: number; hysteresis: number };
+  /** One full rep takes at least min and at most max seconds; anything else is not counted. */
+  repSeconds: Range;
+  /** 0 to 1: frames with a needed landmark below this are not read. */
+  minConfidence: number;
+  /** Bilateral: read the limb nearer the camera. Unilateral: read the working limb (the set knows which side). */
+  sides: (typeof REP_SIDES)[number];
 };
 
 export type MeasurementMethod = Cited & {
@@ -686,6 +714,7 @@ export type KnowledgeData = {
   referenceValues: ReferenceValue[];
   findingRules: FindingRule[];
   retestRules: RetestRule[];
+  repDetections: RepDetection[];
   suggestionRules: SuggestionRule[];
 };
 
