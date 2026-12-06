@@ -1,3 +1,4 @@
+import { useRouter } from "expo-router";
 import { Modal, Pressable, ScrollView, View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
@@ -14,6 +15,7 @@ type Props = {
 
 /** Bottom sheet for one muscle: what it does in daily life, then the exercises that train it, primary first. */
 export function MuscleSheet({ muscleId, filters, injuries, onClose }: Props) {
+  const router = useRouter();
   const info = muscleId ? muscleInfo(muscleId) : undefined;
   const list = muscleId ? exercisesFor(muscleId, filters) : [];
   const section = (title: string, role: "primary" | "secondary") => {
@@ -22,7 +24,12 @@ export function MuscleSheet({ muscleId, filters, injuries, onClose }: Props) {
       <View className="mt-3">
         <Text variant="small" className="text-muted-foreground">{title}</Text>
         {rows.map(({ exercise }) => (
-          <ExerciseRow key={exercise.id} exercise={exercise} caution={cautionAreas(exercise, injuries)} />
+          <ExerciseRow key={exercise.id} exercise={exercise} caution={cautionAreas(exercise, injuries)}
+            onPress={() => {
+              onClose();
+              router.push({ pathname: "/exercise/[id]", params: { id: exercise.id } });
+            }}
+          />
         ))}
       </View>
     ) : null;

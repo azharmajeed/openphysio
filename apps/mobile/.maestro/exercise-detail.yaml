@@ -1,0 +1,24 @@
+# Learn > Exercises > one exercise: the detail page with demo, muscles, cues and sources. No injuries entered, so no caution band.
+appId: com.openphysio.app
+---
+- runFlow: shared/explore.yaml
+- tapOn: "Learn"
+- tapOn: "Search exercises"
+- inputText: "goblet"
+- hideKeyboard
+- tapOn: "Goblet Squat"
+- assertVisible: "What it does"
+- assertVisible: "Muscles"
+- assertVisible: "How"
+- assertVisible: "Add to routine"
+- assertNotVisible: "Caution with.*"
+- takeScreenshot: exercise-detail-top
+- scrollUntilVisible:
+    element: "Sources"
+- takeScreenshot: exercise-detail-sources
+# an easier version opens its own page
+- scrollUntilVisible:
+    element: "Other versions"
+- tapOn: "Easier version.*"
+- assertVisible: "What it does"
+- takeScreenshot: exercise-detail-easier

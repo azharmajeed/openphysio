@@ -28,7 +28,6 @@ import { RestTimer } from "./Rest";
 import { Summary } from "./Summary";
 import { useVoice } from "./useVoice";
 import { sessionPoints } from "./whyHow";
-import { WhyHowSheet } from "./WhyHowSheet";
 
 type W = { id: string; type: string; startedAt: number; plannedSessionId?: string | null };
 type Step = { item: PlanItem; warmup: boolean };
@@ -67,7 +66,6 @@ export function Session({ workout, onDone }: { workout: W; onDone: () => void })
   const [draft, setDraft] = useState<SetDraft | null>(null);
   const [restEnds, setRestEnds] = useState<number | null>(null);
   const [picking, setPicking] = useState(false);
-  const [why, setWhy] = useState(false);
   const [summary, setSummary] = useState<{ sets: number; points: number | null; painStop: boolean } | null>(null);
   const voice = useVoice();
   // Planned session: warm-up first, then the exercises (first item wins when an exercise repeats).
@@ -199,7 +197,7 @@ export function Session({ workout, onDone }: { workout: W; onDone: () => void })
                 <Text variant="screen-title">{cur.name}</Text>
                 {cur.cues[0] ? <Text variant="body-large">{cur.cues[0]}</Text> : null}
               </View>
-              <Pressable onPress={() => setWhy(true)} accessibilityRole="button" className="min-h-11 justify-center">
+              <Pressable onPress={() => router.push({ pathname: "/exercise/[id]", params: { id: cur.id } })} accessibilityRole="button" className="min-h-11 justify-center">
                 <Text variant="caption" className="underline">
                   Why and how
                 </Text>
@@ -290,7 +288,6 @@ export function Session({ workout, onDone }: { workout: W; onDone: () => void })
               </Button>
             </View>
           </ScrollView>
-          <WhyHowSheet exerciseId={cur.id} name={cur.name} open={why} onClose={() => setWhy(false)} />
         </>
       ) : (
         <View className="flex-1 justify-center gap-4 p-5">

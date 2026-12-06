@@ -62,3 +62,9 @@ export function muscleInfo(groupId: string) {
 /** Body areas of exercises the person should treat with caution: shown, never hidden. */
 export const cautionAreas = (e: LibraryExercise, injuries: Parameters<typeof filterForInjuries>[1]) =>
   filterForInjuries([e], injuries).excluded[0]?.areas ?? [];
+
+/** Muscle group ids an exercise works, for the body map: primary, then secondary (stabilisers left out). */
+export function rolesOf(exerciseId: string) {
+  const ids = (role: Role) => [...rolesByGroup].filter(([, r]) => r.get(exerciseId) === role).map(([g]) => g);
+  return { primary: ids("primary"), secondary: ids("secondary") };
+}
