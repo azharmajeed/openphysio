@@ -4,7 +4,7 @@ The evidence-backed knowledge base (TP-002 sections 2 and 4, D-19, D-21). JSON d
 
 ## Record types (`src/types.ts`)
 
-Anatomy and technique: `Source`, `Muscle`, `MuscleGroup`, `ExerciseMuscle`, `Cue`, `Fault`, `Claim`, `VideoSegment`. Coaching: `Note`. Planning, assessment, dose and pain (schema v2, TP-005 section 4): `Goal`, `DoseGuideline`, `ProgressionRule`, `SessionRule`, `LoadLimit`, `RehabStage`, `PainModel`, `ScreeningItem`, `AssessmentTest`, `MeasurementMethod`, `ReferenceValue`, `FindingRule`, `RetestRule`, `SuggestionRule`. `FormRule` is not built. Each record has `review: { state, reviewer?, date?, notes? }`.
+Anatomy and technique: `Source`, `Muscle`, `MuscleGroup`, `ExerciseMuscle`, `Cue`, `Fault`, `Claim`, `VideoSegment`. Coaching: `Note`. Planning, assessment, dose and pain (schema v2, TP-005 section 4): `Goal`, `DoseGuideline`, `ProgressionRule`, `SessionRule`, `LoadLimit`, `RehabStage`, `PainModel`, `ScreeningItem`, `AssessmentTest`, `MeasurementMethod`, `ReferenceValue`, `FindingRule`, `RetestRule`, `SuggestionRule`, `RepDetection` (K34: how a live camera counts reps; `repDetectionFor(records, exercise)` resolves exact exercise first, then pattern). `FormRule` is not built. Each record has `review: { state, reviewer?, date?, notes? }`.
 
 ## Schema v2 rules
 
@@ -29,6 +29,7 @@ Examples (JSON, each in its own folder under `data/`; ids below are made up):
 | `ReferenceValue` | `reference-values/` | `"scope": { "testId": "test-x", "ageBand": "18-39" }, "unit": "degrees", "direction": "higher-is-better", "limitedBelow": 150, "typical": { "min": 160, "max": 180 }, "asymmetryPercent": 10` (left/right-only: `"symmetryOnly": true` and no bands; lower-is-better uses `limitedAbove`) |
 | `FindingRule` | `finding-rules/` | `"scope": { "testId": "test-x" }, "when": "below-band", "implies": [{ "quality": "mobility", "weight": 0.5, "bodyArea": "hip" }]` |
 | `RetestRule` | `retest-rules/` | `"cadenceWeeks": { "min": 4, "max": 6 }, "onFlare": true, "testIds": ["test-x"]` |
+| `RepDetection` | `rep-detection/` | `"target": { "pattern": "squat", "excludeExerciseIds": ["wall_sit"] }, "view": "side-on", "phone": { "heightCm": { "min": 70, "max": 100 }, "distanceM": { "min": 2, "max": 3 }, "orientation": "portrait", "hint": "..." }, "angle": ["hip", "knee", "ankle"], "plane": "sagittal", "thresholds": { "top": 165, "bottom": 100, "hysteresis": 10 }, "repSeconds": { "min": 1, "max": 10 }, "minConfidence": 0.6, "sides": "bilateral"` (target needs exercise ids or a pattern; one record per exercise id and per pattern) |
 | `SuggestionRule` | `suggestions/` | `"weight": 0.5, "reason": "...", "rule": { "kind": "balance", "axis": "push-pull", "maxRatio": 1.5, "unit": "sets" }` (kinds: balance, gap, pairs-with, starter with label, place, equipment and durationMinutes, and one `limit` with `maxShown`, at most 3) |
 
 ### Assessment records
