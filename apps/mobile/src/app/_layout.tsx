@@ -89,6 +89,7 @@ function Screens() {
       <Stack.Screen name="welcome/index" options={{ headerShown: false, gestureEnabled: false }} />
       <Stack.Screen name="welcome/hurting" options={{ headerShown: false, gestureEnabled: false }} />
       <Stack.Screen name="log" options={{ title: "Log" }} />
+      <Stack.Screen name="settings/videos" options={{ title: "Flagged and hidden videos" }} />
       <Stack.Screen name="health" options={{ title: "Band data" }} />
       <Stack.Screen name="checkin" options={{ title: "Next week" }} />
       <Stack.Screen name="session/[id]" options={{ title: "Session" }} />

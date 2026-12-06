@@ -65,6 +65,7 @@ export default function Settings() {
       <View className="mt-4">
         <TextLink href="/health">Import band data</TextLink>
         <TextLink href="/scan">Import scan</TextLink>
+        <TextLink href="/settings/videos">Flagged and hidden videos</TextLink>
         {__DEV__ && <TextLink href="/gallery">Component gallery (dev)</TextLink>}
       </View>
 

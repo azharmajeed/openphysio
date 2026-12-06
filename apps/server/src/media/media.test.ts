@@ -5,14 +5,13 @@ import Database from "better-sqlite3";
 import { drizzle } from "drizzle-orm/better-sqlite3";
 import { expect, test, vi } from "vitest";
 import { createApp } from "../app.ts";
-import { ffmpegArgs, mediaRoutes, vettedVideo, type Ffmpeg, type VideoEntry } from "./index.ts";
+import { ffmpegArgs, mediaRoutes, wgerVideo, type Ffmpeg, type VideoEntry } from "./index.ts";
 import { contactSheet } from "./sheet.ts";
 
 const entry = (over: Partial<VideoEntry> = {}): VideoEntry => ({
   exerciseId: "back_squat",
   type: "video",
   urls: ["https://wger.de/media/exercise-video/615/a.mp4"],
-  vetted: true,
   attribution: "Video: Goulart, via wger.de, CC BY-SA 4.0",
   ...over,
 });
@@ -25,7 +24,7 @@ function setup(entries: VideoEntry[] = [entry()]) {
   return { dir, fetchFn, ffmpeg, app };
 }
 
-test("serves a vetted video: fetches once, shrinks to a 480p loop, adds credit and resized note", async () => {
+test("serves a video (no vetting gate): fetches once, shrinks to a 480p loop, adds credit and resized note", async () => {
   const { dir, fetchFn, ffmpeg, app } = setup();
   const res = await app.request("/back_squat");
   expect(res.status).toBe(200);
@@ -52,12 +51,11 @@ test("concurrent first requests share one fetch", async () => {
   expect(fetchFn).toHaveBeenCalledTimes(1);
 });
 
-test("unvetted, unknown, bad ids and non-wger URLs are 404 and never fetched", async () => {
+test("unknown, bad ids and non-wger URLs are 404 and never fetched", async () => {
   const { fetchFn, app } = setup([
-    entry({ vetted: false }),
     entry({ exerciseId: "yt", urls: ["https://www.youtube.com/watch?v=x"] }),
   ]);
-  for (const id of ["back_squat", "yt", "nope", "..%2Fx"]) expect((await app.request(`/${id}`)).status, id).toBe(404);
+  for (const id of ["yt", "nope", "..%2Fx"]) expect((await app.request(`/${id}`)).status, id).toBe(404);
   expect(fetchFn).not.toHaveBeenCalled();
 });
 
@@ -75,15 +73,14 @@ test("/media needs the bearer token", async () => {
   const dir = mkdtempSync(join(tmpdir(), "media-"));
   const app = createApp({ token: "t", db: drizzle(new Database(":memory:")), dataDir: dir });
   expect((await app.request("/media/back_squat")).status).toBe(401);
-  expect((await app.request("/media/back_squat", { headers: { authorization: "Bearer t" } })).status).toBe(404);
+  expect((await app.request("/media/nope", { headers: { authorization: "Bearer t" } })).status).toBe(404);
 });
 
-test("every video in media.json is unvetted until Azhar vets it", async () => {
+test("every video in media.json is served (D-27), even when unvetted", async () => {
   const { exerciseMedia } = await import("@openphysio/catalog");
   const videos = (exerciseMedia.entries as VideoEntry[]).filter((e) => e.type === "video");
   expect(videos.length).toBeGreaterThan(0);
-  for (const v of videos) expect(typeof v.vetted, v.exerciseId).toBe("boolean");
-  expect(vettedVideo("back_squat")).toBeUndefined();
+  for (const v of videos) expect(wgerVideo(v.exerciseId)?.url, v.exerciseId).toMatch(/^https:\/\/wger\.de\//);
 });
 
 test("ffmpegArgs and the contact sheet", () => {

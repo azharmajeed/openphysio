@@ -9,7 +9,6 @@ export type VideoEntry = {
   exerciseId: string;
   type: string;
   urls?: string[];
-  vetted?: boolean;
   attribution: string;
 };
 export type Ffmpeg = (args: string[]) => Promise<void>;
@@ -28,9 +27,9 @@ const ID = /^[a-z0-9_]+$/;
 // Only wger is ever fetched (CC BY-SA 4.0, research section 5); nothing from YouTube.
 const allowed = (u: string) => new URL(u).hostname === "wger.de";
 
-/** The one vetted wger video for an exercise, or undefined. Unvetted videos are never served. */
-export function vettedVideo(id: string, entries: VideoEntry[] = exerciseMedia.entries as VideoEntry[]) {
-  const e = entries.find((x) => x.exerciseId === id && x.type === "video" && x.vetted === true);
+/** The wger video for an exercise, or undefined (D-27: no vetting gate; the owner hides or flags in the app). */
+export function wgerVideo(id: string, entries: VideoEntry[] = exerciseMedia.entries as VideoEntry[]) {
+  const e = entries.find((x) => x.exerciseId === id && x.type === "video");
   const url = e?.urls?.find(allowed);
   return e && url ? { entry: e, url } : undefined;
 }
@@ -69,8 +68,8 @@ export function mediaRoutes(
   const app = new Hono();
   app.get("/:exerciseId", async (c) => {
     const id = c.req.param("exerciseId");
-    const v = ID.test(id) ? vettedVideo(id, entries) : undefined;
-    if (!v) return c.json({ error: "no vetted video" }, 404);
+    const v = ID.test(id) ? wgerVideo(id, entries) : undefined;
+    if (!v) return c.json({ error: "no video" }, 404);
     try {
       const p = inflight.get(id) ?? build(id, v.url).finally(() => inflight.delete(id));
       inflight.set(id, p);

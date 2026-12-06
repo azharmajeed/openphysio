@@ -7,7 +7,9 @@ import { Icon } from "@/components/ui/icon";
 import { Text } from "@/components/ui/text";
 import { cn } from "@/lib/utils";
 import { cachedLoop } from "@/media/store";
-import { pickDemo, vettedVideoEntry } from "@/media/pick";
+import { useVideoState } from "@/media/flags";
+import { pickDemo, videoEntryFor } from "@/media/pick";
+import { VideoControls } from "./VideoControls";
 import { exerciseMedia } from "@openphysio/catalog";
 import { closeNote, credit, demoFor, primaryMuscles, type Demo, type MediaEntry } from "./media";
 import { mediaFiles } from "./mediaMap.gen";
@@ -89,7 +91,7 @@ function Fallback({ muscles }: { muscles: string[] }) {
   );
 }
 
-/** Local URI of this exercise's cached server loop; undefined until it is cached (offline, cellular and unvetted stay undefined). */
+/** Local URI of this exercise's cached server loop; undefined until it is cached (offline and cellular stay undefined). */
 function useLoop(exerciseId: string, enabled: boolean) {
   const [uri, setUri] = useState<string>();
   useEffect(() => {
@@ -107,12 +109,15 @@ function useLoop(exerciseId: string, enabled: boolean) {
 type Props = { exerciseId: string; videoUrl?: string; className?: string };
 
 /**
- * Demo for an exercise: a cached server video loop (vetted, Wi-Fi fetch), else the image pair (600 ms a frame) or GIF, else a muscle-name fallback; or a given video URL.
+ * Demo for an exercise: a cached server video loop (Wi-Fi fetch), else the image pair (600 ms a frame) or GIF, else a muscle-name fallback; or a given video URL.
  * Pauses off-screen and in the background; with reduced motion it shows a still frame and a play button.
  * The panel stays light in both themes (the images are drawn for a light ground).
  */
 export function MediaFrame({ exerciseId, videoUrl, className }: Props) {
-  const videoEntry = videoUrl ? undefined : vettedVideoEntry(exerciseMedia.entries as (MediaEntry & { vetted?: boolean })[], exerciseId);
+  const { hidden } = useVideoState();
+  const entries = exerciseMedia.entries as MediaEntry[];
+  const hasVideo = !videoUrl && !!videoEntryFor(entries, exerciseId);
+  const videoEntry = videoUrl ? undefined : videoEntryFor(entries, exerciseId, hidden);
   const loop = useLoop(exerciseId, !!videoEntry);
   const demo: Demo = videoUrl ? demoFor(exerciseId, videoUrl) : pickDemo(demoFor(exerciseId), loop, videoEntry);
   const { ref, visible } = useVisible();
@@ -149,6 +154,7 @@ export function MediaFrame({ exerciseId, videoUrl, className }: Props) {
           <Text className="text-[11px] leading-[14px] text-[#4A5A62]">{credit(entry)}{resized ? " (resized)" : ""}</Text>
         </View>
       ) : null}
+      {hasVideo ? <VideoControls exerciseId={exerciseId} /> : null}
     </View>
   );
 }

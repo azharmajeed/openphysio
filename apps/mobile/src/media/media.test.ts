@@ -2,7 +2,10 @@ import { expect, test, vi } from "vitest";
 import { loopFor, type Store } from "./loop";
 import { put, touch, type Item } from "./lru";
 import { isWifi } from "./network";
-import { pickDemo, vettedVideoEntry } from "./pick";
+import { clearFlag, flagVideo, hiddenVideos, setHidden, videoFlags } from "./flags";
+import { pickDemo, videoEntryFor } from "./pick";
+
+vi.mock("expo-sqlite/kv-store", () => ({ default: {} }));
 
 const MB = 1024 * 1024;
 
@@ -101,9 +104,24 @@ test("fallback choice: loop, else image pair, else body-map fallback", () => {
   expect(pickDemo({ kind: "none" }, undefined)).toEqual({ kind: "none" });
 });
 
-test("only vetted videos are requested", () => {
-  const v = (vetted: boolean) => ({ exerciseId: "e", type: "video", match: "exact", attribution: "x", check: "c", vetted });
-  expect(vettedVideoEntry([v(false)], "e")).toBeUndefined();
-  expect(vettedVideoEntry([v(true)], "e")).toBeDefined();
-  expect(vettedVideoEntry([v(true)], "other")).toBeUndefined();
+test("unvetted videos are picked; hidden ones fall back", () => {
+  const v = { exerciseId: "e", type: "video", match: "exact", attribution: "x", check: "c", vetted: false };
+  expect(videoEntryFor([v], "e")).toBeDefined();
+  expect(videoEntryFor([v], "other")).toBeUndefined();
+  expect(videoEntryFor([v], "e", ["e"])).toBeUndefined();
+});
+
+test("hide and flag persist per exercise", () => {
+  const m = new Map<string, string>();
+  const kv = { getItemSync: (k: string) => m.get(k) ?? null, setItemSync: (k: string, x: string) => void m.set(k, x) };
+  setHidden("e", true, kv);
+  setHidden("e", true, kv);
+  expect(hiddenVideos(kv)).toEqual(["e"]);
+  setHidden("e", false, kv);
+  expect(hiddenVideos(kv)).toEqual([]);
+  flagVideo("e", "poor_form", kv, new Date("2026-12-06T10:00:00Z"));
+  flagVideo("e", "other", kv, new Date("2026-12-07T10:00:00Z"));
+  expect(videoFlags(kv)).toEqual([{ exerciseId: "e", reason: "other", at: "2026-12-07" }]);
+  clearFlag("e", kv);
+  expect(videoFlags(kv)).toEqual([]);
 });
