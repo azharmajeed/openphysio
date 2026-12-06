@@ -1,0 +1,26 @@
+# Learn > Exercises: body map, muscle sheet, search and filters. Real catalogue, no network needed.
+appId: com.openphysio.app
+---
+- runFlow: shared/explore.yaml
+- tapOn: "Learn"
+- assertVisible: "Search exercises"
+- takeScreenshot: library-body-map
+# a muscle from the list opens its sheet: daily-life line and primary exercises first
+- tapOn: "Quads, .* exercises"
+- assertVisible: "Main exercises"
+- assertVisible: "Bodyweight Squat"
+- takeScreenshot: library-muscle-sheet
+- tapOn: "Close"
+# back view
+- tapOn: "Back"
+- assertVisible: "back body map.*"
+# search by name
+- tapOn: "Search exercises"
+- inputText: "squat"
+- assertVisible: "Bodyweight Squat"
+- hideKeyboard
+- takeScreenshot: library-search
+# equipment filter narrows the list
+- tapOn: "Band"
+- assertNotVisible: "Bodyweight Squat"
+- takeScreenshot: library-filter

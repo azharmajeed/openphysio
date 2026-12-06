@@ -1,7 +1,9 @@
-# Learn opens.
+# Learn opens on Exercises; Videos segment shows the feed and channels.
 appId: com.openphysio.app
 ---
 - runFlow: shared/explore.yaml
 - tapOn: "Learn"
-- assertVisible: "Channels"
+- assertVisible: "Search exercises"
 - takeScreenshot: learn
+- tapOn: "Videos"
+- assertVisible: "Channels"
