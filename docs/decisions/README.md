@@ -37,5 +37,6 @@ One file per decision (`D-<n>.md`, template: `docs/templates/WORK-TEMPLATES.md` 
 | D-26 | Who merges task PRs into v0.1 during the v0.3 build? | Orchestrator, after review and green CI | Azhar per PR; stacked PRs | Decided ([D-26](D-26.md)) |
 | D-27 | Can a plan be made without screening (AC-12)? | Yes: short skippable red-flag check, unscreened plans labelled, stop lock kept | Labelled only; fully optional | Decided ([D-27](D-27.md)) |
 | D-28 | Apply the evidence review of grade C plan numbers? | Apply all | Some; none | Decided ([D-28](D-28.md)) |
+| D-29 | Live camera rep counting in workouts in v0.3? | Yes (AC-23) | Assessment only, workouts in v0.4 | Decided ([D-29](D-29.md)) |
 
 Decided so far (2026-11-09): Android first on Pixel 8a; single user (Azhar); open source and self-hostable with a possible paid hosted layer later; no paid video subscriptions; injuries always considered; scans of both medical reports and old workout logs; expand to running and swimming; private GitHub repo.
