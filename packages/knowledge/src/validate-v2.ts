@@ -24,6 +24,8 @@ import {
   PARK_CONDITIONS,
   PHASES,
   QUALITIES,
+  READINESS_ACTIONS,
+  READINESS_DIRECTIONS,
   READINESS_METRICS,
   REFERENCE_DIRECTIONS,
   REFERENCE_SEXES,
@@ -42,7 +44,7 @@ import {
   TIME_UNITS,
   UNITS,
 } from "./types.ts";
-import type { Amount, KnowledgeData, Need, Range, Scope, Unit } from "./types.ts";
+import type { Amount, FieldGrade, KnowledgeData, Need, Range, Scope, Unit } from "./types.ts";
 
 /** Dose words in prose: doses are structured fields, never text (D-23, from the #62 library check). */
 export const DOSE_WORDS = /\b\d+\s*(x|sets?|reps?|seconds?|secs?|s|minutes?|mins?)\b/i;
@@ -94,10 +96,16 @@ export function validateV2(d: KnowledgeData, ctx: Ctx): string[] {
     if (n.bodyArea) bad(areaOk(n.bodyArea), `${id}: need body area ${n.bodyArea} unknown`);
   };
 
-  const cited = (id: string, r: { sourceIds: string[]; grade: string }) => {
+  const at = (r: unknown, path: string) => path.split(".").reduce<unknown>((o, k) => (o && typeof o === "object" ? (o as Record<string, unknown>)[k] : undefined), r);
+  const cited = (id: string, r: { sourceIds: string[]; grade: string; fieldGrades?: FieldGrade[] }) => {
     bad(Array.isArray(r.sourceIds) && r.sourceIds.length > 0, `${id}: needs at least one source`);
     for (const s of r.sourceIds ?? []) bad(src.has(s), `${id}: source ${s} unknown`);
     bad(has(GRADES, r.grade), `${id}: grade must be A, B or C`);
+    for (const f of r.fieldGrades ?? []) {
+      bad(at(r, f.path) !== undefined, `${id}: fieldGrades path ${f.path} is not in the record`);
+      bad(has(GRADES, f.grade), `${id}: fieldGrades ${f.path} grade must be A, B or C`);
+      bad(f.sourceIds.length > 0 && f.sourceIds.every((s) => r.sourceIds.includes(s)), `${id}: fieldGrades ${f.path} needs sources that are also the record's`);
+    }
   };
 
   const checkScope = (id: string, s: Scope | undefined) => {
@@ -205,8 +213,12 @@ export function validateV2(d: KnowledgeData, ctx: Ctx): string[] {
     for (const [k, v] of Object.entries(r.steps)) bad(num(v) && v > 0, `${r.id}: step ${k} must be above 0`);
     for (const x of r.readiness) {
       bad(has(READINESS_METRICS, x.metric), `${r.id}: unknown readiness metric`);
-      bad(x.direction === "below" || x.direction === "above", `${r.id}: readiness direction must be below or above`);
-      bad(num(x.threshold) && has(["hold", "regress"], x.action), `${r.id}: readiness needs a number threshold and an action`);
+      bad(has(READINESS_DIRECTIONS, x.direction), `${r.id}: readiness direction unknown`);
+      bad(num(x.threshold) && has(READINESS_ACTIONS, x.action), `${r.id}: readiness needs a number threshold and an action`);
+      if (x.thresholdSd !== undefined) {
+        bad(x.metric === "resting-hr-above-baseline-bpm", `${r.id}: thresholdSd only applies to resting heart rate`);
+        within(r.id, "readiness thresholdSd", x.thresholdSd, 0.000001, 5);
+      }
     }
   }
 
@@ -220,6 +232,10 @@ export function validateV2(d: KnowledgeData, ctx: Ctx): string[] {
       bad(Number.isInteger(r.maxHardSessionsPerDay) && r.maxHardSessionsPerDay >= 0 && r.maxHardSessionsPerDay <= r.maxSessionsPerDay, `${r.id}: maxHardSessionsPerDay must be from 0 to maxSessionsPerDay`);
       bad(Number.isInteger(r.maxExercisesPerSession) && r.maxExercisesPerSession >= 1, `${r.id}: maxExercisesPerSession must be a whole number of at least 1`);
       bad(typeof r.secondsPerRep === "number" && r.secondsPerRep > 0 && r.secondsPerRep <= 30, `${r.id}: secondsPerRep must be above 0 and at most 30`);
+      for (const pair of r.keepApart ?? []) {
+        all(r.id, "keepApart", pair, SESSION_ORDER_STAGES);
+        bad(pair.length === 2 && pair[0] !== pair[1], `${r.id}: keepApart pairs name two different stages`);
+      }
       if (r.warmup) {
         range(r.id, "warm-up minutes", r.warmup.minutes, 0, 120);
         for (const e of r.warmup.exerciseIds) bad(ctx.exerciseIds.has(e), `${r.id}: exercise ${e} not in catalogue`);
@@ -229,6 +245,8 @@ export function validateV2(d: KnowledgeData, ctx: Ctx): string[] {
       for (const w of [...r.rankWeights, r.beyondWeight]) within(r.id, "rank weight", w, 0, 1);
       const ws = [...r.rankWeights, r.beyondWeight];
       bad(ws.every((w, i) => i === 0 || w <= ws[i - 1]!), `${r.id}: rank weights must not rise with rank`);
+      if (r.maintenanceSessionsPerWeek !== undefined)
+        bad(Number.isInteger(r.maintenanceSessionsPerWeek) && r.maintenanceSessionsPerWeek >= 0 && r.maintenanceSessionsPerWeek <= 7, `${r.id}: maintenanceSessionsPerWeek must be a whole number from 0 to 7`);
     } else if (r.kind === "periodisation") {
       bad(Number.isInteger(r.blockWeeks) && r.blockWeeks >= 2, `${r.id}: blockWeeks must be a whole number of at least 2`);
       bad(r.phases.length === r.blockWeeks && r.phases.every((p, i) => p.week === i + 1), `${r.id}: needs one phase per week, numbered 1 to blockWeeks`);
@@ -300,6 +318,7 @@ export function validateV2(d: KnowledgeData, ctx: Ctx): string[] {
     all(r.id, "exclude.loadTypes", r.exclude.loadTypes, LOAD_TYPES);
     all(r.id, "exclude.impacts", r.exclude.impacts, IMPACT_LEVELS);
     all(r.id, "exclude.patterns", r.exclude.patterns, MOVEMENT_PATTERNS);
+    all(r.id, "exclude.equipment", r.exclude.equipment ?? [], [...ctx.equipment]);
     within(r.id, "pain.duringMax", r.pain.duringMax, 0, 10);
     within(r.id, "pain.afterMax", r.pain.afterMax, 0, 10);
     bad(r.progressCriteria.length > 0, `${r.id}: needs progress criteria`);
@@ -330,7 +349,7 @@ export function validateV2(d: KnowledgeData, ctx: Ctx): string[] {
     within(r.id, "worseRise", m.worseRise, 0, 10);
     within(r.id, "flareRise", m.flareRise, 0, 10);
     bad(m.worseRise <= m.flareRise, `${r.id}: worseRise must not exceed flareRise`);
-    within(r.id, "flare.loadFactor", r.flare.loadFactor, 0.000001, 1);
+    bad(Number.isInteger(r.flare.stepBackSets) && r.flare.stepBackSets >= 1 && r.flare.stepBackSets <= 10, `${r.id}: flare.stepBackSets must be a whole number from 1 to 10`);
     for (const s of r.seePhysio) bad(has(SEE_PHYSIO_PATTERNS, s.pattern), `${r.id}: unknown see-a-physio pattern`);
   }
 
@@ -489,6 +508,7 @@ export function validateV2(d: KnowledgeData, ctx: Ctx): string[] {
   for (const r of d.retestRules) {
     range(r.id, "cadence (weeks)", r.cadenceWeeks, 1, 52);
     bad(typeof r.onFlare === "boolean", `${r.id}: onFlare must be true or false`);
+    bad(typeof r.onNewInjury === "boolean", `${r.id}: onNewInjury must be true or false`);
     bad(r.testIds.length > 0, `${r.id}: needs at least one test`);
     for (const t of r.testIds) bad(tests.has(t), `${r.id}: test ${t} unknown`);
   }

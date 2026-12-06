@@ -316,8 +316,8 @@ function once(
         }
         const prev = before(i.exerciseId);
         const planned = prev ?? { sets: doseOf(ex, i)?.sets.max ?? i.sets, amount: i.amount };
-        const maxSets = Math.max(1, Math.floor(planned.sets * m.loadFactor + FLOAT_EPSILON));
-        const cap = m.loadFactor < 1 ? { sets: maxSets, amount: prev?.amount ?? i.amount } : prev;
+        // flare: back to the last tolerated level, the record's step below what the plan last asked for
+        const cap = m.stepBackSets > 0 ? { sets: Math.max(1, planned.sets - m.stepBackSets), amount: prev?.amount ?? i.amount } : prev;
         if (cap && (i.sets > cap.sets || i.amount > cap.amount + FLOAT_EPSILON))
           raise({
             recordId: rid,
@@ -408,7 +408,7 @@ function once(
   // ---- 5. Dose ranges ----
   // After a flare the pain model's reduced load wins over the dose's lower bound on sets (3b).
   const reducedByFlare = (ex: ExerciseFacts) =>
-    (ctx.morning ?? []).some((m) => m.holdProgress && m.loadFactor < 1 && injured.some((i) => i.id === m.injuryId && ex.loads.includes(i.bodyArea)));
+    (ctx.morning ?? []).some((m) => m.holdProgress && m.stepBackSets > 0 && injured.some((i) => i.id === m.injuryId && ex.loads.includes(i.bodyArea)));
   const clamp = (v: number, r: RangeLike) => Math.min(r.max, Math.max(r.min, v));
   for (const s of own())
     for (const i of s.items) {

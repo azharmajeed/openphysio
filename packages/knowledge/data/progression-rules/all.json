@@ -18,7 +18,8 @@
     },
     "readinessWindow": {
       "sleepDays": 3,
-      "hrDays": 3,
+      "hrRollingDays": 7,
+      "hrSustainDays": 2,
       "hrBaselineMinDays": 5,
       "lookbackDays": 28
     },
@@ -28,7 +29,7 @@
     "readiness": [
       {
         "metric": "sleep-hours",
-        "direction": "below",
+        "direction": "at-or-below",
         "threshold": 6,
         "action": "regress"
       },
@@ -36,19 +37,33 @@
         "metric": "resting-hr-above-baseline-bpm",
         "direction": "above",
         "threshold": 5,
-        "action": "regress"
+        "thresholdSd": 1,
+        "action": "nudge"
       }
     ],
     "sourceIds": [
       "src-ioc-load-2016",
       "src-watson-sleep-2015",
       "src-buchheit-hr-2014",
-      "src-ratamess-2009"
+      "src-ratamess-2009",
+      "src-craven-2022-sleep-loss",
+      "src-walsh-2021-sleep-athlete"
     ],
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "Grade C: every threshold is a coaching convention (they were ADAPT_CONFIG and plan.adapt.* settings). Six hours is the not-recommended line in the AASM/SRS consensus. Old heart-rate rule was 8% over baseline; the schema takes bpm, so 5 bpm (about equal at 60 bpm). minSets, the readiness windows and offerDaysLeft are the old tuning defaults moved here. regress.completionMax and regress.painMin were removed (TP-005 5.6 has no completion-based regress rule, and pain advice is the pain model's)."
-    }
+      "notes": "Grade C record; the sleep flag is grade B (fieldGrades). D-28 (K33): six hours or less of sleep, averaged over the latest nights, takes one notch off (Craven 2022, Walsh 2021; six hours is also the not-recommended line in the AASM/SRS consensus). Resting heart rate is a nudge only, never a block or an automatic cut: a 7-day rolling average above the person's own earlier baseline by more than about 1 SD, or by 5 bpm, on each of the latest 2 days prompts going easier (grade C convention; Buchheit 2014 says the signal is noisy and needs a personal baseline). Other thresholds (RPE bands, completion, step sizes, windows, offerDaysLeft) are coaching conventions, grade C."
+    },
+    "fieldGrades": [
+      {
+        "path": "readiness.0",
+        "grade": "B",
+        "sourceIds": [
+          "src-craven-2022-sleep-loss",
+          "src-walsh-2021-sleep-athlete",
+          "src-watson-sleep-2015"
+        ]
+      }
+    ]
   }
 ]

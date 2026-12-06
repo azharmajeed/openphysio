@@ -6,7 +6,7 @@
     },
     "order": 1,
     "name": "Settle and keep moving",
-    "aim": "Let a sore lower back settle by cutting back heavy lifting, loaded squatting and carrying, while keeping everyday walking and gentle trunk work going.",
+    "aim": "Stay active: keep up your usual daily activity and walking as far as the pain allows, rather than resting in bed. Gentle trunk work and bodyweight or light squats and hip hinges are fine within the pain limits; heavy lifting and loaded carries wait for now.",
     "include": [
       {
         "quality": "muscular-endurance",
@@ -33,6 +33,15 @@
           "dose-cardio-easy"
         ],
         "protected": false
+      },
+      {
+        "quality": "muscular-endurance",
+        "pattern": "hinge",
+        "muscleGroupId": "glutes",
+        "doseGuidelineIds": [
+          "dose-glutes-muscular-endurance"
+        ],
+        "protected": false
       }
     ],
     "exclude": {
@@ -43,9 +52,11 @@
         "high"
       ],
       "patterns": [
-        "squat",
-        "hinge",
         "carry"
+      ],
+      "equipment": [
+        "dumbbell",
+        "gym"
       ]
     },
     "pain": {
@@ -66,13 +77,25 @@
       "src-peace-love-2020",
       "src-smith-2017-painful-exercise",
       "src-george-2021-lbp-cpg",
-      "src-qaseem-2017-lbp"
+      "src-qaseem-2017-lbp",
+      "src-nice-ng59-2016",
+      "src-foster-2018-lbp"
     ],
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline. Evidence for this area is thin, so the stages borrow from neighbouring-region guidance. General stages are not specific to one injury. Not yet source-checked by Azhar."
-    }
+      "notes": "Convention (grade C): the pain ceilings and minimum days are our own cautious choices; what to include and exclude follows the cited sources in outline. Evidence for this area is thin, so the stages borrow from neighbouring-region guidance. General stages are not specific to one injury. Not yet source-checked by Azhar. D-28 (K33): stay-active advice is grade A (fieldGrades; NICE NG59, Foster 2018). Bodyweight or light squats and hinges are allowed within the pain limits; work that needs dumbbells or gym kit and loads the back (heavy loading) and loaded carries are left out (grade C)."
+    },
+    "fieldGrades": [
+      {
+        "path": "aim",
+        "grade": "A",
+        "sourceIds": [
+          "src-nice-ng59-2016",
+          "src-foster-2018-lbp"
+        ]
+      }
+    ]
   },
   {
     "id": "rehab-lower-back-2",
@@ -296,7 +319,7 @@
     },
     "order": 1,
     "name": "Settle and keep moving",
-    "aim": "Keep moving through a flare of non-specific back pain: short walks and gentle trunk work, with heavy lifting, loaded squatting and carrying cut back for now.",
+    "aim": "Stay active: keep up your usual daily activity and walking as far as the pain allows, rather than resting in bed. Gentle trunk work and bodyweight or light squats and hip hinges are fine within the pain limits; heavy lifting and loaded carries wait for now.",
     "include": [
       {
         "quality": "muscular-endurance",
@@ -323,6 +346,15 @@
           "dose-cardio-easy"
         ],
         "protected": false
+      },
+      {
+        "quality": "muscular-endurance",
+        "pattern": "hinge",
+        "muscleGroupId": "glutes",
+        "doseGuidelineIds": [
+          "dose-glutes-muscular-endurance"
+        ],
+        "protected": false
       }
     ],
     "exclude": {
@@ -333,9 +365,11 @@
         "high"
       ],
       "patterns": [
-        "squat",
-        "hinge",
         "carry"
+      ],
+      "equipment": [
+        "dumbbell",
+        "gym"
       ]
     },
     "pain": {
@@ -358,13 +392,24 @@
       "src-foster-2018-lbp",
       "src-hayden-2021",
       "src-dahm-2010-bed-rest",
-      "src-smith-2017-painful-exercise"
+      "src-smith-2017-painful-exercise",
+      "src-nice-ng59-2016"
     ],
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "Mixed grade: the exercise approach is supported by the cited guideline and reviews; the pain ceilings, minimum days and which movements to leave out in each stage are our own cautious choices (grade C parts). Not yet source-checked by Azhar."
-    }
+      "notes": "Mixed grade: the exercise approach is supported by the cited guideline and reviews; the pain ceilings, minimum days and which movements to leave out in each stage are our own cautious choices (grade C parts). Not yet source-checked by Azhar. D-28 (K33): stay-active advice is grade A (fieldGrades; NICE NG59, Foster 2018). Bodyweight or light squats and hinges are allowed within the pain limits; work that needs dumbbells or gym kit and loads the back (heavy loading) and loaded carries are left out (grade C)."
+    },
+    "fieldGrades": [
+      {
+        "path": "aim",
+        "grade": "A",
+        "sourceIds": [
+          "src-nice-ng59-2016",
+          "src-foster-2018-lbp"
+        ]
+      }
+    ]
   },
   {
     "id": "rehab-low-back-pain-2",

@@ -97,10 +97,71 @@ describe("adaptNextWeek", () => {
     expect(r.changes.some((c) => c.kind === "progress")).toBe(false);
   });
 
-  test("resting HR spike lowers intensity; normal HR does not", () => {
-    const rows = (recent: number) => Array.from({ length: 10 }, (_, d) => ({ date: new Date(NOW - d * DAY).toISOString().slice(0, 10), sleepMin: 450, restingHr: d < 3 ? recent : 50 }));
-    expect(run({ recovery: rows(58) }).changes.find((c) => c.kind === "lower_intensity")?.reason).toMatch(/resting heart rate/);
-    expect(run({ recovery: rows(52) }).changes.some((c) => c.kind === "lower_intensity")).toBe(false);
+  test("six hours of sleep counts (at or below the record's threshold); seven does not", () => {
+    const nights = (h: number) => [0, 1, 2].map((d) => ({ date: new Date(NOW - d * DAY).toISOString().slice(0, 10), sleepMin: h * 60 }));
+    expect(run({ recovery: nights(progression.readiness[0]!.threshold) }).changes.some((c) => c.kind === "lower_intensity")).toBe(true);
+    expect(run({ recovery: nights(7) }).changes.some((c) => c.kind === "lower_intensity")).toBe(false);
+    // the direction comes from the record: strictly below six would not fire at six
+    const below = { ...rules, progression: { ...progression, readiness: [{ ...progression.readiness[0]!, direction: "below" as const }] } };
+    expect(run({ rules: below, recovery: nights(progression.readiness[0]!.threshold) }).changes.some((c) => c.kind === "lower_intensity")).toBe(false);
+  });
+
+  describe("resting heart rate (D-28 row 2): a nudge only, against a rolling baseline", () => {
+    /** Newest first: `recent` values, then a baseline of `base` values (cycled), one row a day. */
+    const hrRows = (recent: number[], base: number[] = [50], days = 21) =>
+      Array.from({ length: days }, (_, d) => ({ date: new Date(NOW - d * DAY).toISOString().slice(0, 10), sleepMin: 450, restingHr: d < recent.length ? recent[d]! : base[d % base.length]! }));
+    const hrRule = (o: Partial<typeof progression.readiness[number]> = {}, w: Partial<typeof progression.readinessWindow> = {}) => ({
+      ...rules,
+      progression: { ...progression, readinessWindow: { ...progression.readinessWindow, ...w }, readiness: [{ ...progression.readiness[1]!, ...o }] },
+    });
+    const nudged = (r: ReturnType<typeof run>) => r.changes.some((c) => c.kind === "keep" && /resting heart rate/.test(c.reason));
+    const raised = Array(8).fill(58);
+
+    test("a sustained rise prompts going easier and changes nothing in the plan", () => {
+      const r = run({ recovery: hrRows(raised) });
+      expect(nudged(r)).toBe(true);
+      expect(r.changes.find((c) => /resting heart rate/.test(c.reason))!.reason).toMatch(/easier/);
+      expect(r.changes.some((c) => c.kind === "lower_intensity")).toBe(false);
+      expect(r.sessions).toEqual([]);
+    });
+
+    test("never a block: a good week still progresses with the nudge", () => {
+      const r = run({ recovery: hrRows(raised), logs: sets("goblet_squat", 7), history: hist("quads", 6) });
+      expect(nudged(r)).toBe(true);
+      expect(r.changes.some((c) => c.kind === "progress")).toBe(true);
+    });
+
+    test("a small rise does not fire", () => expect(nudged(run({ recovery: hrRows(Array(8).fill(52)) }))).toBe(false));
+
+    test("too little baseline does not fire", () => expect(nudged(run({ recovery: hrRows(raised, [50], 12) }))).toBe(false));
+
+    test("the record's action decides: regress would take a set off", () => {
+      expect(run({ rules: hrRule({ action: "regress" }), recovery: hrRows(raised) }).changes.some((c) => c.kind === "lower_intensity")).toBe(true);
+    });
+
+    test("thresholdSd: a rise past 1 SD of a varied baseline fires below 5 bpm; at 2 SD it does not", () => {
+      const recovery = hrRows(Array(8).fill(53), [48, 52]); // baseline mean 50, SD 2; gap 3
+      expect(nudged(run({ recovery }))).toBe(true);
+      expect(nudged(run({ rules: hrRule({ thresholdSd: 2 }), recovery }))).toBe(false);
+      expect(nudged(run({ rules: hrRule({ thresholdSd: undefined }), recovery }))).toBe(false);
+    });
+
+    test("threshold (bpm): the record's number, not a constant", () => {
+      const recovery = hrRows(raised);
+      expect(nudged(run({ rules: hrRule({ threshold: 10 }), recovery }))).toBe(false);
+    });
+
+    test("hrSustainDays: one high day is not sustained; with a sustain of 1 it fires", () => {
+      const recovery = hrRows([92]); // rolling mean 56 today, 50 yesterday
+      expect(nudged(run({ recovery }))).toBe(false);
+      expect(nudged(run({ rules: hrRule({}, { hrSustainDays: 1 }), recovery }))).toBe(true);
+    });
+
+    test("hrRollingDays: three high days are diluted by a 7-day mean, not by a 3-day one", () => {
+      const recovery = hrRows([60, 60, 60]);
+      expect(nudged(run({ recovery }))).toBe(false);
+      expect(nudged(run({ rules: hrRule({}, { hrRollingDays: 3 }), recovery }))).toBe(true);
+    });
   });
 
   test("does not mutate its input", () => {

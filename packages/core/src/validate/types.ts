@@ -46,6 +46,8 @@ export interface SessionRuleRecord {
   maxExercisesPerSession?: number;
   /** Seconds one repetition takes. */
   secondsPerRep?: number;
+  /** Order stages (stageOf) the composer never puts in one session. */
+  keepApart?: readonly (readonly string[])[];
 }
 export interface RehabStageRecord {
   id: string;
@@ -58,7 +60,8 @@ export interface RehabStageRecord {
     doseGuidelineIds: string[];
     protected: boolean;
   }[];
-  exclude: { loadTypes: string[]; impacts: string[]; patterns: string[] };
+  /** equipment: an exercise whose every equipment option is listed is left out (externally loaded work). */
+  exclude: { loadTypes: string[]; impacts: string[]; patterns: string[]; equipment?: string[] };
 }
 
 export interface ValidatorRecords {

@@ -18,7 +18,8 @@ export interface PainModelRecord {
     worseRise: number;
     flareRise: number;
   };
-  flare: { loadFactor: number; protectedOnly: boolean; retest: boolean };
+  /** stepBackSets: sets off the last planned level of work on the area, back to the last tolerated level. */
+  flare: { stepBackSets: number; protectedOnly: boolean; retest: boolean };
   sourceIds: readonly string[];
   grade: string;
 }

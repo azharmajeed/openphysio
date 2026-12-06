@@ -14,7 +14,7 @@
       "worseRise": 2,
       "flareRise": 3
     },
-    "flare": { "loadFactor": 0.5, "protectedOnly": true, "retest": true },
+    "flare": { "stepBackSets": 1, "protectedOnly": true, "retest": true },
     "seePhysio": [
       { "pattern": "new-pain-on-test" },
       { "pattern": "range-worsening" },
@@ -28,9 +28,15 @@
       "src-ioc-load-2016"
     ],
     "grade": "C",
+    "fieldGrades": [
+      { "path": "bands.1", "grade": "B", "sourceIds": ["src-thomee-1997-pfps", "src-silbernagel-2007-pain-monitoring"] },
+      { "path": "acceptable", "grade": "B", "sourceIds": ["src-thomee-1997-pfps", "src-silbernagel-2007-pain-monitoring"] },
+      { "path": "nextMorning.askAfterHours", "grade": "B", "sourceIds": ["src-thomee-1997-pfps", "src-silbernagel-2007-pain-monitoring"] },
+      { "path": "nextMorning.settledMaxPain", "grade": "B", "sourceIds": ["src-thomee-1997-pfps", "src-silbernagel-2007-pain-monitoring"] }
+    ],
     "review": {
       "state": "draft",
-      "notes": "Convention (grade C). The sources support a moderate pain ceiling during exercise and a next-morning check; the exact numbers (afterMax, settled, worse and flare rises, ask window, flare load factor, afterDays) are our choices for Azhar to confirm."
+      "notes": "D-28 (K33): the core of the pain-monitoring model is grade B (fieldGrades; Thomee 1997, Silbernagel 2007): pain up to 5/10 during and after exercise is acceptable, and it should have settled to 2/10 or less by the next morning. The extras stay grade C conventions: a rise of 2 is worse and 3 a flare, the referral days (14 and 28), and the flare step-back. After a flare, work on the area steps back to the last tolerated level: stepBackSets 1 takes one set off what the plan last asked for, which is one progression step (progression-general adds one set per step). It replaces the old x0.5 load factor."
     }
   }
 ]

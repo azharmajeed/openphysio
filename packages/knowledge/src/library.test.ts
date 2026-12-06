@@ -69,3 +69,14 @@ test("library text carries no dose numbers (doses come from dose records, D-23)"
   ];
   expect(texts.filter((t) => dose.test(t))).toEqual([]);
 });
+
+test("no tendon pain-relief claim for isometric holds anywhere in the records (D-28 row 5)", () => {
+  // every string in every record, except bibliographic titles (a cited paper's own title is not our claim)
+  const strings = (v: unknown, key = ""): string[] =>
+    typeof v === "string" ? (key === "citation" ? [] : [v])
+    : Array.isArray(v) ? v.flatMap((x) => strings(x))
+    : v && typeof v === "object" ? Object.entries(v).flatMap(([k, x]) => strings(x, k))
+    : [];
+  const relief = /analges|reliev|(?<!no )pain[- ]relief|eas(e|es|ed|ing) (the )?pain|less pain|cuts? pain|reduc\w* (tendon )?pain|calms? (the )?pain/i;
+  expect(strings(allRecords).filter((s) => /isometric|\bholds?\b/i.test(s) && relief.test(s))).toEqual([]);
+});
