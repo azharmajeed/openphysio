@@ -1,6 +1,7 @@
 import { allRecords } from "@openphysio/knowledge";
-import { expect, test } from "vitest";
-import { clearanceProblem, isStop, latestStopAt, lockedItems, textLockedIds } from "./planlock.ts";
+import { describe, expect, test } from "vitest";
+import type { ScreeningItem } from "@openphysio/knowledge";
+import { clearanceProblem, isStop, latestStopAt, lockedItems, needsShortCheck, screeningComplete, shortCheckItems, shortCheckResult, textLockedIds } from "./planlock.ts";
 
 const items = allRecords.screeningItems;
 const stopAnswer = (i: (typeof items)[number]) => ("answer" in i.stopWhen ? i.stopWhen.answer : i.stopWhen.atLeast);
@@ -57,4 +58,44 @@ test("a stop raised from typed text is lifted by a later 'no'; a tapped stop is 
   expect(lockedItems(items, [text, { ...no, answer: "yes" }], [])).toHaveLength(1); // answering yes keeps it
   const tapped = { itemId: i.id, answer: "yes", at: 5 };
   expect(lockedItems(items, [tapped, text, no], [])).toHaveLength(1); // the earlier tapped stop still needs a clearance
+});
+
+describe("D-27 short check", () => {
+  const short = shortCheckItems(items);
+
+  test("selects by the knowledge flag, not by id", () => {
+    expect(short.length).toBeGreaterThan(0);
+    expect(short.every((i) => i.shortCheck === true)).toBe(true);
+    const fake = [{ ...items[0]!, id: "x-flagged", shortCheck: true }, { ...items[1]!, id: "x-plain", shortCheck: undefined }] as ScreeningItem[];
+    expect(shortCheckItems(fake).map((i) => i.id)).toEqual(["x-flagged"]);
+  });
+
+  test("skip-all saves nothing, stops nothing, and the check is not shown again: the plan is made", () => {
+    const r = shortCheckResult(short, Object.fromEntries(short.map((i) => [i.id, "skip" as const])));
+    expect(r).toEqual({ save: [], stopId: undefined });
+    expect(shortCheckResult(short, {})).toEqual({ save: [], stopId: undefined });
+    expect(lockedItems(items, [], [])).toEqual([]);
+    expect(needsShortCheck({ seen: true, screened: false, hadPlan: false })).toBe(false);
+  });
+
+  test("a yes is saved as a screening answer and locks planning until clearance", () => {
+    const i = short[0]!;
+    const r = shortCheckResult(short, { [i.id]: "yes", [short[1]!.id]: "no" });
+    expect(r.stopId).toBe(i.id);
+    expect(r.save).toEqual([{ itemId: i.id, answer: "yes" }, { itemId: short[1]!.id, answer: "no" }]);
+    expect(lockedItems(items, r.save.map((a) => ({ ...a, at: 1 })), []).map((x) => x.id)).toEqual([i.id]);
+  });
+
+  test("shown once, only before the first plan and while screening is not complete", () => {
+    expect(needsShortCheck({ seen: false, screened: false, hadPlan: false })).toBe(true);
+    expect(needsShortCheck({ seen: true, screened: false, hadPlan: false })).toBe(false);
+    expect(needsShortCheck({ seen: false, screened: true, hadPlan: false })).toBe(false);
+    expect(needsShortCheck({ seen: false, screened: false, hadPlan: true })).toBe(false);
+  });
+
+  test("the unscreened label shows until every screening question is answered", () => {
+    expect(screeningComplete(items, new Set(short.map((i) => i.id)))).toBe(false); // the short check alone is not the full screening
+    expect(screeningComplete(items, new Set(items.slice(1).map((i) => i.id)))).toBe(false);
+    expect(screeningComplete(items, new Set(items.map((i) => i.id)))).toBe(true);
+  });
 });

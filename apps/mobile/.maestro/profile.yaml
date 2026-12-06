@@ -27,5 +27,13 @@ appId: com.openphysio.app
 - tapOn: "Save injury"
 - assertVisible: "Stage 2.*"
 - tapOn: "See what changes"
+# D-27: no plan yet and no screening, so the short check opens once; skipped, it goes back to Profile.
+- assertVisible: "Before your first plan"
+- scrollUntilVisible:
+    element: "Continue"
+- tapOn: "Continue"
+- scrollUntilVisible:
+    element: "See what changes"
+- tapOn: "See what changes"
 - assertVisible: "What changes"
 - takeScreenshot: profile-changes-${THEME}

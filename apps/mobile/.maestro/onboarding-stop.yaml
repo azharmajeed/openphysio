@@ -10,6 +10,11 @@ appId: com.openphysio.app
 - assertVisible: "Your health data stays.*"
 - takeScreenshot: onboarding-privacy-${THEME}
 - tapOn: "Continue"
+# D-27 short check: skipped here (short-check-skip and short-check-yes cover it).
+- assertVisible: "Before your first plan"
+- scrollUntilVisible:
+    element: "Continue"
+- tapOn: "Continue"
 - assertVisible: "Safety question 1 of .*"
 - takeScreenshot: onboarding-question-${THEME}
 - tapOn: "Yes"

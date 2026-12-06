@@ -1,0 +1,30 @@
+# D-27 (AC-12 0.3.3): Explore door, then Plan -> Generate opens the short check once; Continue with everything skipped still makes the plan,
+# which is labelled as made without the full health check; the label's action opens the full screening.
+# Env: THEME (light|dark) only names the screenshots.
+appId: com.openphysio.app
+---
+- runFlow: shared/launch.yaml
+- tapOn: "Explore on my own"
+- tapOn: "Nothing, skip"
+# A goal so the composer has something to plan.
+- tapOn: "Profile"
+- extendedWaitUntil:
+    visible: "Goals"
+    timeout: 20000
+- tapOn: "Add a goal"
+- tapOn: "Add Swim more"
+- tapOn: "Plan"
+- tapOn: "Generate 4-week plan"
+- assertVisible: "Before your first plan"
+- assertVisible: "Skip: .*"
+- takeScreenshot: short-check-${THEME}
+- scrollUntilVisible:
+    element: "Continue"
+- tapOn: "Continue"
+- extendedWaitUntil:
+    visible: "Made without the full health check"
+    timeout: 30000
+- assertVisible: "Your 4-week plan"
+- takeScreenshot: plan-unscreened-${THEME}
+- tapOn: "Do the health check"
+- assertVisible: "Safety question 1 of .*"

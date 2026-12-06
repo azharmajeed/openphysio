@@ -1,6 +1,6 @@
-import { useFocusEffect, useRouter } from "expo-router";
+import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import { CalendarDays, ChevronDown, ChevronUp, RefreshCw, TriangleAlert } from "lucide-react-native";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -10,6 +10,8 @@ import { Text } from "@/components/ui/text";
 import { IconButton } from "../../components/IconButton";
 import { calendar, planColors, ymd } from "../../lib/plan";
 import { allPlanned, generatePlan, savedWarnings, type Planned } from "../../lib/plandb";
+import { ShortCheckNeededError } from "../../lib/planlock";
+import { screenedNow } from "../../lib/planlockdb";
 import { PlanWeek } from "../../plan/PlanWeek";
 import { changesLabel, dayHeading } from "../../plan/planView";
 import { SessionCard } from "../../plan/SessionCard";
@@ -26,7 +28,9 @@ export default function Plan() {
   const paused = usePlanPaused();
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
-  const load = useCallback(() => allPlanned().then(setAll), []);
+  const [screened, setScreened] = useState(true);
+  const { make } = useLocalSearchParams<{ make?: string }>();
+  const load = useCallback(() => Promise.all([allPlanned().then(setAll), screenedNow().then(setScreened)]), []);
   useFocusEffect(
     useCallback(() => {
       void load();
@@ -42,11 +46,19 @@ export default function Plan() {
       if (r.count === 0) setMsg("Nothing could be planned. Check your goals, equipment and injuries in Profile.");
       await load();
     } catch (e) {
-      setMsg(e instanceof Error ? e.message : String(e));
+      if (e instanceof ShortCheckNeededError) router.push("/onboarding/shortcheck?then=plan"); // once, before the first plan (D-27)
+      else setMsg(e instanceof Error ? e.message : String(e));
     } finally {
       setBusy(false);
     }
   };
+
+  // back from the short check: make the plan it was opened for
+  useEffect(() => {
+    if (make !== "1") return;
+    router.setParams({ make: undefined });
+    void generate();
+  }, [make]); // once per arrival from the short check
 
   if (!all) return null;
   const weeks = calendar(all);
@@ -66,6 +78,15 @@ export default function Plan() {
         </View>
       )}
       {msg !== "" && <Text className="text-stop">{msg}</Text>}
+      {all.length > 0 && !screened && !paused && (
+        <Card className="items-start gap-2 px-4 py-4">
+          <Text className="font-body-bold">Made without the full health check</Text>
+          <Text variant="muted">The full check is a few more safety questions, one at a time. It can change what the app plans for you.</Text>
+          <Button size="sm" variant="outline" onPress={() => router.push("/onboarding/screening")}>
+            <Text>Do the health check</Text>
+          </Button>
+        </Card>
+      )}
 
       {warnings.length > 0 && (
         <Card className="gap-0 py-0">

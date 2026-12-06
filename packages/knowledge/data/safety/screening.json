@@ -4,6 +4,7 @@
     "kind": "readiness",
     "question": "Has a doctor ever told you that you have a heart condition or have had a stroke?",
     "answerType": "yes-no",
+    "shortCheck": true,
     "stopWhen": {
       "answer": "yes"
     },
@@ -112,6 +113,7 @@
     "kind": "red-flag",
     "question": "Do you get chest pain, pressure or tightness, at rest or when you are active?",
     "answerType": "yes-no",
+    "shortCheck": true,
     "stopWhen": {
       "answer": "yes"
     },
@@ -135,6 +137,7 @@
     "kind": "red-flag",
     "question": "Have you fainted, blacked out or collapsed recently?",
     "answerType": "yes-no",
+    "shortCheck": true,
     "stopWhen": {
       "answer": "yes"
     },
@@ -181,6 +184,7 @@
     "kind": "red-flag",
     "question": "Did a sudden, severe headache come on, the worst you have had?",
     "answerType": "yes-no",
+    "shortCheck": true,
     "stopWhen": {
       "answer": "yes"
     },
@@ -226,6 +230,7 @@
     "kind": "red-flag",
     "question": "Have you lost control of your bladder or bowel?",
     "answerType": "yes-no",
+    "shortCheck": true,
     "stopWhen": {
       "answer": "yes"
     },
@@ -390,6 +395,7 @@
     "kind": "red-flag",
     "question": "Is one calf hot, swollen and painful?",
     "answerType": "yes-no",
+    "shortCheck": true,
     "stopWhen": {
       "answer": "yes"
     },
@@ -421,6 +427,7 @@
     "kind": "red-flag",
     "question": "Do you have numbness around the saddle area, the groin or inner thighs?",
     "answerType": "yes-no",
+    "shortCheck": true,
     "stopWhen": {
       "answer": "yes"
     },

@@ -20,7 +20,7 @@ export default function Start() {
   return (
     <ScrollView className="bg-background" contentContainerClassName="gap-4 px-5 pb-8 pt-16">
       <Text variant="screen-title" className="pr-14">Get a plan</Text>
-      <Text variant="muted">A few safety questions, your story, a movement check, then a plan built around you. About 40 minutes; stop and come back any time.</Text>
+      <Text variant="muted">A few safety questions, your story, a movement check, then a plan built around you. About 40 minutes; stop and come back any time, and you can make a plan before you finish.</Text>
       <View className="flex-row gap-2">
         {STRIP.map((s, n) => (
           <Card key={s} className="flex-1 items-center gap-1 px-1 py-3">

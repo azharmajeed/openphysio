@@ -5,5 +5,5 @@ appId: com.openphysio.app
 - assertVisible: "Welcome to OpenPhysio"
 - takeScreenshot: welcome-doors-${THEME}
 - tapOn: "Get a plan"
-- assertVisible: "A few safety questions.*"
+- assertVisible: "A few safety questions.*make a plan before you finish.*"
 - takeScreenshot: welcome-plan-${THEME}

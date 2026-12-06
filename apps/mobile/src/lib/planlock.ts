@@ -68,3 +68,26 @@ export function clearanceProblem(date: string, by: string, now = Date.now(), sto
   if (!by.trim()) return "Say who cleared you, for example your physio's name.";
   return null;
 }
+
+/** Thrown before the first app-made plan when the short check (D-27) has not been seen yet; the caller opens it. Never blocks a plan: Continue always works. */
+export class ShortCheckNeededError extends Error {
+  constructor() {
+    super("A few quick safety questions first.");
+  }
+}
+
+/** The short-check questions: the records flagged `shortCheck` in knowledge, never a list of ids here. */
+export const shortCheckItems = (items: readonly ScreeningItem[]) => items.filter((i) => i.shortCheck);
+
+/** Every screening question has an answer (the unscreened label goes away). */
+export const screeningComplete = (items: readonly ScreeningItem[], answered: ReadonlySet<string>) => items.every((i) => answered.has(i.id));
+
+/** Shown once, before the first app-made plan, and not at all once the full screening is done. */
+export const needsShortCheck = (s: { seen: boolean; screened: boolean; hadPlan: boolean }) => !s.seen && !s.screened && !s.hadPlan;
+
+export type ShortAnswer = "yes" | "no" | "skip";
+/** What Continue saves (a skip saves nothing) and the first question whose answer stops, if any. */
+export function shortCheckResult(items: readonly ScreeningItem[], picked: Readonly<Record<string, ShortAnswer>>) {
+  const given = items.filter((i) => picked[i.id] === "yes" || picked[i.id] === "no");
+  return { save: given.map((i) => ({ itemId: i.id, answer: picked[i.id]! })), stopId: given.find((i) => isStop(i, picked[i.id]))?.id };
+}

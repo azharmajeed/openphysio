@@ -1,5 +1,5 @@
 import { SEXES, type Experience, type Sex } from "@openphysio/core";
-import { useFocusEffect } from "expo-router";
+import { useFocusEffect, useRouter } from "expo-router";
 import { useCallback, useRef, useState, type ComponentRef } from "react";
 import { ScrollView, View } from "react-native";
 import { Choice } from "@/components/Choice";
@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Text } from "@/components/ui/text";
-import { PlanningPausedError } from "../lib/planlock";
+import { PlanningPausedError, ShortCheckNeededError } from "../lib/planlock";
 import { previewPlan } from "../lib/plandb";
 import { PausedBanner } from "../onboarding/PausedBanner";
 import { AssessmentOffer } from "../app/welcome/AssessmentOffer";
@@ -42,6 +42,7 @@ const lines = (d: PlanDiff) => [
 
 /** What the saved changes would do to the open sessions. TODO(M32): open the proposal review (before/after, validator, Apply) instead of this text. */
 export function Changes({ saved }: { saved: number }) {
+  const router = useRouter();
   const [out, setOut] = useState<string[] | null>(null);
   const [busy, setBusy] = useState(false);
   const show = async () => {
@@ -51,7 +52,8 @@ export function Changes({ saved }: { saved: number }) {
       const d = diffPlans(before, after);
       setOut(noChange(d) ? ["Your plan stays the same."] : lines(d));
     } catch (e) {
-      setOut(e instanceof PlanningPausedError ? [e.message] : ["The plan checks could not build a week from this profile yet.", e instanceof Error ? e.message : String(e)]);
+      if (e instanceof ShortCheckNeededError) router.push("/onboarding/shortcheck?then=back"); // once, before the first plan (D-27)
+      else setOut(e instanceof PlanningPausedError ? [e.message] : ["The plan checks could not build a week from this profile yet.", e instanceof Error ? e.message : String(e)]);
     }
     setBusy(false);
   };

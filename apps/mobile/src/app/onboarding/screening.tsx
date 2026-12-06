@@ -7,17 +7,19 @@ import { isStop } from "../../lib/planlock";
 import { answeredIds, saveAnswer, whereNext } from "../../onboarding/db";
 import { QUESTIONS } from "../../onboarding/steps";
 
-/** One question per screen from the K27 records, tap Yes or No. Each answer is saved at once; coming back resumes at the first unanswered one. */
+/** One question per screen from the K27 records, tap Yes or No. Each answer is saved at once; coming back resumes at the first unanswered one, and answered ones (short check) are skipped. */
 export default function Screening() {
   const router = useRouter();
   const [at, setAt] = useState<number | null>(null);
+  const [done, setDone] = useState<ReadonlySet<string>>(new Set());
   useEffect(() => {
     void whereNext().then(async (w) => {
       if (w.to === "stop") router.replace(`/onboarding/stop?item=${w.itemId}`);
       else if (w.to !== "screening") router.replace("/onboarding/result");
       else {
-        const done = await answeredIds();
-        setAt(QUESTIONS.findIndex((q) => !done.has(q.id)));
+        const d = await answeredIds();
+        setDone(d);
+        setAt(QUESTIONS.findIndex((q) => !d.has(q.id)));
       }
     });
   }, [router]);
@@ -25,8 +27,10 @@ export default function Screening() {
   const q = QUESTIONS[at]!;
   const answer = async (a: "yes" | "no") => {
     await saveAnswer(q.id, a);
+    // questions already answered (the short check) are not asked again
+    const next = QUESTIONS.findIndex((x, n) => n > at && !done.has(x.id));
     if (isStop(q, a)) router.replace(`/onboarding/stop?item=${q.id}`);
-    else if (at + 1 < QUESTIONS.length) setAt(at + 1);
+    else if (next >= 0) setAt(next);
     else router.replace("/onboarding/result");
   };
   return (

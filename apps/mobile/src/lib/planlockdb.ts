@@ -1,9 +1,9 @@
-import { historyEntry, screeningAnswer } from "@openphysio/core";
+import { historyEntry, newRow, plannedSession, screeningAnswer } from "@openphysio/core";
 import { allRecords } from "@openphysio/knowledge";
 import { and, desc, eq, isNull } from "drizzle-orm";
 import { db } from "../db";
 import { resumeAt } from "../onboarding/steps";
-import { lockedItems, PlanningPausedError, textLockedIds, type AnswerRow } from "./planlock";
+import { lockedItems, needsShortCheck, PlanningPausedError, screeningComplete, ShortCheckNeededError, textLockedIds, type AnswerRow } from "./planlock";
 
 const clearances = () => db.select().from(historyEntry).where(and(isNull(historyEntry.deletedAt), eq(historyEntry.kind, "clearance")));
 export const screeningAnswers = async (): Promise<AnswerRow[]> =>
@@ -33,8 +33,26 @@ export async function whereNext() {
 
 /**
  * The one gate for anything that composes or changes a plan (Plan, Profile "See what changes", weekly review, coach apply).
- * Closed while any stop is open, whatever the planning mode. Finishing Get a plan is not required (decision pending on AC-12).
+ * Closed while any stop is open, whatever the planning mode. Screening and history are never required (D-27).
  */
 export async function assertPlanningOpen() {
   if ((await lockedNow()).length) throw new PlanningPausedError();
 }
+
+/** Every screening question answered (D-27: until then Plan says the plan was made without the full health check). */
+export const screenedNow = async () => screeningComplete(allRecords.screeningItems, await answeredIds());
+
+const SHORT_CHECK = "shortcheck";
+/** True before the first app-made plan if the short check was never seen and the full screening is not done (D-27). */
+export async function shortCheckNeeded() {
+  const [seen] = await db.select({ id: historyEntry.id }).from(historyEntry).where(and(isNull(historyEntry.deletedAt), eq(historyEntry.kind, SHORT_CHECK))).limit(1);
+  const [plan] = await db.select({ id: plannedSession.id }).from(plannedSession).limit(1); // deleted rows count: a plan was made once
+  return needsShortCheck({ seen: !!seen, screened: await screenedNow(), hadPlan: !!plan });
+}
+
+/** Composing the first plan opens the short check once; after that (answered or skipped) nothing stands in the way but an open stop. */
+export async function assertShortCheckSeen() {
+  if (await shortCheckNeeded()) throw new ShortCheckNeededError();
+}
+
+export const markShortCheckSeen = () => db.insert(historyEntry).values({ ...newRow(), kind: SHORT_CHECK, answers: {}, at: Date.now() });

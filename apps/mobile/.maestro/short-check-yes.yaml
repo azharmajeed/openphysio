@@ -1,0 +1,20 @@
+# D-27: a yes in the short check takes the usual stop path, and planning stays paused until a clearance.
+# Env: THEME (light|dark) only names the screenshots.
+appId: com.openphysio.app
+---
+- runFlow: shared/launch.yaml
+- tapOn: "Get a plan"
+- tapOn: "Start"
+- tapOn: "Continue"
+- assertVisible: "Before your first plan"
+- tapOn: "Yes: .*heart condition.*"
+- scrollUntilVisible:
+    element: "Continue"
+- tapOn: "Continue"
+- assertVisible: "Please stop and get this checked first"
+- assertVisible: ".*heart condition.*"
+- takeScreenshot: short-check-stop-${THEME}
+- tapOn: "I'll check first"
+- tapOn: "Plan"
+- tapOn: "Generate 4-week plan"
+- assertVisible: "Planning is paused until.*"
