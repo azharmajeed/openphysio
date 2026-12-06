@@ -24,6 +24,7 @@ test("defaults match D-25", () => {
     "ai.liveAgentCapUsd": 5,
     "ai.warnAtPercent": 80,
     "video.cacheMb": 200,
+    "assessment.saveClips": false,
     theme: "system",
     "ai.drafter": "rules",
     "ai.model.fast": "anthropic/claude-haiku-5.5",

@@ -1,11 +1,16 @@
-# @openphysio/pose (A10 spike)
+# @openphysio/pose
 
 A thin vision-camera v5 frame-processor plugin around MediaPipe Tasks `PoseLandmarker`, Android only.
 It is a Nitro module: the spec is `src/specs/PoseLandmarker.nitro.ts`, the Kotlin implementation is in
 `android/src/main/java/.../HybridPoseLandmarker.kt`, and `nitrogen/generated/` is generated code.
 
+Production use (A12) goes through `apps/mobile/src/assessment/camera` (`usePoseCamera`, `CameraTest`): default model
+`lite` (`DEFAULT_POSE_MODEL`; about 28 pose fps on the Pixel 8a GPU delegate in the A10 run), camera active only while
+the screen is focused, the app is in the foreground and the test is running; model-load and camera-session errors are
+shown on screen. `unflatten()` turns the flat arrays into landmark objects for `@openphysio/core` pose maths.
+
 ```ts
-const landmarker = createPoseLandmarker("lite", /* preferGpu */ true);
+const landmarker = createPoseLandmarker(); // lite, GPU first
 const frameOutput = useFrameOutput({
   pixelFormat: "rgb",
   onFrame(frame) {
@@ -16,13 +21,17 @@ const frameOutput = useFrameOutput({
 });
 ```
 
-- Running mode `LIVE_STREAM`: `detect()` copies the frame to a Bitmap, calls `detectAsync()` and returns
-  the newest result that arrived since the previous call. MediaPipe drops frames while busy.
+- Running mode `LIVE_STREAM`: `detect()` copies the frame into one reused Bitmap (unpadded RGBA rows; otherwise
+  CameraX `toBitmap()`), calls `detectAsync()` and returns the newest result that arrived since the previous call
+  (atomic hand-off). MediaPipe drops frames while busy.
 - GPU delegate first, CPU fallback on init or run-time error. The delegate in use is in every result.
 - Each result: 33 landmarks x (x, y, z, visibility, presence), the same for world landmarks (metres),
   the upright image size, inference ms (detectAsync to result), camera fps and pose fps.
-- Frames are processed in memory only. Nothing is saved.
-- Dev screen: `apps/mobile/src/app/dev/pose.tsx` (`openphysio://dev/pose`, debug builds only).
+- Frames are processed in memory only. Nothing is saved. Saving clips is the opt-in setting `assessment.saveClips`
+  (default off); nothing implements saving yet.
+- Dev screens: `apps/mobile/src/app/dev/pose.tsx` (`openphysio://dev/pose`) for diagnostics and
+  `apps/mobile/src/app/dev/measure.tsx` (`openphysio://dev/measure`) for CameraTest and the Inclinometer; debug
+  builds, or builds bundled with `EXPO_PUBLIC_POSE_SPIKE=1`.
 
 ## Screen recorder (dev only, Android 10+)
 
