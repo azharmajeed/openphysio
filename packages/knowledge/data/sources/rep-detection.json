@@ -1,0 +1,17 @@
+[
+  {
+    "id": "src-escamilla-2001-squat-knee",
+    "type": "review",
+    "citation": "Escamilla RF. Knee biomechanics of the dynamic squat exercise. Med Sci Sports Exerc, 2001.",
+    "doi": "10.1097/00005768-200101000-00020",
+    "pmid": "11194098",
+    "year": 2001,
+    "grade": "B",
+    "summary": "Review of squat knee loads: forces rise with knee bend and peak near full bend, and for healthy knees a parallel squat is preferred over a deep one.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K34: PMID, DOI, title and abstract checked on PubMed (E-utilities); not yet source-checked by Azhar."
+    }
+  }
+]

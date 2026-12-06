@@ -3,6 +3,7 @@ import { publish } from "./publish.ts";
 
 export * from "./types.ts";
 export { publish } from "./publish.ts";
+export { repDetectionFor } from "./repdetection.ts";
 export { select } from "./select.ts";
 export { composeRecords, nutritionGoalOf } from "./planning.ts";
 export type { ScopedType, Selection } from "./select.ts";

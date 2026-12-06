@@ -65,6 +65,7 @@ export function validate(d: KnowledgeData, ctx = catalogCtx): string[] {
     d.referenceValues,
     d.findingRules,
     d.retestRules,
+    d.repDetections,
     d.suggestionRules,
   ].flat();
   for (const r of everything)

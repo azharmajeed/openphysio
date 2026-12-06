@@ -51,6 +51,7 @@ export function publish(d: KnowledgeData, ctx: Ctx = catalogCtx): KnowledgeData 
     referenceValues: d.referenceValues.filter(ok),
     findingRules: d.findingRules.filter(ok),
     retestRules: d.retestRules.filter(ok),
+    repDetections: d.repDetections.filter(ok),
     suggestionRules: d.suggestionRules.filter(ok),
   };
   for (;;) {
@@ -97,6 +98,7 @@ export function publish(d: KnowledgeData, ctx: Ctx = catalogCtx): KnowledgeData 
       referenceValues: cur.referenceValues.filter((r) => cites(r) && test.has(r.scope.testId ?? "")),
       findingRules: cur.findingRules.filter((r) => cites(r) && test.has(r.scope.testId ?? "")),
       retestRules: cur.retestRules.filter((r) => cites(r) && r.testIds.every((t) => test.has(t))),
+      repDetections: cur.repDetections.filter(cites),
       suggestionRules: cur.suggestionRules.filter(cites),
     };
     if (count(next) === count(cur)) return next;
