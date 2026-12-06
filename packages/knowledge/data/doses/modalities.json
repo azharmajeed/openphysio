@@ -618,12 +618,14 @@
     "sourceIds": [
       "src-rio-2015-isometric",
       "src-pearson-2020-isometric",
-      "src-oranchuk-2019-isometric"
+      "src-oranchuk-2019-isometric",
+      "src-clifford-2020-isometric",
+      "src-oneill-2019-isometric"
     ],
     "grade": "B",
     "review": {
       "state": "draft",
-      "notes": "Long isometric knee-extension holds for patellar tendon pain. Both small studies (6 players and 16 men) used about 70 to 85 percent of maximal effort and saw less pain on a decline squat afterwards; the RPE band is our translation and the weekly frequency is our convention. Evidence is short-term and small, so treat it as an option for pain relief alongside the loaded work in the tissue-capacity records. Only patellar tendon has this record: no equivalent evidence was found for other tendons."
+      "notes": "D-28 (K33), grade B: long isometric knee-extension holds as an early-stage loading option for patellar tendon problems, alongside the loaded work in the tissue-capacity records. The dose follows the small studies (about 70 to 85 percent of maximal effort, RPE band our translation, weekly frequency our convention); the same total hold time in shorter holds is an equal alternative (Pearson). The app makes no pain-relief claim: larger reviews found no reliable short-term effect (Clifford 2020, O'Neill 2019). Only patellar tendon has this record."
     }
   },
   {

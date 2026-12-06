@@ -186,5 +186,178 @@
       "state": "draft",
       "notes": "K24: DOI/PMID checked on Crossref or PubMed; not yet source-checked by Azhar."
     }
+  },
+  {
+    "id": "src-craven-2022-sleep-loss",
+    "type": "review",
+    "citation": "Craven J et al. Effects of acute sleep loss on physical performance: a systematic and meta-analytic review. Sports Med, 2022;52:2669.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9584849/",
+    "year": 2022,
+    "grade": "B",
+    "summary": "Pooled studies: a night of short or no sleep lowered physical performance the next day.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K33 (D-28): added from the evidence review (docs/research/coaching-conventions-2026-12.md); identifier from the URL given there. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-walsh-2021-sleep-athlete",
+    "type": "guideline",
+    "citation": "Walsh NP et al. Sleep and the athlete: narrative review and 2021 expert consensus recommendations. Br J Sports Med, 2021.",
+    "url": "https://bjsm.bmj.com/content/55/7/356",
+    "year": 2021,
+    "grade": "B",
+    "summary": "Expert consensus: athletes should watch for short sleep and plan training around it.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K33 (D-28): added from the evidence review (docs/research/coaching-conventions-2026-12.md); identifier from the URL given there. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-helms-2014-contest-prep",
+    "type": "review",
+    "citation": "Helms ER, Aragon AA, Fitschen PJ. Evidence-based recommendations for natural bodybuilding contest preparation: nutrition and supplementation. J Int Soc Sports Nutr, 2014.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492/",
+    "year": 2014,
+    "grade": "B",
+    "summary": "Review: losing about half to one percent of body weight a week helps keep muscle while dieting.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K33 (D-28): added from the evidence review (docs/research/coaching-conventions-2026-12.md); identifier from the URL given there. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-garthe-2011-weight-loss-rate",
+    "type": "RCT",
+    "citation": "Garthe I et al. Effect of two different weight-loss rates on body composition and strength and power-related performance in elite athletes. Int J Sport Nutr Exerc Metab, 2011.",
+    "pmid": "21558571",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21558571/",
+    "year": 2011,
+    "grade": "B",
+    "summary": "Athletes who lost weight more slowly kept more lean mass and gained more strength than those who lost it fast.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K33 (D-28): added from the evidence review (docs/research/coaching-conventions-2026-12.md); identifier from the URL given there. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-fradkin-2010-warmup",
+    "type": "review",
+    "citation": "Fradkin AJ et al. Effects of warming-up on physical performance: a systematic review with meta-analysis. J Strength Cond Res, 2010.",
+    "pmid": "19996770",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19996770/",
+    "year": 2010,
+    "grade": "B",
+    "summary": "Warming up improved performance in most of the studies pooled.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K33 (D-28): added from the evidence review (docs/research/coaching-conventions-2026-12.md); identifier from the URL given there. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-mcgowan-2015-warmup",
+    "type": "review",
+    "citation": "McGowan CJ et al. Warm-up strategies for sport and exercise: mechanisms and applications. Sports Med, 2015.",
+    "url": "https://link.springer.com/article/10.1007/s40279-015-0376-x",
+    "year": 2015,
+    "grade": "B",
+    "summary": "Review: a general warm-up followed by movements like the session's own work prepares the body best.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K33 (D-28): added from the evidence review (docs/research/coaching-conventions-2026-12.md); identifier from the URL given there. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-schoenfeld-2015-rep-duration",
+    "type": "review",
+    "citation": "Schoenfeld BJ, Ogborn DI, Krieger JW. Effect of repetition duration during resistance training on muscle hypertrophy: a systematic review and meta-analysis. Sports Med, 2015.",
+    "pmid": "25601394",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25601394/",
+    "year": 2015,
+    "grade": "B",
+    "summary": "Muscle growth was similar across a wide range of repetition speeds, so tempo is not a key dose number.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K33 (D-28): added from the evidence review (docs/research/coaching-conventions-2026-12.md); identifier from the URL given there. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-clifford-2020-isometric",
+    "type": "review",
+    "citation": "Clifford C et al. Effectiveness of isometric exercise in the management of tendinopathy: a systematic review and meta-analysis. BMJ Open Sport Exerc Med, 2020.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7406028/",
+    "year": 2020,
+    "grade": "B",
+    "summary": "Pooled trials: isometric work was not better than other tendon loading for short-term symptoms; it is one loading option.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K33 (D-28): added from the evidence review (docs/research/coaching-conventions-2026-12.md); identifier from the URL given there. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-oneill-2019-isometric",
+    "type": "study",
+    "citation": "O'Neill S et al. Acute sensory and motor response to 45-s heavy isometric holds for the plantar flexors in patients with Achilles tendinopathy. 2019.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7496962/",
+    "year": 2019,
+    "grade": "B",
+    "summary": "Heavy isometric calf holds in people with Achilles tendon pain were tolerated, without the immediate effect earlier small studies suggested.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K33 (D-28): added from the evidence review (docs/research/coaching-conventions-2026-12.md); identifier from the URL given there. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-nice-ng59-2016",
+    "type": "guideline",
+    "citation": "NICE. Low back pain and sciatica in over 16s: assessment and management (NG59). National Institute for Health and Care Excellence.",
+    "url": "https://www.nice.org.uk/guidance/ng59/chapter/Recommendations",
+    "year": 2016,
+    "grade": "A",
+    "summary": "Guideline: encourage people with low back pain to keep active and continue normal activities; consider exercise.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K33 (D-28): added from the evidence review (docs/research/coaching-conventions-2026-12.md); identifier from the URL given there. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-spiering-2021-maintenance",
+    "type": "review",
+    "citation": "Spiering BA et al. Maintaining physical performance: the minimal dose of exercise needed to preserve endurance and strength over time. J Strength Cond Res, 2021;35(5):1449.",
+    "pmid": "33629972",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33629972/",
+    "year": 2021,
+    "grade": "B",
+    "summary": "Strength and endurance hold for months on about one session a week, as long as the effort stays high.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K33 (D-28): added from the evidence review (docs/research/coaching-conventions-2026-12.md); identifier from the URL given there. Not yet source-checked by Azhar."
+    }
+  },
+  {
+    "id": "src-schumann-2022-concurrent",
+    "type": "review",
+    "citation": "Schumann M et al. Compatibility of concurrent aerobic and strength training for skeletal muscle size and function: an updated systematic review and meta-analysis. Sports Med, 2022.",
+    "pmid": "34757594",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34757594/",
+    "year": 2022,
+    "grade": "B",
+    "summary": "Combining endurance and strength work did not blunt strength or size, but explosive strength gained less, more so when both were done in the same session.",
+    "licence": "Link only; not reproduced",
+    "review": {
+      "state": "draft",
+      "notes": "K33 (D-28): added from the evidence review (docs/research/coaching-conventions-2026-12.md); identifier from the URL given there. Not yet source-checked by Azhar."
+    }
   }
 ]

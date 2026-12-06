@@ -62,7 +62,10 @@ export function injuryConflict(
     const byStage =
       stage &&
       touches &&
-      (stage.exclude.loadTypes.includes(ex.loadType) || stage.exclude.impacts.includes(ex.impact) || stage.exclude.patterns.includes(ex.pattern));
+      (stage.exclude.loadTypes.includes(ex.loadType) ||
+        stage.exclude.impacts.includes(ex.impact) ||
+        stage.exclude.patterns.includes(ex.pattern) ||
+        (!!stage.exclude.equipment?.length && ex.equipment.every((q) => stage.exclude.equipment!.includes(q))));
     // The stage's own include list names the work it asks for around the injured area; the catalogue's blanket avoid flag on that area does not rule it out (C26).
     const named = !byStage && !!stage?.include.some((i) => includeMatches(i, ex));
     if (byStage || ex.avoidIf.some((a) => inj.avoidAreas.includes(a) && !(named && a === inj.bodyArea))) return stage?.id ?? `injury:${inj.id}`;

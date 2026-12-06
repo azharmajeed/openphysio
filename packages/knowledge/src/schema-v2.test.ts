@@ -108,6 +108,20 @@ test("validate catches broken v2 records", () => {
     ["dose in prose", (d) => (first(d, "rehabStages").aim = "Do 3 sets of bridges."), "dose in words"],
     ["dose in test steps", (d) => (first(d, "assessmentTests").steps = ["Hold for 30 seconds."]), "dose in words"],
     ["duplicate id", (d) => d.goals.push(d.goals[0]!), "duplicate ids"],
+    // D-28 (K33) fields
+    ["field grade on a missing path", (d) => (first(d, "painModels").fieldGrades = [{ path: "nextMorning.nope", grade: "B", sourceIds: first(d, "painModels").sourceIds }]), "fieldGrades path nextMorning.nope"],
+    ["field grade source not the record's", (d) => (first(d, "painModels").fieldGrades = [{ path: "acceptable", grade: "B", sourceIds: ["nope"] }]), "fieldGrades acceptable needs sources"],
+    ["field grade bad grade", (d) => (first(d, "painModels").fieldGrades = [{ path: "acceptable", grade: "D", sourceIds: first(d, "painModels").sourceIds }]), "fieldGrades acceptable grade"],
+    ["flare step-back not whole", (d) => (first(d, "painModels").flare.stepBackSets = 0.5), "flare.stepBackSets"],
+    ["readiness direction unknown", (d) => (first(d, "progressionRules").readiness[0].direction = "sideways"), "readiness direction unknown"],
+    ["readiness action unknown", (d) => (first(d, "progressionRules").readiness[0].action = "block"), "a number threshold and an action"],
+    ["thresholdSd on sleep", (d) => (first(d, "progressionRules").readiness[0].thresholdSd = 1), "thresholdSd only applies"],
+    ["hr window not whole", (d) => (first(d, "progressionRules").readinessWindow.hrSustainDays = 0), "hrSustainDays must be a whole number"],
+    ["keepApart unknown stage", (d) => (first(d, "sessionRules").keepApart = [["power", "nope"]]), "keepApart has an unknown value"],
+    ["keepApart same stage", (d) => (first(d, "sessionRules").keepApart = [["power", "power"]]), "keepApart pairs"],
+    ["maintenance floor out of range", (d) => ((d.sessionRules[1] as unknown as { maintenanceSessionsPerWeek: number }).maintenanceSessionsPerWeek = 8), "maintenanceSessionsPerWeek"],
+    ["stage excludes unknown equipment", (d) => (first(d, "rehabStages").exclude.equipment = ["jetpack"]), "exclude.equipment has an unknown value"],
+    ["re-test without onNewInjury", (d) => delete first(d, "retestRules").onNewInjury, "onNewInjury must be true or false"],
   ];
   for (const [name, mutate, want] of cases) {
     const d = fixture();

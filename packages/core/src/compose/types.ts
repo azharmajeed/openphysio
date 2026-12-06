@@ -29,6 +29,8 @@ export interface PriorityRuleLike {
   id: string;
   rankWeights: readonly number[];
   beyondWeight: number;
+  /** Every planned exercise gets this many sessions a week before any gets more (maintenance floor). */
+  maintenanceSessionsPerWeek?: number;
 }
 export interface PhaseLike {
   name: string;

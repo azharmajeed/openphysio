@@ -39,6 +39,7 @@ function respects(r: ComposeWeekResult, injuries: NonNullable<Person["injuries"]
         expect(stage.exclude.loadTypes).not.toContain(e.loadType);
         expect(stage.exclude.impacts).not.toContain(e.impact);
         expect(stage.exclude.patterns).not.toContain(e.pattern);
+        if (stage.exclude.equipment?.length) expect(e.equipment.every((q) => (stage.exclude.equipment as string[]).includes(q))).toBe(false);
       }
       // the catalogue's avoid flag on the injured area gives way only to work the stage itself names (C26)
       const named = stage.include.some((inc) => includeMatches(inc, e));
@@ -105,13 +106,32 @@ describe("scenarios", () => {
     expect(r.parked.some((x) => x.label.startsWith("power"))).toBe(true);
   });
 
-  test("low back: protected core endurance, no squat, hinge or carry on the back", () => {
-    const p = { injuries: [back] };
-    const r = compose(["stronger_back"], p);
-    sound(r, p);
-    respects(r, p.injuries);
-    protectedIn(r, "rehab-lower-back-1");
-    expect(have(r, (e) => ["squat", "hinge", "carry"].includes(e.pattern) && e.loads.includes("lower_back"))).toBe(false);
+  test("low back stage 1 (D-28 row 6): protected core endurance, bodyweight hinges allowed, no heavy loading or carry on the back", () => {
+    for (const stageId of ["rehab-lower-back-1", "rehab-low-back-pain-1"]) {
+      const p = { injuries: [{ ...back, stageId }], equipment: ["dumbbell", "band", "pool", "gym"] };
+      const r = compose(["stronger_back"], p);
+      sound(r, p);
+      respects(r, p.injuries);
+      protectedIn(r, stageId);
+      const onBack = (e: ReturnType<typeof factsOf>) => e.loads.includes("lower_back") || e.avoidIf.includes("lower_back");
+      expect(have(r, (e) => e.pattern === "hinge" && onBack(e) && e.equipment.some((q) => q === "bodyweight" || q === "band"))).toBe(true);
+      expect(have(r, (e) => onBack(e) && (e.pattern === "carry" || e.equipment.every((q) => q === "dumbbell" || q === "gym")))).toBe(false);
+      // the validator takes a dumbbell hinge and a carry out of the stage-1 week, and keeps the bodyweight hinge
+      const added = structuredClone(r.proposal);
+      const first = added.changes.find((c) => c.after)!.after!;
+      for (const id of ["dumbbell_rdl", "farmer_carry", "glute_bridge"])
+        first.items.push({ exerciseId: id, sets: 2, amount: 10, unit: "reps", restSec: 60, notes: null, reason: { text: "test", recordIds: ["stronger_back"], findingIds: [] } });
+      const v = validate(added, context(p), { ...composeRecords().validator, otherRecordIds: allRecords.goals.map((g) => g.id) }, "auto");
+      const ids = v.proposal.changes.flatMap((c) => c.after?.items.map((i) => i.exerciseId) ?? []);
+      expect(ids).not.toContain("dumbbell_rdl");
+      expect(ids).not.toContain("farmer_carry");
+      expect(ids).toContain("glute_bridge");
+      expect(v.repairs.some((x) => x.recordId === stageId)).toBe(true);
+    }
+    // the stay-active advice is the stage's aim, graded A
+    const stage = allRecords.rehabStages.find((s) => s.id === "rehab-low-back-pain-1")!;
+    expect(stage.aim).toMatch(/stay active/i);
+    expect(stage.fieldGrades).toContainEqual(expect.objectContaining({ path: "aim", grade: "A" }));
   });
 
   test("two injuries: both stages' protected work", () => {
@@ -174,6 +194,29 @@ describe("the week follows the records", () => {
     const dose = allRecords.doseGuidelines.find((d) => d.id === "dose-quads-tissue-capacity")!;
     expect(spanish.i.sets).toBeGreaterThanOrEqual(dose.sets.min);
     expect(spanish.i.sets).toBeLessThanOrEqual(dose.sets.max);
+  });
+  // D-28 row 8. Records are cloned so a change never leaks into other tests.
+  const withRecords = (goalIds: string[], p: Person, change: (r: ReturnType<typeof composeRecords>) => void = () => {}) => {
+    const records = composeRecords(structuredClone(allRecords));
+    change(records);
+    return composeWeek({ weekStart: MONDAY, ctx: context(p), goalIds, records, recordVersion: "test" });
+  };
+  test("maintenance floor (priority rule): the lower-ranked goal keeps a session a week", () => {
+    const p = { weekdays: [1, 3], minutes: 45 };
+    const second = (r: ComposeWeekResult) => itemsOf(r).filter(({ i }) => i.reason.recordIds.includes("jump_higher")).map(({ i }) => i.exerciseId);
+    const floor = withRecords(["swim_more", "jump_higher"], p);
+    expect(composeRecords().priority!.maintenanceSessionsPerWeek).toBe(1);
+    expect(have(floor, (e) => e.loadType === "plyometric")).toBe(true);
+    sound(floor, p);
+    // without the floor the first goal's extra sessions crowd the jumps out
+    const none = withRecords(["swim_more", "jump_higher"], p, (r) => (r.priority!.maintenanceSessionsPerWeek = 0));
+    expect(second(none).length).toBeLessThan(second(floor).length);
+  });
+  test("power and endurance work never share a session (session rule keepApart)", () => {
+    const p = { weekdays: [1], minutes: 60 };
+    const mixed = (r: ComposeWeekResult) => sessionsOf(r).some((s) => s.items.some((i) => factsOf(i.exerciseId).loadType === "plyometric") && s.items.some((i) => factsOf(i.exerciseId).loadType === "cardio" && !allRecords.sessionRules.some((x) => x.kind === "session" && x.warmup?.exerciseIds.includes(i.exerciseId))));
+    expect(mixed(withRecords(["run_faster_longer", "jump_higher"], p))).toBe(false);
+    expect(mixed(withRecords(["run_faster_longer", "jump_higher"], p, (r) => r.validator.sessionRules.forEach((x) => delete (x as { keepApart?: unknown }).keepApart)))).toBe(true);
   });
   test("outline: four phases from the record, re-test week marked", () => {
     const o = composeOutline({ ctx: context(), goalIds: RUN_STRENGTH, records: composeRecords(), recordVersion: "t" });

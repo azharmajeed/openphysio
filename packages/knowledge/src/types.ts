@@ -212,8 +212,13 @@ export type Scope = {
   injured?: boolean;
 };
 
-/** Shared by every v2 record. */
-type Cited = { id: string; sourceIds: string[]; grade: Grade; review: Review };
+/**
+ * A grade for one field of a record whose numbers do not all share the record's grade (D-28). `path` is a dot path
+ * into the record ("nextMorning.settledMaxPain", "readiness.0"); its sources must also be in the record's sourceIds.
+ */
+export type FieldGrade = { path: string; grade: Grade; sourceIds: string[] };
+/** Shared by every v2 record. `grade` is the record's lowest grade; `fieldGrades` lifts named fields above it. */
+type Cited = { id: string; sourceIds: string[]; grade: Grade; review: Review; fieldGrades?: FieldGrade[] };
 
 export const TALK_LEVELS = ["easy", "moderate", "hard"] as const;
 /** RPE is 0 to 10, percent-1rm is 0 to 100. */
@@ -263,6 +268,9 @@ export type DoseGuideline = Cited & {
 };
 
 export const READINESS_METRICS = ["sleep-hours", "resting-hr-above-baseline-bpm"] as const;
+export const READINESS_DIRECTIONS = ["below", "at-or-below", "above", "at-or-above"] as const;
+/** hold: nothing grows; regress: one notch easier; nudge: a prompt to go easier, the plan is not changed. */
+export const READINESS_ACTIONS = ["hold", "regress", "nudge"] as const;
 export type ProgressionRule = Cited & {
   scope: Scope;
   /** RPE 0 to 10, completion 0 to 1 (share of planned sets done), pain 0 to 10. */
@@ -278,8 +286,10 @@ export type ProgressionRule = Cited & {
   readinessWindow: {
     /** Poor sleep: mean of this many latest nights. */
     sleepDays: number;
-    /** Resting heart rate: mean of this many latest days against the earlier baseline. */
-    hrDays: number;
+    /** Resting heart rate: rolling mean over this many latest days, against the person's earlier baseline. */
+    hrRollingDays: number;
+    /** The rolling mean must stay over the threshold on this many latest days in a row. */
+    hrSustainDays: number;
     /** Earlier days needed before a baseline counts. */
     hrBaselineMinDays: number;
     /** Rows older than this many days are ignored. */
@@ -290,9 +300,12 @@ export type ProgressionRule = Cited & {
   steps: { addSets?: number; removeSets?: number; loadPercent?: number; runTimeRatio?: number };
   readiness: {
     metric: (typeof READINESS_METRICS)[number];
-    direction: "below" | "above";
+    direction: (typeof READINESS_DIRECTIONS)[number];
+    /** In the metric's unit (hours, bpm). */
     threshold: number;
-    action: "hold" | "regress";
+    /** Resting heart rate only: also fires when the gap passes this many standard deviations of the baseline. */
+    thresholdSd?: number;
+    action: (typeof READINESS_ACTIONS)[number];
   }[];
 };
 
@@ -321,8 +334,10 @@ export type SessionRule = Cited & { scope: Scope } & (
         maxHardSessionsPerDay: number;
         /** Most exercises in one session, warm-up excluded; protected rehab work is never dropped for it. */
         maxExercisesPerSession: number;
-        /** Seconds one repetition takes, to estimate session length. */
+        /** Seconds one repetition takes, to estimate session length (a time estimate only, never a tempo cue). */
         secondsPerRep: number;
+        /** Pairs of order stages the composer never puts in the same session (power apart from conditioning). */
+        keepApart?: [(typeof SESSION_ORDER_STAGES)[number], (typeof SESSION_ORDER_STAGES)[number]][];
       }
     | {
         /** How a goal's rank position (first = 1) becomes a weight (TP-005 5.3). */
@@ -331,6 +346,8 @@ export type SessionRule = Cited & { scope: Scope } & (
         rankWeights: number[];
         /** Weight for every rank past the list. */
         beyondWeight: number;
+        /** Maintenance floor: every planned exercise gets this many sessions a week before any gets more. */
+        maintenanceSessionsPerWeek?: number;
       }
     | {
         /** The shape of a training block, with the dose ramp. One phase per week. */
@@ -411,6 +428,8 @@ export type RehabStage = Cited & {
     loadTypes: LoadType[];
     impacts: Impact[];
     patterns: MovementPattern[];
+    /** Externally loaded work: an exercise every one of whose equipment options is listed here is left out. */
+    equipment?: Equipment[];
   };
   /** Pain (0 to 10) allowed during and after work in this stage. */
   pain: { duringMax: number; afterMax: number };
@@ -433,7 +452,8 @@ export type PainModel = Cited & {
     worseRise: number;
     flareRise: number;
   };
-  flare: { loadFactor: number; protectedOnly: boolean; retest: boolean };
+  /** stepBackSets: sets taken off the last planned level of work on the area (back to the last tolerated level). */
+  flare: { stepBackSets: number; protectedOnly: boolean; retest: boolean };
   seePhysio: { pattern: (typeof SEE_PHYSIO_PATTERNS)[number]; afterDays?: number }[];
 };
 
@@ -636,6 +656,8 @@ export type RetestRule = Cited & {
   scope: Scope;
   cadenceWeeks: Range;
   onFlare: boolean;
+  /** A new injury or symptom since the last assessment asks for the full assessment again. */
+  onNewInjury: boolean;
   /** The short re-test: the one place that says which tests are in it (all rules together; a test may be in several). */
   testIds: string[];
 };

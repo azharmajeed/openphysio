@@ -16,18 +16,26 @@ const run = (m: ReturnType<typeof flare>, mode: ValidatorMode = "auto", p = next
 const items = (v: ReturnType<typeof run>) => v.proposal.changes.flatMap((c) => c.after?.items ?? []);
 
 describe("3b next-morning answers", () => {
-  test("a flare keeps only protected work on the area, at the record's load factor", () => {
+  test("a flare keeps only protected work on the area, stepped back to the last tolerated level", () => {
     const v = run(flare());
     expect(v.verdict).toBe("repaired");
     const ids = items(v).map((i) => i.exerciseId);
     expect(ids).not.toContain("calfraise"); // loads the ankle, not protected
     expect(ids).toContain("goblet"); // other areas go on
     const iso = items(v).find((i) => i.exerciseId === "isocalf")!;
-    expect(iso.sets).toBe(Math.floor(3 * painModel.flare.loadFactor));
+    expect(iso.sets).toBe(3 - painModel.flare.stepBackSets);
     expect(iso.amount).toBe(30);
     // validating the repaired proposal again changes nothing
     const again = validate(v.proposal, context({ injuries: [ankle], plan: lastWeek, morning: flare() }), records(), "auto");
     expect(again).toMatchObject({ verdict: "passed", repairs: [] });
+  });
+
+  test("the record's step-back sets the level (D-28 row 1: a mutation of the record changes the outcome)", () => {
+    const deeper = { ...painModel, flare: { ...painModel.flare, stepBackSets: 2 } };
+    const m = [applyMorningCheck({ check: { injuryId: ankle.id }, painBefore: 1, painNow: 5, now: 1 }, deeper).context];
+    const iso = items(run(m)).find((i) => i.exerciseId === "isocalf")!;
+    expect(iso.sets).toBe(1);
+    expect(iso.sets).not.toBe(items(run(flare())).find((i) => i.exerciseId === "isocalf")!.sets);
   });
 
   test("worse holds progress but keeps the load", () => {

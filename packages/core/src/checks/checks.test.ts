@@ -60,19 +60,19 @@ describe("morningContextFromOutcome", () => {
       expect(morningContextFromOutcome(outcome as never, knee, painModel)).toEqual(applyMorningCheck({ check: check(), painBefore: painBefore!, painNow: painNow!, now: NOW }, painModel).context);
   });
   test("takes factors from the record, not the outcome alone", () => {
-    expect(morningContextFromOutcome("flare", knee, { ...painModel, flare: { ...painModel.flare, loadFactor: 0.25 } })).toMatchObject({ injuryId: "i1", outcome: "flare", loadFactor: 0.25, protectedOnly: true, holdProgress: true });
-    expect(morningContextFromOutcome("same", knee, painModel)).toMatchObject({ loadFactor: 1, holdProgress: false, protectedOnly: false, retestAfterSettling: false });
+    expect(morningContextFromOutcome("flare", knee, { ...painModel, flare: { ...painModel.flare, stepBackSets: 2 } })).toMatchObject({ injuryId: "i1", outcome: "flare", stepBackSets: 2, protectedOnly: true, holdProgress: true });
+    expect(morningContextFromOutcome("same", knee, painModel)).toMatchObject({ stepBackSets: 0, holdProgress: false, protectedOnly: false, retestAfterSettling: false });
   });
 });
 
 describe("applyMorningCheck", () => {
   const apply = (painBefore: number, painNow: number) => applyMorningCheck({ check: check(), painBefore, painNow, now: NOW }, painModel);
-  test("settled changes nothing", () => expect(apply(2, 1).context).toMatchObject({ outcome: "settled", loadFactor: 1, holdProgress: false }));
-  test("worse holds progress", () => expect(apply(1, 3).context).toMatchObject({ outcome: "worse", loadFactor: 1, holdProgress: true }));
+  test("settled changes nothing", () => expect(apply(2, 1).context).toMatchObject({ outcome: "settled", stepBackSets: 0, holdProgress: false }));
+  test("worse holds progress", () => expect(apply(1, 3).context).toMatchObject({ outcome: "worse", stepBackSets: 0, holdProgress: true }));
   test("flare takes the record's load factor and asks for a re-test", () => {
     const r = apply(1, 5);
     expect(r.patch).toEqual({ answer: "flare", at: NOW });
-    expect(r.context).toMatchObject({ outcome: "flare", loadFactor: painModel.flare.loadFactor, protectedOnly: true, retestAfterSettling: true });
+    expect(r.context).toMatchObject({ outcome: "flare", stepBackSets: painModel.flare.stepBackSets, protectedOnly: true, retestAfterSettling: true });
   });
 });
 
@@ -92,6 +92,18 @@ describe("retestDue", () => {
     expect(r({ assessments: recent, checks: [flare, check({ answer: "settled", at: NOW - D })] })).toMatchObject({ due: true, reason: "flare" });
     expect(r({ assessments: recent, checks: [flare, check({ answer: "same", at: NOW - D })] }).due).toBe(false);
   });
+  test("a new injury since the last assessment offers the full assessment, before the cadence (record onNewInjury)", () => {
+    const recent = [{ completedAt: NOW - 2 * 7 * D }];
+    const fresh = { ...knee, id: "i2", reportedAt: NOW - D };
+    expect(r({ assessments: recent, injuries: [knee, fresh] })).toEqual({ due: true, scope: "full", reason: "new-injury", injuryIds: ["i2"] });
+    // past the cadence too: the full assessment covers the short re-test
+    expect(r({ injuries: [fresh] })).toMatchObject({ scope: "full", reason: "new-injury" });
+    // an injury reported before the last assessment, or a deleted one, does not count
+    expect(r({ assessments: recent, injuries: [{ ...fresh, reportedAt: NOW - 3 * 7 * D }] }).due).toBe(false);
+    expect(r({ assessments: recent, injuries: [{ ...fresh, deletedAt: NOW }] }).due).toBe(false);
+    // the record switches it off
+    expect(r({ assessments: recent, injuries: [fresh], rule: { ...retestRule, onNewInjury: false } }).due).toBe(false);
+  });
   test("a flare before the last assessment does not count", () => {
     const flare = check({ answer: "flare", at: NOW - 20 * D });
     expect(r({ assessments: [{ completedAt: NOW - 2 * D }], checks: [flare, check({ answer: "settled", at: NOW - 19 * D })] }).due).toBe(false);
@@ -103,7 +115,7 @@ describe("shipped records", () => {
     const pick = <T extends object>(real: T, keys: (keyof T)[]) => Object.fromEntries(keys.map((k) => [k, real[k]]));
     expect(pick(realPain[0]!, ["bands", "nextMorning", "flare"])).toEqual({ bands: painModel.bands, nextMorning: painModel.nextMorning, flare: painModel.flare });
     expect(pick(realProgression[0]!, ["progress", "regress", "steps", "readiness", "readinessWindow", "weeklyReview"])).toEqual({ progress: progression.progress, regress: progression.regress, steps: progression.steps, readiness: progression.readiness, readinessWindow: progression.readinessWindow, weeklyReview: progression.weeklyReview });
-    expect(pick(realRetest[0]!, ["cadenceWeeks", "onFlare"])).toEqual({ cadenceWeeks: retestRule.cadenceWeeks, onFlare: retestRule.onFlare });
+    expect(pick(realRetest[0]!, ["cadenceWeeks", "onFlare", "onNewInjury"])).toEqual({ cadenceWeeks: retestRule.cadenceWeeks, onFlare: retestRule.onFlare, onNewInjury: retestRule.onNewInjury });
   });
 
   test("adaptation runs on the real records", () => {

@@ -12,7 +12,7 @@
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "Per-meal protein 0.25 g/kg follows the ISSN stand (0.25 g/kg or about 20 to 40 g per meal; grade A source). The 150 kcal adjustment from the 2-week trend and the 0.25 %/week maintain tolerance are coaching conventions (grade C), ported from nutrition/index.ts."
+      "notes": "Per-meal protein 0.25 g/kg follows the ISSN stand (0.25 g/kg or about 20 to 40 g per meal; grade A source). The 150 kcal adjustment from the 2-week trend and the 0.25 %/week maintain tolerance are coaching conventions (grade C), ported from nutrition/index.ts. D-28 (K33): this adjustment is what makes a goal's energy band a starting estimate that follows the actual weight trend (grade C)."
     }
   }
 ]

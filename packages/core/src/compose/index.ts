@@ -323,7 +323,12 @@ export function composeWeek(input: ComposeInput): ComposeWeekResult {
   };
   const reserved = (b: Bin) => b.warms.reduce((n, x) => n + itemMinutes(x.item, ctx.timing), 0);
   const maxExercises = general?.maxExercisesPerSession ?? Infinity;
+  /** The rule's pairs of stages that never share a session (power apart from endurance work). */
+  const apart = general?.keepApart ?? [];
+  const clash = (b: Bin, w: Work) =>
+    b.works.some((x) => apart.some(([p, q]) => (stageOf(x.w.ex) === p && stageOf(w.ex) === q) || (stageOf(x.w.ex) === q && stageOf(w.ex) === p)));
   const put = (b: Bin, w: Work) => {
+    if (clash(b, w)) return false;
     if (b.works.length === 0) b.warms = warmupFor(b, w);
     // the rule's cap on exercises; protected stage work is never refused for it
     if (!w.prot && b.works.length >= maxExercises) return false;
@@ -339,34 +344,43 @@ export function composeWeek(input: ComposeInput): ComposeWeekResult {
   };
 
   const ordered = [...works].sort((a, b) => Number(b.prot) - Number(a.prot) || b.weight - a.weight || a.ex.id.localeCompare(b.ex.id));
-  for (const w of ordered) {
-    let placed = 0;
-    for (let k = 0; k < w.freq; k++) {
-      const open = (cond: (b: Bin) => boolean) => bins.filter((b) => cond(b) && !b.works.some((x) => x.w === w));
-      const inLift = (b: Bin) => b.family === "lift" && !b.pool;
-      const homes =
-        w.family === "lift" ? open(inLift).sort((a, b) => a.minutes - b.minutes)
-        : w.family === "mobility" ? open((b) => !b.pool).sort((a, b) => a.minutes - b.minutes)
-        : [];
-      let done = false;
-      for (const b of homes) if ((done = put(b, w))) break;
-      if (!done) {
-        const b = newBin(w);
-        if (b && !(done = put(b, w))) bins.splice(bins.indexOf(b), 1);
-      }
-      // days are short: strength shares a cardio session (the rule's order puts strength first)
-      if (!done && w.family === "lift")
-        for (const b of open((x) => !x.pool && (x.family === "run" || x.family === "cardio")).sort((a, c) => a.minutes - c.minutes)) if ((done = put(b, w))) break;
-      if (done) placed++;
-      else if (w.family === "mobility" && placed > 0) break;
+  /** One placement of the work in a session; false when no session has room. */
+  const placeOnce = (w: Work) => {
+    const open = (cond: (b: Bin) => boolean) => bins.filter((b) => cond(b) && !b.works.some((x) => x.w === w));
+    const inLift = (b: Bin) => b.family === "lift" && !b.pool;
+    const homes =
+      w.family === "lift" ? open(inLift).sort((a, b) => a.minutes - b.minutes)
+      : w.family === "mobility" ? open((b) => !b.pool).sort((a, b) => a.minutes - b.minutes)
+      : [];
+    let done = false;
+    for (const b of homes) if ((done = put(b, w))) break;
+    if (!done) {
+      const b = newBin(w);
+      if (b && !(done = put(b, w))) bins.splice(bins.indexOf(b), 1);
     }
-    if (placed === 0)
+    // days are short: strength shares a cardio session (the rule's order puts strength first)
+    if (!done && w.family === "lift")
+      for (const b of open((x) => !x.pool && (x.family === "run" || x.family === "cardio")).sort((a, c) => a.minutes - c.minutes)) if ((done = put(b, w))) break;
+    return done;
+  };
+  // Maintenance floor (priority rule): every exercise gets that many sessions before any gets more, so lower-ranked
+  // goals keep a session a week at their own dose; then the rest of each exercise's weekly frequency.
+  const tried = new Map<Work, number>();
+  const placed = new Map<Work, number>();
+  for (const cap of [pr?.maintenanceSessionsPerWeek ?? 0, Infinity])
+    for (const w of ordered)
+      while ((tried.get(w) ?? 0) < Math.min(cap, w.freq)) {
+        tried.set(w, (tried.get(w) ?? 0) + 1);
+        if (placeOnce(w)) placed.set(w, (placed.get(w) ?? 0) + 1);
+        else if (w.family === "mobility" && placed.get(w)) tried.set(w, w.freq);
+      }
+  for (const w of ordered)
+    if (!placed.get(w))
       parked.push({
         label: `${w.ex.id}`,
         reason: `Not everything fit: ${w.slots.map((s) => s.label).join("; ")} found no room in ${trainDays} training days of ${sessionMinutes} minutes.`,
         recordIds: cite([...w.dose.ids, ...w.slots.flatMap((s) => [...s.goalIds, ...s.recordIds])]),
       });
-  }
 
   // days: spread the sessions evenly over the available days (pool sessions on pool days), rest days kept
   const restHours = general ? hoursOf(general.restBetweenHardSessions) : 0;

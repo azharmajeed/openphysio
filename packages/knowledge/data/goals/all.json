@@ -478,12 +478,24 @@
     "sourceIds": [
       "src-donnelly-2009",
       "src-issn-protein-2017",
-      "src-who-2020"
+      "src-who-2020",
+      "src-helms-2014-contest-prep",
+      "src-garthe-2011-weight-loss-rate"
     ],
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "Product choice: the deficit is set gentler than the ACSM position stand so strength work stays productive (grade C). Energy band is negative; nutrition code must read it as a loss. Weekly weight-change band is 0.5 to 1 % loss, grade C: new in K20b, picked to fit the 10 to 20 % deficit (K24 had no field for it). For Azhar to review."
-    }
+      "notes": "Grade C record. D-28 (K33): weekly weight change of 0.5 to 1 % loss is grade B (fieldGrades; Helms 2014, Garthe 2011). The 10 to 20 % deficit is only a starting estimate (grade C): nutrition-general's trendAdjustKcal moves the daily target when the 2-week weight trend sits outside the weekly band, so the deficit follows the actual loss rate. Energy band is negative; nutrition code reads it as a loss."
+    },
+    "fieldGrades": [
+      {
+        "path": "nutrition.weightChangePercentPerWeek",
+        "grade": "B",
+        "sourceIds": [
+          "src-helms-2014-contest-prep",
+          "src-garthe-2011-weight-loss-rate"
+        ]
+      }
+    ]
   }
 ]

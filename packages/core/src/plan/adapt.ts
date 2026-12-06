@@ -80,7 +80,16 @@ export function weekWindow(block: readonly { date: string }[], today: string): W
 /** Days left in the current plan week, today included. */
 export const daysLeftInWeek = (w: WeekWindow, today: string) => Math.round((day(w.current.end) - day(today)) / DAY_MS) + 1;
 
-type Tired = { note: string; action: "hold" | "regress" };
+type Readiness = AdaptRules["progression"]["readiness"][number];
+type Tired = { note: string; action: Readiness["action"] };
+
+/** The rule's comparison of a value with a threshold. */
+const crosses = (v: number, t: number, r: Readiness) =>
+  r.direction === "below" ? v < t : r.direction === "at-or-below" ? v <= t : r.direction === "above" ? v > t : v >= t;
+const sdOf = (xs: number[]) => {
+  const m = mean(xs);
+  return Math.sqrt(mean(xs.map((x) => (x - m) * (x - m))));
+};
 
 /** First readiness rule of the record that fires on the recent recovery rows. */
 function recoveryNote(recovery: AdaptInput["recovery"], today: string, rules: AdaptRules): Tired | null {
@@ -94,14 +103,18 @@ function recoveryNote(recovery: AdaptInput["recovery"], today: string, rules: Ad
     if (r.metric === "sleep-hours") {
       const sleep = vals("sleepMin", 0, c.sleepDays);
       const hours = mean(sleep) / MINUTES_PER_HOUR;
-      if (sleep.length === c.sleepDays && (r.direction === "below" ? hours < r.threshold : hours > r.threshold))
+      if (sleep.length === c.sleepDays && crosses(hours, r.threshold, r))
         return { action: r.action, note: `you slept about ${hours.toFixed(1)} h a night lately` };
     } else if (r.metric === "resting-hr-above-baseline-bpm") {
-      const hr = vals("restingHr", 0, c.hrDays);
-      const base = vals("restingHr", c.hrDays);
-      const gap = mean(hr) - mean(base);
-      if (hr.length === c.hrDays && base.length >= c.hrBaselineMinDays && (r.direction === "above" ? gap > r.threshold : gap < r.threshold))
-        return { action: r.action, note: `your resting heart rate is up (${Math.round(mean(hr))} vs about ${Math.round(mean(base))})` };
+      // a rolling mean against the person's own earlier baseline, over the threshold (bpm or SDs) on each latest day
+      const hr = vals("restingHr", 0);
+      const base = hr.slice(c.hrRollingDays + c.hrSustainDays - 1);
+      if (base.length < c.hrBaselineMinDays) continue;
+      const rolling = Array.from({ length: c.hrSustainDays }, (_, k) => mean(hr.slice(k, k + c.hrRollingDays)));
+      const sd = sdOf(base);
+      const over = (m: number) => crosses(m - mean(base), r.threshold, r) || (r.thresholdSd != null && sd > 0 && crosses(m - mean(base), r.thresholdSd * sd, r));
+      if (rolling.every(over))
+        return { action: r.action, note: `your resting heart rate is up (${Math.round(rolling[0]!)} vs about ${Math.round(mean(base))})` };
     }
   }
   return null;
@@ -190,18 +203,22 @@ export function adaptNextWeek(input: AdaptInput): AdaptResult {
         items = items.map((i) => (i.sets > 1 ? { ...i, sets: i.sets - lower } : i));
         log({ kind: "lower_intensity", from: "planned volume", to: `${lower} set fewer on ${n} exercise(s)`, reason: `Recovery looks low: ${tired.note}. One notch easier this session (a coaching convention, grade ${pr.grade}, not a medical rule).` });
       }
-    } else if (tired) {
+    } else if (tired?.action === "hold") {
       log({ kind: "keep", from: "planned volume", to: "planned volume", reason: `Recovery looks low: ${tired.note}. Nothing is added this session (a coaching convention, grade ${pr.grade}, not a medical rule).` });
-    } else if (goodWeek) {
-      const orig = new Set(s.items.map((i) => i.exerciseId));
-      items = items.map((i) => {
-        const avg = rpeAvg(i.exerciseId);
-        if (!orig.has(i.exerciseId) || painFor(i.exerciseId, "easier_variant") || avg == null || avg > pr.progress.rpeMax) return i;
-        const up = grow(i, items, input, s.date);
-        if (!up) return i;
-        log({ kind: "progress", exerciseId: i.exerciseId, from: describe(i), to: describe(up), reason: `You did ${done} of ${due} sessions and this felt manageable (RPE ${avg.toFixed(1)}), so a little more, within the safe weekly increase.` });
-        return up;
-      });
+    } else {
+      // a nudge only prompts; the plan goes on as it would have
+      if (tired) log({ kind: "keep", from: "planned volume", to: "planned volume", reason: `Recovery may be low: ${tired.note}. If you feel run down, take this session easier; the plan is not changed for it (a coaching convention, grade ${pr.grade}, not a medical rule).` });
+      if (goodWeek) {
+        const orig = new Set(s.items.map((i) => i.exerciseId));
+        items = items.map((i) => {
+          const avg = rpeAvg(i.exerciseId);
+          if (!orig.has(i.exerciseId) || painFor(i.exerciseId, "easier_variant") || avg == null || avg > pr.progress.rpeMax) return i;
+          const up = grow(i, items, input, s.date);
+          if (!up) return i;
+          log({ kind: "progress", exerciseId: i.exerciseId, from: describe(i), to: describe(up), reason: `You did ${done} of ${due} sessions and this felt manageable (RPE ${avg.toFixed(1)}), so a little more, within the safe weekly increase.` });
+          return up;
+        });
+      }
     }
 
     if (JSON.stringify(items) !== JSON.stringify(s.items)) out.push({ ...s, items, updatedAt: input.now });

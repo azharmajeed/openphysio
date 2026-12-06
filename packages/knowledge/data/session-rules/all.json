@@ -19,12 +19,17 @@
     "maxHardSessionsPerDay": 1,
     "sourceIds": [
       "src-ratamess-2009",
-      "src-ioc-load-2016"
+      "src-ioc-load-2016",
+      "src-fradkin-2010-warmup",
+      "src-mcgowan-2015-warmup",
+      "src-garber-2011",
+      "src-schoenfeld-2015-rep-duration",
+      "src-schumann-2022-concurrent"
     ],
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "Grade C convention. Order follows the exercise-order guidance in the ACSM stand; one hard session a day plus one light one is the old PLAN_CONFIG rule. Code had no minimum gap between hard sessions (0). Same-muscle spacing lives in the dose records. C22b additions, all grade C conventions with no source checked: warm-up of 5 to 10 minutes from general dynamic drills (the composer adds drills until the minutes are met); at most 6 exercises per session besides the warm-up (about what fits 45 to 60 minutes at these doses); 4 seconds per repetition (about the 2 to 3 second tempo of the dose records plus a pause). Product choices for Azhar to review."
+      "notes": "Grade C record. Order follows the exercise-order guidance in the ACSM stand; one hard session a day plus one light one is the old PLAN_CONFIG rule. Code had no minimum gap between hard sessions (0). Same-muscle spacing lives in the dose records. D-28 (K33): warm-up of 5 to 10 minutes, general then specific, is grade B (fieldGrades; Fradkin 2010, McGowan 2015, ACSM 2011): the composer adds the rule's general drills until the minutes are met, and the session's own first sets act as the specific part. At most 6 exercises besides the warm-up is a grade C time and adherence choice for short sessions. 3 seconds per repetition is a grade C time estimate only, never a tempo cue (Schoenfeld 2015 found repetition speed matters little). keepApart keeps power work out of the same session as endurance work (grade C; Schumann 2022 found explosive strength gained less when both shared a session)."
     },
     "warmup": {
       "minutes": {
@@ -41,7 +46,24 @@
       ]
     },
     "maxExercisesPerSession": 6,
-    "secondsPerRep": 4
+    "secondsPerRep": 3,
+    "keepApart": [
+      [
+        "power",
+        "conditioning"
+      ]
+    ],
+    "fieldGrades": [
+      {
+        "path": "warmup.minutes",
+        "grade": "B",
+        "sourceIds": [
+          "src-fradkin-2010-warmup",
+          "src-mcgowan-2015-warmup",
+          "src-garber-2011"
+        ]
+      }
+    ]
   },
   {
     "id": "session-rule-injured",
@@ -66,12 +88,17 @@
     "maxHardSessionsPerDay": 1,
     "sourceIds": [
       "src-peace-love-2020",
-      "src-ioc-load-2016"
+      "src-ioc-load-2016",
+      "src-fradkin-2010-warmup",
+      "src-mcgowan-2015-warmup",
+      "src-garber-2011",
+      "src-schoenfeld-2015-rep-duration",
+      "src-schumann-2022-concurrent"
     ],
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "Grade C. Rehab work goes first while an injury is active (TP-005 5.3); other limits match the general rule. C22b additions, all grade C conventions with no source checked: warm-up of 5 to 10 minutes from general dynamic drills (the composer adds drills until the minutes are met); at most 6 exercises per session besides the warm-up (about what fits 45 to 60 minutes at these doses); 4 seconds per repetition (about the 2 to 3 second tempo of the dose records plus a pause). Product choices for Azhar to review."
+      "notes": "Grade C record. Rehab work goes first while an injury is active (TP-005 5.3); other limits match the general rule. D-28 (K33): warm-up of 5 to 10 minutes, general then specific, is grade B (fieldGrades; Fradkin 2010, McGowan 2015, ACSM 2011): the composer adds the rule's general drills until the minutes are met, and the session's own first sets act as the specific part. At most 6 exercises besides the warm-up is a grade C time and adherence choice for short sessions. 3 seconds per repetition is a grade C time estimate only, never a tempo cue (Schoenfeld 2015 found repetition speed matters little). keepApart keeps power work out of the same session as endurance work (grade C; Schumann 2022 found explosive strength gained less when both shared a session)."
     },
     "warmup": {
       "minutes": {
@@ -88,7 +115,24 @@
       ]
     },
     "maxExercisesPerSession": 6,
-    "secondsPerRep": 4
+    "secondsPerRep": 3,
+    "keepApart": [
+      [
+        "power",
+        "conditioning"
+      ]
+    ],
+    "fieldGrades": [
+      {
+        "path": "warmup.minutes",
+        "grade": "B",
+        "sourceIds": [
+          "src-fradkin-2010-warmup",
+          "src-mcgowan-2015-warmup",
+          "src-garber-2011"
+        ]
+      }
+    ]
   },
   {
     "id": "session-rule-priority",
@@ -101,13 +145,24 @@
     ],
     "beyondWeight": 0.2,
     "sourceIds": [
-      "src-ioc-load-2016"
+      "src-ioc-load-2016",
+      "src-spiering-2021-maintenance"
     ],
     "grade": "C",
     "review": {
       "state": "draft",
-      "notes": "Grade C convention, new in K20b: the old code had no rank-to-weight rule (goal templates carried fixed priority numbers 0 to 2). Rank 1 counts fully, then 0.6, 0.35, and 0.2 for any further goal, so the first goal wins a crowded week but later ones still get a place. Product choice for Azhar to review."
-    }
+      "notes": "Grade C convention, new in K20b: rank 1 counts fully, then 0.6, 0.35, and 0.2 for any further goal, so the first goal wins a crowded week but later ones still get a place (D-28 kept the weights). D-28 (K33): maintenance floor, grade B (Spiering 2021: strength and endurance hold on about one session a week at the same effort): every planned exercise gets one session a week at its own dose before any gets a second, so lower-ranked goals are maintained."
+    },
+    "maintenanceSessionsPerWeek": 1,
+    "fieldGrades": [
+      {
+        "path": "maintenanceSessionsPerWeek",
+        "grade": "B",
+        "sourceIds": [
+          "src-spiering-2021-maintenance"
+        ]
+      }
+    ]
   },
   {
     "id": "session-rule-periodisation",

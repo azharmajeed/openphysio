@@ -20,6 +20,8 @@ export interface InjuryLike {
   status: string;
   deletedAt?: number | null;
   bodyArea: string;
+  /** When the app first learned of the injury or symptom (ms); read by the re-test trigger. */
+  reportedAt?: number | null;
 }
 /** A finished session and the body areas its exercises load. */
 export interface LoadedSession {
@@ -90,8 +92,8 @@ export function dueMorningChecks<T extends MorningCheckLike>(checks: readonly T[
 export interface MorningContext {
   injuryId: string;
   outcome: MorningOutcome;
-  /** Multiplies the next exposure of the injured area (1 = unchanged). */
-  loadFactor: number;
+  /** Sets taken off the last planned level of work on the injured area (0 = unchanged). */
+  stepBackSets: number;
   /** Flare: only protected work of the stage stays. */
   protectedOnly: boolean;
   /** Worse or flare: nothing progresses on this area. */
@@ -109,7 +111,7 @@ export function morningContextFromOutcome(outcome: MorningOutcome, injury: Pick<
   return {
     injuryId: injury.id,
     outcome,
-    loadFactor: flare ? model.flare.loadFactor : 1,
+    stepBackSets: flare ? model.flare.stepBackSets : 0,
     protectedOnly: flare && model.flare.protectedOnly,
     holdProgress: flare || outcome === "worse",
     retestAfterSettling: flare && model.flare.retest,
@@ -128,11 +130,15 @@ export function applyMorningCheck(
   };
 }
 
-export type RetestDue = { due: false } | { due: true; reason: "cadence" | "flare"; testIds: readonly string[] };
+export type RetestDue =
+  | { due: false }
+  | { due: true; scope: "short"; reason: "cadence" | "flare"; testIds: readonly string[] }
+  | { due: true; scope: "full"; reason: "new-injury"; injuryIds: readonly string[] };
 
 /**
- * Offer the short re-test when the record's cadence has passed since the last finished assessment (full or re-test),
- * or when a flare has settled since then. A first assessment is an offer elsewhere, never a re-test.
+ * Offer the full assessment again when the record says a new injury or symptom asks for it and one was reported since
+ * the last finished assessment. Otherwise offer the short re-test when the record's cadence has passed since then, or
+ * when a flare has settled since then. A first assessment is an offer elsewhere, never a re-test.
  */
 export function retestDue(input: {
   now: number;
@@ -145,12 +151,14 @@ export function retestDue(input: {
   const last = Math.max(...live(input.assessments).map((a) => a.completedAt ?? -Infinity));
   if (last === -Infinity) return { due: false };
   const testIds = rule.testIds;
-  if (now >= last + rule.cadenceWeeks.min * DAYS_PER_WEEK * MS_PER_DAY) return { due: true, reason: "cadence", testIds };
+  const fresh = live(input.injuries).filter((i) => i.reportedAt != null && i.reportedAt > last);
+  if (rule.onNewInjury && fresh.length) return { due: true, scope: "full", reason: "new-injury", injuryIds: fresh.map((i) => i.id) };
+  if (now >= last + rule.cadenceWeeks.min * DAYS_PER_WEEK * MS_PER_DAY) return { due: true, scope: "short", reason: "cadence", testIds };
   if (!rule.onFlare) return { due: false };
   const settledAfterFlare = activeInjuries(input.injuries).some((i) => {
     const a = answered(input.checks, i.id);
     const flareAt = a.filter((c) => c.answer === "flare").at(-1)?.at;
     return flareAt != null && flareAt > last && a.at(-1)?.answer === "settled";
   });
-  return settledAfterFlare ? { due: true, reason: "flare", testIds } : { due: false };
+  return settledAfterFlare ? { due: true, scope: "short", reason: "flare", testIds } : { due: false };
 }

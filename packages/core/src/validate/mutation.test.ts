@@ -55,6 +55,8 @@ const cases: Case[] = [
   { name: "session order", p: proposal([session(day(0), [item("warm"), item("bear"), item("goblet")])]), change: (r) => rec(r.sessionRules, "sr-gym").order.reverse() },
   { name: "warm-up exercises", p: proposal([session(day(0), [item("goblet")])]), change: (r) => (rec(r.sessionRules, "sr-gym").warmup = { exerciseIds: [] }) },
   { name: "stage excluded load types", p: proposal([session(day(0), [item("warm"), item("jump"), item("isocalf", { sets: 3, amount: 30, restSec: 30 })])]), c: context({ injuries: [ankle] }), change: (r) => (rec(r.rehabStages, "stage-ankle-1").exclude.loadTypes = []) },
+  // D-28 row 6: externally loaded work the stage leaves out (lower back stage 1 lists dumbbell and gym kit)
+  { name: "stage excluded equipment", p: proposal([session(day(0), [item("warm"), item("isocalf", { sets: 3, amount: 30, restSec: 30 }), item("calfraise")])]), c: context({ injuries: [ankle] }), change: (r) => (rec(r.rehabStages, "stage-ankle-1").exclude.equipment = ["bodyweight"]) },
   { name: "stage protected work", p: proposal([gym(day(0))]), c: context({ injuries: [ankle] }), change: (r) => (rec(r.rehabStages, "stage-ankle-1").include[0]!.protected = false) },
   { name: "stage dose", p: proposal([gym(day(0)), session(day(2), [item("isocalf", { sets: 4, amount: 40, restSec: 40 })], "home")]), c: context({ injuries: [ankle] }), change: (r) => (rec(r.doseGuidelines, "dose-iso-calf").sets.max = 3) },
 ];
