@@ -1,7 +1,7 @@
 import { getExercise, type Exercise } from "@openphysio/catalog";
-import type { PlanItem } from "@openphysio/core";
+import { VOICE_SCHEMAS, type PlanItem } from "@openphysio/core";
 import { useNavigation, useRouter } from "expo-router";
-import { Mic, Minus, Plus, X } from "lucide-react-native";
+import { Minus, Plus, X } from "lucide-react-native";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Alert, Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -12,7 +12,6 @@ import { IconButton } from "@/components/IconButton";
 import { MediaFrame } from "@/components/MediaFrame";
 import { TapeMark } from "@/components/TapeMark";
 import { Button } from "@/components/ui/button";
-import { Icon } from "@/components/ui/icon";
 import { Text } from "@/components/ui/text";
 import { cn } from "@/lib/utils";
 import { db } from "../db";
@@ -22,17 +21,23 @@ import { addSet, discardWorkout, finishWorkout, loadContext, undoSet, workoutSet
 import { targetDraft, ymd } from "../lib/plan";
 import { getPlanned } from "../lib/plandb";
 import { loadPlay } from "../play/playdb";
+import { MicButton, MicSheet, setLogParser, type FieldSpec } from "../voice";
 import { onPainOutcome, type PainOutcome } from "./painBus";
 import { Picker, type PickerCtx } from "./Picker";
 import { RestTimer } from "./Rest";
 import { Summary } from "./Summary";
-import { useVoice } from "./useVoice";
 import { sessionPoints } from "./whyHow";
 import { WhyHowSheet } from "./WhyHowSheet";
 
 type W = { id: string; type: string; startedAt: number; plannedSessionId?: string | null };
 type Step = { item: PlanItem; warmup: boolean };
 type SetRow = Awaited<ReturnType<typeof workoutSets>>[number];
+
+const setFields = (reps: boolean): FieldSpec[] => [
+  reps ? { key: "reps", label: "Reps", kind: "number" } : { key: "durationS", label: "Time", kind: "number", unit: "seconds" },
+  { key: "loadKg", label: "Load", kind: "number", unit: "kg" },
+  { key: "rpe", label: "Effort (RPE)", kind: "number" },
+];
 
 function Stepper(p: { label: string; value: number; step: number; unit: string; big?: boolean; onChange: (v: number) => void }) {
   const set = (v: number) => p.onChange(Math.max(0, Math.round(v * 100) / 100));
@@ -69,7 +74,7 @@ export function Session({ workout, onDone }: { workout: W; onDone: () => void })
   const [picking, setPicking] = useState(false);
   const [why, setWhy] = useState(false);
   const [summary, setSummary] = useState<{ sets: number; points: number | null; painStop: boolean } | null>(null);
-  const voice = useVoice();
+  const [mic, setMic] = useState(false);
   // Planned session: warm-up first, then the exercises (first item wins when an exercise repeats).
   const [steps, setSteps] = useState<Step[]>([]);
   const positioned = useRef(false);
@@ -102,7 +107,6 @@ export function Session({ workout, onDone }: { workout: W; onDone: () => void })
     setExtra((x) => (x.includes(e.id) ? x : [...x, e.id]));
     setPicking(false);
     setRestEnds(null);
-    voice.clear();
   };
 
   const log = async (d: SetDraft) => {
@@ -110,17 +114,14 @@ export function Session({ workout, onDone }: { workout: W; onDone: () => void })
     await addSet(workout.id, cur, d, curSets.length);
     await reload();
     setRestEnds(Date.now() + (stepOf(cur.id)?.item.restSec || restFor(cur)) * 1000);
-    voice.clear();
   };
 
-  const confirmVoice = () => {
-    const v = voice.parsed;
-    const last = curId ? lastOf(curId) : undefined;
-    if (!v || !cur) return;
-    if (v.same && last) return void log(draftFor(cur, last));
-    const next = { ...(draft ?? draftFor(cur)), ...(v.reps !== undefined && { reps: v.reps }), ...(v.loadKg !== undefined && { loadKg: v.loadKg }), ...(v.rpe !== undefined && { rpe: v.rpe }) };
+  /** Mic sheet Confirm: the heard values go onto the draft, then the set is logged (the person already confirmed). */
+  const confirmVoice = (v: { reps?: number; loadKg?: number; durationS?: number; rpe?: number }) => {
+    if (!cur) return;
+    const next = { ...(draft ?? draftFor(cur)), ...v };
     setDraft(next);
-    void log(next);
+    return log(next);
   };
 
   // Start on the first step with sets left, once the plan and logged sets are loaded.
@@ -231,32 +232,11 @@ export function Session({ workout, onDone }: { workout: W; onDone: () => void })
                   <Choice label="RPE" options={RPE_OPTIONS.map((n) => ({ id: n, label: String(n) }))} value={draft.rpe} onChange={(rpe) => setDraft({ ...draft, rpe: draft.rpe === rpe ? null : rpe })} />
                 </View>
                 <View className="flex-row items-center gap-3">
-                  <Pressable
-                    disabled={!voice.available}
-                    onPressIn={() => void voice.start()}
-                    onPressOut={voice.stop}
-                    accessibilityRole="button"
-                    accessibilityLabel={!voice.available ? "Voice unavailable" : voice.listening ? "Listening" : "Hold to talk"}
-                    className={cn("size-14 items-center justify-center rounded-full", voice.listening ? "bg-primary" : "bg-muted", !voice.available && "opacity-40")}>
-                    <Icon as={Mic} className={cn("size-6", voice.listening && "text-primary-foreground")} />
-                  </Pressable>
+                  <MicButton label="Speak a set" onPress={() => setMic(true)} />
                   <Button className="flex-1" size="xl" onPress={() => void log(draft)}>
                     <Text>Log set</Text>
                   </Button>
                 </View>
-                <Text variant="caption" className="text-muted-foreground text-center">
-                  {!voice.available ? "Voice unavailable" : voice.listening ? "Listening..." : "Hold the mic to talk"}
-                </Text>
-                {voice.heard !== "" && <Text variant="body">Heard: {voice.heard}</Text>}
-                {voice.parsed && (
-                  <Button size="xl" variant="quiet" onPress={confirmVoice}>
-                    <Text>
-                      {voice.parsed.same
-                        ? "Confirm: same again"
-                        : `Confirm: ${fmtSet(cur, { reps: voice.parsed.reps ?? draft.reps, loadKg: voice.parsed.loadKg ?? draft.loadKg, durationS: draft.durationS, rpe: voice.parsed.rpe ?? draft.rpe })}`}
-                    </Text>
-                  </Button>
-                )}
                 {curSets.length > 0 && (
                   <View className="flex-row gap-3">
                     <Button className="flex-1" variant="quiet" onPress={() => void log(draftFor(cur, lastOf(cur.id)))}>
@@ -290,6 +270,15 @@ export function Session({ workout, onDone }: { workout: W; onDone: () => void })
               </Button>
             </View>
           </ScrollView>
+          <MicSheet
+            open={mic}
+            onClose={() => setMic(false)}
+            title="Say your set"
+            fields={setFields(cur.unit === "reps")}
+            schema={VOICE_SCHEMAS["set-log"]}
+            parse={setLogParser({ timed: cur.unit !== "reps", last: lastOf(cur.id) && draftFor(cur, lastOf(cur.id)) })}
+            onConfirm={confirmVoice}
+          />
           <WhyHowSheet exerciseId={cur.id} name={cur.name} open={why} onClose={() => setWhy(false)} />
         </>
       ) : (

@@ -1,0 +1,36 @@
+# Mic sheet (VC1): opens from set logging and the Profile injury editor; typed values confirm and save.
+# Speech itself is not driven (no audio on the emulator): the sheet's typed fields are the same Confirm path.
+# Red-flag stop is covered by unit tests (interpret.test.ts); its screenshot is taken on the device run.
+# Env: THEME (light|dark) only names the screenshots.
+appId: com.openphysio.app
+---
+- runFlow: shared/explore.yaml
+- tapOn: "Today"
+- tapOn: "Quick log"
+- tapOn: "home"
+- tapOn: "Start home session"
+- tapOn: "Add exercise"
+- tapOn: "Search exercises"
+- inputText: "Plank"
+- hideKeyboard
+- tapOn: "Copenhagen Plank"
+- tapOn: "Speak a set"
+- assertVisible: "Say your set"
+- assertVisible: "Hold to speak"
+- takeScreenshot: mic-sheet-session-${THEME}
+- tapOn: "Time"
+- inputText: "30"
+- hideKeyboard
+- tapOn: "Confirm"
+- assertVisible: "Set 1: .*"
+- takeScreenshot: mic-sheet-set-saved-${THEME}
+- tapOn: "Skip"
+- tapOn: "Finish session"
+- tapOn: "Done"
+- tapOn: "Profile"
+- tapOn: "Add an injury"
+- tapOn: "Tell the injury story"
+- assertVisible: "Tell me about it"
+- takeScreenshot: mic-sheet-injury-${THEME}
+- tapOn: "Cancel"
+- assertVisible: "Save injury"
