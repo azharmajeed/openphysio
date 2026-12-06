@@ -70,6 +70,22 @@ export function detailFor(id: string, o: { injured?: boolean; experience?: strin
   };
 }
 
+/** The validator in routine mode over a list of exercises: cautions and safer swaps in `issues`, `blocked` only for red flags. */
+export function routineVerdict(items: ProposalItem[], injuries: readonly Injury[], profile: Profile) {
+  const now = Date.now();
+  const ctx = planningContext({ profile, injuries, planned: [], history: { runs: [], plyoContacts: [], hardSetsByMuscle: {} }, exercises: facts }, records.validator, now, today(now));
+  const proposal: PlanProposal = {
+    scope: "day",
+    changes: [{ before: null, after: { sessionId: null, date: today(now), type: (facts.find((f) => f.id === items[0]?.exerciseId)?.sessionTypes[0] ?? "upper_strength") as never, title: "Routine", items, reason: { text: "routine", recordIds: [], findingIds: [] } } }],
+    recordIds: [],
+    findingIds: [],
+    recordVersion: "routine",
+    source: "auto",
+    model: null,
+  };
+  return validate(proposal, ctx, records.validator, "routine");
+}
+
 export type Caution = { areas: BodyArea[]; reason: string; chips: Chip[]; swap?: LibraryExercise };
 
 /**
@@ -80,20 +96,9 @@ export function cautionFor(id: string, injuries: readonly Injury[], profile: Pro
   const ex = facts.find((f) => f.id === id);
   const active = injuries.filter((i) => i.status !== "resolved" && i.deletedAt == null);
   if (!ex || active.length === 0) return undefined;
-  const now = Date.now();
-  const ctx = planningContext({ profile, injuries, planned: [], history: { runs: [], plyoContacts: [], hardSetsByMuscle: {} }, exercises: facts }, records.validator, now, today(now));
   const dose = selectDose(ex, records.validator, { base: { injured: true } });
   const item: ProposalItem = { exerciseId: id, sets: dose?.sets.min ?? 1, amount: dose?.amount.min ?? 1, unit: ex.unit, restSec: dose?.restSec?.min ?? 0, notes: null, reason: { text: "routine", recordIds: [], findingIds: [] } };
-  const proposal: PlanProposal = {
-    scope: "day",
-    changes: [{ before: null, after: { sessionId: null, date: today(now), type: ex.sessionTypes[0] as never, title: "Routine", items: [item], reason: { text: "routine", recordIds: [], findingIds: [] } } }],
-    recordIds: [],
-    findingIds: [],
-    recordVersion: "routine",
-    source: "auto",
-    model: null,
-  };
-  const issue = validate(proposal, ctx, records.validator, "routine").issues.find((i) => i.message.startsWith(`${id} conflicts with an active injury`));
+  const issue = routineVerdict([item], injuries, profile).issues.find((i) => i.message.startsWith(`${id} conflicts with an active injury`));
   if (!issue) return undefined;
   const stage = allRecords.rehabStages.find((s) => s.id === issue.recordId);
   const areas = [...new Set(active.filter((i) => ex.loads.includes(i.bodyArea) || ex.avoidIf.some((a) => (i.avoidAreas as string[]).includes(a))).map((i) => i.bodyArea))];

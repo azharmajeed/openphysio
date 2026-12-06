@@ -1,0 +1,39 @@
+# Plan > My routines: build a routine from the library, start it in the session player, log a set, finish.
+appId: com.openphysio.app
+---
+- runFlow: shared/explore.yaml
+- tapOn: "Plan"
+- scrollUntilVisible:
+    element: "New routine"
+- tapOn: "New routine"
+- tapOn: "Routine name"
+- inputText: "Maestro squats"
+- hideKeyboard
+- tapOn: "Start blank"
+- assertVisible: "Nothing here yet.*"
+- takeScreenshot: routine-builder-empty
+- tapOn: "Add exercise"
+- tapOn: "Search exercises"
+- inputText: "Bodyweight Squat"
+- hideKeyboard
+- tapOn: "Bodyweight Squat"
+- assertVisible: "Added"
+- back
+- assertVisible: "Bodyweight Squat"
+- takeScreenshot: routine-builder
+# the dose pill opens the editor
+- tapOn: ".*Edit dose"
+- tapOn: "More sets"
+- tapOn: "Save dose"
+- scrollUntilVisible:
+    element: "Start routine"
+- tapOn: "Start routine"
+- assertVisible: "Log set"
+- tapOn: "Log set"
+- takeScreenshot: routine-running
+- tapOn: "Skip"
+- scrollUntilVisible:
+    element: "Finish session"
+- tapOn: "Finish session"
+- assertVisible: "Session done"
+- tapOn: "Done"

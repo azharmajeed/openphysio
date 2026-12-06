@@ -15,7 +15,7 @@ import {
   type PlanItem,
   type PlannedSessionRow,
 } from "@openphysio/core";
-import { and, eq, gte, inArray, isNull } from "drizzle-orm";
+import { and, eq, gte, inArray, isNull, ne } from "drizzle-orm";
 import Storage from "expo-sqlite/kv-store";
 import { db } from "../db";
 import { records } from "./goals";
@@ -94,7 +94,7 @@ export async function generatePlan(now = new Date()): Promise<{ count: number; w
     await tx
       .update(plannedSession)
       .set({ deletedAt: now.getTime(), updatedAt: now.getTime() })
-      .where(and(live, eq(plannedSession.status, "planned"), gte(plannedSession.date, startDate)));
+      .where(and(live, eq(plannedSession.status, "planned"), ne(plannedSession.source, "routine"), gte(plannedSession.date, startDate)));
     for (let i = 0; i < sessions.length; i += CHUNK) await tx.insert(plannedSession).values(sessions.slice(i, i + CHUNK) as PlannedSessionRow[] as never);
   });
   try {

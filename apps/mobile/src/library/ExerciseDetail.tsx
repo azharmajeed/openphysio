@@ -13,7 +13,6 @@ import { loadProfile, type Injury, type Profile } from "../profile/db";
 import { humanizeId } from "../profile/model";
 import { cautionFor, detailFor, type Chip } from "./detail";
 import { muscleInfo } from "./model";
-import { addToRoutine, ROUTINES_READY } from "./routine";
 
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <View className="gap-1">
@@ -141,10 +140,9 @@ export default function ExerciseDetail({ id }: { id: string }) {
         {e.credit && <Text variant="muted">{e.credit.attribution}</Text>}
       </Section>
 
-      <Button disabled={!ROUTINES_READY} onPress={() => addToRoutine(id)}>
+      <Button onPress={() => router.push({ pathname: "/routine/add", params: { exerciseId: id } })}>
         <Text>Add to routine</Text>
       </Button>
-      {!ROUTINES_READY && <Text variant="muted" className="-mt-3">Routines arrive in the next update</Text>}
     </ScrollView>
   );
 }
