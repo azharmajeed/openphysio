@@ -1,7 +1,7 @@
 # UI1e: Own components I (tape mark, media frame, dose pill, source chip, connection badge)
 Project / milestone / feature: OpenPhysio / v0.3 slice 0 / PRD-003
 Lane: Mobile
-Status: In review
+Status: Done (merged into v0.1)
 Approved scope reference: docs/tasks/v0.3/README.md (slice 0)
 Approved product specification ID/version: PRD-003 0.3.2 (D-23, D-24, D-25)
 Approved technical plan ID/version: TP-005 v1 sections 10.2 and 12 (D-25)
