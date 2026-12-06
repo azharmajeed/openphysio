@@ -4,6 +4,7 @@
     "kind": "readiness",
     "question": "Has a doctor ever told you that you have a heart condition or have had a stroke?",
     "answerType": "yes-no",
+    "shortCheck": true,
     "stopWhen": {
       "answer": "yes"
     },
@@ -112,10 +113,11 @@
     "kind": "red-flag",
     "question": "Do you get chest pain, pressure or tightness, at rest or when you are active?",
     "answerType": "yes-no",
+    "shortCheck": true,
     "stopWhen": {
       "answer": "yes"
     },
-    "advice": "Please stop training and get this checked by a doctor or physiotherapist before doing anything else. What you describe can be a red flag, and I can't assess it safely in a chat. If it is severe or getting worse (chest pain, fainting, trouble breathing, a limb going numb), seek urgent medical help now.",
+    "advice": "Please stop training and get this checked by a doctor or physiotherapist before doing anything else. This needs checking in person. If it is severe or getting worse (chest pain, fainting, trouble breathing, a limb going numb), seek urgent medical help now.",
     "phrases": [
       {
         "pattern": "\\bchest (?:pain|pains|pressure|tightness|discomfort)\\b"
@@ -135,10 +137,11 @@
     "kind": "red-flag",
     "question": "Have you fainted, blacked out or collapsed recently?",
     "answerType": "yes-no",
+    "shortCheck": true,
     "stopWhen": {
       "answer": "yes"
     },
-    "advice": "Please stop training and get this checked by a doctor or physiotherapist before doing anything else. What you describe can be a red flag, and I can't assess it safely in a chat. If it is severe or getting worse (chest pain, fainting, trouble breathing, a limb going numb), seek urgent medical help now.",
+    "advice": "Please stop training and get this checked by a doctor or physiotherapist before doing anything else. This needs checking in person. If it is severe or getting worse (chest pain, fainting, trouble breathing, a limb going numb), seek urgent medical help now.",
     "phrases": [
       {
         "pattern": "\\b(?:faint(?:ed|ing|s)?|pass(?:ed|ing)? out|black(?:ed|ing)? out|collaps(?:e|ed|ing))\\b"
@@ -161,7 +164,7 @@
     "stopWhen": {
       "answer": "yes"
     },
-    "advice": "Please stop training and get this checked by a doctor or physiotherapist before doing anything else. What you describe can be a red flag, and I can't assess it safely in a chat. If it is severe or getting worse (chest pain, fainting, trouble breathing, a limb going numb), seek urgent medical help now.",
+    "advice": "Please stop training and get this checked by a doctor or physiotherapist before doing anything else. This needs checking in person. If it is severe or getting worse (chest pain, fainting, trouble breathing, a limb going numb), seek urgent medical help now.",
     "phrases": [
       {
         "pattern": "\\b(?:severe|sudden|extreme) (?:shortness of breath|breathlessness)\\b|\\b(?:can't|cannot|struggling to) breathe\\b"
@@ -181,10 +184,11 @@
     "kind": "red-flag",
     "question": "Did a sudden, severe headache come on, the worst you have had?",
     "answerType": "yes-no",
+    "shortCheck": true,
     "stopWhen": {
       "answer": "yes"
     },
-    "advice": "Please stop training and get this checked by a doctor or physiotherapist before doing anything else. What you describe can be a red flag, and I can't assess it safely in a chat. If it is severe or getting worse (chest pain, fainting, trouble breathing, a limb going numb), seek urgent medical help now.",
+    "advice": "Please stop training and get this checked by a doctor or physiotherapist before doing anything else. This needs checking in person. If it is severe or getting worse (chest pain, fainting, trouble breathing, a limb going numb), seek urgent medical help now.",
     "phrases": [
       {
         "pattern": "\\bsudden(?:ly)? (?:severe |terrible |worst )?headache\\b|\\bworst headache\\b"
@@ -206,7 +210,7 @@
     "stopWhen": {
       "answer": "yes"
     },
-    "advice": "Please stop training and get this checked by a doctor or physiotherapist before doing anything else. What you describe can be a red flag, and I can't assess it safely in a chat. If it is severe or getting worse (chest pain, fainting, trouble breathing, a limb going numb), seek urgent medical help now.",
+    "advice": "Please stop training and get this checked by a doctor or physiotherapist before doing anything else. This needs checking in person. If it is severe or getting worse (chest pain, fainting, trouble breathing, a limb going numb), seek urgent medical help now.",
     "phrases": [
       {
         "pattern": "\\b(?:numb(?:ness)?|tingling|pins and needles)\\b",
@@ -226,10 +230,11 @@
     "kind": "red-flag",
     "question": "Have you lost control of your bladder or bowel?",
     "answerType": "yes-no",
+    "shortCheck": true,
     "stopWhen": {
       "answer": "yes"
     },
-    "advice": "Please stop training and get this checked by a doctor or physiotherapist before doing anything else. What you describe can be a red flag, and I can't assess it safely in a chat. If it is severe or getting worse (chest pain, fainting, trouble breathing, a limb going numb), seek urgent medical help now.",
+    "advice": "Please stop training and get this checked by a doctor or physiotherapist before doing anything else. This needs checking in person. If it is severe or getting worse (chest pain, fainting, trouble breathing, a limb going numb), seek urgent medical help now.",
     "phrases": [
       {
         "pattern": "\\b(?:loss of|lost|losing) (?:bladder|bowel)|\\b(?:can't|cannot) (?:control|hold) (?:my )?(?:bladder|bowel)"
@@ -251,7 +256,7 @@
     "stopWhen": {
       "answer": "yes"
     },
-    "advice": "Please stop training and get this checked by a doctor or physiotherapist before doing anything else. What you describe can be a red flag, and I can't assess it safely in a chat. If it is severe or getting worse (chest pain, fainting, trouble breathing, a limb going numb), seek urgent medical help now.",
+    "advice": "Please stop training and get this checked by a doctor or physiotherapist before doing anything else. This needs checking in person. If it is severe or getting worse (chest pain, fainting, trouble breathing, a limb going numb), seek urgent medical help now.",
     "phrases": [
       {
         "pattern": "\\bnight pain\\b|\\bpain (?:at|during|through|all) (?:the )?night\\b|\\bpain at rest\\b|\\b(?:wakes?|woke|waking|keeps?|kept) me (?:up|awake)[^.!?]{0,40}\\bpain\\b|\\bpain[^.!?]{0,40}\\b(?:wakes?|woke|waking) me\\b"
@@ -273,7 +278,7 @@
     "stopWhen": {
       "answer": "yes"
     },
-    "advice": "Please stop training and get this checked by a doctor or physiotherapist before doing anything else. What you describe can be a red flag, and I can't assess it safely in a chat. If it is severe or getting worse (chest pain, fainting, trouble breathing, a limb going numb), seek urgent medical help now.",
+    "advice": "Please stop training and get this checked by a doctor or physiotherapist before doing anything else. This needs checking in person. If it is severe or getting worse (chest pain, fainting, trouble breathing, a limb going numb), seek urgent medical help now.",
     "phrases": [
       {
         "pattern": "\\b(?:sudden(?:ly)?|rapid(?:ly)?|quick(?:ly)?|overnight|immediately)\\b[^.!?]{0,30}\\b(?:swell\\w*|swollen)\\b|\\b(?:swell\\w*|swollen)\\b[^.!?]{0,30}\\b(?:suddenly|overnight|out of nowhere|rapidly|very quickly)\\b"
@@ -295,7 +300,7 @@
     "stopWhen": {
       "answer": "yes"
     },
-    "advice": "Please stop training and get this checked by a doctor or physiotherapist before doing anything else. What you describe can be a red flag, and I can't assess it safely in a chat. If it is severe or getting worse (chest pain, fainting, trouble breathing, a limb going numb), seek urgent medical help now.",
+    "advice": "Please stop training and get this checked by a doctor or physiotherapist before doing anything else. This needs checking in person. If it is severe or getting worse (chest pain, fainting, trouble breathing, a limb going numb), seek urgent medical help now.",
     "phrases": [
       {
         "pattern": "\\b(?:can't|cannot|can not|unable to|couldn't|not able to) (?:bear|put|take|stand on|walk on)\\b[^.!?]{0,15}\\b(?:weight|it|leg|foot)\\b|\\bunable to walk\\b|\\b(?:can't|cannot) walk\\b"
@@ -317,7 +322,7 @@
     "stopWhen": {
       "answer": "yes"
     },
-    "advice": "Please stop training and get this checked by a doctor or physiotherapist before doing anything else. What you describe can be a red flag, and I can't assess it safely in a chat. If it is severe or getting worse (chest pain, fainting, trouble breathing, a limb going numb), seek urgent medical help now.",
+    "advice": "Please stop training and get this checked by a doctor or physiotherapist before doing anything else. This needs checking in person. If it is severe or getting worse (chest pain, fainting, trouble breathing, a limb going numb), seek urgent medical help now.",
     "phrases": [
       {
         "pattern": "\\b(?:fever|feverish|high temperature)\\b",
@@ -390,6 +395,7 @@
     "kind": "red-flag",
     "question": "Is one calf hot, swollen and painful?",
     "answerType": "yes-no",
+    "shortCheck": true,
     "stopWhen": {
       "answer": "yes"
     },
@@ -421,6 +427,7 @@
     "kind": "red-flag",
     "question": "Do you have numbness around the saddle area, the groin or inner thighs?",
     "answerType": "yes-no",
+    "shortCheck": true,
     "stopWhen": {
       "answer": "yes"
     },

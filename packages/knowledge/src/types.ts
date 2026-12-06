@@ -442,6 +442,8 @@ export type ScreeningItem = Cited & {
   kind: (typeof SCREENING_KINDS)[number];
   question: string;
   answerType: "yes-no" | "scale";
+  /** Asked in the short check before the first app-made plan (D-27): urgent questions where self-guided exercise could do harm today. */
+  shortCheck?: boolean;
   /** The answer that stops self-guided planning. */
   stopWhen: { answer: "yes" | "no" } | { atLeast: number };
   /** Shown when it stops. */

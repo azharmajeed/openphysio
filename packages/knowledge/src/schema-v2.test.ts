@@ -55,6 +55,8 @@ test("validate catches broken v2 records", () => {
     ["stage without area", (d) => (first(d, "rehabStages").scope = {}), "bodyArea is required"],
     ["pain band out of range", (d) => (first(d, "painModels").bands[0].pain = { min: 0, max: 11 }), "within 0 to 10"],
     ["screening stop mismatch", (d) => (first(d, "screeningItems").stopWhen = { atLeast: 3 }), "stopWhen"],
+    ["screening short check not a flag", (d) => (first(d, "screeningItems").shortCheck = "yes"), "shortCheck"],
+    ["screening short check on a scale", (d) => { const r = first(d, "screeningItems"); r.shortCheck = true; r.answerType = "scale"; r.stopWhen = { atLeast: 3 }; }, "shortCheck"],
     ["screening bad pattern", (d) => (first(d, "screeningItems").phrases = [{ pattern: "(" }]), "regular expression"],
     ["test without method", (d) => (first(d, "assessmentTests").methods = []), "at least one method"],
     ["test without steps", (d) => (first(d, "assessmentTests").steps = []), "needs steps"],

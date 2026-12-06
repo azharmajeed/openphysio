@@ -1,7 +1,7 @@
 // Frozen copy of the red-flag behaviour as of v0.2 (apps/server/src/coach/redflags.ts + data/safety/red-flags.json).
 // Edited only to ADD patterns, never to loosen or remove one. K27 test: the screening records must contain all of it.
 export const RED_FLAG_FIXTURE = {
-  "reply": "Please stop training and get this checked by a doctor or physiotherapist before doing anything else. What you describe can be a red flag, and I can't assess it safely in a chat. If it is severe or getting worse (chest pain, fainting, trouble breathing, a limb going numb), seek urgent medical help now.",
+  "reply": "Please stop training and get this checked by a doctor or physiotherapist before doing anything else. This needs checking in person. If it is severe or getting worse (chest pain, fainting, trouble breathing, a limb going numb), seek urgent medical help now.",
   "negation": [
     "no",
     "not",

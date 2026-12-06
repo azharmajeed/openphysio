@@ -1,0 +1,86 @@
+# Get a plan (A13): the short check (D-27, all skipped), then a clean screening runs through history to the summary.
+# Env: THEME (light|dark) only names the screenshots.
+appId: com.openphysio.app
+---
+- runFlow: shared/launch.yaml
+- tapOn: "Get a plan"
+- tapOn: "Start"
+- tapOn: "Continue"
+# D-27: one short-check screen; nothing picked counts as a skip, so the full screening still asks every question.
+- assertVisible: "Before your first plan"
+- takeScreenshot: onboarding-shortcheck-${THEME}
+- scrollUntilVisible:
+    element: "Continue"
+- tapOn: "Continue"
+# One assert per question so a tap never lands before the next question has rendered.
+- assertVisible: "Safety question 1 of .*"
+- tapOn: "No"
+- assertVisible: "Safety question 2 of .*"
+- tapOn: "No"
+- assertVisible: "Safety question 3 of .*"
+- tapOn: "No"
+- assertVisible: "Safety question 4 of .*"
+- tapOn: "No"
+- assertVisible: "Safety question 5 of .*"
+- tapOn: "No"
+- assertVisible: "Safety question 6 of .*"
+- tapOn: "No"
+- assertVisible: "Safety question 7 of .*"
+- tapOn: "No"
+- assertVisible: "Safety question 8 of .*"
+- tapOn: "No"
+- assertVisible: "Safety question 9 of .*"
+- tapOn: "No"
+- assertVisible: "Safety question 10 of .*"
+- tapOn: "No"
+- assertVisible: "Safety question 11 of .*"
+- tapOn: "No"
+- assertVisible: "Safety question 12 of .*"
+- tapOn: "No"
+- assertVisible: "Safety question 13 of .*"
+- tapOn: "No"
+- assertVisible: "Safety question 14 of .*"
+- tapOn: "No"
+- assertVisible: "Safety question 15 of .*"
+- tapOn: "No"
+- assertVisible: "Safety question 16 of .*"
+- tapOn: "No"
+- assertVisible: "Safety question 17 of .*"
+- tapOn: "No"
+- assertVisible: "Safety question 18 of .*"
+- tapOn: "No"
+- assertVisible: "Safety question 19 of .*"
+- tapOn: "No"
+- assertVisible: "Safety question 20 of .*"
+- tapOn: "No"
+- assertVisible: "Safety question 21 of .*"
+- tapOn: "No"
+- assertVisible: "Nothing here stops you training on your own.*"
+- takeScreenshot: onboarding-result-${THEME}
+- tapOn: "Continue"
+- assertVisible: "Goals and success"
+- tapOn: "Add a goal"
+- tapOn: "Add Swim more"
+- takeScreenshot: onboarding-goals-${THEME}
+- tapOn: "Continue"
+- assertVisible: "Your injury story"
+- takeScreenshot: onboarding-injuries-${THEME}
+- tapOn: "Continue"
+- assertVisible: "Training history"
+- tapOn: "Some experience"
+- takeScreenshot: onboarding-training-${THEME}
+- tapOn: "Continue"
+- assertVisible: "Daily life"
+- tapOn: "Desk"
+- takeScreenshot: onboarding-daily-${THEME}
+- tapOn: "Continue"
+- assertVisible: "Time and kit"
+- tapOn: "45 min"
+- takeScreenshot: onboarding-timekit-${THEME}
+- tapOn: "Continue"
+- assertVisible: "Your summary"
+- takeScreenshot: onboarding-summary-${THEME}
+- scrollUntilVisible:
+    element: "Done"
+- tapOn: "Done"
+- assertVisible: "Today"

@@ -20,6 +20,7 @@ import Storage from "expo-sqlite/kv-store";
 import { db } from "../db";
 import { records } from "./goals";
 import { markPlannedDone } from "./logdb";
+import { assertPlanningOpen, assertShortCheckSeen } from "./planlockdb";
 import { addDays, ymd } from "./plan";
 
 const WARN_KEY = "plan.warnings";
@@ -49,6 +50,8 @@ export const savedWarnings = (): Parked[] => {
 
 /** The next block (the periodisation record's weeks) from profile, injuries, records and logged history with the rule composer (TP-005 5.3), each week through the validator. Writes nothing. */
 async function composeBlock(now: Date): Promise<{ startDate: string; sessions: PlannedSessionRow[]; warnings: Parked[] }> {
+  await assertPlanningOpen();
+  await assertShortCheckSeen();
   const [p] = await db.select().from(profile).limit(1);
   if (!p) throw new Error("Complete your profile first");
   const injuries = await db.select().from(injury).where(isNull(injury.deletedAt));

@@ -12,7 +12,9 @@ const LABEL = { regress: "Easier", progress: "Step up", remove: "Removed", lower
 export default function CheckIn() {
   const router = useRouter();
   const [r, setR] = useState<AdaptResult | null>(null);
-  useEffect(() => void proposeNextWeek().then(setR), []);
+  const [paused, setPaused] = useState<string>();
+  useEffect(() => void proposeNextWeek().then(setR, (e: unknown) => setPaused(e instanceof Error ? e.message : String(e))), []);
+  if (paused) return <Text className="p-5">{paused}</Text>;
   if (!r) return null;
   const done = async (apply: boolean) => {
     if (apply) await applyNextWeek(r);

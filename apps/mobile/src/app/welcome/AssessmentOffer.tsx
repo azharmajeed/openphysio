@@ -5,7 +5,7 @@ import { Card } from "@/components/ui/card";
 import { Text } from "@/components/ui/text";
 import { getPath, setPath } from "./db";
 
-/** A quiet offer for people on the free route; nothing is locked either way. Opens the profile form until the assessment (A13) exists. */
+/** A quiet offer for people on the free route; nothing is locked either way. Opens Get a plan (A13). */
 export function AssessmentOffer() {
   const router = useRouter();
   const [free, setFree] = useState(false);
@@ -19,7 +19,7 @@ export function AssessmentOffer() {
     <Card className="items-start gap-2 px-4 py-4">
       <Text className="font-body-bold">Want a plan too?</Text>
       <Text variant="muted">Answer a few questions about you and any injury, and get a plan from an assessment.</Text>
-      <Button variant="outline" size="sm" onPress={() => void setPath("plan").then(() => router.push("/(tabs)/profile"))}>
+      <Button variant="outline" size="sm" onPress={() => void setPath("plan").then(() => router.push("/onboarding"))}>
         <Text>Get a plan from an assessment</Text>
       </Button>
     </Card>

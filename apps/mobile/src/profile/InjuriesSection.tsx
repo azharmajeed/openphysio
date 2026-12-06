@@ -1,5 +1,6 @@
 import { BODY_AREAS, IRRITABILITY, SIDES, type BodyArea, type Irritability, type Side } from "@openphysio/core";
 import { INJURY_TYPES } from "@openphysio/knowledge";
+import { useRouter } from "expo-router";
 import { useState } from "react";
 import { Modal, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -8,6 +9,8 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Text } from "@/components/ui/text";
+import { flagFromText } from "../onboarding/db";
+import { redFlagRecordOf } from "../onboarding/steps";
 import { removeInjury, saveInjury, type Injury, type InjuryDraft } from "./db";
 import { Field } from "./Field";
 import { criterionText, humanizeId, stagesFor } from "./model";
@@ -49,6 +52,7 @@ function InjuryEditor({ initial, onDone }: { initial: InjuryDraft; onDone: (save
   const [d, setD] = useState(initial);
   const [behaviour, setBehaviour] = useState(initial.behaviour.join(", "));
   const insets = useSafeAreaInsets();
+  const router = useRouter();
   const set = (p: Partial<InjuryDraft>) => setD((s) => ({ ...s, ...p }));
   const isNew = !initial.id;
   return (
@@ -84,7 +88,18 @@ function InjuryEditor({ initial, onDone }: { initial: InjuryDraft; onDone: (save
           <Button
             size="lg"
             className="flex-1"
-            onPress={() => void saveInjury({ ...d, behaviour: behaviour.split(",").map((b) => b.trim()).filter(Boolean) }).then(() => onDone(true))}>
+            onPress={() => {
+              // A red-flag phrase in the typed behaviour stops before saving: it records the "yes" and opens the safety stop.
+              const r = redFlagRecordOf(behaviour);
+              if (r) {
+                void flagFromText(r.id).then(() => {
+                  onDone(false);
+                  router.push(`/onboarding/stop?item=${r.id}`);
+                });
+                return;
+              }
+              void saveInjury({ ...d, behaviour: behaviour.split(",").map((b) => b.trim()).filter(Boolean) }).then(() => onDone(true));
+            }}>
             <Text>Save injury</Text>
           </Button>
           <Button size="lg" variant="quiet" className="flex-1" onPress={() => onDone(false)}>

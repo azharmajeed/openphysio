@@ -341,6 +341,7 @@ export function validateV2(d: KnowledgeData, ctx: Ctx): string[] {
     prose(r.id, "question", r.question);
     prose(r.id, "advice", r.advice);
     bad(r.answerType === "yes-no" || r.answerType === "scale", `${r.id}: answerType must be yes-no or scale`);
+    bad(r.shortCheck === undefined || (r.shortCheck === true && r.answerType === "yes-no"), `${r.id}: shortCheck must be true on a yes-no question, or left out`);
     const w = r.stopWhen as { answer?: string; atLeast?: number };
     bad(r.answerType === "scale" ? num(w.atLeast) : w.answer === "yes" || w.answer === "no", `${r.id}: stopWhen does not fit the answer type`);
     for (const p of r.phrases ?? [])

@@ -6,6 +6,7 @@ import { db } from "../db";
 import { addCheckIn } from "../play/checkins";
 import { loadLimits, painModel, progression } from "./adaptrecords";
 import { allPlanned } from "./plandb";
+import { assertPlanningOpen } from "./planlockdb";
 
 const REVIEWED_KEY = "adapt.reviewed";
 const CHECKINS_KEY = "play.checkins";
@@ -18,6 +19,7 @@ export const reviewDue = (r: AdaptResult, today: string): boolean =>
 
 /** What next week should change, from this week's logs, pain and recovery. */
 export async function proposeNextWeek(now = Date.now()): Promise<AdaptResult> {
+  await assertPlanningOpen();
   const block = (await allPlanned()) as unknown as PlannedSessionRow[];
   const since = now - HISTORY_DAYS * DAY_MS;
   const ws = (await db.select().from(workout).where(and(isNull(workout.deletedAt), gte(workout.startedAt, since)))).filter((w) => w.endedAt != null);
@@ -75,6 +77,7 @@ export const recordCheckIn = (date: string) => {
 
 /** Saves the changed sessions (updatedAt bumped so sync picks them up); a session left with no exercises is removed. */
 export async function applyNextWeek(r: AdaptResult, now = Date.now()) {
+  await assertPlanningOpen();
   await db.transaction(async (tx) => {
     for (const s of r.sessions)
       await tx
