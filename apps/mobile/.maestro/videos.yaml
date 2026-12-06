@@ -1,0 +1,8 @@
+# Settings: the "Flagged and hidden videos" list opens and shows its empty state.
+appId: com.openphysio.app
+---
+- runFlow: shared/explore.yaml
+- openLink: "openphysio://settings"
+- tapOn: "Flagged and hidden videos"
+- assertVisible: "No flagged or hidden videos."
+- takeScreenshot: videos-list

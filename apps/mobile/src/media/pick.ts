@@ -5,6 +5,6 @@ export function pickDemo(bundled: Demo, loopUri: string | undefined, videoEntry?
   return loopUri ? { kind: "video", url: loopUri, entry: videoEntry } : bundled;
 }
 
-/** The vetted server video for an exercise, if any. Unvetted videos are never requested. */
-export const vettedVideoEntry = <E extends MediaEntry & { vetted?: boolean }>(entries: E[], exerciseId: string) =>
-  entries.find((e) => e.exerciseId === exerciseId && e.type === "video" && e.vetted === true);
+/** The server video entry for an exercise, if any and not hidden on this phone (D-27: no vetting gate). */
+export const videoEntryFor = <E extends MediaEntry>(entries: E[], exerciseId: string, hidden: string[] = []) =>
+  hidden.includes(exerciseId) ? undefined : entries.find((e) => e.exerciseId === exerciseId && e.type === "video");
