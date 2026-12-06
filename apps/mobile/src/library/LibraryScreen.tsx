@@ -14,8 +14,8 @@ import { cautionAreas, equipmentList, exercisesFor, goalList, hasFilter, muscleL
 
 const ANY = "any";
 
-/** Learn > Exercises: body map and muscle list, tap a muscle for its sheet; search and filters (equipment, goal). All from bundled data, so it works offline. */
-export default function LibraryScreen() {
+/** Learn > Exercises (and, with onPick, the routine builder's picker): body map and muscle list, tap a muscle for its sheet; search and filters (equipment, goal). All from bundled data, so it works offline. */
+export default function LibraryScreen({ onPick, picked }: { onPick?: (exerciseId: string) => void; picked?: ReadonlySet<string> } = {}) {
   const router = useRouter();
   const [view, setView] = useState<"front" | "back">("front");
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
@@ -56,7 +56,7 @@ export default function LibraryScreen() {
             {results.length} {results.length === 1 ? "exercise" : "exercises"}
           </Text>
           {results.map((e) => (
-            <ExerciseRow key={e.id} exercise={e} caution={cautionAreas(e, active)} onPress={() => router.push({ pathname: "/exercise/[id]", params: { id: e.id } })} />
+            <ExerciseRow key={e.id} exercise={e} caution={cautionAreas(e, active)} added={picked?.has(e.id)} onPress={() => (onPick ? onPick(e.id) : router.push({ pathname: "/exercise/[id]", params: { id: e.id } }))} />
           ))}
           {results.length === 0 && <Text variant="muted">Nothing matches. Try another name or clear the filters.</Text>}
         </View>
@@ -92,7 +92,7 @@ export default function LibraryScreen() {
           </View>
         </>
       )}
-      <MuscleSheet muscleId={muscle} filters={filters} injuries={active} onClose={() => setMuscle(undefined)} />
+      <MuscleSheet muscleId={muscle} filters={filters} injuries={active} onClose={() => setMuscle(undefined)} onPick={onPick} picked={picked} />
     </ScrollView>
   );
 }

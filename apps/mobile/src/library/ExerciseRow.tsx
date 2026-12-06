@@ -13,6 +13,8 @@ type Props = {
   caution?: BodyArea[];
   /** M41 passes this to open the exercise page. Without it the row is plain. */
   onPress?: () => void;
+  /** Picking mode: this exercise is already in the routine. */
+  added?: boolean;
 };
 
 /** Small demo thumbnail: first bundled frame (works offline), else a plain tile. The panel stays light in both themes. */
@@ -27,7 +29,7 @@ function Thumb({ id }: { id: string }) {
 }
 
 /** One exercise in the library: thumbnail, name, equipment, injury caution. */
-export function ExerciseRow({ exercise, caution = [], onPress }: Props) {
+export function ExerciseRow({ exercise, caution = [], onPress, added }: Props) {
   const body = (
     <>
       <Thumb id={exercise.id} />
@@ -36,6 +38,7 @@ export function ExerciseRow({ exercise, caution = [], onPress }: Props) {
         <Text variant="muted">{exercise.equipment.map(humanizeId).join(", ")}</Text>
         {caution.length > 0 && <Text className="text-[13px] text-watch">Caution with your {caution.map((a) => humanizeId(a).toLowerCase()).join(", ")} injury</Text>}
       </View>
+      {added && <Text className="font-body-medium">Added</Text>}
     </>
   );
   const cls = "min-h-[72px] flex-row items-center gap-3 border-t border-border py-2";

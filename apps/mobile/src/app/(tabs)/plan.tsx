@@ -10,6 +10,7 @@ import { Text } from "@/components/ui/text";
 import { IconButton } from "../../components/IconButton";
 import { calendar, planColors, ymd } from "../../lib/plan";
 import { allPlanned, generatePlan, savedWarnings, type Planned } from "../../lib/plandb";
+import { MyRoutines } from "../../plan/MyRoutines";
 import { PlanWeek } from "../../plan/PlanWeek";
 import { changesLabel, dayHeading } from "../../plan/planView";
 import { SessionCard } from "../../plan/SessionCard";
@@ -124,6 +125,8 @@ export default function Plan() {
           </Button>
         </Card>
       )}
+
+      <MyRoutines />
 
       <AssessmentOffer />
 

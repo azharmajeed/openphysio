@@ -11,10 +11,13 @@ type Props = {
   filters: Filters;
   injuries: Parameters<typeof cautionAreas>[1];
   onClose: () => void;
+  /** Picking mode (routine builder): tapping a row calls this instead of opening the exercise page. */
+  onPick?: (exerciseId: string) => void;
+  picked?: ReadonlySet<string>;
 };
 
 /** Bottom sheet for one muscle: what it does in daily life, then the exercises that train it, primary first. */
-export function MuscleSheet({ muscleId, filters, injuries, onClose }: Props) {
+export function MuscleSheet({ muscleId, filters, injuries, onClose, onPick, picked }: Props) {
   const router = useRouter();
   const info = muscleId ? muscleInfo(muscleId) : undefined;
   const list = muscleId ? exercisesFor(muscleId, filters) : [];
@@ -24,8 +27,9 @@ export function MuscleSheet({ muscleId, filters, injuries, onClose }: Props) {
       <View className="mt-3">
         <Text variant="small" className="text-muted-foreground">{title}</Text>
         {rows.map(({ exercise }) => (
-          <ExerciseRow key={exercise.id} exercise={exercise} caution={cautionAreas(exercise, injuries)}
+          <ExerciseRow key={exercise.id} exercise={exercise} caution={cautionAreas(exercise, injuries)} added={picked?.has(exercise.id)}
             onPress={() => {
+              if (onPick) return onPick(exercise.id);
               onClose();
               router.push({ pathname: "/exercise/[id]", params: { id: exercise.id } });
             }}
