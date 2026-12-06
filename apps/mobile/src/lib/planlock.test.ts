@@ -1,7 +1,7 @@
 import { allRecords } from "@openphysio/knowledge";
 import { describe, expect, test } from "vitest";
 import type { ScreeningItem } from "@openphysio/knowledge";
-import { clearanceProblem, isStop, latestStopAt, lockedItems, needsShortCheck, screeningComplete, shortCheckItems, shortCheckResult, textLockedIds } from "./planlock.ts";
+import { clearanceProblem, confirmedIds, isStop, latestStopAt, lockedItems, needsShortCheck, screeningComplete, shortCheckItems, shortCheckResult, shortPrefill, textLockedIds } from "./planlock.ts";
 
 const items = allRecords.screeningItems;
 const stopAnswer = (i: (typeof items)[number]) => ("answer" in i.stopWhen ? i.stopWhen.answer : i.stopWhen.atLeast);
@@ -82,7 +82,7 @@ describe("D-27 short check", () => {
     const i = short[0]!;
     const r = shortCheckResult(short, { [i.id]: "yes", [short[1]!.id]: "no" });
     expect(r.stopId).toBe(i.id);
-    expect(r.save).toEqual([{ itemId: i.id, answer: "yes" }, { itemId: short[1]!.id, answer: "no" }]);
+    expect(r.save).toEqual([{ itemId: i.id, answer: { answer: "yes", from: "short" } }, { itemId: short[1]!.id, answer: { answer: "no", from: "short" } }]);
     expect(lockedItems(items, r.save.map((a) => ({ ...a, at: 1 })), []).map((x) => x.id)).toEqual([i.id]);
   });
 
@@ -91,6 +91,24 @@ describe("D-27 short check", () => {
     expect(needsShortCheck({ seen: true, screened: false, hadPlan: false })).toBe(false);
     expect(needsShortCheck({ seen: false, screened: true, hadPlan: false })).toBe(false);
     expect(needsShortCheck({ seen: false, screened: false, hadPlan: true })).toBe(false);
+  });
+
+  test("a short-check 'no' is pre-filled in the full screening, can be changed, and a later 'yes' locks (the latest answer counts)", () => {
+    const i = short[0]!;
+    const no = { itemId: i.id, answer: { answer: "no", from: "short" }, at: 1 };
+    expect(shortPrefill([no]).get(i.id)).toBe("no");
+    expect(confirmedIds([no]).has(i.id)).toBe(false); // still asked in the full screening
+    const yes = { itemId: i.id, answer: "yes", at: 2 };
+    expect(lockedItems(items, [no, yes], []).map((x) => x.id)).toEqual([i.id]);
+    expect(shortPrefill([no, yes]).has(i.id)).toBe(false);
+    expect(confirmedIds([no, yes]).has(i.id)).toBe(true);
+    expect(lockedItems(items, [no, { ...yes, answer: "no" }], [])).toEqual([]); // kept as no
+  });
+
+  test("short-check and typed-text answers alone do not complete the screening", () => {
+    const answers = items.map((i, n) => ({ itemId: i.id, answer: n === 0 ? { answer: "no", from: "text" } : n === 1 ? { answer: "no", from: "short" } : "no", at: 1 }));
+    expect(screeningComplete(items, confirmedIds(answers))).toBe(false);
+    expect(screeningComplete(items, confirmedIds(answers.map((a) => ({ ...a, answer: "no" }))))).toBe(true);
   });
 
   test("the unscreened label shows until every screening question is answered", () => {

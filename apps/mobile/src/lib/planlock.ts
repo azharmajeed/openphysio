@@ -10,13 +10,14 @@ export class PlanningPausedError extends Error {
   }
 }
 
-/** `answer` is "yes"/"no" or a number; a stop raised from typed text is `{ answer: "yes", from: "text" }`. */
+/** `answer` is "yes"/"no" or a number; a stop raised from typed text is `{ answer: "yes", from: "text" }`, a short-check answer `{ answer, from: "short" }`. */
 export type AnswerRow = { itemId: string; answer: unknown; at: number };
 /** A clearance counts only with the re-answer of the triggering question, and only if that re-answer is not a stop. */
 export type ClearanceRow = { itemId: string; at: number; reAnswer?: unknown };
 
 const valueOf = (a: unknown) => (typeof a === "object" && a !== null && "answer" in a ? (a as { answer: unknown }).answer : a);
-const viaText = (a: unknown) => typeof a === "object" && a !== null && (a as { from?: unknown }).from === "text";
+const fromOf = (a: unknown) => (typeof a === "object" && a !== null ? (a as { from?: unknown }).from : undefined);
+const viaText = (a: unknown) => fromOf(a) === "text";
 
 /** Does this answer stop self-guided planning (the record's own rule)? */
 export const isStop = (item: ScreeningItem, answer: unknown): boolean => {
@@ -89,5 +90,15 @@ export type ShortAnswer = "yes" | "no" | "skip";
 /** What Continue saves (a skip saves nothing) and the first question whose answer stops, if any. */
 export function shortCheckResult(items: readonly ScreeningItem[], picked: Readonly<Record<string, ShortAnswer>>) {
   const given = items.filter((i) => picked[i.id] === "yes" || picked[i.id] === "no");
-  return { save: given.map((i) => ({ itemId: i.id, answer: picked[i.id]! })), stopId: given.find((i) => isStop(i, picked[i.id]))?.id };
+  return { save: given.map((i) => ({ itemId: i.id, answer: { answer: picked[i.id]!, from: "short" } })), stopId: given.find((i) => isStop(i, picked[i.id]))?.id };
+}
+
+/** Questions answered by a tap in the full screening (or a clearance re-answer). Short-check and typed-text answers alone do not count. */
+export const confirmedIds = (answers: readonly AnswerRow[]) => new Set(answers.filter((a) => fromOf(a.answer) === undefined).map((a) => a.itemId));
+
+/** Short-check answers the full screening shows pre-filled: the latest answer per question, when that latest one came from the short check. */
+export function shortPrefill(answers: readonly AnswerRow[]): Map<string, unknown> {
+  const latest = new Map<string, AnswerRow>();
+  for (const a of answers) if ((latest.get(a.itemId)?.at ?? -Infinity) <= a.at) latest.set(a.itemId, a);
+  return new Map([...latest].filter(([, a]) => fromOf(a.answer) === "short").map(([id, a]) => [id, valueOf(a.answer)]));
 }

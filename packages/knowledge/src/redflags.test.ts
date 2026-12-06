@@ -114,6 +114,6 @@ test("pain bands never overlap and cover 0 to 10 for every pain kind", () => {
 
 test("D-27: some screening records are flagged for the short check, all yes-no", () => {
   const short = all.screeningItems.filter((s) => s.shortCheck);
-  expect(short.length).toBeGreaterThan(0);
+  expect(short.length).toBe(7); // D-27: the urgent ones where self-guided exercise could do harm today
   for (const s of short) expect(s.answerType, s.id).toBe("yes-no");
 });

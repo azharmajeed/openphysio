@@ -18,7 +18,7 @@ const CHOICES: [ShortAnswer, string][] = [
 
 /**
  * D-27 short check: one screen, once, before the first app-made plan. Each question Yes / No / Skip; Continue always works and the plan is made
- * either way. A yes takes the usual stop path. Answers are saved as screening answers, so the full screening does not ask them again.
+ * either way. A yes takes the usual stop path. Answers are saved as screening answers; the full screening shows them pre-filled.
  * `then`: plan (make the plan on Plan), back (return to the caller), anything else goes on to the full screening (Get a plan route).
  */
 export default function ShortCheck() {
@@ -26,15 +26,23 @@ export default function ShortCheck() {
   const { then } = useLocalSearchParams<{ then?: string }>();
   const [picked, setPicked] = useState<Record<string, ShortAnswer>>({});
   const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
   const go = async () => {
     setBusy(true);
-    const r = shortCheckResult(ITEMS, picked);
-    for (const a of r.save) await saveAnswer(a.itemId, a.answer);
-    await markShortCheckSeen();
-    if (r.stopId) router.replace(`/onboarding/stop?item=${r.stopId}`);
-    else if (then === "plan") router.replace("/(tabs)/plan?make=1");
-    else if (then === "back") router.back();
-    else router.replace("/onboarding/screening");
+    setErr("");
+    try {
+      const r = shortCheckResult(ITEMS, picked);
+      for (const a of r.save) await saveAnswer(a.itemId, a.answer); // answers first, then "seen"
+      await markShortCheckSeen();
+      if (r.stopId) router.replace(`/onboarding/stop?item=${r.stopId}`);
+      else if (then === "plan") router.dismissTo("/(tabs)/plan?make=1");
+      else if (then === "back") router.back();
+      else router.replace("/onboarding/screening");
+    } catch (e) {
+      setErr(`Your answers could not be saved. Try again. (${e instanceof Error ? e.message : String(e)})`);
+    } finally {
+      setBusy(false);
+    }
   };
   return (
     <ScrollView className="bg-background" contentContainerClassName="gap-4 px-5 pb-8 pt-16">
@@ -62,6 +70,7 @@ export default function ShortCheck() {
           </View>
         </Card>
       ))}
+      {err !== "" && <Text className="text-stop">{err}</Text>}
       <Button size="xl" disabled={busy} onPress={() => void go()}>
         <Text>Continue</Text>
       </Button>

@@ -3,7 +3,7 @@ import { allRecords } from "@openphysio/knowledge";
 import { and, desc, eq, isNull } from "drizzle-orm";
 import { db } from "../db";
 import { resumeAt } from "../onboarding/steps";
-import { lockedItems, needsShortCheck, PlanningPausedError, screeningComplete, ShortCheckNeededError, textLockedIds, type AnswerRow } from "./planlock";
+import { confirmedIds, lockedItems, needsShortCheck, PlanningPausedError, screeningComplete, ShortCheckNeededError, textLockedIds, type AnswerRow } from "./planlock";
 
 const clearances = () => db.select().from(historyEntry).where(and(isNull(historyEntry.deletedAt), eq(historyEntry.kind, "clearance")));
 export const screeningAnswers = async (): Promise<AnswerRow[]> =>
@@ -19,7 +19,8 @@ export async function lockState() {
 /** Screening records whose stop is open right now. */
 export const lockedNow = async () => (await lockState()).locked;
 
-export const answeredIds = async () => new Set((await screeningAnswers()).map((a) => a.itemId));
+/** Questions the full screening counts as done (short-check and typed-text answers alone do not). */
+export const answeredIds = async () => confirmedIds(await screeningAnswers());
 
 export async function historyDone(): Promise<string[]> {
   const [p] = await db.select().from(historyEntry).where(and(isNull(historyEntry.deletedAt), eq(historyEntry.kind, "progress"))).orderBy(desc(historyEntry.at)).limit(1);
