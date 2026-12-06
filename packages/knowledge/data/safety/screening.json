@@ -341,6 +341,17 @@
       "answer": "yes"
     },
     "advice": "Unexplained weight loss with pain needs a doctor's review first. Please get it checked before training.",
+    "phrases": [
+      {
+        "pattern": "\\bunexplained weight loss\\b"
+      },
+      {
+        "pattern": "\\b(?:lost|losing|loss of)\\b[^.!?]{0,20}\\b(?:weight|kg|kgs|lbs?|pounds|stone)\\b[^.!?]{0,20}\\b(?:without (?:even )?trying|for no (?:clear |obvious )?reason|unintentional(?:ly)?|unintended|unexplained|(?:and )?(?:i )?(?:don't|do not) know why|not (?:even )?trying)"
+      },
+      {
+        "pattern": "\\bweight loss\\b[^.!?]{0,20}\\b(?:without (?:even )?trying|for no (?:clear |obvious )?reason|unintentional(?:ly)?|unintended|unexplained|(?:and )?(?:i )?(?:don't|do not) know why|not (?:even )?trying)"
+      }
+    ],
     "sourceIds": [
       "src-finucane-2020-red-flags"
     ],
@@ -358,6 +369,14 @@
       "answer": "yes"
     },
     "advice": "New pain after a past cancer needs a doctor's review first. Please get it checked before training.",
+    "phrases": [
+      {
+        "pattern": "(?<!\\b(?:dad|father|mum|mom|mother|brother|sister|nan|nana|gran|grandma|grandmother|grandpa|grandfather|uncle|aunt|friend|wife|husband|partner|son|daughter)\\s)\\b(?:had|have had|has had|history of|diagnosed with|treated for|treatment for)\\b (?:\\w+ ){0,2}cancer\\b"
+      },
+      {
+        "pattern": "\\bcancer (?:survivor|history|treatment)\\b|\\b(?:chemo|chemotherapy|radiotherapy)\\b|\\bin remission\\b"
+      }
+    ],
     "sourceIds": [
       "src-finucane-2020-red-flags"
     ],
@@ -375,6 +394,20 @@
       "answer": "yes"
     },
     "advice": "A hot, swollen, painful calf can be a clot. Please seek medical care today before any training.",
+    "phrases": [
+      {
+        "pattern": "\\b(?:calf|calves)\\b[^.!?]{0,30}\\b(?:hot|warm)\\b[^.!?]{0,30}\\b(?:swollen|swelling|swelled)\\b"
+      },
+      {
+        "pattern": "\\b(?:calf|calves)\\b[^.!?]{0,30}\\b(?:swollen|swelling|swelled)\\b[^.!?]{0,30}\\b(?:hot|warm)\\b"
+      },
+      {
+        "pattern": "\\b(?:hot|warm)\\b[^.!?]{0,30}\\b(?:swollen|swelling|swelled)\\b[^.!?]{0,20}\\b(?:calf|calves)\\b"
+      },
+      {
+        "pattern": "\\b(?:swollen|swelling|swelled)\\b[^.!?]{0,30}\\b(?:hot|warm)\\b[^.!?]{0,20}\\b(?:calf|calves)\\b"
+      }
+    ],
     "sourceIds": [
       "src-finucane-2020-red-flags"
     ],
@@ -392,6 +425,20 @@
       "answer": "yes"
     },
     "advice": "Numbness in the saddle area can point to pressure on the nerves of the spine. Please seek urgent medical care.",
+    "phrases": [
+      {
+        "pattern": "\\bsaddle (?:area )?(?:numbness|anaesthesia|anesthesia)\\b"
+      },
+      {
+        "pattern": "\\bnumb(?:ness)?\\b[^.!?]{0,25}\\b(?:saddle|groin|genitals?|genital area|private area|between (?:my )?legs|inner thighs?|perineum|crotch|buttocks|bum|backside)\\b"
+      },
+      {
+        "pattern": "\\b(?:saddle|groin|genitals?|genital area|private area|between (?:my )?legs|inner thighs?|perineum|crotch|buttocks|bum|backside)\\b[^.!?]{0,25}\\bnumb(?:ness)?\\b"
+      },
+      {
+        "pattern": "\\b(?:can't|cannot|couldn't) feel\\b[^.!?]{0,20}\\b(?:wip(?:e|ing)|toilet|passing urine)\\b"
+      }
+    ],
     "sourceIds": [
       "src-finucane-2020-red-flags"
     ],
@@ -409,6 +456,17 @@
       "answer": "yes"
     },
     "advice": "Severe pain after a fall or knock can mean a fracture. Please get it examined before training.",
+    "phrases": [
+      {
+        "pattern": "\\b(?:fell|fallen|fall) (?:from|off|out of) (?:a |an |the |my )?(?:height|roof|ladder|balcony|scaffolding|tree|horse|\\w+ (?:storey|story|floor))\\b(?![^.!?]{0,40}\\b(?:years?|decades?) ago\\b|[^.!?]{0,40}\\blast year\\b)"
+      },
+      {
+        "pattern": "\\b(?:car|motorbike|motorcycle|road traffic) (?:crash|accident|collision)\\b(?![^.!?]{0,40}\\b(?:years?|decades?) ago\\b|[^.!?]{0,40}\\blast year\\b)|\\bhit by (?:a |an )?(?:car|van|truck|lorry|bus)\\b(?![^.!?]{0,40}\\b(?:years?|decades?) ago\\b|[^.!?]{0,40}\\blast year\\b)"
+      },
+      {
+        "pattern": "\\b(?:deformed|misshapen)\\b[^.!?]{0,25}\\b(?:bone|arm|leg|wrist|ankle|finger|forearm|shoulder)\\b|\\b(?:arm|leg|wrist|ankle|finger|forearm|shoulder) (?:looks|is|looked|was) (?:deformed|misshapen)\\b"
+      }
+    ],
     "sourceIds": [
       "src-finucane-2020-red-flags"
     ],

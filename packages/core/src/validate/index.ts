@@ -15,7 +15,7 @@ import type {
 
 export * from "./types.ts";
 export { normaliseExperience, pick } from "./scope.ts";
-export { doseQueries, includeMatches, resolveDose, selectDose, stageDoseOf, timingFromRecords } from "./shared.ts";
+export { doseQueries, includeMatches, injuryConflict, resolveDose, selectDose, stageDoseOf, timingFromRecords } from "./shared.ts";
 
 export type ValidatorResult = ValidatorVerdict & { proposal: PlanProposal };
 
@@ -463,22 +463,24 @@ function once(
     return spikeGuard({ metric, planned: Infinity, history: hist, now: Date.parse(date), starter, ...l.spike }).value;
   };
   const sum = (es: Entry[], value: Value) => es.reduce((n, e) => n + value(e.i), 0);
+  const floor = (i: ProposalItem) => {
+    const ex = exOf(i);
+    const g = ex && doseOf(ex, i);
+    return { sets: g?.sets.min ?? 1, amount: (g && amountIn(g, i)?.min) ?? 1 };
+  };
+  const protectedItem = (i: ProposalItem) => {
+    const ex = exOf(i);
+    return !!ex && !!stageDose(ex);
+  };
+  /** What the entries' protected stage work comes to at its dose minimum. A load cap never cuts protected work, so it never binds below this (C26). */
+  const protectedFloor = (es: Entry[], value: Value) => es.filter((e) => protectedItem(e.i)).reduce((n, e) => n + value({ ...e.i, ...floor(e.i) }), 0);
   /**
    * Shrink the entries so their total is at most `allowed`: trim whole sets, or scale the amount. Never goes below the
    * item's dose minimum (it would only be raised again); an item that cannot fit at its minimum is removed.
    * Protected stage work is never removed: false means the cap cannot be met.
    */
   const shrink = (entries: Entry[], value: Value, allowed: number, bySets: boolean) => {
-    const limit = Math.max(0, allowed) + FLOAT_EPSILON;
-    const floor = (i: ProposalItem) => {
-      const ex = exOf(i);
-      const g = ex && doseOf(ex, i);
-      return { sets: g?.sets.min ?? 1, amount: (g && amountIn(g, i)?.min) ?? 1 };
-    };
-    const protectedItem = (i: ProposalItem) => {
-      const ex = exOf(i);
-      return !!ex && !!stageDose(ex);
-    };
+    const limit = Math.max(0, allowed, protectedFloor(entries, value)) + FLOAT_EPSILON;
     for (;;) {
       const top = entries.filter((e) => e.i.sets > floor(e.i).sets).sort((a, b) => b.i.sets - a.i.sets)[0];
       if (!top || sum(entries, value) <= limit) break;
@@ -518,7 +520,7 @@ function once(
     for (const date of [...new Set(entries.map((e) => e.s.date))].sort()) {
       const here = entries.filter((e) => e.s.date === date);
       const total = sum(here, value);
-      const cap = sessionCap(l, metric, run, date);
+      const cap = Math.max(sessionCap(l, metric, run, date), protectedFloor(here, value));
       if (total > cap)
         raise({
           recordId: l.id,
@@ -534,7 +536,7 @@ function once(
       const mine = entries.filter((e) => weekOf(e.s.date) === w);
       const cap = weeklyCap(l, mine[0]!.s.date);
       const fixed = effective().filter((s) => weekOf(s.date) === w && !own().includes(s)).flatMap((s) => s.items.map((i) => ({ s, i })));
-      const allowed = cap - sum(fixed, value);
+      const allowed = Math.max(cap - sum(fixed, value), protectedFloor(mine, value));
       if (sum(mine, value) > allowed)
         raise({
           recordId: l.id,
