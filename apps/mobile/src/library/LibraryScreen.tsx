@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "expo-router";
 import { Pressable, ScrollView, View } from "react-native";
 import { BodyMap, type Injured } from "@/components/BodyMap";
 import { Choice } from "@/components/Choice";
@@ -15,6 +16,7 @@ const ANY = "any";
 
 /** Learn > Exercises: body map and muscle list, tap a muscle for its sheet; search and filters (equipment, goal). All from bundled data, so it works offline. */
 export default function LibraryScreen() {
+  const router = useRouter();
   const [view, setView] = useState<"front" | "back">("front");
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
   const [muscle, setMuscle] = useState<string>();
@@ -54,7 +56,7 @@ export default function LibraryScreen() {
             {results.length} {results.length === 1 ? "exercise" : "exercises"}
           </Text>
           {results.map((e) => (
-            <ExerciseRow key={e.id} exercise={e} caution={cautionAreas(e, active)} />
+            <ExerciseRow key={e.id} exercise={e} caution={cautionAreas(e, active)} onPress={() => router.push({ pathname: "/exercise/[id]", params: { id: e.id } })} />
           ))}
           {results.length === 0 && <Text variant="muted">Nothing matches. Try another name or clear the filters.</Text>}
         </View>
